@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM 模型调用 · 知识图解</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f3f1ea;
+      --border: #e6e2d8;
+      --text: #141413;
+      --muted: #5c5953;
+      --subtle: #78746c;
+      --accent: #d97757;
+      --accent-hover: #c6613f;
+      --accent-soft: #fdf3ef;
+      --accent-border: #f0c6b6;
+      --green: #2e7d5b;
+      --green-soft: #eef7f2;
+      --green-border: #bbe0ce;
+      --amber: #b4690e;
+      --amber-soft: #fdf6ec;
+      --amber-border: #f1d5a7;
+      --red: #b8423b;
+      --red-soft: #fdf1f0;
+      --red-border: #f0c2bf;
+      --purple: #6d549a;
+      --purple-soft: #f5f2fa;
+      --purple-border: #d7cbeb;
+      --code-bg: #1c1b1a;
+      --code-text: #eae6df;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Slim Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .part-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .part-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .part-label:first-child { margin-top: 4px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 62px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Common Elements */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #ece8df;
+      color: #141413;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover, .btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn.active, .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
+    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
+    .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* 01. Clean Sequence Diagram */
+    .seq-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+    }
+    .seq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.8fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .seq-svg-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+    }
+    .seq-row { cursor: pointer; transition: opacity 0.18s; }
+    .seq-row.dim { opacity: 0.35; }
+    .seq-row.active rect.hl { fill: #fdf3ef; stroke: #d97757; stroke-width: 1.5; }
+    .seq-side {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .seq-side-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .seq-side h3 { margin: 0; font-size: 14.5px; line-height: 1.35; }
+    .seq-side p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .seq-side-kv {
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .seq-side-kv strong { color: var(--accent); }
+    .seq-side a {
+      margin-top: auto;
+      text-align: center;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 7px 10px;
+      background: #fff;
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .seq-side a:hover { background: var(--accent); color: #fff; }
+
+    /* 02. Reasoning Simulator */
+    .meter-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 86px;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12.3px;
+    }
+    .meter-track { height: 9px; background: #e6e2d8; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s, background 0.25s; }
+
+    /* 03. SSE Player */
+    .sse-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; }
+    .sse-log {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      height: 245px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 11.4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sse-item { padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,0.05); border-left: 3px solid #78746c; }
+    .ev-meta { border-left-color: #9c968c; }
+    .ev-think { border-left-color: #b59ce0; }
+    .ev-sig { border-left-color: #e5a95c; }
+    .ev-tool { border-left-color: #e88b6d; }
+    .ev-text { border-left-color: #6bc29b; }
+    .sse-buf {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      height: 245px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+    }
+    .sse-slot { border: 1px dashed var(--border); border-radius: 6px; padding: 7px 9px; font-size: 12.2px; }
+    .sse-slot-t { font-size: 10.8px; font-weight: 700; color: var(--subtle); text-transform: uppercase; margin-bottom: 3px; }
+
+    /* 04. Prefix Cache */
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .cache-bar { display: flex; gap: 5px; flex-wrap: wrap; }
+    .cache-seg {
+      flex: 1;
+      min-width: 130px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1.5px solid;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cache-seg small { display: block; font-weight: 400; font-size: 11px; margin-top: 2px; }
+    .seg-hit { background: var(--green-soft); border-color: var(--green); color: #1f573f; }
+    .seg-miss { background: var(--red-soft); border-color: var(--red); color: #8c2f29; }
+    .seg-new { background: var(--accent-soft); border-color: var(--accent); color: #a84e31; }
+
+    /* 05. Pyramid */
+    .pyramid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .p-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 96px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+      font-size: 12.5px;
+    }
+    .p-sys { background: var(--accent-soft); border-color: var(--accent-border); }
+    .p-usr { background: var(--green-soft); border-color: var(--green-border); }
+    .p-ast { background: var(--purple-soft); border-color: var(--purple-border); }
+    .p-tool { background: var(--amber-soft); border-color: var(--amber-border); }
+    .p-tag { text-align: center; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 999px; }
+
+    /* 07. Tiers */
+    .tier { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background: #fff; }
+    .tier-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
+    .tier-b { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .sse-grid, .seq-layout { grid-template-columns: 1fr; }
+      .p-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">LLM 模型调用</div>
+      <nav class="nav-links">
+        <a href="#s-seq" class="active">时序总览</a>
+        <a href="#s-reason">推理强度</a>
+        <a href="#s-sse">流式 SSE</a>
+        <a href="#s-cache">Token &amp; 缓存</a>
+        <span class="nav-sep"></span>
+        <a href="#s-roles">消息角色</a>
+        <a href="#s-caps">能力边界</a>
+        <a href="#s-route">模型路由</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- PART 1: RUNTIME -->
+    <div class="part-label">Part 1 · 运行时闭环</div>
+
+    <!-- 01. Clean Sequence Diagram -->
+    <section id="s-seq">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>多轮调用时序总览</h2>
+      </div>
+
+      <div class="seq-bar">
+        <strong id="seq-idx">步骤 1 / 6</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="seq-prev">← 上一步</button>
+          <button class="btn btn-primary" id="seq-next">下一步 →</button>
+          <button class="btn" id="seq-all">全部高亮</button>
+        </div>
+      </div>
+
+      <div class="seq-layout">
+        <div class="seq-svg-wrap">
+          <svg viewBox="0 0 760 356" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, sans-serif;">
+          <defs>
+            <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+            <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6d549a"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+            <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#b4690e"/></marker>
+          </defs>
+
+          <!-- Actors -->
+          <rect x="24" y="8" width="144" height="32" rx="7" fill="#fdf3ef" stroke="#f0c6b6"/>
+          <text x="96" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#a84e31">Agent Harness</text>
+
+          <rect x="216" y="8" width="144" height="32" rx="7" fill="#f5f2fa" stroke="#d7cbeb"/>
+          <text x="288" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#523d78">Router / SDK</text>
+
+          <rect x="408" y="8" width="152" height="32" rx="7" fill="#eef7f2" stroke="#bbe0ce"/>
+          <text x="484" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1f573f">LLM 推理引擎</text>
+
+          <rect x="604" y="8" width="132" height="32" rx="7" fill="#fdf6ec" stroke="#f1d5a7"/>
+          <text x="670" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#7c4707">Tool Runtime</text>
+
+          <!-- Lifelines -->
+          <line x1="96" y1="40" x2="96" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+          <line x1="288" y1="40" x2="288" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+          <line x1="484" y1="40" x2="484" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+          <line x1="670" y1="40" x2="670" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+
+          <!-- 6 Clean Steps -->
+          <g class="seq-row active" data-step="0">
+            <rect class="hl" x="10" y="50" width="740" height="44" rx="6" fill="transparent"/>
+            <line x1="96" y1="78" x2="282" y2="78" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
+            <line x1="288" y1="78" x2="478" y2="78" stroke="#6d549a" stroke-width="2" marker-end="url(#ap)"/>
+            <text x="192" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141413">1. 组装前缀 &amp; Messages</text>
+            <text x="386" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#523d78">选型路由 + 协议转换 + 推理档位</text>
+          </g>
+
+          <g class="seq-row" data-step="1">
+            <rect class="hl" x="10" y="98" width="740" height="44" rx="6" fill="transparent"/>
+            <rect x="418" y="106" width="132" height="28" rx="6" fill="#eef7f2" stroke="#2e7d5b"/>
+            <text x="484" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f573f">2. Prefill &amp; Cache</text>
+            <text x="640" y="124" text-anchor="middle" font-size="11" fill="#78746c">命中前缀缓存 → 降 TTFT 与费用</text>
+          </g>
+
+          <g class="seq-row" data-step="2">
+            <rect class="hl" x="10" y="146" width="740" height="44" rx="6" fill="transparent"/>
+            <line x1="484" y1="174" x2="102" y2="174" stroke="#6d549a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+            <text x="290" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#523d78">3. SSE: thinking_delta + signature_delta（内部推理与签名）</text>
+          </g>
+
+          <g class="seq-row" data-step="3">
+            <rect class="hl" x="10" y="194" width="740" height="44" rx="6" fill="transparent"/>
+            <line x1="484" y1="222" x2="102" y2="222" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
+            <text x="290" y="212" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f573f">4. SSE: tool_use + input_json_delta → stop_reason: tool_use</text>
+          </g>
+
+          <g class="seq-row" data-step="4">
+            <rect class="hl" x="10" y="242" width="740" height="44" rx="6" fill="transparent"/>
+            <line x1="96" y1="262" x2="664" y2="262" stroke="#b4690e" stroke-width="2" marker-end="url(#aa)"/>
+            <line x1="670" y1="276" x2="102" y2="276" stroke="#b4690e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+            <text x="383" y="255" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c4707">5. 校验完整 JSON → 执行工具 → 封装低信任 tool_result</text>
+          </g>
+
+          <g class="seq-row" data-step="5">
+            <rect class="hl" x="10" y="290" width="740" height="50" rx="6" fill="transparent"/>
+            <line x1="96" y1="312" x2="478" y2="312" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
+            <line x1="484" y1="328" x2="102" y2="328" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
+            <text x="290" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#a84e31">6. 次轮原样回传 thinking(含签名) + tool_result → Cache Hit → text_delta + end_turn + usage</text>
+          </g>
+          </svg>
+        </div>
+        <aside class="seq-side" id="seq-side"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Reasoning Effort -->
+    <section id="s-reason">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>推理强度与思考签名</h2>
+        <span class="sec-hint">Test-Time Compute</span>
+      </div>
+
+      <div class="tabs" id="reason-tabs">
+        <button class="tab-btn" data-lv="off">关闭 / None</button>
+        <button class="tab-btn active" data-lv="low">低 / Low</button>
+        <button class="tab-btn" data-lv="medium">中 / Medium</button>
+        <button class="tab-btn" data-lv="high">高 / High</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="sim-title"></h3>
+          <p id="sim-desc" style="margin-bottom:8px;"></p>
+          <div class="meter-row">
+            <span>首字延迟 (TTFT)</span>
+            <div class="meter-track"><div class="meter-fill" id="m-ttft"></div></div>
+            <strong id="v-ttft"></strong>
+          </div>
+          <div class="meter-row">
+            <span>Output 账单</span>
+            <div class="meter-track"><div class="meter-fill" id="m-cost"></div></div>
+            <strong id="v-cost"></strong>
+          </div>
+          <div class="meter-row">
+            <span>复杂任务准确率</span>
+            <div class="meter-track"><div class="meter-fill" id="m-acc"></div></div>
+            <strong id="v-acc"></strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3 个必须记住的工程硬约束</h3>
+          <ul>
+            <li><strong>签名原样回传</strong>：多轮工具调用时，必须把上一轮 <code>thinking</code> 及其加密 <code>signature</code> 原样带回，否则丢失推理上下文或被 API 拒收。</li>
+            <li><strong>计费与上限挤压</strong>：思考 Token 按 <strong>Output</strong> 计费；Anthropic 要求 <code>max_tokens &gt; budget_tokens</code>。</li>
+            <li><strong>提示词转变</strong>：给推理模型写 Prompt 应明确“目标与约束”，避免强行规定逐步 CoT 模板。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Streaming SSE -->
+    <section id="s-sse">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>流式输出与 SSE 事件状态机</h2>
+        <span class="sec-hint">实时音视频改用 WebSocket</span>
+      </div>
+
+      <div class="seq-bar">
+        <strong id="sse-status">0 / 10 事件</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-primary" id="sse-play">▶ 自动播放</button>
+          <button class="btn" id="sse-step">单步 +1</button>
+          <button class="btn" id="sse-reset">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="sse-grid">
+        <div class="sse-log" id="sse-log"></div>
+        <div class="sse-buf">
+          <div class="sse-slot">
+            <div class="sse-slot-t">Thinking Buffer（含 Signature）</div>
+            <div id="pv-think" style="color:var(--purple);">（等待...）</div>
+          </div>
+          <div class="sse-slot">
+            <div class="sse-slot-t">Tool Use 增量 JSON 拼接</div>
+            <div id="pv-tool" style="font-family:var(--font-mono); color:var(--accent-hover);">（等待...）</div>
+          </div>
+          <div class="sse-slot">
+            <div class="sse-slot-t">收尾状态</div>
+            <div id="pv-text" style="color:var(--green);">（等待...）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>stop_reason / finish_reason</th><th>含义</th><th>Harness 处置动作</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>end_turn</code> / <code>stop</code></td><td>自然完成</td><td>结束循环，输出最终回复</td></tr>
+            <tr><td><code>tool_use</code> / <code>tool_calls</code></td><td>请求调工具</td><td>等 <code>content_block_stop</code> 后再 <code>JSON.parse</code> → 执行 → 回传 <code>tool_result</code></td></tr>
+            <tr><td><code>max_tokens</code> / <code>length</code></td><td>达到输出上限截断</td><td><strong>禁止解析半截 JSON</strong>；调高上限重试或续写</td></tr>
+            <tr><td><code>refusal</code> / <code>content_filter</code></td><td>安全策略拒答</td><td>优雅降级并告知用户，防止死循环重试</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Token Usage & Prompt Caching -->
+    <section id="s-cache">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>Token 用量与 Prompt Cache 前缀击穿</h2>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle-label"><input type="checkbox" id="chk-ts" /> System 头部插入实时时间戳</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-tools" /> 动态改动 Tool 定义顺序</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-think" /> 中途修改 Thinking 预算</label>
+      </div>
+
+      <div class="cache-bar" id="cache-bar"></div>
+      <div class="callout" id="cache-summary"></div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card">
+          <h3>4 类账单字段</h3>
+          <ul>
+            <li><code>input_tokens</code>：普通未命中输入（1x）。</li>
+            <li><code>cache_creation_input_tokens</code>：写缓存（约 1.25x，5m/1h TTL）。</li>
+            <li><code>cache_read_input_tokens</code>：读缓存（<strong>0.1x ~ 0.25x</strong>，显著降 TTFT）。</li>
+            <li><code>output_tokens</code>（含 <code>reasoning</code>）：单价最高（通常 3x~5x）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>分词与成本治理</h3>
+          <ul>
+            <li><strong>BPE 密度</strong>：英文 ≈4 字符/tok，中文 ≈1~1.5 字/tok，JSON 符号与缩进开销大。</li>
+            <li><strong>多模态</strong>：图片按分辨率切 tile，音频/PDF 按时长或页数折算。</li>
+            <li><strong>离线半价</strong>：非实时批处理优先走 Batch API（约 50% 折扣）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: STATIC DESIGN -->
+    <div class="part-label">Part 2 · 静态协议与选型</div>
+
+    <!-- 05. Message Roles & Provider Diff -->
+    <section id="s-roles">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>消息角色与三家协议对照</h2>
+      </div>
+
+      <div class="pyramid">
+        <div class="p-row p-sys"><strong>System / Developer</strong><span>最高指令层：身份、硬约束、工具规范；最稳定，放最前做缓存前缀。</span><span class="p-tag" style="color:var(--accent-hover);">最高信任</span></div>
+        <div class="p-row p-usr"><strong>User</strong><span>用户输入层：承载多模态 Content Blocks（text/image/pdf）；Anthropic 下也包裹 <code>tool_result</code>。</span><span class="p-tag" style="color:var(--green);">中等信任</span></div>
+        <div class="p-row p-ast"><strong>Assistant / Model</strong><span>模型状态层：包含 <code>thinking</code>（带签名）、<code>tool_use</code> 与最终文本。</span><span class="p-tag" style="color:var(--purple);">历史状态</span></div>
+        <div class="p-row p-tool"><strong>Tool Result</strong><span>外部观测层：网页/文件/数据库返回，<strong>默认不可信</strong>（间接 Prompt Injection 主战场）。</span><span class="p-tag" style="color:var(--amber);">低信任隔离</span></div>
+      </div>
+
+      <div class="tabs" id="role-tabs">
+        <button class="tab-btn active" data-p="openai">OpenAI (Responses API)</button>
+        <button class="tab-btn" data-p="anthropic">Anthropic (Messages API)</button>
+        <button class="tab-btn" data-p="gemini">Google Gemini (GenAI / Interactions)</button>
+      </div>
+      <div class="grid-2">
+        <pre id="role-code"></pre>
+        <div class="card" id="role-notes"></div>
+      </div>
+    </section>
+
+    <!-- 06. Capabilities & Hard Limits -->
+    <section id="s-caps">
+      <div class="sec-head">
+        <h2><span class="sec-num">06</span>模型能力与硬边界</h2>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>能力维度</th><th>核心机制</th><th>高频踩坑 / 硬边界</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>上下文 vs 输出上限</strong></td><td>Context Window（总容量）与 Max Output（单次生成）相互独立</td><td>1M 窗口不代表能一次吐 1M；长上下文存在 <strong>Context Rot</strong>，仍需定期压缩</td></tr>
+            <tr><td><strong>并行工具调用</strong></td><td>一轮输出多个独立 <code>tool_use</code>，并行执行降延迟</td><td>次轮回传 <code>tool_result</code> 必须严格一一对应每个 <code>tool_use_id</code></td></tr>
+            <tr><td><strong>Structured Outputs</strong></td><td>底层 Constrained Decoding 约束采样空间</td><td>保证语法 100% 符合 JSON Schema，但<strong>不保证字段内容语义正确</strong></td></tr>
+            <tr><td><strong>采样控制</strong></td><td><code>temperature</code> / <code>top_p</code> / <code>stop_sequences</code></td><td>开启推理模式时多数 API 锁定 <code>temperature</code>；且 <code>temp=0</code> 仅近似确定性</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 07. Model Selection & Routing -->
+    <section id="s-route">
+      <div class="sec-head">
+        <h2><span class="sec-num">07</span>模型选择、分层路由与接入权衡</h2>
+        <span class="sec-hint">铁三角：质量 × 延迟 (TTFT/TPS) × 成本</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="tier" style="border-top: 3px solid var(--purple);">
+          <div class="tier-h"><strong>Tier 1 · 旗舰强推理</strong><span class="tier-b" style="background:var(--purple-soft);color:var(--purple);">质量优先</span></div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">架构规划、疑难排错、关键决策。配 Medium/High 推理 + 强前缀缓存。</p>
+        </div>
+        <div class="tier" style="border-top: 3px solid var(--accent);">
+          <div class="tier-h"><strong>Tier 2 · 均衡主力</strong><span class="tier-b" style="background:var(--accent-soft);color:var(--accent);">性价比</span></div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">日常编码、多轮工具调用、文档分析。默认主力，按需开关推理。</p>
+        </div>
+        <div class="tier" style="border-top: 3px solid var(--green);">
+          <div class="tier-h"><strong>Tier 3 · 轻量高速</strong><span class="tier-b" style="background:var(--green-soft);color:var(--green);">低延迟低价</span></div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">意图路由、记忆抽取、摘要压缩、简单检索。关闭推理追极速 TTFT。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>接入层方案</th><th>优势</th><th>代价 / 风险</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>厂商原生 SDK</strong></td><td>第一时间用全原生特性（Cache 断点、Thinking Signature、Responses API）</td><td>切模型需自行维护协议适配层</td></tr>
+            <tr><td><strong>统一抽象 SDK</strong>（如 Vercel AI SDK）</td><td>统一流式与工具接口，支持 <code>providerOptions</code> 透传</td><td>前沿特性略有滞后</td></tr>
+            <tr><td><strong>兼容网关</strong>（LiteLLM / OpenRouter）</td><td>统一计费、限流、429/529 自动 Fallback、审计日志</td><td>非标高级字段易被“最小公分母”抹平</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 01. Clean Sequence Diagram (Pointer only, no duplicate prose)
+    const seqMeta = [
+      {
+        title: "组装前缀 & 选型路由",
+        text: "按稳定度从高到低排布 System → Tools → 对话历史，再由 Router/SDK 选定模型、转换厂商协议并注入推理参数。",
+        kv: "<strong>关键点：</strong>前缀顺序一旦固定，后续每轮都能复用缓存。",
+        link: "#s-roles",
+        label: "查看消息角色 & 三家协议 →"
+      },
+      {
+        title: "Prefill & 前缀缓存",
+        text: "推理引擎并行计算全部输入 Token。若前缀与缓存完全一致，跳过重算直接读 KV Cache。",
+        kv: "<strong>核心指标：</strong>直接决定首字延迟（TTFT）与 75%~90% 输入成本。",
+        link: "#s-cache",
+        label: "去测前缀缓存击穿实验 →"
+      },
+      {
+        title: "内部推理 & 加密签名",
+        text: "推理模型在可见输出前流式产出 thinking_delta，并在思考块结束前下发加密 signature。",
+        kv: "<strong>硬约束：</strong>多轮工具调用时，signature 必须原样回传。",
+        link: "#s-reason",
+        label: "查看推理预算 & 签名约束 →"
+      },
+      {
+        title: "流式工具意图下发",
+        text: "模型通过多个 input_json_delta 分片输出工具参数，最后以 stop_reason: tool_use 暂停本轮生成。",
+        kv: "<strong>避坑：</strong>等 content_block_stop 后再 JSON.parse，切勿解析半截。",
+        link: "#s-sse",
+        label: "回放完整 SSE 状态机 →"
+      },
+      {
+        title: "本地/沙箱执行工具",
+        text: "Harness 校验完整参数并调用 Tool Runtime，拿到外部返回后封装为 tool_result。",
+        kv: "<strong>安全边界：</strong>工具输出默认不可信，防间接 Prompt Injection。",
+        link: "#s-roles",
+        label: "查看信任层级金字塔 →"
+      },
+      {
+        title: "次轮回传 & 缓存命中收尾",
+        text: "原样带回上一轮 thinking(含签名) + tool_use + tool_result，命中缓存极速流式吐出最终文本并结算 usage。",
+        kv: "<strong>账单拆解：</strong>区分 input / cache_read / reasoning / output。",
+        link: "#s-cache",
+        label: "查看 4 类 Token 账单 →"
+      }
+    ];
+    let curSeq = 0, allSeq = false;
+    const seqRows = document.querySelectorAll('.seq-row');
+    function renderSeq() {
+      const m = seqMeta[curSeq];
+      document.getElementById('seq-idx').textContent = `步骤 ${curSeq + 1} / ${seqMeta.length}`;
+      seqRows.forEach((r, i) => {
+        r.classList.remove('active', 'dim');
+        if (i === curSeq) r.classList.add('active');
+        else if (!allSeq) r.classList.add('dim');
+      });
+      document.getElementById('seq-side').innerHTML = `
+        <span class="seq-side-badge">步骤 ${curSeq + 1} / ${seqMeta.length}</span>
+        <h3>${m.title}</h3>
+        <p>${m.text}</p>
+        <div class="seq-side-kv">${m.kv}</div>
+        <a href="${m.link}">${m.label}</a>
+      `;
+    }
+    seqRows.forEach((r, i) => r.addEventListener('click', () => { allSeq = false; curSeq = i; renderSeq(); }));
+    document.getElementById('seq-prev').onclick = () => { allSeq = false; curSeq = (curSeq - 1 + seqMeta.length) % seqMeta.length; renderSeq(); };
+    document.getElementById('seq-next').onclick = () => { allSeq = false; curSeq = (curSeq + 1) % seqMeta.length; renderSeq(); };
+    document.getElementById('seq-all').onclick = () => { allSeq = !allSeq; renderSeq(); };
+    renderSeq();
+
+    // 02. Reasoning Simulator
+    const rData = {
+      off: { t: "关闭推理（None）", d: "零思考开销，适合分类、抽取、路由与简单问答。", ttft: [15, "~0.4s", "#2e7d5b"], cost: [15, "1x", "#2e7d5b"], acc: [45, "基础", "#78746c"] },
+      low: { t: "低强度（Low · 1K-2K tok）", d: "轻微增加等待，明显减少格式与参数失误，适合日常编码与常规工具调用。", ttft: [35, "~1.2s", "#d97757"], cost: [35, "1.3x-1.6x", "#d97757"], acc: [70, "良好", "#d97757"] },
+      medium: { t: "中强度（Medium · 4K-8K tok）", d: "性价比甜点区，支持多步拆解与跨文件排错，多数 Agent 默认档位。", ttft: [65, "~3-6s", "#b4690e"], cost: [62, "2x-3x", "#b4690e"], acc: [88, "优秀", "#6d549a"] },
+      high: { t: "高强度（High · 16K+ tok）", d: "深度探索与自检，适合架构设计与疑难 Bug，不适合实时闲聊。", ttft: [95, "10-30s+", "#b8423b"], cost: [92, "4x-8x+", "#b8423b"], acc: [97, "顶尖", "#2e7d5b"] }
+    };
+    const rBtns = document.querySelectorAll('#reason-tabs .tab-btn');
+    function renderReason(k) {
+      const d = rData[k];
+      document.getElementById('sim-title').textContent = d.t;
+      document.getElementById('sim-desc').textContent = d.d;
+      [['ttft', d.ttft], ['cost', d.cost], ['acc', d.acc]].forEach(([id, [w, v, c]]) => {
+        const el = document.getElementById('m-' + id);
+        el.style.width = w + '%'; el.style.background = c;
+        document.getElementById('v-' + id).textContent = v;
+      });
+      rBtns.forEach(b => b.classList.toggle('active', b.dataset.lv === k));
+    }
+    rBtns.forEach(b => b.onclick = () => renderReason(b.dataset.lv));
+    renderReason('low');
+
+    // 03. SSE Player
+    const sseEvs = [
+      { c: "ev-meta", t: 'message_start { input: 120, cache_read: 9800 }', f: s => {} },
+      { c: "ev-think", t: 'content_block_start { index: 0, type: "thinking" }', f: s => { s.th = ""; } },
+      { c: "ev-think", t: 'thinking_delta "先读取 build.log 末尾 50 行定位报错..."', f: s => { s.th += "先读取 build.log 末尾 50 行定位报错..."; } },
+      { c: "ev-sig", t: 'signature_delta "EqoBCkgIARgCKk..."', f: s => { s.th += " [✓ 已锁签名]"; } },
+      { c: "ev-meta", t: 'content_block_stop { index: 0 }', f: s => {} },
+      { c: "ev-tool", t: 'content_block_start { index: 1, type: "tool_use", name: "read_log" }', f: s => { s.tl = 'read_log('; } },
+      { c: "ev-tool", t: 'input_json_delta \'{"path":"build.log",\'', f: s => { s.tl += '{"path":"build.log",'; } },
+      { c: "ev-tool", t: 'input_json_delta \'"tail":50}\'', f: s => { s.tl += '"tail":50}) ✓ 可解析'; } },
+      { c: "ev-text", t: 'message_delta { stop_reason: "tool_use", output_tokens: 94 }', f: s => { s.tx = "stop_reason = tool_use → 转交 Tool Runtime 执行"; } },
+      { c: "ev-meta", t: 'message_stop [SSE 关闭]', f: s => { s.tx += " (output: 94 tok)"; } }
+    ];
+    let sIdx = 0, sTimer = null, sBuf = {};
+    function drawSSE() {
+      document.getElementById('pv-think').textContent = sBuf.th;
+      document.getElementById('pv-tool').textContent = sBuf.tl;
+      document.getElementById('pv-text').textContent = sBuf.tx;
+      document.getElementById('sse-status').textContent = `${sIdx} / ${sseEvs.length} 事件`;
+    }
+    function stopSSE() { if (sTimer) { clearInterval(sTimer); sTimer = null; } document.getElementById('sse-play').textContent = '▶ 自动播放'; }
+    function stepSSE() {
+      if (sIdx >= sseEvs.length) { stopSSE(); return; }
+      const ev = sseEvs[sIdx]; ev.f(sBuf);
+      const d = document.createElement('div'); d.className = `sse-item ${ev.c}`; d.textContent = `[#${sIdx + 1}] ${ev.t}`;
+      const log = document.getElementById('sse-log'); log.appendChild(d); log.scrollTop = log.scrollHeight;
+      sIdx++; drawSSE();
+    }
+    function resetSSE() { stopSSE(); sIdx = 0; sBuf = { th: "（等待...）", tl: "（等待...）", tx: "（等待...）" }; document.getElementById('sse-log').innerHTML = ''; drawSSE(); }
+    document.getElementById('sse-step').onclick = () => { stopSSE(); stepSSE(); };
+    document.getElementById('sse-reset').onclick = resetSSE;
+    document.getElementById('sse-play').onclick = () => {
+      if (sTimer) { stopSSE(); return; }
+      if (sIdx >= sseEvs.length) resetSSE();
+      document.getElementById('sse-play').textContent = '⏸ 暂停';
+      stepSSE(); sTimer = setInterval(stepSSE, 600);
+    };
+    resetSSE();
+
+    // 04. Prefix Cache
+    function renderCache() {
+      const ts = document.getElementById('chk-ts').checked;
+      const tl = document.getElementById('chk-tools').checked;
+      const th = document.getElementById('chk-think').checked;
+      const segs = [
+        { n: "1. System Prompt", k: 3000, hit: !ts && !th },
+        { n: "2. Tool Definitions", k: 4500, hit: !ts && !tl && !th },
+        { n: "3. 历史对话", k: 6500, hit: !ts && !tl && !th },
+        { n: "4. 本轮新增输入", k: 400, nw: true }
+      ];
+      document.getElementById('cache-bar').innerHTML = segs.map(s => {
+        const cls = s.nw ? 'seg-new' : (s.hit ? 'seg-hit' : 'seg-miss');
+        const lb = s.nw ? '新输入 1x' : (s.hit ? '✓ Cache Hit ~0.1x' : '✗ Cache Miss 1x');
+        return `<div class="cache-seg ${cls}">${s.n}<small>${s.k.toLocaleString()} tok · ${lb}</small></div>`;
+      }).join('');
+      const hit = segs.filter(s => !s.nw && s.hit).reduce((a, b) => a + b.k, 0);
+      const miss = segs.filter(s => !s.nw && !s.hit).reduce((a, b) => a + b.k, 0);
+      const el = document.getElementById('cache-summary');
+      if (miss === 0) {
+        el.className = 'callout callout-good';
+        el.innerHTML = `<strong>全部命中：</strong>${hit.toLocaleString()} tokens 走缓存读取，仅新算 400 tokens。`;
+      } else {
+        el.className = 'callout callout-danger';
+        el.innerHTML = `<strong>前缀击穿：</strong>仅命中 ${hit.toLocaleString()} tokens，被迫重算 <strong>${miss.toLocaleString()} tokens</strong>（前缀变动 1 字节即导致后续全失效）。`;
+      }
+    }
+    ['chk-ts', 'chk-tools', 'chk-think'].forEach(id => document.getElementById(id).onchange = renderCache);
+    renderCache();
+
+    // 05. Provider Role Tabs
+    const pData = {
+      openai: {
+        code: `// OpenAI Responses API
+{
+  "model": "gpt-5",
+  "instructions": "你是代码审计助手",
+  "reasoning": { "effort": "medium" },
+  "input": [
+    { "role": "user", "content": "检查 auth.ts" },
+    { "type": "function_call_output", "call_id": "call_1", "output": "..." }
+  ]
+}`,
+        notes: `<h3>OpenAI 要点</h3><ul><li>Responses API 用结构化 <code>input/output</code> items 统一文本、工具与推理项。</li><li>系统指令用顶层 <code>instructions</code> 或 <code>developer</code> 角色。</li><li>Prompt Cache 为自动前缀匹配，保持前缀稳定即可。</li></ul>`
+      },
+      anthropic: {
+        code: `// Anthropic Messages API
+{
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 16000,
+  "thinking": { "type": "enabled", "budget_tokens": 8000 },
+  "system": [{ "type": "text", "text": "你是代码审计助手", "cache_control": { "type": "ephemeral" } }],
+  "messages": [
+    { "role": "user", "content": [{ "type": "text", "text": "检查 auth.ts" }] },
+    { "role": "assistant", "content": [/* thinking(含signature) + tool_use */] },
+    { "role": "user", "content": [{ "type": "tool_result", "tool_use_id": "toolu_1", "content": "..." }] }
+  ]
+}`,
+        notes: `<h3>Anthropic 要点</h3><ul><li><code>system</code> 必须在顶层，不可作为 role 放进 <code>messages</code>。</li><li>严格要求 <code>user/assistant</code> 交替；<code>tool_result</code> 必须包在 <code>user</code> 里。</li><li>支持显式 <code>cache_control</code> 断点；多轮工具调用须原样带回 <code>signature</code>。</li></ul>`
+      },
+      gemini: {
+        code: `// Google Gemini GenAI / Interactions API
+{
+  "model": "gemini-4-hydrogen",
+  "system_instruction": "你是代码审计助手",
+  "contents": [
+    { "role": "user", "parts": [{ "text": "检查 auth.ts" }] },
+    { "role": "model", "parts": [/* thought(含signature) + functionCall */] },
+    { "role": "user", "parts": [{ "functionResponse": { "name": "read_file", "response": {} } }] }
+  ]
+}`,
+        notes: `<h3>Google Gemini 要点</h3><ul><li>角色名为 <code>user</code> 与 <code>model</code>，系统指令放 <code>system_instruction</code>。</li><li>Interactions API 将 <code>thought</code>（加密 <code>signature</code> + 可选 <code>summary</code>）作为一等步骤。</li><li>原生支持超长多模态，实时音视频切换至 WebSocket Live API。</li></ul>`
+      }
+    };
+    const pBtns = document.querySelectorAll('#role-tabs .tab-btn');
+    function renderP(k) {
+      document.getElementById('role-code').textContent = pData[k].code;
+      document.getElementById('role-notes').innerHTML = pData[k].notes;
+      pBtns.forEach(b => b.classList.toggle('active', b.dataset.p === k));
+    }
+    pBtns.forEach(b => b.onclick = () => renderP(b.dataset.p));
+    renderP('openai');
+
+    // Topbar active highlight
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
