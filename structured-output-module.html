@@ -178,6 +178,21 @@
     th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
 
+    /* SVG Interactive Box */
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+
     /* Pipeline List + Right Panel */
     .pipe-list { display: flex; flex-direction: column; gap: 7px; }
     .pipe-node {
@@ -277,27 +292,64 @@
       </div>
 
       <div class="split-layout">
-        <div class="pipe-list" id="dec-list">
-          <div class="pipe-node active" data-d="0">
-            <span class="pipe-num">1</span>
-            <div><strong>Schema 编译为状态机（FSM / Grammar）</strong><span>首次请求将 JSON Schema 转为有限状态机并缓存</span></div>
-          </div>
-          <div class="pipe-node" data-d="1">
-            <span class="pipe-num">2</span>
-            <div><strong>Logit Masking（词表掩码）</strong><span>每步采样前把不符合当前语法状态的 Token 概率置为 -∞</span></div>
-          </div>
-          <div class="pipe-node" data-d="2">
-            <span class="pipe-num">3</span>
-            <div><strong>流式增量产出 JSON</strong><span>边生成边推送片段，客户端按完整块或增量解析器消费</span></div>
-          </div>
-          <div class="pipe-node" data-d="3">
-            <span class="pipe-num">4</span>
-            <div><strong>检查 stop_reason + 运行时校验</strong><span>先确认非截断/非拒答，再交由 Pydantic / Zod 校验</span></div>
-          </div>
-          <div class="pipe-node" data-d="4">
-            <span class="pipe-num">5</span>
-            <div><strong>异常恢复或写入业务</strong><span>校验失败带错误信息修复重试，超限则降级兜底</span></div>
-          </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 560 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+            <defs>
+              <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="sa-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="sa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+            </defs>
+
+            <!-- 1. Schema -> FSM -->
+            <g class="svg-node active" data-d="0">
+              <rect class="node-bg" x="14" y="24" width="150" height="52" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
+              <text x="89" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. Schema → FSM</text>
+              <text x="89" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">编译语法状态机并缓存</text>
+            </g>
+            <line x1="164" y1="50" x2="198" y2="50" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+
+            <!-- 2. Logit Masking -->
+            <g class="svg-node" data-d="1">
+              <rect class="node-bg" x="202" y="24" width="152" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="278" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. Logit Masking</text>
+              <text x="278" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">非法 Token 概率置 -∞</text>
+            </g>
+            <line x1="354" y1="50" x2="388" y2="50" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+
+            <!-- 3. Stream JSON -->
+            <g class="svg-node" data-d="2">
+              <rect class="node-bg" x="392" y="24" width="152" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="468" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 流式产出 JSON</text>
+              <text x="468" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">L1 语法 100% 合法</text>
+            </g>
+
+            <!-- 3 -> 4 -->
+            <line x1="468" y1="76" x2="468" y2="122" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+
+            <!-- 4. stop_reason + Pydantic/Zod -->
+            <g class="svg-node" data-d="3">
+              <rect class="node-bg" x="372" y="126" width="172" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="458" y="148" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. stop_reason + 校验</text>
+              <text x="458" y="165" text-anchor="middle" font-size="10.2" fill="#5c5953">L2 Pydantic/Zod + L3 业务</text>
+            </g>
+
+            <!-- Pass -> Consume -->
+            <line x1="458" y1="178" x2="458" y2="206" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#sa-g)"/>
+            <rect x="396" y="210" width="124" height="30" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+            <text x="458" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">✓ 校验通过入库</text>
+
+            <!-- 4 -> 5 Repair Loop -->
+            <line x1="372" y1="152" x2="294" y2="152" stroke="#d97757" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sa-o)"/>
+            <text x="333" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#c6613f">校验失败</text>
+
+            <!-- 5. Repair / Fallback -->
+            <g class="svg-node" data-d="4">
+              <rect class="node-bg" x="122" y="126" width="168" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="206" y="148" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">5. 定向 Repair 重试</text>
+              <text x="206" y="165" text-anchor="middle" font-size="10.2" fill="#5c5953">带字段报错回传 (≤2 次)</text>
+            </g>
+            <path d="M 206 126 L 206 100 L 278 100 L 278 80" fill="none" stroke="#d97757" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sa-o)"/>
+          </svg>
         </div>
 
         <aside class="side-panel" id="dec-panel"></aside>
@@ -433,7 +485,7 @@
         b1: "<strong>防死循环：</strong>严格限制重试次数（通常 ≤ 2 次），超限后降级或转人工。"
       }
     ];
-    const decNodes = document.querySelectorAll('#dec-list .pipe-node');
+    const decNodes = document.querySelectorAll('#s-decode .svg-node');
     function renderDec(i) {
       const d = decData[i];
       decNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));

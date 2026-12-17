@@ -452,6 +452,40 @@
       <div class="callout callout-warn">
         <strong>入口算账决策 + 成立前提：</strong>每轮先问「旧缓存够用吗？够 → 接着用（便宜）；不够 → 剪开重拼」。这套解法成立的前提是 <strong>Decision Model 打分足够快（可并行掩盖）、足够便宜、且召回足够准</strong>（一旦把关键上下文错判为 0.08 不显示，主模型必然答错）。
       </div>
+
+      <div style="margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; padding: 10px; overflow-x: auto;">
+        <svg viewBox="0 0 760 156" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+          <defs>
+            <marker id="as-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+            <marker id="as-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+          </defs>
+          <rect x="12" y="54" width="110" height="44" rx="8" fill="#f3f1ea" stroke="#e6e2d8"/>
+          <text x="67" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">新问题到达</text>
+          <line x1="122" y1="76" x2="156" y2="76" stroke="#78746c" stroke-width="1.8" marker-end="url(#as-o)"/>
+
+          <rect x="160" y="48" width="144" height="56" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="1.8"/>
+          <text x="232" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a84e31">入口算账判定</text>
+          <text x="232" y="89" text-anchor="middle" font-size="10.2" fill="#5c5953">旧 KV Cache 够用吗？</text>
+
+          <!-- Branch Yes -->
+          <path d="M 304 62 L 382 32" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#as-g)"/>
+          <text x="342" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d5b">够用</text>
+          <rect x="388" y="12" width="356" height="40" rx="8" fill="#eef7f2" stroke="#2e7d5b"/>
+          <text x="566" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f573f">直接沿用旧纸带（吃 0.1x 缓存折扣，零重算）</text>
+
+          <!-- Branch No -->
+          <path d="M 304 90 L 382 114" stroke="#d97757" stroke-width="1.8" marker-end="url(#as-o)"/>
+          <text x="342" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c6613f">不够用</text>
+          <rect x="388" y="88" width="154" height="52" rx="8" fill="#fdf6ec" stroke="#b4690e"/>
+          <text x="465" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c4707">Decision Model 打分</text>
+          <text x="465" y="128" text-anchor="middle" font-size="10.2" fill="#5c5953">逐块计算 0~1 相关概率</text>
+
+          <line x1="542" y1="114" x2="574" y2="114" stroke="#d97757" stroke-width="1.8" marker-end="url(#as-o)"/>
+          <rect x="578" y="88" width="166" height="52" rx="8" fill="#fdf3ef" stroke="#d97757"/>
+          <text x="661" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a84e31">4 档剪开重拼</text>
+          <text x="661" y="128" text-anchor="middle" font-size="10.2" fill="#5c5953">全文 / 长摘 / 短摘 / 丢弃</text>
+        </svg>
+      </div>
     </section>
 
     <!-- 05. Decision Evaluation & Cost Matrix -->

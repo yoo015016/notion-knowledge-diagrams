@@ -189,6 +189,21 @@
     .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
     .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
 
+    /* SVG Interactive Box */
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+
     /* Pipeline / List + Right Panel */
     .pipe-list { display: flex; flex-direction: column; gap: 7px; }
     .pipe-node {
@@ -280,27 +295,76 @@
       </div>
 
       <div class="split-layout">
-        <div class="pipe-list" id="loop-list">
-          <div class="pipe-node active" data-l="0">
-            <span class="pipe-num">1</span>
-            <div><strong>Assemble &amp; Budget Check</strong><span>组装上下文，检查步数 / Token / 墙钟预算与用户插话</span></div>
-          </div>
-          <div class="pipe-node" data-l="1">
-            <span class="pipe-num">2</span>
-            <div><strong>LLM Decide（模型推理与决策）</strong><span>调用模型产出文本、thinking 或一个/多个 tool_use</span></div>
-          </div>
-          <div class="pipe-node" data-l="2">
-            <span class="pipe-num">3</span>
-            <div><strong>Branch by stop_reason</strong><span>无工具 → 进入 Verify/结束；有工具 → 过循环检测与审批</span></div>
-          </div>
-          <div class="pipe-node" data-l="3">
-            <span class="pipe-num">4</span>
-            <div><strong>Execute Tools（串/并行执行）</strong><span>沙箱执行工具，将正常结果与可恢复报错统一封装为 tool_result</span></div>
-          </div>
-          <div class="pipe-node" data-l="4">
-            <span class="pipe-num">5</span>
-            <div><strong>Update State &amp; Checkpoint</strong><span>追加历史、累计成本、按需触发 Compact，进入下一轮</span></div>
-          </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 560 278" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+            <defs>
+              <marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="la-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="la-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+              <marker id="la-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b8423b"/></marker>
+            </defs>
+
+            <!-- 1. Assemble & Budget -->
+            <g class="svg-node active" data-l="0">
+              <rect class="node-bg" x="14" y="20" width="144" height="52" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
+              <text x="86" y="42" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. Assemble &amp; Budget</text>
+              <text x="86" y="59" text-anchor="middle" font-size="10.2" fill="#5c5953">预算 / Steer / Compact</text>
+            </g>
+            <!-- Budget exceeded exit -->
+            <line x1="86" y1="72" x2="86" y2="112" stroke="#b8423b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#la-r)"/>
+            <rect x="18" y="116" width="136" height="34" rx="7" fill="#fdf1f0" stroke="#f0c2bf"/>
+            <text x="86" y="137" text-anchor="middle" font-size="10.8" font-weight="600" fill="#8c2f29">超限 → Graceful 总结</text>
+
+            <!-- 1 -> 2 -->
+            <line x1="158" y1="46" x2="196" y2="46" stroke="#78746c" stroke-width="1.8" marker-end="url(#la)"/>
+
+            <!-- 2. LLM Decide -->
+            <g class="svg-node" data-l="1">
+              <rect class="node-bg" x="200" y="20" width="140" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="270" y="42" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. LLM Decide</text>
+              <text x="270" y="59" text-anchor="middle" font-size="10.2" fill="#5c5953">流式思考 / tool_use</text>
+            </g>
+
+            <!-- 2 -> 3 -->
+            <line x1="340" y1="46" x2="378" y2="46" stroke="#78746c" stroke-width="1.8" marker-end="url(#la)"/>
+
+            <!-- 3. Branch stop_reason -->
+            <g class="svg-node" data-l="2">
+              <rect class="node-bg" x="382" y="20" width="162" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="463" y="42" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. stop_reason 分流</text>
+              <text x="463" y="59" text-anchor="middle" font-size="10.2" fill="#5c5953">end_turn → Verify?</text>
+            </g>
+
+            <!-- Verify pass -> Done -->
+            <line x1="510" y1="72" x2="510" y2="112" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#la-g)"/>
+            <rect x="462" y="116" width="84" height="34" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+            <text x="504" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">✓ Done</text>
+
+            <!-- 3 -> 4 (tool_use) -->
+            <path d="M 432 72 L 432 162 L 386 162" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#la-o)"/>
+            <text x="415" y="148" text-anchor="end" font-size="10.2" font-weight="600" fill="#c6613f">tool_use</text>
+
+            <!-- 4. Execute Tools -->
+            <g class="svg-node" data-l="3">
+              <rect class="node-bg" x="220" y="138" width="162" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="301" y="160" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. Execute Tools</text>
+              <text x="301" y="177" text-anchor="middle" font-size="10.2" fill="#5c5953">查重 / HITL / 并行执行</text>
+            </g>
+
+            <!-- 4 -> 5 -->
+            <line x1="301" y1="190" x2="301" y2="212" stroke="#78746c" stroke-width="1.8" marker-end="url(#la)"/>
+
+            <!-- 5. Update State -->
+            <g class="svg-node" data-l="4">
+              <rect class="node-bg" x="196" y="216" width="210" height="46" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="301" y="236" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">5. Update State &amp; Checkpoint</text>
+              <text x="301" y="252" text-anchor="middle" font-size="10.2" fill="#5c5953">追加 tool_result / 累计账单 / step++</text>
+            </g>
+
+            <!-- Feedback loop 5 -> 1 -->
+            <path d="M 196 239 L 6 239 L 6 46 L 10 46" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#la-o)"/>
+            <text x="102" y="232" text-anchor="middle" font-size="10.2" font-weight="600" fill="#c6613f">↺ 下一轮循环</text>
+          </svg>
         </div>
 
         <aside class="side-panel" id="loop-panel"></aside>
@@ -486,7 +550,7 @@ return gracefulSummary(state, { toolChoice: "none" });    // 5. 熔断优雅收�
         b1: "<strong>进入下一轮：</strong>step++，继续循环直到满足终止条件或触发熔断。"
       }
     ];
-    const loopNodes = document.querySelectorAll('#loop-list .pipe-node');
+    const loopNodes = document.querySelectorAll('#s-core .svg-node');
     function renderLoop(i) {
       const d = loopData[i];
       loopNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));

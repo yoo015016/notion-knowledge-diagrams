@@ -266,6 +266,21 @@
     .edge-good h4 { margin: 0 0 5px; font-size: 12.8px; color: var(--green); }
     .edge-bad p, .edge-good p { margin: 0; font-size: 12.6px; color: var(--text); }
 
+    /* SVG Interactive Box */
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+
     /* 05. Pipeline Steps */
     .pipe-list { display: flex; flex-direction: column; gap: 8px; }
     .pipe-node {
@@ -458,23 +473,46 @@
       </div>
 
       <div class="split-layout">
-        <div class="pipe-list" id="pipe-list">
-          <div class="pipe-node active" data-p="0">
-            <span class="pipe-num">1</span>
-            <div><strong>模板化与代码解耦</strong><span>Prompt 独立文件/注册表管理，变量与逻辑分离</span></div>
-          </div>
-          <div class="pipe-node" data-p="1">
-            <span class="pipe-num">2</span>
-            <div><strong>语义化版本 + 模型绑定</strong><span>记录 v1.2.0 与目标 model_id、reasoning 档位</span></div>
-          </div>
-          <div class="pipe-node" data-p="2">
-            <span class="pipe-num">3</span>
-            <div><strong>Golden Set 回归门禁</strong><span>Promptfoo / CI 跑常规集 + 历史线上 bad cases</span></div>
-          </div>
-          <div class="pipe-node" data-p="3">
-            <span class="pipe-num">4</span>
-            <div><strong>环境标签灰度与热回滚</strong><span>staging → canary → prod，异常秒切上一版本</span></div>
-          </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+            <defs>
+              <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="pa-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+            </defs>
+
+            <g class="svg-node active" data-p="0">
+              <rect class="node-bg" x="14" y="26" width="120" height="54" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
+              <text x="74" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 模板解耦</text>
+              <text x="74" y="66" text-anchor="middle" font-size="10" fill="#5c5953">Git / Registry</text>
+            </g>
+            <line x1="134" y1="53" x2="154" y2="53" stroke="#78746c" stroke-width="1.8" marker-end="url(#pa)"/>
+
+            <g class="svg-node" data-p="1">
+              <rect class="node-bg" x="158" y="26" width="120" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="218" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 绑定模型</text>
+              <text x="218" y="66" text-anchor="middle" font-size="10" fill="#5c5953">v1.2 × model_id</text>
+            </g>
+            <line x1="278" y1="53" x2="298" y2="53" stroke="#78746c" stroke-width="1.8" marker-end="url(#pa)"/>
+
+            <g class="svg-node" data-p="2">
+              <rect class="node-bg" x="302" y="26" width="120" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="362" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 回归门禁</text>
+              <text x="362" y="66" text-anchor="middle" font-size="10" fill="#5c5953">Golden Set / CI</text>
+            </g>
+            <line x1="422" y1="53" x2="442" y2="53" stroke="#78746c" stroke-width="1.8" marker-end="url(#pa)"/>
+
+            <g class="svg-node" data-p="3">
+              <rect class="node-bg" x="446" y="26" width="102" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="497" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 灰度回滚</text>
+              <text x="497" y="66" text-anchor="middle" font-size="10" fill="#5c5953">prod + Trace</text>
+            </g>
+
+            <!-- Closed feedback loop from prod Trace back to Golden Set & Template -->
+            <path d="M 497 80 L 497 158 L 362 158 L 362 84" fill="none" stroke="#d97757" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#pa-o)"/>
+            <path d="M 362 158 L 74 158 L 74 84" fill="none" stroke="#d97757" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#pa-o)"/>
+            <rect x="190" y="144" width="186" height="28" rx="6" fill="#fdf3ef" stroke="#f0c6b6"/>
+            <text x="283" y="162" text-anchor="middle" font-size="10.6" font-weight="600" fill="#a84e31">线上 Bad Cases 沉淀 → 驱动下版</text>
+          </svg>
         </div>
 
         <aside class="side-panel" id="pipe-panel"></aside>
@@ -725,7 +763,7 @@
         box2: "<strong>缓存联动：</strong>发布新版 Prompt 会触发一次全量缓存重建，避开业务最高峰切流。"
       }
     ];
-    const pipeNodes = document.querySelectorAll('.pipe-node');
+    const pipeNodes = document.querySelectorAll('#s-ver .svg-node');
     function renderPipe(i) {
       const d = pipeData[i];
       pipeNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
