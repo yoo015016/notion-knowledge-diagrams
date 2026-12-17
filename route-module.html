@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route 路由分流 · 知识图解</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f3f1ea;
+      --border: #e6e2d8;
+      --text: #141413;
+      --muted: #5c5953;
+      --subtle: #78746c;
+      --accent: #d97757;
+      --accent-hover: #c6613f;
+      --accent-soft: #fdf3ef;
+      --accent-border: #f0c6b6;
+      --green: #2e7d5b;
+      --green-soft: #eef7f2;
+      --green-border: #bbe0ce;
+      --amber: #b4690e;
+      --amber-soft: #fdf6ec;
+      --amber-border: #f1d5a7;
+      --red: #b8423b;
+      --red-soft: #fdf1f0;
+      --red-border: #f0c2bf;
+      --purple: #6d549a;
+      --purple-soft: #f5f2fa;
+      --purple-border: #d7cbeb;
+      --code-bg: #1c1b1a;
+      --code-text: #eae6df;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Container */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 62px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .sec-hint { font-size: 12px; color: var(--subtle); }
+
+    /* Common */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.92fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #ece8df;
+      color: #141413;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
+    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
+    .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
+
+    /* Selectable List + Right Panel */
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
+    .sel-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sel-item:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .sel-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .sel-item strong { font-size: 13.2px; display: block; margin-bottom: 2px; }
+    .sel-item span { font-size: 12px; color: var(--muted); }
+
+    .side-panel {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .side-panel h3 { margin: 0; font-size: 14.5px; }
+    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .side-box {
+      font-size: 12.2px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .side-box strong { color: var(--accent-hover); }
+
+    /* 02. Candidate Intersection */
+    .set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .set-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: #fff;
+      font-size: 12.2px;
+    }
+    .set-box strong { display: block; font-size: 12.5px; margin-bottom: 6px; color: var(--text); }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .chip.in { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; font-weight: 600; }
+
+    /* 04. Switching Cost Calculator */
+    .calc-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 72px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.3px;
+    }
+    .slider-row input { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .bar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .bar-card { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 9px 11px; font-size: 12.2px; }
+    .bar-track { height: 8px; background: #e6e2d8; border-radius: 999px; overflow: hidden; margin: 5px 0; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .split-layout, .set-grid, .bar-pair { grid-template-columns: 1fr; }
+      .slider-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Route 路由分流</div>
+      <nav class="nav-links">
+        <a href="#s-types" class="active">三类路由</a>
+        <a href="#s-auto">Auto 候选集</a>
+        <a href="#s-arch">前置 vs 级联</a>
+        <a href="#s-cost">切换成本与容灾</a>
+        <a href="#s-eval">观测与评估</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 01. Three Routing Targets -->
+    <section id="s-types">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>三类路由对象</h2>
+        <span class="sec-hint">把请求分流给合适的模型、路径或专家</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="item-list" id="rt-list">
+          <div class="sel-item active" data-r="0">
+            <strong>① 模型路由（Model Routing）</strong>
+            <span>按任务难度、延迟预算、成本与数据敏感度动态选择模型</span>
+          </div>
+          <div class="sel-item" data-r="1">
+            <strong>② 路径路由（Workflow vs Agent）</strong>
+            <span>确定性高频流程走固定 DAG Workflow，模糊开放任务进 Agent Loop</span>
+          </div>
+          <div class="sel-item" data-r="2">
+            <strong>③ 专家路由（Expert / Subagent Routing）</strong>
+            <span>按领域分流给专属 Agent（代码 / SQL / 检索 / 客服），避免单提示词过胖</span>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="rt-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Enterprise Auto Routing Set Intersection -->
+    <section id="s-auto">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>企业级 Auto 候选集裁剪与无交集边界</h2>
+        <span class="sec-hint">用户 Auto 可选集 = 全集 A ∩ 模型管理 B ∩ 用户权益 C</span>
+      </div>
+
+      <div class="tabs" id="auto-tabs">
+        <button class="tab-btn active" data-au="pub">公有云 · 正常多选（|S| ≥ 2）</button>
+        <button class="tab-btn" data-au="priv1">私有云 · 单模型短路（|S| = 1）</button>
+        <button class="tab-btn" data-au="empty">边界态 · 无交集（|S| = 0）</button>
+      </div>
+
+      <div class="set-grid" id="set-grid"></div>
+      <div class="callout" id="set-res"></div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card">
+          <h3>模型管理页配置决策模型</h3>
+          <ul>
+            <li>决策模型本身需纳入模型管理（支持公有云轻量模型与私有云自托管小模型）。</li>
+            <li>私有云若未配置可用决策模型，应退化为<strong>规则路由</strong>或直接落默认主模型。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>无交集与短路处理原则</h3>
+          <ul>
+            <li><strong><code>|S| = 1</code> 直接短路</strong>：跳过决策模型调用，省掉路由延迟与额外 Token。</li>
+            <li><strong><code>|S| = 0</code> 明确阻断/降级</strong>：清晰区分“管理员未开启”还是“用户套餐无权益”，返回可操作引导而非 500。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Pre-routing vs Cascading -->
+    <section id="s-arch">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>前置路由（Pre-routing）vs 级联升级（Cascading）</h2>
+        <span class="sec-hint">一次定目标 vs 小模型试答失败再升级</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>前置路由（Pre-routing）</th><th>级联升级（Cascading）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>执行流程</strong></td>
+              <td>请求 → 规则/向量/轻量分类器 → 直接发往目标模型</td>
+              <td>请求 → 便宜快模型试答 → 置信度/校验不通过 → 升级强模型重答</td>
+            </tr>
+            <tr>
+              <td><strong>延迟特性</strong></td>
+              <td>稳定（仅多 10–150ms 路由开销）</td>
+              <td>简单题极快，但<strong>触发升级时总延迟叠加翻倍</strong></td>
+            </tr>
+            <tr>
+              <td><strong>主要风险</strong></td>
+              <td>漏升级（难题被前置分类器错派给弱模型）</td>
+              <td>升级判定不准（弱模型过度自信未触发升级，或频繁误升级反更贵）</td>
+            </tr>
+            <tr>
+              <td><strong>适用场景</strong></td>
+              <td>多模态/敏感度/专家分流、延迟敏感的交互式对话</td>
+              <td>有明确客观校验器（单测/Schema/SQL 语法检查）的异步或代码任务</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Multi-turn Switching Cost & Fallback -->
+    <section id="s-cost">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>多轮切换成本账（KV Cache）与高可用容灾</h2>
+        <span class="sec-hint">考虑 cache_read / cache_write，切便宜模型未必省钱</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="calc-box">
+          <div class="slider-row">
+            <span>已有历史前缀 X (K tok)</span>
+            <input type="range" id="sl-x" min="5" max="80" value="30" />
+            <strong id="v-x" style="font-family:var(--font-mono);">30K</strong>
+          </div>
+          <div class="slider-row">
+            <span>中段新增内容 Y (K tok)</span>
+            <input type="range" id="sl-y" min="1" max="30" value="6" />
+            <strong id="v-y" style="font-family:var(--font-mono);">6K</strong>
+          </div>
+          <div class="slider-row">
+            <span>弱模型相对单价比例</span>
+            <input type="range" id="sl-r" min="10" max="50" value="20" />
+            <strong id="v-r" style="font-family:var(--font-mono);">0.20x</strong>
+          </div>
+          <div class="bar-pair" id="cost-bars"></div>
+          <div class="callout" id="cost-verdict"></div>
+        </div>
+
+        <div class="card">
+          <h3>会话粘性与生产容灾</h3>
+          <ul>
+            <li><strong>会话粘性（Session Stickiness）</strong>：长上下文多轮对话优先按会话/任务级锁定模型，避免来回切模型反复重算前缀缓存。</li>
+            <li><strong>跨轮切模型前提</strong>：仅当「新开独立子任务（短上下文）」或「经过上下文按需剪裁」时，切便宜模型才真正省钱。</li>
+            <li><strong>429 / 529 容灾 Fallback</strong>：先指数退避重试 → 同厂商跨区域 → 跨厂商备用模型；注意跨厂商切换会丢失缓存且需校验 Prompt/Schema 兼容。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Evaluation & Observability -->
+    <section id="s-eval">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>路由评估与上线观测（埋点 + Benchmark）</h2>
+        <span class="sec-hint">重点测误路由和漏升级，算清净收益</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>核心质量指标</h3>
+          <ul>
+            <li><strong>漏升级率（Under-escalation）</strong>：难题错派给弱模型，最致命。</li>
+            <li><strong>误路由率（Misrouting）</strong>：派错专家/工作流，或简单题派贵模型。</li>
+            <li><strong>基线对齐</strong>：Auto 综合任务成功率相对「全量强模型」的跌幅上限（如 ≤ 1%）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>核心效率与成本埋点</h3>
+          <ul>
+            <li><strong>净成本节省</strong>：必须扣除「决策模型自身消耗」与「切模型失缓存重读费」。</li>
+            <li><strong>P95 路由附加延迟</strong>：监控决策模型对 TTFT 的实际拖累。</li>
+            <li><strong>短路命中率</strong>：统计规则直出与 <code>|S|=1</code> 短路占比。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>灰度与回归闭环</h3>
+          <ul>
+            <li>上线前先跑离线 Golden Benchmark（按难度分层抽样）。</li>
+            <li>线上按流量灰度，记录每条 Trace 的 <code>router_decision / candidate_set / token_usage</code>。</li>
+            <li>定期抽检弱模型失败 Trace，反哺路由阈值与特征。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 01. Three Routing Targets
+    const rtData = [
+      {
+        badge: "模型路由 · Model",
+        title: "在质量、延迟、成本与合规间动态分配模型",
+        desc: "根据任务复杂度、上下文长度、用户套餐与数据敏感度，从候选模型中选出性价比最优的执行模型。",
+        b1: "<strong>典型分流：</strong>闲聊/摘要 → 轻量快模型；常规编码 → 均衡主力；复杂排错/规划 → 旗舰强推理；含敏感数据 → 私有/合规模型。",
+        b2: "<strong>核心坑点：</strong>多轮对话中途频繁切换模型容易击穿 KV Cache，反而推高总费用。"
+      },
+      {
+        badge: "路径路由 · Path",
+        title: "固定 Workflow vs 自主 Agent Loop",
+        desc: "在入口先判断任务是否高度结构化：标准确定流程交给代码编排的 DAG 工作流，开放探索型任务才进入自主循环。",
+        b1: "<strong>原则：</strong>能用确定性 Workflow 解决的绝不交给自由 Agent（更稳、更快、可预测）。",
+        b2: "<strong>主流混合态：</strong>外层固定工作流定主干，仅在需要模糊判断的局部节点嵌入 Agent。"
+      },
+      {
+        badge: "专家路由 · Expert",
+        title: "分流给垂直领域专家 Agent",
+        desc: "当系统工具和领域规范超过单一上下文承载能力时，前置路由将请求派给专属领域 Agent（如 SQL / 客服 / 代码审计）。",
+        b1: "<strong>收益：</strong>每个专家只加载本领域少量工具和精简 Prompt，显著提升工具选择准确率。",
+        b2: "<strong>边界问题：</strong>跨领域复合请求需支持主控拆解并行或专家间 Handoff。"
+      }
+    ];
+    const rtItems = document.querySelectorAll('#rt-list .sel-item');
+    function renderRT(i) {
+      const d = rtData[i];
+      rtItems.forEach((el, idx) => el.classList.toggle('active', idx === i));
+      document.getElementById('rt-panel').innerHTML = `
+        <span class="side-badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="side-box">${d.b1}</div>
+        <div class="side-box">${d.b2}</div>
+      `;
+    }
+    rtItems.forEach((el, idx) => el.onclick = () => renderRT(idx));
+    renderRT(0);
+
+    // 02. Auto Candidate Set Intersection
+    const autoData = {
+      pub: {
+        A: ["Opus", "Sonnet", "Haiku", "GPT-5", "DeepSeek"],
+        B: ["Opus", "Sonnet", "Haiku", "DeepSeek"],
+        C: ["Sonnet", "Haiku", "DeepSeek"],
+        S: ["Sonnet", "Haiku", "DeepSeek"],
+        cls: "callout-good",
+        msg: "<strong>结果 |S| = 3（正常路由）：</strong>候选集为 <code>Sonnet / Haiku / DeepSeek</code>，调用决策模型按任务难度与敏感度分流。"
+      },
+      priv1: {
+        A: ["Opus", "Sonnet", "Haiku", "Qwen-72B", "DeepSeek"],
+        B: ["Qwen-72B"],
+        C: ["Qwen-72B", "DeepSeek"],
+        S: ["Qwen-72B"],
+        cls: "callout-warn",
+        msg: "<strong>结果 |S| = 1（单模型短路）：</strong>私有云租户仅部署了 <code>Qwen-72B</code>，<strong>直接跳过决策模型</strong>发往该模型，零路由延迟与额外费用。"
+      },
+      empty: {
+        A: ["Opus", "Sonnet", "Haiku", "GPT-5"],
+        B: ["Opus", "GPT-5"],
+        C: ["Haiku"],
+        S: [],
+        cls: "callout-danger",
+        msg: "<strong>结果 |S| = 0（无交集边界）：</strong>租户开启了高阶模型但用户仅具备基础套餐权益。禁止静默 500，应明确提示原因并引导「升级权益」或「管理员放开基础模型」。"
+      }
+    };
+    const auBtns = document.querySelectorAll('#auto-tabs .tab-btn');
+    function renderAuto(k) {
+      const d = autoData[k];
+      const mkChips = (arr) => arr.map(x => `<span class="chip ${d.S.includes(x) ? 'in' : ''}">${x}</span>`).join('');
+      document.getElementById('set-grid').innerHTML = `
+        <div class="set-box"><strong>平台支持全集 A</strong><div class="chip-wrap">${mkChips(d.A)}</div></div>
+        <div class="set-box"><strong>模型管理启用 B</strong><div class="chip-wrap">${mkChips(d.B)}</div></div>
+        <div class="set-box"><strong>用户套餐权益 C</strong><div class="chip-wrap">${mkChips(d.C)}</div></div>
+      `;
+      const el = document.getElementById('set-res');
+      el.className = `callout ${d.cls}`;
+      el.innerHTML = d.msg;
+      auBtns.forEach(b => b.classList.toggle('active', b.dataset.au === k));
+    }
+    auBtns.forEach(b => b.onclick = () => renderAuto(b.dataset.au));
+    renderAuto('pub');
+
+    // 04. Multi-turn Switching Cost Calculator (with cache read 0.1x & write 1.25x)
+    function renderCost() {
+      const X = Number(document.getElementById('sl-x').value); // K tokens already cached on Strong
+      const Y = Number(document.getElementById('sl-y').value); // K tokens mid turn output/new
+      const r = Number(document.getElementById('sl-r').value) / 100; // Weak model price ratio vs Strong
+      document.getElementById('v-x').textContent = X + 'K';
+      document.getElementById('v-y').textContent = Y + 'K';
+      document.getElementById('v-r').textContent = r.toFixed(2) + 'x';
+
+      // Simplified relative cost units (Strong input = 1, Strong output = 5, cache_read = 0.1, cache_write = 1.25)
+      // Path 1: Stay on Strong (Turn 2 reads X from cache + writes Y; Turn 3 reads X+Y from cache)
+      const stay = (X * 0.1 + Y * 5) + ((X + Y) * 0.1 + 2 * 5);
+      // Path 2: Switch Strong -> Weak (cache miss X full write) -> Strong (cache miss Y write, assume X still warm or cold; model switch breaks prefix for Y & Weak cold-reads X)
+      const sw = (X * r * 1.25 + Y * r * 5) + (X * 0.1 + Y * 1.25 + 2 * 5);
+
+      const mx = Math.max(stay, sw, 1);
+      document.getElementById('cost-bars').innerHTML = `
+        <div class="bar-card">
+          <div style="display:flex;justify-content:space-between;"><strong>全程保持强模型</strong><strong>${stay.toFixed(1)}</strong></div>
+          <div class="bar-track"><div style="width:${(stay/mx*100).toFixed(0)}%;height:100%;background:var(--green);"></div></div>
+          <span style="font-size:11.5px;color:var(--muted);">复用强模型 KV Cache (0.1x)</span>
+        </div>
+        <div class="bar-card">
+          <div style="display:flex;justify-content:space-between;"><strong>强 → 弱 → 强切换</strong><strong>${sw.toFixed(1)}</strong></div>
+          <div class="bar-track"><div style="width:${(sw/mx*100).toFixed(0)}%;height:100%;background:${sw > stay ? 'var(--red)' : 'var(--accent)'};"></div></div>
+          <span style="font-size:11.5px;color:var(--muted);">弱模型冷读全量 X + 切回重算增量</span>
+        </div>
+      `;
+      const v = document.getElementById('cost-verdict');
+      if (sw > stay) {
+        v.className = 'callout callout-danger';
+        v.innerHTML = `<strong>切换反而更贵（+${((sw - stay)/stay*100).toFixed(0)}%）：</strong>已有前缀 X 过大时，弱模型冷启动重读整卷上下文的代价吃掉了输出差价，应保持<strong>会话粘性</strong>。`;
+      } else {
+        v.className = 'callout callout-good';
+        v.innerHTML = `<strong>切换更划算（省 ${((stay - sw)/stay*100).toFixed(0)}%）：</strong>当新增输出 Y 足够大或上下文 X 较短时，切弱模型能带来净成本节省。`;
+      }
+    }
+    ['sl-x', 'sl-y', 'sl-r'].forEach(id => document.getElementById(id).oninput = renderCost);
+    renderCost();
+
+    // Topbar active highlight
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
