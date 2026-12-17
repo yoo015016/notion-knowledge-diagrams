@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Loop 智能体循环 · 知识图解</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f3f1ea;
+      --border: #e6e2d8;
+      --text: #141413;
+      --muted: #5c5953;
+      --subtle: #78746c;
+      --accent: #d97757;
+      --accent-hover: #c6613f;
+      --accent-soft: #fdf3ef;
+      --accent-border: #f0c6b6;
+      --green: #2e7d5b;
+      --green-soft: #eef7f2;
+      --green-border: #bbe0ce;
+      --amber: #b4690e;
+      --amber-soft: #fdf6ec;
+      --amber-border: #f1d5a7;
+      --red: #b8423b;
+      --red-soft: #fdf1f0;
+      --red-border: #f0c2bf;
+      --purple: #6d549a;
+      --purple-soft: #f5f2fa;
+      --purple-border: #d7cbeb;
+      --code-bg: #1c1b1a;
+      --code-text: #eae6df;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Container */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 62px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .sec-hint { font-size: 12px; color: var(--subtle); }
+
+    /* Common */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.92fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #ece8df;
+      color: #141413;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
+    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
+    .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
+
+    /* Pipeline / List + Right Panel */
+    .pipe-list { display: flex; flex-direction: column; gap: 7px; }
+    .pipe-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pipe-node:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .pipe-node.active { border-color: var(--accent); background: var(--accent-soft); }
+    .pipe-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pipe-node.active .pipe-num { background: var(--accent); color: #fff; }
+    .pipe-node strong { font-size: 13px; display: block; }
+    .pipe-node span { font-size: 12px; color: var(--muted); }
+
+    .side-panel {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .side-panel h3 { margin: 0; font-size: 14.5px; }
+    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .side-box {
+      font-size: 12.2px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .side-box strong { color: var(--accent-hover); }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Agent Loop 智能体循环</div>
+      <nav class="nav-links">
+        <a href="#s-core" class="active">核心闭环</a>
+        <a href="#s-stop">停止与熔断</a>
+        <a href="#s-doom">死循环治理</a>
+        <a href="#s-obs">错误与检查点</a>
+        <a href="#s-paradigm">循环范式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 01. Core Loop & Production Pseudocode -->
+    <section id="s-core">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>核心闭环与最小状态机</h2>
+        <span class="sec-hint">Observe → Decide → Act → Update State</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="pipe-list" id="loop-list">
+          <div class="pipe-node active" data-l="0">
+            <span class="pipe-num">1</span>
+            <div><strong>Assemble &amp; Budget Check</strong><span>组装上下文，检查步数 / Token / 墙钟预算与用户插话</span></div>
+          </div>
+          <div class="pipe-node" data-l="1">
+            <span class="pipe-num">2</span>
+            <div><strong>LLM Decide（模型推理与决策）</strong><span>调用模型产出文本、thinking 或一个/多个 tool_use</span></div>
+          </div>
+          <div class="pipe-node" data-l="2">
+            <span class="pipe-num">3</span>
+            <div><strong>Branch by stop_reason</strong><span>无工具 → 进入 Verify/结束；有工具 → 过循环检测与审批</span></div>
+          </div>
+          <div class="pipe-node" data-l="3">
+            <span class="pipe-num">4</span>
+            <div><strong>Execute Tools（串/并行执行）</strong><span>沙箱执行工具，将正常结果与可恢复报错统一封装为 tool_result</span></div>
+          </div>
+          <div class="pipe-node" data-l="4">
+            <span class="pipe-num">5</span>
+            <div><strong>Update State &amp; Checkpoint</strong><span>追加历史、累计成本、按需触发 Compact，进入下一轮</span></div>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="loop-panel"></aside>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <pre><code>// 面试白板级生产 Agent Loop 最小骨架
+while (step &lt; maxSteps &amp;&amp; !budgetExceeded() &amp;&amp; !aborted) {
+  if (hasPendingSteer()) injectUserSteer(state);          // 安全检查点：注入插话
+  if (nearContextLimit(state)) state = compact(state);    // 阶梯压缩
+
+  const res = await callLLM(state.messages, tools);       // 1. 决策
+  state.appendAssistant(res);
+
+  if (res.stopReason !== "tool_use") {                    // 2. 拟终止 → 外部验证
+    const check = await verifyTask(state);
+    if (check.passed) return finish(res.text);
+    state.appendUser(`验证未通过，请修复：${check.evidence}`);
+    continue;
+  }
+
+  const results = await runToolsParallel(res.toolCalls, { // 3. 查重 + 审批 + 执行
+    onDoomLoop: (call) =&gt; ({ error: "已连续重复调用相同参数，请更换思路或求助" }),
+    onNeedsApproval: (call) =&gt; waitForHuman(call),
+  });
+  state.appendToolResults(results);                       // 4. 写回观测
+  step++;
+}
+return gracefulSummary(state, { toolChoice: "none" });    // 5. 熔断优雅收尾</code></pre>
+      </div>
+    </section>
+
+    <!-- 02. Stop Conditions & Graceful Exit -->
+    <section id="s-stop">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>停止条件与优雅收尾</h2>
+        <span class="sec-hint">防过早摆烂（Premature Stop）+ 防失控死跑</span>
+      </div>
+
+      <div class="tabs" id="stop-tabs">
+        <button class="tab-btn active" data-st="normal">正常终止（含 Verify）</button>
+        <button class="tab-btn" data-st="hard">硬性熔断上限</button>
+        <button class="tab-btn" data-st="graceful">优雅收尾策略</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="stop-left"></div>
+        <div class="card" id="stop-right"></div>
+      </div>
+    </section>
+
+    <!-- 03. Loop & Oscillation Detection -->
+    <section id="s-doom">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>死循环治理（Doom Loop &amp; 震荡检测）</h2>
+        <span class="sec-hint">参数归一化哈希 + 滑动窗口 + 三阶破局</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="pipe-list" id="doom-list">
+          <div class="pipe-node active" data-dm="0">
+            <span class="pipe-num">A</span>
+            <div><strong>精确重复（Exact Repeat）</strong><span>连续 2–3 次调用完全相同的 (tool_name, normalized_args_hash)</span></div>
+          </div>
+          <div class="pipe-node" data-dm="1">
+            <span class="pipe-num">B</span>
+            <div><strong>乒乓震荡（A ↔ B Oscillation）</strong><span>在两个工具或两种改法间周期性来回切换（改 A 破 B、改 B 破 A）</span></div>
+          </div>
+          <div class="pipe-node" data-dm="2">
+            <span class="pipe-num">C</span>
+            <div><strong>无进展空转（No-Progress Loop）</strong><span>参数微调但连续返回相同错误码或空结果，任务状态零推进</span></div>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="doom-panel"></aside>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>三阶破局梯队：</strong>① 首次命中 → <strong>拦截执行</strong>并注入纠偏观测（告知模型已重复尝试且无效，要求换路径）；② 再次命中 → 临时禁用该工具或升级推理强度/换强模型；③ 第三次 → 强制跳出循环并转人工（Escalate）。
+      </div>
+    </section>
+
+    <!-- 04. Errors as Observations, Parallel Tools & Checkpoints -->
+    <section id="s-obs">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>错误即观测、并行工具与检查点</h2>
+        <span class="sec-hint">局部报错不崩循环，安全点承接外部干预</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>可恢复 vs 不可恢复错误</h3>
+          <ul>
+            <li><strong>可恢复（回传自愈）</strong>：参数校验错、单测失败、命令非零退出、文件不存在 → 截断堆栈 + 给简明修复提示送回模型。</li>
+            <li><strong>不可恢复（立即熔断）</strong>：401 鉴权失败、账单欠费、安全策略 <code>refusal</code>、沙箱崩溃。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>并行工具与 ID 对齐</h3>
+          <ul>
+            <li>一轮多个独立 <code>tool_use</code> 并发执行，显著压缩墙钟延迟。</li>
+            <li>写回历史时严格一一对应每个 <code>tool_use_id</code>；单个失败返回局部 error，<strong>保留其余成功结果</strong>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Loop 边界安全检查点</h3>
+          <ul>
+            <li><strong>模型调用前</strong>：检查新插话（Steer）、预算与上下文压缩（Compact）。</li>
+            <li><strong>工具执行前</strong>：执行权限护栏（Guardrails）与人工审批挂起（HITL Pause/Resume）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Loop Paradigms -->
+    <section id="s-paradigm">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>三大循环范式取舍</h2>
+        <span class="sec-hint">ReAct vs Plan-and-Execute vs Verify / Reflexion</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>范式</th><th>核心机制</th><th>优势</th><th>短板 / 适用边界</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>标准 ReAct Loop</strong></td>
+              <td>单步交替：思考 → 调工具 → 读观测</td>
+              <td>实现极简、对动态环境反馈响应极快</td>
+              <td>长任务易局部打转、缺乏全局视野</td>
+            </tr>
+            <tr>
+              <td><strong>Plan-and-Execute</strong></td>
+              <td>先生成任务清单，再逐项执行并按需重规划</td>
+              <td>多阶段长链路不丢主线、方便进度展示</td>
+              <td>前置计划易过时，强依赖动态 Re-plan</td>
+            </tr>
+            <tr>
+              <td><strong>Verify / Reflexion Loop</strong></td>
+              <td>执行后强制跑外部确定性验证器（单测/Linter/断言），失败回灌证据继续修</td>
+              <td><strong>大幅压低幻觉与假完成</strong>，现代 Coding Agent 标配</td>
+              <td>依赖可构造的客观验证信号，轮次与成本略增</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 01. Core Loop Steps
+    const loopData = [
+      {
+        badge: "步骤 1 · 入口护栏",
+        title: "状态组装与前置检查",
+        desc: "在每次发往 LLM 前统一检查硬预算（max_steps / max_tokens / max_wall_time）、用户中断信号与上下文水位。",
+        b1: "<strong>关键顺序：</strong>先判预算与中止 → 再注入待处理用户插话（Steer）→ 必要时触发阶梯压缩。"
+      },
+      {
+        badge: "步骤 2 · 模型决策",
+        title: "单轮推理与动作产出",
+        desc: "流式调用模型，产出内部思考（含 signature）、自然语言回复或一个/多个工具调用意图。",
+        b1: "<strong>状态要求：</strong>保留完整 assistant 内容块（含 thinking signature），防止多轮推理断层。"
+      },
+      {
+        badge: "步骤 3 · 分流判定",
+        title: "按 stop_reason 决定继续还是收尾",
+        desc: "收到 tool_use 进入工具执行分支；收到 end_turn 不急着直接结束，高要求任务先跑 Verify 校验器。",
+        b1: "<strong>警惕截断：</strong>若 stop_reason 为 max_tokens，切勿直接解析半截工具参数。"
+      },
+      {
+        badge: "步骤 4 · 工具执行",
+        title: "查重 → 审批 → 沙箱执行",
+        desc: "执行前先过死循环检测与权限门卫；可并发的只读工具并行跑，结果按上限裁剪防撑爆上下文。",
+        b1: "<strong>错误封装：</strong>可恢复报错转成带修复线索的 tool_result，让模型在下一轮自我修正。"
+      },
+      {
+        badge: "步骤 5 · 状态更新",
+        title: "写回历史与检查点落盘",
+        desc: "追加 tool_result、累加 Token 与费用账单，长任务在此处落 Checkpoint 以便崩溃恢复。",
+        b1: "<strong>进入下一轮：</strong>step++，继续循环直到满足终止条件或触发熔断。"
+      }
+    ];
+    const loopNodes = document.querySelectorAll('#loop-list .pipe-node');
+    function renderLoop(i) {
+      const d = loopData[i];
+      loopNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      document.getElementById('loop-panel').innerHTML = `
+        <span class="side-badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="side-box">${d.b1}</div>
+      `;
+    }
+    loopNodes.forEach((n, idx) => n.onclick = () => renderLoop(idx));
+    renderLoop(0);
+
+    // 02. Stop Conditions
+    const stopData = {
+      normal: {
+        l: `<h3>正常终止条件</h3><ul>
+          <li><strong>模型无工具调用</strong>（<code>stop_reason == "end_turn"</code>）且回复完整。</li>
+          <li><strong>显式结束工具</strong>（如 <code>submit_answer / finish</code>）：强制模型按结构化字段交卷。</li>
+          <li><strong>外部 Verify 通过</strong>：单测全绿、构建成功或数据库回读一致。</li>
+        </ul>`,
+        r: `<h3>防「过早摆烂」</h3><ul>
+          <li>模型常在只改了一半或没跑测试时就输出“已完成”。</li>
+          <li>做法：在 Loop 出口挂确定性验收钩子；验证失败时把报错证据作为新观测打回循环继续修。</li>
+        </ul>`
+      },
+      hard: {
+        l: `<h3>四类硬性熔断上限</h3><ul>
+          <li><strong>步数上限</strong>：如 OpenAI Agents SDK <code>max_turns</code> / LangGraph <code>recursion_limit</code>。</li>
+          <li><strong>成本与 Token 上限</strong>：单任务最大费用或总 Token 预算。</li>
+          <li><strong>墙钟时间上限</strong>：防止慢工具或长等待无限挂起。</li>
+          <li><strong>不可恢复异常 / 用户取消</strong>：401、<code>refusal</code>、AbortSignal。</li>
+        </ul>`,
+        r: `<h3>为什么必须有多维上限？</h3><ul>
+          <li>只设 <code>max_steps=20</code> 不够：如果每步工具返回 30K 日志，10 步就能烧光预算。</li>
+          <li>只设 Token 上限也不够：极短参数的死循环可能连调 50 次外部 API 触发限流。</li>
+        </ul>`
+      },
+      graceful: {
+        l: `<h3>熔断时的优雅收尾</h3><ul>
+          <li>触发 <code>max_steps</code> 或预算上限时，<strong>禁止直接 throw 500 丢弃全部中间成果</strong>。</li>
+          <li>做法：强制发最后一轮模型调用并设 <code>tool_choice: "none"</code>，要求汇总“已完成项 + 阻塞原因 + 下一步建议”。</li>
+        </ul>`,
+        r: `<h3>留存可恢复现场</h3><ul>
+          <li>将已修改文件、Artifacts 与当前步数状态落盘，方便用户确认后从断点继续（Resume）。</li>
+        </ul>`
+      }
+    };
+    const stBtns = document.querySelectorAll('#stop-tabs .tab-btn');
+    function renderStop(k) {
+      document.getElementById('stop-left').innerHTML = stopData[k].l;
+      document.getElementById('stop-right').innerHTML = stopData[k].r;
+      stBtns.forEach(b => b.classList.toggle('active', b.dataset.st === k));
+    }
+    stBtns.forEach(b => b.onclick = () => renderStop(b.dataset.st));
+    renderStop('normal');
+
+    // 03. Doom Loop Detection
+    const doomData = [
+      {
+        badge: "模式 A · Exact Repeat",
+        title: "精确重复调用",
+        desc: "模型连续多次以相同参数调用同一个失败或无变化的工具（常见于报错信息含糊时）。",
+        b1: "<strong>检测方法：</strong>对参数 JSON 做键排序 + 去空白归一化后求 Hash，构造 <code>loopKey = tool + ':' + hash</code>，连续命中 ≥ 2–3 次即触发。"
+      },
+      {
+        badge: "模式 B · Oscillation",
+        title: "A ↔ B 乒乓震荡",
+        desc: "在两个工具或两段代码改动间周期性来回切换（如修测试 A 导致 B 挂，修 B 又导致 A 挂）。",
+        b1: "<strong>检测方法：</strong>在最近 K 步（如 6–8 步）滑动窗口内检测周期子序列 <code>[A, B, A, B]</code> 或文件 diff 哈希回到历史已出现状态。"
+      },
+      {
+        badge: "模式 C · No-Progress",
+        title: "参数微调但无进展空转",
+        desc: "模型不断微调查询词躲过精确去重，但连续 3–4 轮都拿到相同的空结果或相同错误码。",
+        b1: "<strong>检测方法：</strong>同时对 <code>(tool, error_signature / result_hash)</code> 计数；连续多次无新信息增量即判定无进展，强制切换策略。"
+      }
+    ];
+    const doomNodes = document.querySelectorAll('#doom-list .pipe-node');
+    function renderDoom(i) {
+      const d = doomData[i];
+      doomNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      document.getElementById('doom-panel').innerHTML = `
+        <span class="side-badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="side-box">${d.b1}</div>
+      `;
+    }
+    doomNodes.forEach((n, idx) => n.onclick = () => renderDoom(idx));
+    renderDoom(0);
+
+    // Topbar active highlight
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
