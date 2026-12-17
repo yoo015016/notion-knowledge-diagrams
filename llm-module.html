@@ -627,9 +627,13 @@
       </div>
 
       <div class="toggle-row">
-        <label class="toggle-label"><input type="checkbox" id="chk-ts" /> System 头部插入实时时间戳</label>
-        <label class="toggle-label"><input type="checkbox" id="chk-tools" /> 动态改动 Tool 定义顺序</label>
-        <label class="toggle-label"><input type="checkbox" id="chk-think" /> 中途修改 Thinking 预算</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-rem" checked /> 尾部追加 <code>&lt;system-reminder&gt;</code></label>
+        <label class="toggle-label"><input type="checkbox" id="chk-ts" /> System 头部插时间戳</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-tools" /> 动态改 Tool / MCP 顺序</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-think" /> 中途改 Thinking 预算</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-slide" /> 滑动窗口丢弃 Turn 1</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-edit" /> 回删旧 reminder / 截断旧 tool_result</label>
+        <label class="toggle-label"><input type="checkbox" id="chk-ttl" /> 空闲超 5 分钟（TTL 过期）</label>
       </div>
 
       <div class="cache-bar" id="cache-bar"></div>
@@ -637,19 +641,21 @@
 
       <div class="grid-2" style="margin-top: 12px;">
         <div class="card">
-          <h3>4 类账单字段</h3>
+          <h3>4 类账单字段 &amp; 缓存门槛</h3>
           <ul>
             <li><code>input_tokens</code>：普通未命中输入（1x）。</li>
-            <li><code>cache_creation_input_tokens</code>：写缓存（约 1.25x，5m/1h TTL）。</li>
+            <li><code>cache_creation_input_tokens</code>：写缓存（约 1.25x，默认 5m，可选 1h TTL）。</li>
             <li><code>cache_read_input_tokens</code>：读缓存（<strong>0.1x ~ 0.25x</strong>，显著降 TTFT）。</li>
             <li><code>output_tokens</code>（含 <code>reasoning</code>）：单价最高（通常 3x~5x）。</li>
+            <li><strong>最小缓存门槛</strong>：前缀通常需达到 1024~4096 tokens 才会真正触发缓存。</li>
           </ul>
         </div>
         <div class="card">
-          <h3>分词与成本治理</h3>
+          <h3>分词与工程避坑</h3>
           <ul>
+            <li><strong>动态上下文放末尾</strong>：用尾部 <code>&lt;system-reminder&gt;</code> 且只追加不回改，等批量 Compaction 时统一清理。</li>
+            <li><strong>历史不可变</strong>：工具输出在写入当轮就截断好；用阶梯批量压缩替代逐轮滑动窗口。</li>
             <li><strong>BPE 密度</strong>：英文 ≈4 字符/tok，中文 ≈1~1.5 字/tok，JSON 符号与缩进开销大。</li>
-            <li><strong>多模态</strong>：图片按分辨率切 tile，音频/PDF 按时长或页数折算。</li>
             <li><strong>离线半价</strong>：非实时批处理优先走 Batch API（约 50% 折扣）。</li>
           </ul>
         </div>
@@ -874,18 +880,30 @@
 
     // 04. Prefix Cache
     function renderCache() {
+      const rem = document.getElementById('chk-rem').checked;
       const ts = document.getElementById('chk-ts').checked;
       const tl = document.getElementById('chk-tools').checked;
       const th = document.getElementById('chk-think').checked;
+      const sl = document.getElementById('chk-slide').checked;
+      const ed = document.getElementById('chk-edit').checked;
+      const ttl = document.getElementById('chk-ttl').checked;
+
+      const s1 = !ts && !th && !ttl;
+      const s2 = s1 && !tl;
+      const s3 = s2 && !sl;
+      const s4 = s3 && !ed;
+      const newTok = rem ? 650 : 400;
+
       const segs = [
-        { n: "1. System Prompt", k: 3000, hit: !ts && !th },
-        { n: "2. Tool Definitions", k: 4500, hit: !ts && !tl && !th },
-        { n: "3. 历史对话", k: 6500, hit: !ts && !tl && !th },
-        { n: "4. 本轮新增输入", k: 400, nw: true }
+        { n: "1. System Prompt", k: 3000, hit: s1 },
+        { n: "2. Tool / MCP 定义", k: 4500, hit: s2 },
+        { n: "3. 早期历史 (T1-T2)", k: 2500, hit: s3 },
+        { n: "4. 近期历史 (T3-T5)", k: 4000, hit: s4 },
+        { n: rem ? "5. 本轮 + reminder" : "5. 本轮新增输入", k: newTok, nw: true }
       ];
       document.getElementById('cache-bar').innerHTML = segs.map(s => {
         const cls = s.nw ? 'seg-new' : (s.hit ? 'seg-hit' : 'seg-miss');
-        const lb = s.nw ? '新输入 1x' : (s.hit ? '✓ Cache Hit ~0.1x' : '✗ Cache Miss 1x');
+        const lb = s.nw ? '新输入 1x' : (s.hit ? '✓ Hit ~0.1x' : (ttl ? '✗ TTL 过期' : '✗ Miss 1x'));
         return `<div class="cache-seg ${cls}">${s.n}<small>${s.k.toLocaleString()} tok · ${lb}</small></div>`;
       }).join('');
       const hit = segs.filter(s => !s.nw && s.hit).reduce((a, b) => a + b.k, 0);
@@ -893,13 +911,21 @@
       const el = document.getElementById('cache-summary');
       if (miss === 0) {
         el.className = 'callout callout-good';
-        el.innerHTML = `<strong>全部命中：</strong>${hit.toLocaleString()} tokens 走缓存读取，仅新算 400 tokens。`;
+        el.innerHTML = rem
+          ? `<strong>全部命中：</strong>${hit.toLocaleString()} tokens 走缓存读取；尾部追加 <code>&lt;system-reminder&gt;</code> 不破坏前缀，仅新算 ${newTok} tokens。`
+          : `<strong>全部命中：</strong>${hit.toLocaleString()} tokens 走缓存读取，仅新算 ${newTok} tokens。`;
       } else {
+        const reasons = [];
+        if (ttl) reasons.push('空闲超 TTL 缓存已过期');
+        if (ts || th) reasons.push('头部/推理配置变动导致全量失效');
+        if (tl) reasons.push('工具顺序变动击穿后续历史');
+        if (sl) reasons.push('滑动窗口前移导致历史全穿');
+        if (ed) reasons.push('回改历史消息击穿修改点之后');
         el.className = 'callout callout-danger';
-        el.innerHTML = `<strong>前缀击穿：</strong>仅命中 ${hit.toLocaleString()} tokens，被迫重算 <strong>${miss.toLocaleString()} tokens</strong>（前缀变动 1 字节即导致后续全失效）。`;
+        el.innerHTML = `<strong>缓存失效：</strong>命中 ${hit.toLocaleString()} tokens，重算 <strong>${miss.toLocaleString()} tokens</strong>（${reasons.join('；')}）。`;
       }
     }
-    ['chk-ts', 'chk-tools', 'chk-think'].forEach(id => document.getElementById(id).onchange = renderCache);
+    ['chk-rem', 'chk-ts', 'chk-tools', 'chk-think', 'chk-slide', 'chk-edit', 'chk-ttl'].forEach(id => document.getElementById(id).onchange = renderCache);
     renderCache();
 
     // 05. Provider Role Tabs
