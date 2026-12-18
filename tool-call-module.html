@@ -405,11 +405,45 @@
       </div>
     </section>
 
-    <!-- 05. Production Guardrails: Idempotency & Orphan Calls -->
+    <!-- 05. Production Guardrails: Error & Retry, Idempotency & Orphan Calls -->
     <section id="s-prod">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>生产级执行护栏：幂等键、超时与悬空调用修复</h2>
-        <span class="sec-hint">线上最容易踩爆的 3 个隐蔽工程坑</span>
+        <h2><span class="sec-num">05</span>生产级执行护栏：错误分类重试、幂等键与悬空调用修复</h2>
+        <span class="sec-hint">先分清“谁来重试”，再守住幂等、超时与协议闭合</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0; margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr><th>错误类型</th><th>典型表现</th><th>重试归属</th><th>工程处理策略</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>瞬态基础设施错</strong></td>
+              <td>网络抖动、超时、<code>429</code> 限流、<code>5xx</code></td>
+              <td><strong>Harness 自动重试</strong></td>
+              <td>指数退避 + Jitter（上限 2~3 次），对模型透明不浪费推理轮次；写操作必须绑定幂等键</td>
+            </tr>
+            <tr>
+              <td><strong>参数/业务可恢复错</strong></td>
+              <td>缺字段、格式非法、文件/记录不存在</td>
+              <td><strong>回传模型自纠</strong></td>
+              <td>返回 <code>is_error: true</code> + 可操作修正提示（不甩裸堆栈）；单工具连续失败达上限即熔断防死循环</td>
+            </tr>
+            <tr>
+              <td><strong>权限/鉴权/永久错</strong></td>
+              <td><code>401/403</code>、越权访问、余额/配额耗尽</td>
+              <td><strong>禁止自动重试</strong></td>
+              <td>快速失败或转人工审批（HITL），避免无效重试触发风控或让模型反复瞎猜参数</td>
+            </tr>
+            <tr>
+              <td><strong>输出过载错</strong></td>
+              <td>单次查询返回数万行日志/超大 JSON</td>
+              <td><strong>执行层裁剪降级</strong></td>
+              <td>按预算截断并保留首尾摘要，或落盘返回文件/分页游标，防止单次结果撑爆上下文窗口</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="grid-3">
