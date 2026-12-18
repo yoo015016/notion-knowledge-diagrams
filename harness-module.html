@@ -345,6 +345,13 @@
           <p>Harness 控制面管决策编排、权限审批与状态；真实代码执行与文件操作隔离在可替换的 Sandbox / Workspace 中，安全且易横向扩展。</p>
         </div>
       </div>
+
+      <div class="callout callout-good">
+        <strong>三层效率框架与实测证据（MiniMax Code, arXiv:2612.13801）：</strong>固定同一模型（MiniMax M4）横评 8 个主流 Coding Harness（230 任务），头部成功率高度收敛（56.8%–58.2%），但<strong>单任务 Token 消耗相差近 3 倍（17.3M vs 48.2M）</strong>。<br/>
+        • <strong>Token 效率层</strong>：稳前缀保缓存 + 按需工具发现（<code>tool_search</code>）+ 缓存友好压缩（保留有效命令、路径与已试 dead-ends）+ 默认 QuickJS <code>run_code</code>（PTC）。<br/>
+        • <strong>注意力效率层</strong>：省 Token 不能靠累死人类盯多窗口——用长程 Coordinator（SQLite 状态账本 + 并行 <code>/space</code>）调度轻量 Flash Worker。<br/>
+        • <strong>杠杆效率层</strong>：在质量门禁（<code>Q ≥ Q₀ - ε</code>）下把成熟工作流沉淀为可复用 Skills / Plugins / Mini Apps。
+      </div>
     </section>
 
     <!-- 03. Lifecycle Hooks & Extensions -->
@@ -428,6 +435,7 @@
 
       <div class="tabs" id="hm-tabs">
         <button class="tab-btn active" data-hm="pi">Pi</button>
+        <button class="tab-btn" data-hm="minimax">MiniMax Code</button>
         <button class="tab-btn" data-hm="dsh">DeepSeek Harness (dsh)</button>
         <button class="tab-btn" data-hm="claude">Claude Agent SDK</button>
         <button class="tab-btn" data-hm="deep">Deep Agents</button>
@@ -443,6 +451,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Pi</strong></td><td>极简内核 + 扩展组装（反臃肿）</td><td>高度可定制扩展/插件</td><td>轻量文件与会话树</td><td>偏好完全掌控、深度定制的工程师</td></tr>
+            <tr><td><strong>MiniMax Code</strong></td><td>基于 Pi + sandbox-runtime 的三层效率工程</td><td><code>tool_search</code> + 远程 MCP OAuth + QuickJS PTC + Plugins</td><td>缓存友好压缩（保 dead-ends）+ SQLite 账本</td><td>极致 Token/成本效率的开源生产 Coding Harness</td></tr>
             <tr><td><strong>dsh</strong></td><td>Everything is a Plugin（全插件化）</td><td>核心功能皆由插件拼装</td><td>插件化上下文与状态</td><td>研究极高模块化与插件解耦架构</td></tr>
             <tr><td><strong>Claude Agent SDK</strong></td><td>复用 Claude Code 生产闭环</td><td>MCP + Skills + Hooks + Subagents</td><td>内置压缩、CLAUDE.md、会话持久化</td><td>开箱即用级 Coding / 通用生产 Agent</td></tr>
             <tr><td><strong>Deep Agents</strong></td><td>基于 LangGraph 的电池齐全 Harness</td><td>LangGraph 节点 + 工具 + 子 Agent</td><td>文件系统上下文 + Checkpoint 持久化</td><td>深度绑定 LangGraph 生态的长程任务</td></tr>
@@ -572,6 +581,17 @@
         r: `<h3>重点学习维度</h3><ul>
           <li>看它如何把最小 Agent Loop 与会话树状态管理做到干净透明。</li>
           <li>适合作为自研轻量 Harness 时的最小骨架参考。</li>
+        </ul>`
+      },
+      minimax: {
+        l: `<h3>MiniMax Code — 基于 Pi 的三层效率工程实战</h3><ul>
+          <li><strong>理念</strong>：基于 MIT <code>pi</code> + Apache-2.0 <code>sandbox-runtime</code> 组装，系统优化 Token / 注意力 / 杠杆三层效率。</li>
+          <li><strong>实测亮点</strong>：同模型下持平 Claude Code 成功率（57.59% vs 58.18%），但原始 Token 少烧 <strong>57.1%</strong>（加权成本降 55.1%）。</li>
+          <li><strong>工程特色</strong>：默认开启 QuickJS WASM <code>run_code</code>（PTC）、4 协议 BYOK、TUI/CI/SDK/ACP 多端形态。</li>
+        </ul>`,
+        r: `<h3>重点学习维度</h3><ul>
+          <li>看它如何做<strong>缓存友好自动压缩</strong>（明确保留有效命令、工作路径与已踩过的 dead-ends）。</li>
+          <li>看非对称模型协同：长程 Coordinator（SQLite 状态账本）+ 轻量 Flash Worker 分工降低人类监工负担。</li>
         </ul>`
       },
       dsh: {
