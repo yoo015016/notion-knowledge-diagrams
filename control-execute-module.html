@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control &amp; Execute 控制面与执行面 · 知识图解</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f3f1ea;
+      --border: #e6e2d8;
+      --text: #141413;
+      --muted: #5c5953;
+      --subtle: #78746c;
+      --accent: #d97757;
+      --accent-hover: #c6613f;
+      --accent-soft: #fdf3ef;
+      --accent-border: #f0c6b6;
+      --green: #2e7d5b;
+      --green-soft: #eef7f2;
+      --green-border: #bbe0ce;
+      --amber: #b4690e;
+      --amber-soft: #fdf6ec;
+      --amber-border: #f1d5a7;
+      --red: #b8423b;
+      --red-soft: #fdf1f0;
+      --red-border: #f0c2bf;
+      --purple: #6d549a;
+      --purple-soft: #f5f2fa;
+      --purple-border: #d7cbeb;
+      --code-bg: #1c1b1a;
+      --code-text: #eae6df;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 62px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .sec-hint { font-size: 12px; color: var(--subtle); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.88fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #ece8df;
+      color: #141413;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+
+    .side-panel {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .side-panel h3 { margin: 0; font-size: 14.5px; }
+    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .side-box {
+      font-size: 12.2px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .side-box strong { color: var(--accent-hover); }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
+    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
+
+    @media (max-width: 820px) {
+      .grid-2, .split-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Control &amp; Execute 手脑分离</div>
+      <nav class="nav-links">
+        <a href="#s-why" class="active">Pet vs Cattle</a>
+        <a href="#s-arch">双路径架构图</a>
+        <a href="#s-pool">HandPool 与 FS 挂载</a>
+        <a href="#s-iso">共享 vs 强隔离</a>
+        <a href="#s-fail">故障无损换手</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 01. Pet vs Cattle -->
+    <section id="s-why">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>为什么必须手脑分离？（单体 Pet → 三元解耦 Cattle）</h2>
+        <span class="sec-hint">控制面无状态扩缩 + 执行面按需租用替换 + 状态外置</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>传统单体容器（Pet 模式）</th><th>手脑分离三元解耦（Cattle 模式）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>架构形态</strong></td><td>Agent 循环 + 会话日志 + 沙箱进程 + 文件全塞进同一个容器</td><td><strong>Brain（无状态控制面）</strong> + <strong>Hands（临时执行面）</strong> + <strong>外部 Session / VFS</strong></td></tr>
+            <tr><td><strong>资源利用率</strong></td><td>纯问答或等待审批期间，容器与 CPU/内存仍被白白占死</td><td>纯文件/对话不启沙箱；仅在需要运行进程时按需租用 Hand</td></tr>
+            <tr><td><strong>故障影响</strong></td><td>容器 OOM 或重启 → 整个会话历史与未保存文件全部丢失</td><td>Hand 挂了直接销毁换新，重新挂载外部 VFS 从最近检查点续跑</td></tr>
+            <tr><td><strong>安全与扩缩</strong></td><td>凭据与不可信代码同容器；扩缩容受限于重型容器启动</td><td>凭据留在控制面/代理层；Brain 与 HandPool 各自独立水平扩缩</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02. Dual-Path Architecture SVG -->
+    <section id="s-arch">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>手脑分离双路径架构图（Brain / HandPool / VFS）</h2>
+        <span class="sec-hint">不为纯文件操作创建沙箱，仅在需要进程执行时租用 Hand</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="svg-box">
+          <svg viewBox="0 0 560 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+            <defs>
+              <marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="ce-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="ce-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+            </defs>
+
+            <!-- Layer 1: Brain Control Plane -->
+            <g class="svg-node active" data-c="0">
+              <rect class="node-bg" x="150" y="14" width="394" height="68" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
+              <text x="347" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. Brain 控制面（无状态 · 会话独立）</text>
+              <text x="347" y="56" text-anchor="middle" font-size="10.2" fill="#5c5953">Session A / B：推理编排、审批、VfsWorkspace 清单</text>
+              <text x="347" y="71" text-anchor="middle" font-size="10" fill="#a84e31">Runtime：文件访问路由与 Brain ↔ Hand 写者交接协调</text>
+            </g>
+
+            <!-- External Session Store -->
+            <g class="svg-node" data-c="4">
+              <rect class="node-bg" x="14" y="14" width="112" height="68" rx="8" fill="#eef7f2" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="70" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">外部会话存储</text>
+              <text x="70" y="55" text-anchor="middle" font-size="9.6" fill="#5c5953">追加式事件日志</text>
+              <text x="70" y="70" text-anchor="middle" font-size="9.6" fill="#5c5953">审批等待状态</text>
+            </g>
+            <line x1="150" y1="48" x2="130" y2="48" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ce-g)"/>
+
+            <!-- Path Left: Pure File (No Hand) -->
+            <path d="M 215 82 L 215 112" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ce-g)"/>
+            <g class="svg-node" data-c="1">
+              <rect class="node-bg" x="128" y="116" width="174" height="58" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="215" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f573f">2A. Brain FS 适配器</text>
+              <text x="215" y="156" text-anchor="middle" font-size="9.8" fill="#5c5953">纯文件读写 · 不启沙箱</text>
+            </g>
+            <path d="M 215 174 L 215 282" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ce-g)"/>
+            <text x="155" y="232" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">无 Hand 直连 VFS</text>
+
+            <!-- Path Right: Needs Process (HandPool + Sandbox) -->
+            <path d="M 432 82 L 432 112" stroke="#d97757" stroke-width="1.8" marker-end="url(#ce-o)"/>
+            <text x="478" y="102" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c6613f">需进程执行</text>
+
+            <g class="svg-node" data-c="2">
+              <rect class="node-bg" x="328" y="116" width="216" height="56" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="436" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">2B. HandPool 租约调度</text>
+              <text x="436" y="156" text-anchor="middle" font-size="9.8" fill="#5c5953">兼容性检查 / 按需创建 / 租约释放</text>
+            </g>
+            <line x1="436" y1="172" x2="436" y2="196" stroke="#d97757" stroke-width="1.8" marker-end="url(#ce-o)"/>
+
+            <g class="svg-node" data-c="3">
+              <rect class="node-bg" x="328" y="200" width="216" height="62" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="436" y="222" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">3. Sandbox + FUSE 挂载层</text>
+              <text x="436" y="239" text-anchor="middle" font-size="9.6" fill="#5c5953">mount namespace 视图隔离</text>
+              <text x="436" y="253" text-anchor="middle" font-size="9.4" fill="#b4690e">同实例共享内核 / 进程 / 网络</text>
+            </g>
+            <line x1="436" y1="262" x2="436" y2="282" stroke="#78746c" stroke-width="1.8" marker-end="url(#ce-a)"/>
+
+            <!-- Bottom: External VFS -->
+            <g class="svg-node" data-c="5">
+              <rect class="node-bg" x="128" y="286" width="416" height="60" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="336" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 外部 VFS（服务端权限校验 + 独立逻辑盘）</text>
+              <text x="336" y="327" text-anchor="middle" font-size="9.8" fill="#5c5953">会话私有盘（A/B 隔离、.uploads 只读） | 共享盘（project 草稿/发布盘）</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ce-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 03. HandPool Lifecycle, FS Mount & Writer Handoff -->
+    <section id="s-pool">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>HandPool 生命周期、FS 挂载与写者交接</h2>
+        <span class="sec-hint">外置 VFS 挂载是「随时换手不丢文件」的物理桥梁</span>
+      </div>
+
+      <div class="svg-box" style="margin-bottom: 12px;">
+        <svg viewBox="0 0 760 116" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+          <defs><marker id="hp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker></defs>
+          <rect x="8" y="26" width="114" height="54" rx="7" fill="#f3f1ea" stroke="#e6e2d8"/>
+          <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">1. Idle 暖池</text>
+          <text x="65" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">预热容器降低冷启</text>
+          <line x1="122" y1="53" x2="144" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
+
+          <rect x="148" y="26" width="136" height="54" rx="7" fill="#fdf3ef" stroke="#d97757"/>
+          <text x="216" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#a84e31">2. 兼容性检查</text>
+          <text x="216" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">Workspace/权限/镜像</text>
+          <line x1="284" y1="53" x2="306" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
+
+          <rect x="310" y="26" width="138" height="54" rx="7" fill="#fdf6ec" stroke="#b4690e"/>
+          <text x="379" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7c4707">3. 租约 &amp; FUSE 挂载</text>
+          <text x="379" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">按授权清单绑定逻辑盘</text>
+          <line x1="448" y1="53" x2="470" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
+
+          <rect x="474" y="26" width="138" height="54" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+          <text x="543" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">4. 写者交接 &amp; 执行</text>
+          <text x="543" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">检查点同步 Brain↔Hand</text>
+          <line x1="612" y1="53" x2="634" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
+
+          <rect x="638" y="26" width="114" height="54" rx="7" fill="#f5f2fa" stroke="#6d549a"/>
+          <text x="695" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#523d78">5. 释放 / 摘除</text>
+          <text x="695" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">空载回收或故障销毁</text>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>为什么必须讲 FS 挂载（VFS / FUSE）？</h3>
+          <ul>
+            <li><strong>换手不丢状态</strong>：文件真实存在外部 VFS，Sandbox 内只是 FUSE 挂载视图；Hand 随时销毁换新，重新挂载即可见到完全一致的文件。</li>
+            <li><strong>写者交接（Writer Handoff）</strong>：Brain 直连 VFS 与 Hand 通过 FUSE 写入同一逻辑盘时，必须靠检查点/版本锁协调，避免双写覆盖或读到脏缓存。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>与 <code>workspace</code>（含 Git Worktree）的边界</h3>
+          <ul>
+            <li>本页关注<strong>控制面与执行面如何安全挂载和交接文件系统</strong>。</li>
+            <li>多任务并行改代码时的 <strong>Git Worktree 分支隔离、文件快照与 Artifacts 管理</strong>，归属 <code>workspace</code> 模块深入展开。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Shared Sandbox vs Hard Isolation -->
+    <section id="s-iso">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>共享 Sandbox（mount namespace）vs 强隔离权衡</h2>
+        <span class="sec-hint">清醒认识隔离边界与故障爆炸半径</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>隔离方案</th><th>隔离了什么</th><th>仍然共享什么（风险点）</th><th>适用边界</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>同 Workspace 共享 Sandbox<br/>（mount namespace + FUSE）</strong></td>
+              <td>各 Session 的文件挂载视图（私有盘不互通、上传盘只读）</td>
+              <td><strong>共享内核、UID、进程空间、网络、CPU / 内存</strong>；单实例 OOM 影响同实例全部 Session</td>
+              <td>同一信任域（同 Workspace / 同租户）内高频复用省成本</td>
+            </tr>
+            <tr>
+              <td><strong>独立容器（Docker / gVisor）</strong></td>
+              <td>进程空间、网络栈、文件视图、cgroup CPU/内存配额</td>
+              <td>标准 Docker 仍共享宿主机内核（gVisor/Kata 拦截系统调用）</td>
+              <td>跨租户隔离、中等风险代码执行</td>
+            </tr>
+            <tr>
+              <td><strong>微虚拟机（Firecracker MicroVM）</strong></td>
+              <td>独立 Guest 内核、完整硬件级虚拟化隔离</td>
+              <td>仅共享物理宿主机；冷启动 100–300ms（配合暖池近零）</td>
+              <td>执行不可信第三方代码、高安全合规多租户平台</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>执行面零明文凭据（Zero-Secret Sandbox）：</strong>无论哪种沙箱，API Key、数据库密码、OAuth Token 都留在控制面或凭据代理（Credential Proxy），绝不作为环境变量塞进 Hand，防止恶意代码或间接 Prompt Injection 直接外泄密钥。
+      </div>
+    </section>
+
+    <!-- 05. Cattle Fault Recovery -->
+    <section id="s-fail">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>执行面故障无损换手（Cattle 容灾闭环）</h2>
+        <span class="sec-hint">Hand 挂了只丢临时进程，不丢会话也不丢文件</span>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 760 112" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+          <defs>
+            <marker id="fa-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b8423b"/></marker>
+            <marker id="fa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+          </defs>
+          <rect x="10" y="26" width="146" height="54" rx="7" fill="#fdf1f0" stroke="#b8423b"/>
+          <text x="83" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#8c2f29">1. Hand #1 异常</text>
+          <text x="83" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">OOM / 死锁 / 超时</text>
+          <line x1="156" y1="53" x2="188" y2="53" stroke="#b8423b" stroke-width="1.6" marker-end="url(#fa-r)"/>
+
+          <rect x="192" y="26" width="154" height="54" rx="7" fill="#fdf6ec" stroke="#b4690e"/>
+          <text x="269" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7c4707">2. 摘除销毁 &amp; 解绑</text>
+          <text x="269" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">回收租约，事件日志无损</text>
+          <line x1="346" y1="53" x2="378" y2="53" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#fa-g)"/>
+
+          <rect x="382" y="26" width="170" height="54" rx="7" fill="#fdf3ef" stroke="#d97757"/>
+          <text x="467" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#a84e31">3. 租用 Hand #2 重挂</text>
+          <text x="467" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">FUSE 挂回同一套外部 VFS</text>
+          <line x1="552" y1="53" x2="584" y2="53" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#fa-g)"/>
+
+          <rect x="588" y="26" width="162" height="54" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+          <text x="669" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">4. 检查点无损续跑</text>
+          <text x="669" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">回放事件日志继续执行</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ceData = [
+      {
+        badge: "控制面 · Brain",
+        title: "无状态 Brain 服务与 Runtime 协调",
+        desc: "维护各 Session 独立的推理循环、工具编排、审批状态与 VfsWorkspace 授权清单；通过检查点协调 Brain 与 Hand 的文件访问权。",
+        b1: "<strong>水平扩缩：</strong>因状态外置，任意 Brain 实例挂掉可秒级切换节点继续处理。"
+      },
+      {
+        badge: "路径 A · 无 Hand 直连",
+        title: "Brain 文件系统适配器（零沙箱开销）",
+        desc: "当 Agent 只需读文档、查配置、写草稿等纯文件操作时，直接通过适配器访问外部 VFS，完全不为纯文件操作启动容器。",
+        b1: "<strong>收益：</strong>大幅降低 TTFT 与沙箱池成本，是大规模并发 SaaS 降本的关键设计。"
+      },
+      {
+        badge: "路径 B · HandPool",
+        title: "按需租用、兼容性检查与租约管理",
+        desc: "仅当需要运行 bash / python / 编译 / 浏览器进程时，向 HandPool 申请独立租约，校验同 Workspace、权限范围、镜像模板版本与存储配置。",
+        b1: "<strong>弹性回收：</strong>空闲超时自动释放回池或销毁，避免长对话空占计算资源。"
+      },
+      {
+        badge: "执行面 · Sandbox & FUSE",
+        title: "mount namespace 视图隔离 + FUSE 挂载",
+        desc: "每个逻辑盘在 Sandbox 内挂载一份 FUSE，再通过 Linux mount namespace 绑定到各 Session 的授权路径（如 .uploads 只读、project 按配置挂载）。",
+        b1: "<strong>清醒边界：</strong>同 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，仅限同信任域共享。"
+      },
+      {
+        badge: "持久化 · Session Store",
+        title: "外部追加式会话事件日志",
+        desc: "将每轮消息、工具调用、审批等待态与检查点以 Append-only 事件流持久化在外部存储，彻底解耦计算节点。",
+        b1: "<strong>价值：</strong>网络断开、等待人工审批数小时或 Hand 崩溃，都能从精确断点恢复。"
+      },
+      {
+        badge: "持久化 · External VFS",
+        title: "外部虚拟文件系统与独立逻辑盘",
+        desc: "服务端统一做权限校验与版本提交，按权限切分为会话私有盘（A/B 互不可见）与共享盘（如 project 编辑态草稿盘 / 使用态发布盘）。",
+        b1: "<strong>解耦价值：</strong>文件共享边界独立于业务 Workspace，支持随时换 Hand 重挂。"
+      }
+    ];
+    const ceNodes = document.querySelectorAll('#s-arch .svg-node');
+    function renderCE(i) {
+      const d = ceData[i];
+      ceNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      document.getElementById('ce-panel').innerHTML = `
+        <span class="side-badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="side-box">${d.b1}</div>
+      `;
+    }
+    ceNodes.forEach((n, idx) => n.onclick = () => renderCE(idx));
+    renderCE(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
