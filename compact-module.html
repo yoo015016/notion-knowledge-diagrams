@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compact · 上下文压缩</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Compact · 上下文压缩</span></div>
+      <div class="nav-links">
+        <a href="#s-flow" class="active">01 分级压缩流水线</a>
+        <a href="#s-400k">02 为什么提前压缩</a>
+        <a href="#s-strat">03 压缩策略对比</a>
+        <a href="#s-anchor">04 锚点摘要模板</a>
+        <a href="#s-prod">05 缓存与评测</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Layered Compaction Pipeline -->
+    <section id="s-flow">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>分级上下文压缩流水线（Micro-Compact → Anchored Compact）</h2>
+        <span class="sec-hint">先低成本清工具噪音，再做结构化锚点压缩，绝不盲目等到窗口爆掉</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cp-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="cp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="cp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Step 0: Token Watermark -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="20" y="14" width="600" height="58" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. 水位监控：区分物理窗口（1M）与有效自动压缩阈（如 auto 400K → ~367K 触发）</text>
+              <text x="320" y="55" text-anchor="middle" font-size="10.2" fill="#78756d">留足 Output + 摘要生成缓冲；状态栏占比 37% 即主动介入，防 Context Rot 与长尾费用暴涨</text>
+            </g>
+            <line x1="320" y1="72" x2="320" y2="92" stroke="#d97757" stroke-width="1.8" marker-end="url(#cp-o)"/>
+
+            <!-- Step 1: Tier 1 Micro-Compact -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="20" y="96" width="600" height="58" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="320" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">2. Tier 1 · 轻量微压缩（Observation Masking / 清旧工具大输出）</text>
+              <text x="320" y="137" text-anchor="middle" font-size="10.2" fill="#4a4945">零额外 LLM 调用：保留工具名、参数与 1 行索引，折叠早期 10KB+ 的旧文件/日志返回体</text>
+            </g>
+            <line x1="320" y1="154" x2="320" y2="174" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#cp-b)"/>
+
+            <!-- Step 2: Tier 2 Structured Compaction -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="20" y="178" width="600" height="62" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+              <text x="320" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">3. Tier 2 · 结构化锚点压缩（Anchored Summary + 保留近期热区）</text>
+              <text x="320" y="219" text-anchor="middle" font-size="10.2" fill="#4a4945">将旧历史按固定 Schema 压成锚点摘要（目标/改过的文件/决策/失败教训/下一步），最近 N 轮保留原文</text>
+            </g>
+            <line x1="320" y1="240" x2="320" y2="260" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#cp-b)"/>
+
+            <!-- Step 3: Checkpoint & Re-hydrate -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="20" y="264" width="600" height="82" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="320" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">4. 持久化原始 Transcript + 重建前缀 + 按需回填关键状态</text>
+              <text x="320" y="305" text-anchor="middle" font-size="10.2" fill="#4a4945">① 原始完整历史落盘（可审计/可回滚） ② 新上下文 = 固定 System + 锚点摘要 + 近期热区</text>
+              <text x="320" y="324" text-anchor="middle" font-size="10.2" fill="#2e7d5b">③ 重建一次 Prompt Cache 后继续追加；关键规则/当前编辑文件按需重读恢复</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="cp-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Why Compact Early (1M -> 400K Case) -->
+    <section id="s-400k">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>经典工程案例：为什么 1M 模型要在 ~400K（37%）就提前触发压缩？</h2>
+        <span class="sec-hint">源自 Claude Code 生产调优：不是装不下，而是“更早压 = 更省钱 + 更聪明”</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-o">成本账</span> 避免二次方输入账单</h3>
+          <p>Agent 每轮推理都要重传全部历史前缀。如果在 400K 时把历史压回 40K，后续 30 轮每轮都能少传 360K Token，长会话总 Token 消耗反而比硬撑到 900K 低得多。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">质量账</span> 避开 Context Rot 退化区</h3>
+          <p>即使模型原生支持 1M 窗口，超过 300K~400K 后注意力稀释与旧信息干扰会明显抬头；在有效甜点区内提前压掉过时观察，推理与代码修改精度更稳。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">安全缓冲</span> 400K 窗口在 ~367K 触发</h3>
+          <p>自动压缩不会等到满 400K 才动手，而是提前预留 ~33K 缓冲给“压缩摘要生成”与当前轮输出；状态栏按满窗 1M 计算显示约 <code>37%</code> 属正常现象。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Strategy Comparison -->
+    <section id="s-strat">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>四种上下文压缩策略对比</h2>
+        <span class="sec-hint">没有单一最佳：生产系统通常串联“微压缩 + 锚点压缩”</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>策略</th><th>核心机制</th><th>优点</th><th>短板 / 风险</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>硬截断 / 滑动窗口</strong></td>
+              <td>直接丢弃最旧的 N 轮消息，只留尾部 K 轮</td>
+              <td>实现最简单、零 LLM 额外开销</td>
+              <td><strong>直接忘掉最初需求、架构约定与已修改文件</strong>，长任务极易跑偏</td>
+            </tr>
+            <tr>
+              <td><strong>Observation Masking</strong></td>
+              <td>保留对话骨架与工具调用记录，仅把旧的大块 <code>tool_result</code> 替换为简短占位符</td>
+              <td>零 LLM 摘要成本、保留完整决策轨迹、不扭曲事实</td>
+              <td>仅靠裁剪工具输出有上限，超长对话最终仍需配合摘要压缩</td>
+            </tr>
+            <tr>
+              <td><strong>Anchored Summarization</strong></td>
+              <td>按固定结构化模板把旧历史压成“工作交接单”，保留近期原文热区</td>
+              <td>压缩比高（10:1+），精准保住目标、文件清单与约束</td>
+              <td>触发瞬间会重建一次 Prompt Cache；若模板设计不好易丢关键细节</td>
+            </tr>
+            <tr>
+              <td><strong>厂商原生 Server-side Compaction</strong></td>
+              <td>API 服务端原生支持（如 Anthropic Compaction / OpenAI <code>/responses/compact</code>）</td>
+              <td>免自研摘要 Prompt，支持端到端加密/原生协议块无缝衔接</td>
+              <td>黑盒可控性弱于自研模板，跨厂商迁移需保留自有兜底实现</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Anchored Summary Template -->
+    <section id="s-anchor">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>防失忆核心：结构化锚点摘要（Anchored Summary）必保 5 字段</h2>
+        <span class="sec-hint">自由写“请总结以上对话”极易丢路径、丢报错、丢硬约束</span>
+      </div>
+
+      <div class="grid-2">
+        <pre>## 1. Session Intent（原始目标与验收标准）
+- 用户最终诉求、不可妥协的硬约束与边界条件
+
+## 2. Files & Artifacts（精确文件与符号索引）
+- 已读/已改的精确路径、关键函数名、Commit/ID（禁止模糊概括）
+
+## 3. Decisions Made（已拍板结论）
+- 已确认的方案选择及原因（防压缩后重新推翻或重复发问）
+
+## 4. Failed Attempts（踩过的坑与报错教训）
+- 已验证行不通的思路和报错根因（防压缩后原地重踩）
+
+## 5. Next Steps（当前状态与精确下一步）
+- 已完成项 vs 阻塞项 vs 紧接着要执行的第一步</pre>
+        <div class="card">
+          <h3><span class="pill pill-r">压缩必丢 vs 必留边界</span></h3>
+          <ul>
+            <li><strong>必丢（噪音大头）：</strong>早期整文件 <code>read_file</code> 全文、上百行 <code>grep</code>/测试通过日志、已被新版本覆盖的旧代码、礼貌寒暄。</li>
+            <li><strong>必留（高信噪比）：</strong>精确文件名/行号/报错码、用户显式纠正的偏好、未解决的失败单测、外部副作用记录（如已发的 PR/工单 ID）。</li>
+            <li><strong>增量合并铁律：</strong>第 2 次压缩时，把“旧锚点摘要 + 新增跨度”做<strong>显式字段合并（Iterative Merge）</strong>，绝不把旧摘要当普通文本再压一遍（避免“摘要的摘要”产生电话传话失真）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Cache & Evaluation -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>生产调优：Prompt Cache 权衡与压缩质量评测</h2>
+        <span class="sec-hint">压缩做不好，要么缓存全废，要么 Agent 像换了个失忆的人</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>① 压缩频率与 Cache 博弈</h3>
+          <p>每次全量压缩都会改写前缀、触发一次高价 <code>cache_creation</code>。因此要<strong>一次压深、拉长间隔</strong>（如 367K 压回 40K 再跑 30 轮），严禁每轮都动态微调前部历史。</p>
+        </div>
+        <div class="card">
+          <h3>② 压缩不能替代外部持久状态</h3>
+          <p>不要指望摘要记住一切。把任务状态、计划清单、中间报告落盘到 Workspace/Session DB，压缩只负责减负工作记忆，需要细节时模型随时可重新读取文件。</p>
+        </div>
+        <div class="card">
+          <h3>③ 压缩质量 4 维评测（Factory.ai）</h3>
+          <p>用真实长会话断点续跑评测：<strong>Accuracy</strong>（事实不失真）、<strong>Context Awareness</strong>（记住约束）、<strong>Artifact Trail</strong>（文件路径/符号不丢）、<strong>Continuity</strong>（无缝接续下一步）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cpSteps = [
+      {
+        badge: "步骤 1 · 水位触发",
+        title: "按有效上下文水位提前触发，而非等物理满窗",
+        desc: "在 1M 原生窗口模型上，Claude Code 默认将 auto-compact 水位设在 400K（实际约 367K 触发），而不是等 950K。",
+        bullets: [
+          "留出 ~33K 安全余量给“执行压缩本身”和模型输出，彻底避免撞 400 上限。",
+          "越早把历史噪音压小，后续几十轮的每次请求体积越小，长会话总 Token 反而更省。"
+        ],
+        kv: "<strong>工程细节：</strong>计算触发水位时必须包含 System Prompt + Tools Schema + Thinking/Output 预留空间，不能只算纯聊天文本。"
+      },
+      {
+        badge: "步骤 2 · Tier 1 微压缩",
+        title: "先清旧工具输出（Observation Masking）",
+        desc: "多轮 Agent 的上下文 70%~80% 都是旧的 tool_result。在动用 LLM 写摘要前，先用纯代码把超过 N 轮的超大工具返回折叠成一行摘要（如 [已读 src/auth.ts，共 420 行，已折叠]）。",
+        bullets: [
+          "零额外推理成本、毫秒级完成、不会引入模型摘要幻觉。",
+          "注意：若直接在旧消息原地修改，也会破坏该位置之后的 Prompt Cache，因此通常与批量压缩节奏对齐，或仅在到达阈值时一次性清理。"
+        ],
+        kv: "<strong>实战效果：</strong>大量研究与生产实践表明，仅做好 Observation Masking 就能解决超过一半的上下文膨胀问题。"
+      },
+      {
+        badge: "步骤 3 · Tier 2 锚点压缩",
+        title: "结构化交接单 + 保留近期热区原文",
+        desc: "当轻量清理仍超水位时，调用模型将早期对话按固定 5 段 Schema 压成 Anchored Summary，同时完整保留最近 K 轮消息（热区）以维持当下操作的精确细节。",
+        bullets: [
+          "切分边界必须落在完整的 tool_use + tool_result 配对之后，严禁从中间劈开导致悬空 tool_use 报 400！",
+          "把失败尝试和报错根因明确写进摘要，避免压缩后模型重复尝试同一条死胡同。"
+        ],
+        kv: "<strong>协议红线：</strong>压缩裁剪后必须再跑一遍 Transcript 合法性校验（角色交替、call_id 成对、无悬空 tool_use）。"
+      },
+      {
+        badge: "步骤 4 · 持久化与恢复",
+        title: "原始日志不丢 + 重建缓存 + 按需重读",
+        desc: "压缩只改变“喂给 LLM 的视图（Context View）”，绝不覆盖删除底层的原始 Session Transcript。",
+        bullets: [
+          "保留完整原始日志供 Trace 排查、审计和用户回溯。",
+          "压缩后可自动重新注入关键项目规范或当前活跃文件列表，确保 Agent 无缝衔接下一步。"
+        ],
+        kv: "<strong>架构解耦：</strong>牢记“持久化会话历史（Session Log） ≠ 当前入模上下文（Active Context）”。"
+      }
+    ];
+
+    const panel = document.getElementById('cp-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = cpSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

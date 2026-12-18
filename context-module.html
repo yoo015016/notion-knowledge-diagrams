@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context · 上下文工程</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-p { background: var(--purple-soft); color: var(--purple); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Context · 上下文工程</span></div>
+      <div class="nav-links">
+        <a href="#s-pipe" class="active">01 组装管道</a>
+        <a href="#s-ops">02 四大操作原语</a>
+        <a href="#s-rot">03 退化与失效模式</a>
+        <a href="#s-rules">04 布局与缓存铁律</a>
+        <a href="#s-diff">05 范式对比</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Context Assembly Pipeline -->
+    <section id="s-pipe">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>每轮 Context 组装管道与 Token 预算分层</h2>
+        <span class="sec-hint">Context Window 是稀缺的有限“工作内存”，不是无限垃圾桶</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cx-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="cx-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="cx-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Left Column: Sources -->
+            <text x="108" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#78756d">多源信息输入</text>
+
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="12" y="30" width="192" height="64" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="108" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 静态前缀层（Pinned）</text>
+              <text x="108" y="70" text-anchor="middle" font-size="9.8" fill="#78756d">System + Tools Schema + 项目规范</text>
+              <text x="108" y="84" text-anchor="middle" font-size="9.4" fill="#b85a3a">追求 90%+ Prompt Cache 命中</text>
+            </g>
+
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="12" y="106" width="192" height="64" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="108" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 外部按需检索层（JIT）</text>
+              <text x="108" y="146" text-anchor="middle" font-size="9.8" fill="#78756d">RAG 片段 · 长期记忆 · 文件引用</text>
+              <text x="108" y="160" text-anchor="middle" font-size="9.4" fill="#2f6db0">轻量索引先行，按需加载正文</text>
+            </g>
+
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="12" y="182" width="192" height="64" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="108" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 动态对话与观察层</text>
+              <text x="108" y="222" text-anchor="middle" font-size="9.8" fill="#78756d">近期消息 · Tool Results · 压缩摘要</text>
+              <text x="108" y="236" text-anchor="middle" font-size="9.4" fill="#2e7d5b">旧工具大输出优先裁剪/掩码</text>
+            </g>
+
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="12" y="258" width="192" height="64" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+              <text x="108" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 尾部状态与提醒层</text>
+              <text x="108" y="298" text-anchor="middle" font-size="9.8" fill="#78756d">Todo 进度 · 环境变化 · system-reminder</text>
+              <text x="108" y="312" text-anchor="middle" font-size="9.4" fill="#6e52a8">借近因效应纠偏，不破坏前缀缓存</text>
+            </g>
+
+            <!-- Arrows to Compiler -->
+            <line x1="204" y1="62" x2="252" y2="150" stroke="#d97757" stroke-width="1.6" marker-end="url(#cx-o)"/>
+            <line x1="204" y1="138" x2="252" y2="166" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#cx-b)"/>
+            <line x1="204" y1="214" x2="252" y2="188" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#cx-g)"/>
+            <line x1="204" y1="290" x2="252" y2="206" stroke="#6e52a8" stroke-width="1.6" marker-end="url(#cx-b)"/>
+
+            <!-- Middle: Context Compiler & Budget Allocator -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="256" y="106" width="152" height="148" rx="10" fill="#ffffff" stroke="#d97757" stroke-width="1.8"/>
+              <text x="332" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Context Compiler</text>
+              <text x="332" y="150" text-anchor="middle" font-size="9.8" fill="#b85a3a">预算分配器 &amp; 裁剪门控</text>
+              <line x1="274" y1="162" x2="390" y2="162" stroke="#e5e2d8"/>
+              <text x="332" y="182" text-anchor="middle" font-size="9.8" fill="#4a4945">① 精确计数 Token</text>
+              <text x="332" y="200" text-anchor="middle" font-size="9.8" fill="#4a4945">② 校验有效窗口水位</text>
+              <text x="332" y="218" text-anchor="middle" font-size="9.8" fill="#4a4945">③ 超阈触发裁剪/压缩</text>
+              <text x="332" y="236" text-anchor="middle" font-size="9.8" fill="#4a4945">④ 预留 Output+Thinking</text>
+            </g>
+
+            <!-- Arrow to LLM Window -->
+            <line x1="408" y1="180" x2="452" y2="180" stroke="#d97757" stroke-width="2" marker-end="url(#cx-o)"/>
+
+            <!-- Right: Final Context Window Bar -->
+            <text x="542" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#78756d">最终入模窗口布局</text>
+            <rect x="458" y="30" width="168" height="310" rx="10" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
+            <rect x="468" y="42" width="148" height="58" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+            <text x="542" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b85a3a">固定前缀（Cached）</text>
+            <text x="542" y="83" text-anchor="middle" font-size="9.2" fill="#78756d">System + Tools</text>
+
+            <rect x="468" y="108" width="148" height="52" rx="6" fill="#eaf2fb" stroke="#2f6db0"/>
+            <text x="542" y="130" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">压缩摘要 + 外部检索</text>
+            <text x="542" y="146" text-anchor="middle" font-size="9.2" fill="#78756d">高密度信号</text>
+
+            <rect x="468" y="168" width="148" height="68" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+            <text x="542" y="196" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">近期原始对话与观察</text>
+            <text x="542" y="213" text-anchor="middle" font-size="9.2" fill="#78756d">完整保真热区</text>
+
+            <rect x="468" y="244" width="148" height="34" rx="6" fill="#f2eefb" stroke="#6e52a8"/>
+            <text x="542" y="265" text-anchor="middle" font-size="10" font-weight="600" fill="#6e52a8">尾部提醒 / 当前目标</text>
+
+            <rect x="468" y="286" width="148" height="44" rx="6" fill="#f4f2ec" stroke="#d3cec0" stroke-dasharray="4 3"/>
+            <text x="542" y="306" text-anchor="middle" font-size="10" font-weight="600" fill="#4a4945">预留生成安全区</text>
+            <text x="542" y="321" text-anchor="middle" font-size="9" fill="#78756d">Thinking + Max Output</text>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="cx-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Four Primitives -->
+    <section id="s-ops">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>上下文工程四大核心操作原语（Write / Select / Compress / Isolate）</h2>
+        <span class="sec-hint">把所有上下文技巧收口到 4 个系统级动作</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3><span class="pill pill-o">Write</span> 外置写入</h3>
+          <p>把长计划、中间产物、超大工具返回落盘到 <strong>Scratchpad / 文件系统 / 外部 Memory</strong>，上下文里只留文件路径和 2 行索引。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">Select</span> 按需拉取</h3>
+          <p>放弃启动时全量灌入，改用 <strong>RAG / Tool Search / 渐进披露</strong> 在需要时精准拉取当前步骤相关的文件片段、记忆与工具。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">Compress</span> 压缩减负</h3>
+          <p>对过时工具输出做 <strong>Observation Masking</strong>，对长对话触发 <strong>Compaction / 摘要</strong>，砍掉低价值过程噪音，保住关键决策与约束。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-p">Isolate</span> 上下文隔离</h3>
+          <p>把海量探索、日志筛选、子任务拆给 <strong>Subagent 独立窗口</strong> 或 <strong>Code Mode 沙箱</strong> 执行，主上下文只接收干净的最终结论。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Context Rot & Failure Modes -->
+    <section id="s-rot">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>Context Rot 与四大上下文失效模式</h2>
+        <span class="sec-hint">标称 1M 窗口 ≠ 有效可用 1M；信噪比下降是 Agent 变笨的首要原因</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>失效模式</th><th>本质现象</th><th>典型触发场景</th><th>工程治本解法</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Context Rot（上下文腐化）</strong></td>
+              <td>Token 越多，注意力越分散，召回与指令遵循随长度持续退化（Lost in the Middle）</td>
+              <td>把 1M 窗口当硬盘，连续跑 50 轮从不清理旧观察</td>
+              <td>设定<strong>有效水位阈值</strong>（如 200K~400K 主动压缩），不逼近物理上限</td>
+            </tr>
+            <tr>
+              <td><strong>Context Poisoning（投毒）</strong></td>
+              <td>早期幻觉、错误假设或恶意网页文本进入历史，被后续轮次反复当真</td>
+              <td>一次错误诊断没纠正，或抓取了含 Prompt Injection 的网页</td>
+              <td>外部内容做数据/指令边界隔离；任务切阶段或出错时清理污染分支</td>
+            </tr>
+            <tr>
+              <td><strong>Context Distraction（干扰）</strong></td>
+              <td>无关的旧工具输出、几十个未用 Schema 淹没真正有用的关键信息</td>
+              <td>接了 5 个 MCP 全量注入 + 每次工具返回整份 30KB 原始 JSON</td>
+              <td>Tool Search 延迟加载 + 工具输出严格截断/只返摘要 + Code Mode</td>
+            </tr>
+            <tr>
+              <td><strong>Context Clash（冲突）</strong></td>
+              <td>早期旧代码片段与刚改完的新文件版本同时存在，导致模型基于过时状态决策</td>
+              <td>多次反复修改同一文件，历史里残留 4 个旧版本的 <code>read_file</code></td>
+              <td>去重或折叠同一资源的旧版本观察，只保留最新权威快照</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Three Golden Laws -->
+    <section id="s-rules">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>上下文布局三大黄金铁律</h2>
+        <span class="sec-hint">兼顾模型注意力规律（U 型曲线）与推理成本（Prompt Cache）</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-o">铁律 1</span> 静态前缀稳定，动态变化全部放尾部</h3>
+          <ul>
+            <li>System Prompt、Tools Schema 顺序一旦固定就不要每轮动态插入当前时间、随机 ID 或动态工具列表，否则前缀缓存每轮全灭。</li>
+            <li>动态环境提示、进度提醒统一用 <code>&lt;system-reminder&gt;</code> 追加在最新消息尾部。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">铁律 2</span> 顺应首尾高权重 + 最小高信号原则</h3>
+          <ul>
+            <li>模型对<strong>最前面（Primacy）</strong>和<strong>最后面（Recency）</strong>注意力最强：核心规则放顶部，当前子目标/Todo/报错放尾部复述（Manus 的 <code>todo.md</code> 复述技巧）。</li>
+            <li>每次想往上下文加东西前先问：能否只放<strong>轻量指针/摘要</strong>，等模型真需要再调工具拉取？</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Context Engineering vs Prompt Engineering -->
+    <section id="s-diff">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>Context Engineering vs 传统 Prompt Engineering</h2>
+        <span class="sec-hint">从“写好一段提示词”演进为“管理多轮动态信息流”</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>Prompt Engineering（提示词工程）</th><th>Context Engineering（上下文工程）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>关注焦点</strong></td>
+              <td>单次调用的指令措辞、角色设定、Few-shot 示例</td>
+              <td>多轮 Agent Loop 中每一步<strong>该放进什么、该删掉什么、该隔离什么</strong></td>
+            </tr>
+            <tr>
+              <td><strong>系统形态</strong></td>
+              <td>相对静态的模板字符串</td>
+              <td>动态上下文编译器（结合 RAG、Memory、Tool Search、Compaction、Subagent）</td>
+            </tr>
+            <tr>
+              <td><strong>核心指标</strong></td>
+              <td>单轮输出格式与指令遵循度</td>
+              <td>长程任务成功率、信噪比、Token 成本、Prompt Cache 命中率</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cxSteps = [
+      {
+        badge: "区域 1 · 静态前缀层",
+        title: "System Instructions + 稳定 Tools Schema",
+        desc: "放在整个请求的最前面，负责定义 Agent 身份、核心规则、安全边界与常驻工具。这一层在整个会话期间应保持字节级稳定。",
+        bullets: [
+          "禁止在 System Prompt 顶部塞动态时间戳（如精确到秒的 current_time），否则每轮都会击穿 Prompt Cache。",
+          "工具数组排序必须确定性固定，长尾工具交给 Tool Search 延迟展开。"
+        ],
+        kv: "<strong>黄金原则：</strong>指令要达到“恰当高度（Right Altitude）”——既不写死脆弱的 if-else 伪代码，也不写空泛无约束的口号。"
+      },
+      {
+        badge: "区域 2 · 外部按需检索层（JIT）",
+        title: "Just-in-Time 外部知识与轻量索引",
+        desc: "与其在对话开始前把几十份文档全部预加载进窗口，不如只保留轻量指针（文件路径、数据库表名、记忆摘要），让 Agent 在执行中通过工具按需检索。",
+        bullets: [
+          "结合静态预加载（如项目 CLAUDE.md / 关键偏好）与动态按需拉取（grep / glob / RAG），形成混合策略。",
+          "外部检索片段必须带明确来源标识与时间版本，避免新旧信息冲突。"
+        ],
+        kv: "<strong>Anthropic 实践：</strong>保留轻量标识符（路径、URL、ID），让模型按需读取，比启动全量灌入信噪比高得多。"
+      },
+      {
+        badge: "区域 3 · 动态对话与观察层",
+        title: "近期对话热区 + 旧工具输出裁剪",
+        desc: "在多轮 Agent 执行中，真正吃掉 70%~80% 上下文预算的往往不是用户说话，而是海量的 Tool Results（读大文件、长日志、网页抓取）。",
+        bullets: [
+          "保留最近几轮的完整原始消息（热区），对早期不再需要的长工具输出先做 Observation Masking（保留调用摘要，折叠原始大载荷）。",
+          "保留失败报错的精简线索（不要把失败记录全删光），防止模型反复踩同一个坑。"
+        ],
+        kv: "<strong>Manus 经验：</strong>保留清晰的错误轨迹能帮模型隐式更新信念，避免重复无效尝试。"
+      },
+      {
+        badge: "区域 4 · 尾部状态与提醒层",
+        title: "利用近因效应（Recency）纠偏与保缓存",
+        desc: "长任务跑了 20 轮后，模型容易遗忘最初的目标或约束。把当前任务进度、计划清单或动态状态提醒追加到最新消息尾部，既能强力拉回注意力，又不破坏前部缓存。",
+        bullets: [
+          "典型落地：Claude Code 的 <system-reminder> 注入、Manus 持续覆写并重读 todo.md。",
+          "切忌滥用过多尾部提醒，否则同样会制造噪音。"
+        ],
+        kv: "<strong>缓存优势：</strong>追加在对话尾部只触发增量计算，前文数十万 Token 依然走缓存读取（Cache Read）。"
+      },
+      {
+        badge: "中枢 · Context Compiler",
+        title: "Token 预算分配器与水位门控",
+        desc: "每次调用 LLM 前，Harness 必须作为“上下文编译器”做精确预算核算：总预算 = 有效窗口上限 - 预留 Output/Thinking 空间。",
+        bullets: [
+          "触发分级治理：轻度超阈 → 裁剪/去重旧 Tool Output；中度超阈 → 触发 Compaction 结构化压缩；极端超长输入 → 强制落盘分块或交 Subagent 隔离处理。",
+          "永远不要等到 API 报 400 context_length_exceeded 才被动补救。"
+        ],
+        kv: "<strong>面试加分：</strong>能清晰区分“物理上限（Context Window）”和“有效质量上限（Effective Context Limit）”，并给出分层治理链路。"
+      }
+    ];
+
+    const panel = document.getElementById('cx-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = cxSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

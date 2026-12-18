@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evals · 智能体评测体系</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-p { background: var(--purple-soft); color: var(--purple); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Evals · 智能体评测体系</span></div>
+      <div class="nav-links">
+        <a href="#s-loop" class="active">01 评测闭环</a>
+        <a href="#s-graders">02 三类评分器</a>
+        <a href="#s-metrics">03 pass@k vs pass^k</a>
+        <a href="#s-pitfalls">04 常见陷阱与防偏</a>
+        <a href="#s-mvp">05 从 0 落地路径</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Eval-Driven Development Loop -->
+    <section id="s-loop">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Agent 评测驱动开发闭环（Eval-Driven Development）</h2>
+        <span class="sec-hint">没有 Evals 的 Prompt/Harness 改动都是在“盲人摸象”</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ev-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="ev-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="ev-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+              <marker id="ev-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/>
+              </marker>
+            </defs>
+
+            <!-- Step 0: Tasks & Dataset -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="18" y="16" width="286" height="72" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="161" y="40" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 任务集构建（Tasks / Golden Set）</text>
+              <text x="161" y="58" text-anchor="middle" font-size="10" fill="#4a4945">能力评测（爬坡） vs 回归评测（100% 护栏）</text>
+              <text x="161" y="74" text-anchor="middle" font-size="9.5" fill="#b85a3a">输入 + 初始环境快照 + 验收标准</text>
+            </g>
+
+            <!-- Arrow 0 -> 1 -->
+            <line x1="304" y1="52" x2="332" y2="52" stroke="#d97757" stroke-width="1.8" marker-end="url(#ev-o)"/>
+
+            <!-- Step 1: Isolated Trials -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="336" y="16" width="286" height="72" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="479" y="40" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. 隔离沙箱多轮试跑（k Trials）</text>
+              <text x="479" y="58" text-anchor="middle" font-size="10" fill="#4a4945">每次 Trial 重置干净环境，防状态污染</text>
+              <text x="479" y="74" text-anchor="middle" font-size="9.5" fill="#2f6db0">产出：完整 Transcript + 最终环境状态 Outcome</text>
+            </g>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="479" y1="88" x2="479" y2="118" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ev-b)"/>
+
+            <!-- Step 2: 3-Tier Graders -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="336" y="122" width="286" height="84" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+              <text x="479" y="146" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 分层评分器（Graders）</text>
+              <text x="479" y="164" text-anchor="middle" font-size="10" fill="#4a4945">Code 确定性单测 / 状态校验（优先）</text>
+              <text x="479" y="180" text-anchor="middle" font-size="10" fill="#4a4945">LLM-as-a-Judge（Rubric 逐项二元判定）</text>
+              <text x="479" y="196" text-anchor="middle" font-size="9.5" fill="#6e52a8">Human 专家定期抽检校准裁判一致性</text>
+            </g>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="336" y1="164" x2="308" y2="164" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#ev-p)"/>
+
+            <!-- Step 3: Metrics & Attribution -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="18" y="122" width="286" height="84" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="161" y="146" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. 指标聚合与错误归因</text>
+              <text x="161" y="164" text-anchor="middle" font-size="10" fill="#4a4945">pass@k（上限） vs pass^k（稳定性）</text>
+              <text x="161" y="180" text-anchor="middle" font-size="10" fill="#4a4945">Token / 延迟 / 步数 / 越权率</text>
+              <text x="161" y="196" text-anchor="middle" font-size="9.5" fill="#2e7d5b">定位失败层：Prompt / Tool / Context / Model</text>
+            </g>
+
+            <!-- Arrow 3 -> 4 -->
+            <line x1="161" y1="206" x2="161" y2="238" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ev-g)"/>
+
+            <!-- Step 4: CI Gate & Online Flywheel -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="18" y="242" width="604" height="74" rx="9" fill="#ffffff" stroke="#d97757" stroke-width="1.6"/>
+              <text x="320" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">5. CI 发布门禁 &amp; 线上坏例回流飞轮（Online → Offline Flywheel）</text>
+              <text x="320" y="286" text-anchor="middle" font-size="10.2" fill="#4a4945">回归集未过阻断上线 · 能力集逼近 100% 自动晋升为回归集 · 线上 Bad Case 脱敏沉淀为新考题</text>
+              <text x="320" y="304" text-anchor="middle" font-size="9.6" fill="#b85a3a">持续驱动 Prompt、工具设计与 Harness 迭代，而非凭体感调参</text>
+            </g>
+
+            <!-- Feedback loop arrow -->
+            <path d="M 622 279 L 634 279 L 634 8 L 161 8 L 161 14" fill="none" stroke="#d97757" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ev-o)"/>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ev-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Three Grader Types -->
+    <section id="s-graders">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>三类评分器（Graders）选型对比</h2>
+        <span class="sec-hint">铁律：能用确定性代码判的绝不用模型判；用模型判必须配 Rubric 与人工校准</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>评分器类型</th><th>具体手段</th><th>优势</th><th>局限与适用边界</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Code-based（确定性）</strong></td>
+              <td>单测通过、JSON Schema 校验、DB 状态断言、正则/精确匹配、静态分析</td>
+              <td>零成本、毫秒级、100% 可复现、无主观漂移</td>
+              <td>难评开放式文风或语义合理性；<strong>首选用于验证最终环境状态（Outcome）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Model-based（LLM-as-a-Judge）</strong></td>
+              <td>强模型按逐条 Rubric 检查清单做二元 Pass/Fail 判定或成对比较（Pairwise）</td>
+              <td>可规模化评测开放任务、能读懂完整 Transcript 推理过程</td>
+              <td>存在位置/长度/自我偏好偏差，<strong>必须定期与人工金标对齐校准</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Human（专家评测）</strong></td>
+              <td>领域专家盲评、人工核查 30~50 条真实失败 Transcript（Error Analysis）</td>
+              <td>黄金基准，能发现评分器本身的漏洞与隐蔽业务瑕疵</td>
+              <td>昂贵且慢，不适合塞进每次 CI，用于<strong>冷启动标杆与定期校准 Judge</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. pass@k vs pass^k & Outcome vs Transcript -->
+    <section id="s-metrics">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>核心指标：<code>pass@k</code> vs <code>pass^k</code>，以及评结果还是评过程？</h2>
+        <span class="sec-hint">面试高频区分：模型非确定性下，单次跑分毫无统计意义</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-b">pass@k</span> 能力上限（至少成 1 次）</h3>
+          <p>同一任务跑 <code>k</code> 次，只要至少有 1 次通过即算成功。适合 <strong>Coding / 研究探索</strong> 类有自动验真工具的场景；<code>k</code> 越大分数越高。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">pass^k</span> 生产稳定性（次次都成）</h3>
+          <p>同一任务连续跑 <code>k</code> 次，<strong>全部通过</strong>才算成功。若单次成功率 75%，<code>pass^3 = 0.75³ ≈ 42%</code>！面向用户的客服/交易 Agent 必须紧盯 <code>pass^k</code>。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">Outcome 优先</span> 别死抠工具顺序</h3>
+          <p>优先验<strong>最终环境状态（Outcome）</strong>（代码过测试、工单字段正确），而不是硬编码要求“第 2 步必须调工具 B”；Transcript 仅用来查越权、死循环和浪费步数。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. LLM-as-a-Judge Biases & Pitfalls -->
+    <section id="s-pitfalls">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>LLM-as-a-Judge 四大偏差与评测常见坑</h2>
+        <span class="sec-hint">不校准的裁判模型，往往是在用幻觉给幻觉打分</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-o">Judge 纠偏 4 招</span></h3>
+          <ul>
+            <li><strong>弃用 1~10 模糊打分，改二元 Pass/Fail：</strong>把标准拆成 3~5 条可客观核对的 Rubric，模型给每条写理由后再判 <code>Pass / Fail</code>，方差大幅收窄。</li>
+            <li><strong>消除位置与长度偏好：</strong>Pairwise 比较时必须交换 A/B 顺序双评；提示词中显式声明“简洁准确优于啰嗦长文”。</li>
+            <li><strong>跨模型裁判 + 人工校准：</strong>尽量避免用同型号弱模型自评；定期抽 50 条样本计算 Judge 与人类专家的一致率（如 Cohen's κ ≥ 0.8）。</li>
+            <li><strong>允许裁判输出 <code>Unknown / Needs Human</code>：</strong>模糊边界不强行瞎猜。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">工程评测 3 大隐蔽坑</span></h3>
+          <ul>
+            <li><strong>环境脏状态泄漏：</strong>上次 Trial 创建的文件或 DB 记录没清理，导致下次 Trial 莫名其妙通过或报错 → 必须容器/快照级隔离。</li>
+            <li><strong>评测集饱和（Saturation）：</strong>一套题跑到 98% 后失去区分度 → 自动晋升为 Regression 护栏，再针对新短板建更难的 Capability Eval。</li>
+            <li><strong>忽略非功能指标：</strong>只看准确率不看 Token 成本、P95 延迟与工具调用步数，可能导致“准确率涨 1%、费用翻 3 倍”。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. From 0 to 1 MVP -->
+    <section id="s-mvp">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>面试实战：从 0 搭建 Agent 评测体系的 MVP 路径</h2>
+        <span class="sec-hint">不要等攒齐 1000 道题再开工，20~50 条高质量真实任务就足够跑通闭环</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>阶段</th><th>核心动作</th><th>验收产出</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Step 1 · 人工看日志（Error Analysis）</strong></td>
+              <td>先人工通读 30~50 条真实用户/内测 Transcript，归类最痛的 Top-5 失败模式</td>
+              <td>失败分类表（如：选错工具、漏条件、幻觉编参数、死循环）</td>
+            </tr>
+            <tr>
+              <td><strong>Step 2 · 建 20~50 条最小金标集</strong></td>
+              <td>从真实高频任务与线上坏例提取 20~50 条带确定初始环境的 Task</td>
+              <td>可一键重复运行的离线 Golden Set（含正例与边界负例）</td>
+            </tr>
+            <tr>
+              <td><strong>Step 3 · 确定性断言 + 轻量 Judge</strong></td>
+              <td>能写代码断言的先全写上；主观维度补 1 个经人工校准的二元 Rubric Judge</td>
+              <td>单次 PR 改动可在 5~10 分钟内跑出通过率、延迟与成本 Diff</td>
+            </tr>
+            <tr>
+              <td><strong>Step 4 · 接 CI 门禁与线上回流</strong></td>
+              <td>把回归集接入发布前门禁；线上负反馈/告警案例每周脱敏补充进测试集</td>
+              <td>持续迭代的 Eval Flywheel，彻底告别“改一处坏三处”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const evSteps = [
+      {
+        badge: "阶段 1 · 任务集分层",
+        title: "区分 Capability Evals（爬坡）与 Regression Evals（护栏）",
+        desc: "不要把所有考题混在一锅。高难度能力评测用来牵引架构升级（初始通过率可能只有 40%），回归评测用来守住已上线能力底线（要求近 100% 通过）。",
+        bullets: [
+          "好考题应覆盖：核心主路径 + 边界条件 + 负例（不该调工具/应该拒答的场景）。",
+          "每道题必须有清晰、无歧义的验收标准——如果两个资深工程师对答案打分都不一致，说明题目本身不合格。"
+        ],
+        kv: "<strong>启动建议：</strong>20~50 条来自真实业务的硬核 Task，远胜 1000 条泛泛的合成水题。"
+      },
+      {
+        badge: "阶段 2 · 隔离多轮试跑",
+        title: "独立环境快照 + k 次独立 Trial",
+        desc: "由于 LLM 采样和外部工具存在非确定性，单次跑通可能是运气好。每次 Trial 都应在全新的容器/目录/Mock 快照中独立执行。",
+        bullets: [
+          "同时记录两样产物：① Transcript（完整消息、Thinking、工具调用轨迹）；② Outcome（最终文件系统、数据库或 API 状态）。",
+          "对外部有副作用或易抖动的第三方接口，在离线评测中提供确定性 Mock/Replay 层，降低环境噪音。"
+        ],
+        kv: "<strong>排查铁律：</strong>跑完评测一定要抽读失败样本的 Transcript，确认失败是 Agent 真做错了，还是评测环境/评分器写错了。"
+      },
+      {
+        badge: "阶段 3 · 分层评分器",
+        title: "确定性代码优先 + Rubric Judge + 人工校准",
+        desc: "针对一道复杂 Agent 任务，往往组合多个 Grader：代码检查最终结果正确性，LLM Judge 检查解释质量与推理合理性，规则检查是否越权或超步数。",
+        bullets: [
+          "支持部分得分（Partial Credit）区分“完全没跑通”和“完成 4/5 步仅漏最后一步”，让优化梯度更清晰。",
+          "绝不能只依赖单一黑盒 LLM 打总分而不做人工抽检校准。"
+        ],
+        kv: "<strong>核心原则：</strong>评 Outcome（做对了没有），不要过度约束中间路径（怎么一步步做的），给模型留出更优解空间。"
+      },
+      {
+        badge: "阶段 4 · 指标与归因",
+        title: "看 pass@k / pass^k，并做分模块错误归因",
+        desc: "除了准确率，必须同步追踪 Token 消耗、TTFT/总延迟、工具调用步数和安全护栏触发率，形成完整多维仪表盘。",
+        bullets: [
+          "按模块归因失败原因：是 Prompt 歧义、Tool Schema 不清、Context 截断丢信息、还是模型本身能力不足？",
+          "没有错误归因的评测分数只是数字，无法指导下一步改哪里。"
+        ],
+        kv: "<strong>面试亮点：</strong>主动指出单次 80% 成功率在 5 步串联或 pass^5 下会急剧衰减，展现对生产可靠性的深刻理解。"
+      },
+      {
+        badge: "阶段 5 · 门禁与回流飞轮",
+        title: "CI 阻断回归 + 线上 Bad Case 自动沉淀",
+        desc: "真正的 Eval 护城河不是一次性跑个榜，而是把线上遇到的每一个真实故障、用户点踩案例，脱敏转成新的离线回归用例。",
+        bullets: [
+          "每次改 Prompt、换模型、调 Compaction 阈值或改工具定义，都要跑回归集对比 Diff。",
+          "当 Capability Eval 通过率逼近 95%~100%（饱和）时，将其晋升进 Regression Eval，并补充下一代更难考题。"
+        ],
+        kv: "<strong>闭环价值：</strong>让 Agent 优化从“玄学调参”变成可量化、可回滚的严肃软件工程。"
+      }
+    ];
+
+    const panel = document.getElementById('ev-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = evSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
