@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Cache · 提示词缓存</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Prompt Cache · 提示词缓存</span></div>
+      <div class="nav-links">
+        <a href="#s-prefix" class="active">01 前缀匹配机制</a>
+        <a href="#s-vendors">02 三大厂商对比</a>
+        <a href="#s-bust">03 六大击穿陷阱</a>
+        <a href="#s-layout">04 三层前缀布局</a>
+        <a href="#s-tradeoff">05 缓存 vs 短上下文</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Prefix Matching & Cache Breakpoints -->
+    <section id="s-prefix">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>KV-Cache 严格前缀匹配与三轮状态演进图</h2>
+        <span class="sec-hint">按 Token 序列从头逐位比对：前面改 1 个字符，后面整段 KV 缓存全部失效</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
+            <!-- Turn 1: Cache Write -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="10" y="14" width="620" height="82" rx="9" fill="#ffffff" stroke="#d3cec0"/>
+              <text x="24" y="34" font-size="11.5" font-weight="700" fill="#141413">Turn 1 · 冷启动（Cache Miss → 写入 KV-Cache）</text>
+              <rect x="24" y="44" width="136" height="38" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="92" y="67" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">Tools Schema</text>
+              <rect x="166" y="44" width="150" height="38" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="241" y="67" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">System + 规范</text>
+              <rect x="322" y="44" width="136" height="38" rx="6" fill="#eaf2fb" stroke="#2f6db0"/>
+              <text x="390" y="67" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">User Msg #1</text>
+              <rect x="466" y="44" width="150" height="38" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
+              <text x="541" y="61" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b85a3a">cache_creation</text>
+              <text x="541" y="74" text-anchor="middle" font-size="9.2" fill="#78756d">全量 Prefill（1.25x）</text>
+            </g>
+
+            <!-- Turn 2: Prefix Hit -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="10" y="108" width="620" height="82" rx="9" fill="#ffffff" stroke="#d3cec0"/>
+              <text x="24" y="128" font-size="11.5" font-weight="700" fill="#2e7d5b">Turn 2 · 仅尾部追加（Prefix 100% 命中 → 省 90% 费用 + 降 TTFT）</text>
+              <rect x="24" y="138" width="136" height="38" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="92" y="161" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">Tools ✓ HIT</text>
+              <rect x="166" y="138" width="150" height="38" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="241" y="161" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">System ✓ HIT</text>
+              <rect x="322" y="138" width="136" height="38" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="390" y="161" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">Msg #1 + Res ✓</text>
+              <rect x="466" y="138" width="150" height="38" rx="6" fill="#eaf2fb" stroke="#2f6db0"/>
+              <text x="541" y="155" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2f6db0">仅新算 Msg #2</text>
+              <text x="541" y="168" text-anchor="middle" font-size="9.2" fill="#2e7d5b">前段 cache_read 0.1x</text>
+            </g>
+
+            <!-- Turn 3: Prefix Bust -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="10" y="202" width="620" height="82" rx="9" fill="#ffffff" stroke="#d3cec0"/>
+              <text x="24" y="222" font-size="11.5" font-weight="700" fill="#b83d3d">Turn 3 · 中部改动击穿（动态增删工具 / 改 System 时间戳 → 后续全灭）</text>
+              <rect x="24" y="232" width="136" height="38" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="92" y="255" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">Tools ✓ HIT</text>
+              <rect x="166" y="232" width="150" height="38" rx="6" fill="#fbeaea" stroke="#b83d3d" stroke-width="1.6"/>
+              <text x="241" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="#b83d3d">System 变动 ✗</text>
+              <text x="241" y="262" text-anchor="middle" font-size="9" fill="#b83d3d">插了当前时间</text>
+              <rect x="322" y="232" width="136" height="38" rx="6" fill="#fbeaea" stroke="#b83d3d" stroke-dasharray="4 2"/>
+              <text x="390" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#b83d3d">Msg #1 连锁失效</text>
+              <rect x="466" y="232" width="150" height="38" rx="6" fill="#fbeaea" stroke="#b83d3d" stroke-dasharray="4 2"/>
+              <text x="541" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#b83d3d">Msg #2~#3 全重算</text>
+            </g>
+
+            <!-- Footer Bar: Order Rule -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="10" y="296" width="620" height="46" rx="8" fill="#f9ebe5" stroke="#ecc6b6"/>
+              <text x="320" y="316" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b85a3a">服务端标准序列化顺序：Tools → System Prompt → Messages（按稳定性从前向后排列）</text>
+              <text x="320" y="332" text-anchor="middle" font-size="9.6" fill="#78756d">任何变动越靠前，击穿的下游 Token 越多；动态提醒必须放到 Messages 最尾部</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="pc-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Three Providers Comparison -->
+    <section id="s-vendors">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>三大厂商 Prompt Caching 机制与计费对比</h2>
+        <span class="sec-hint">原理同源（KV-Cache 复用），但控制粒度与 TTL 机制各有差异</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>厂商</th><th>触发方式</th><th>最小阈值 &amp; TTL</th><th>价格与核心特点</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anthropic Claude</strong></td>
+              <td>显式 <code>cache_control: {type: "ephemeral"}</code>（支持自动/手动最多 4 个断点）</td>
+              <td>1024~4096 Token（依模型）；默认 5 分钟 TTL，可选 <strong>1 小时 TTL</strong></td>
+              <td>读取低至 <strong>0.1x（省 90%）</strong>，写入 1.25x（5m）或 2x（1h）；多轮续命刷新 TTL</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td>全自动前缀路由，无需手动埋断点（可传 <code>prompt_cache_key</code> 提高路由亲和度）</td>
+              <td>≥ 1024 Token 起生效，按 128 Token 步长递增命中；通常 5~10m（长保活可达 24h）</td>
+              <td>写缓存不额外加价，读取通常 <strong>0.5x~0.25x</strong>；高并发同前缀建议固定 <code>prompt_cache_key</code></td>
+            </tr>
+            <tr>
+              <td><strong>Google Gemini</strong></td>
+              <td><strong>Implicit 自动缓存</strong> + <strong>Explicit <code>CachedContent</code></strong> 显式缓存对象</td>
+              <td>Explicit 适合超大静态资产（代码库/视频/文档），可自定义精确 TTL</td>
+              <td>Explicit 缓存按存储时长 + 读取折扣计费，适合跨多会话复用同一超大语料</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Six Cache Busting Traps -->
+    <section id="s-bust">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>生产环境六大缓存击穿陷阱与修复</h2>
+        <span class="sec-hint">线上缓存命中率掉到 30% 以下，90% 是踩了下面某一条</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>击穿陷阱</th><th>原因剖析</th><th>修复方案</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. System 塞动态时间/UUID</strong></td>
+              <td>每轮 <code>now()</code> 精确到秒，第 1 个块就变了</td>
+              <td>日期只精确到天或放尾部 <code>&lt;system-reminder&gt;</code></td>
+            </tr>
+            <tr>
+              <td><strong>2. 动态增删/重排 <code>tools[]</code></strong></td>
+              <td>Tools 位于序列化最前端，改一个工具整串失效</td>
+              <td>固定顺序排序；长尾工具用 Tool Search 尾部 <code>tool_reference</code> 展开</td>
+            </tr>
+            <tr>
+              <td><strong>3. 原地修改/裁剪旧消息</strong></td>
+              <td>每轮微调早期历史，破坏前缀字节一致性</td>
+              <td>历史坚持 Append-Only；到高水位再一次性做深压缩</td>
+            </tr>
+            <tr>
+              <td><strong>4. 跨请求网关路由漂移</strong></td>
+              <td>多副本/多供应商网关把同一会话打到不同机器</td>
+              <td>按 <code>session_id</code> 做粘性路由，OpenAI 显式传 <code>prompt_cache_key</code></td>
+            </tr>
+            <tr>
+              <td><strong>5. 超出 TTL 冷却失效</strong></td>
+              <td>用户思考 6 分钟再回复，5m 缓存已过期</td>
+              <td>人机交互间隔长的长会话按需启用 1h TTL（测算写成本 vs 读收益）</td>
+            </tr>
+            <tr>
+              <td><strong>6. 切换模型或 Thinking 模式</strong></td>
+              <td>不同模型/推理开关的 KV 缓存空间互相隔离</td>
+              <td>同一长会话内保持主模型与推理配置稳定</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Three-Layer Prefix Layout -->
+    <section id="s-layout">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>高命中率三层前缀布局规范</h2>
+        <span class="sec-hint">用“变更频率”决定摆放位置：越静态越靠前，越动态越靠后</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-g">L1 跨会话共享</span> 全局静态层</h3>
+          <p>固定排序的 <code>tools[]</code> + 通用 System Prompt + 规则与 Few-shot 示例。在此处放第 1 个缓存断点，所有用户/会话共享命中。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">L2 会话内固定</span> 资产/项目层</h3>
+          <p>当前项目 <code>CLAUDE.md</code>、大型文档、表结构 Schema。在此放第 2 个断点，整场会话几十轮全部走 <code>cache_read</code>。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">L3~L4 尾部追加</span> 对话与动态提醒</h3>
+          <p>多轮消息按 Append-Only 增长（可在最新一轮放滑动断点）；动态状态、报错纠偏、Todo 提醒永远放最尾部。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Cache vs Short Context Trade-off -->
+    <section id="s-tradeoff">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>前沿权衡：保长前缀缓存 vs 短上下文频繁压缩（arXiv:2611.05306）</h2>
+        <span class="sec-hint">Prompt Cache 不是唯一答案：超长程任务下要算清“长序列二次方注意力成本”总账</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-g">何时死守 Prompt Cache</span></h3>
+          <ul>
+            <li>中短程多轮会话（5~30 轮，前缀在 20K~200K 甜点区内），云端 API 给出 <strong>90% Cache Read 折扣</strong>，保前缀收益极大。</li>
+            <li>高并发多用户共享同一套厚重 System Prompt / 知识库 / Tools。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">arXiv:2611.05306 的反直觉洞察</span></h3>
+          <ul>
+            <li>论文 <em>You don't need long context</em> 指出：在开源权重模型与长序列下，<strong>生成后期 Token 的计算成本可高达早期 Token 的 7x</strong>（KV 带宽与注意力开销随长度线性/超线性飙升）。</li>
+            <li>通过高频压缩维持短上下文（甚至每个上下文只做 1 步动作的语义状态空间模型 SSSM 思路），在诸多长程软件工程任务上几乎不掉精度，反而更省算力、避开 Context Rot。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pcSteps = [
+      {
+        badge: "Turn 1 · 冷启动写缓存",
+        title: "全量 Prefill 计算并持久化 KV 状态",
+        desc: "首轮请求没有可复用前缀，推理引擎必须对 Tools + System + User Msg #1 做完整 Prefill，将各层 Attention 的 Key/Value 矩阵存入显存或高速缓存池。",
+        bullets: [
+          "账单表现：产生 cache_creation_input_tokens（如 Anthropic 5m TTL 为基础输入价 1.25x）。",
+          "只要后续在 TTL 内有 ≥ 2 轮复用，写入溢价瞬间回本并大幅净省。"
+        ],
+        kv: "<strong>监控指标：</strong>生产中应按会话追踪 Cache Hit Rate = cache_read / (input + cache_creation + cache_read)，成熟 Agent 应做到 75%~90%+。"
+      },
+      {
+        badge: "Turn 2 · 完美前缀命中",
+        title: "前段零重算，仅对尾部增量做 Prefill",
+        desc: "第 2 轮完整保留前文序列、只在末尾追加新消息或工具结果。推理引擎直接加载已算好的 KV 矩阵，只计算新增的几百个 Token。",
+        bullets: [
+          "费用收益：命中的前缀按 0.1x~0.5x 计费。",
+          "延迟收益：TTFT（首字延迟）可下降 50%~85%，超长上下文下体感提升极明显。"
+        ],
+        kv: "<strong>关键细节：</strong>即使只追加了一段 <system-reminder>，只要放在最后面，前面几万 Token 依然 100% 命中缓存。"
+      },
+      {
+        badge: "Turn 3 · 前缀击穿灾难",
+        title: "前部 1 字节变动引发连锁全量重算",
+        desc: "Transformer 因果注意力决定了第 i 个 Token 的 KV 依赖前面所有 Token。一旦在 System Prompt 里插入动态时间或在顶部改动 Tools，变动点之后的所有历史缓存全部作废。",
+        bullets: [
+          "后果：本轮退化为全量 cache_creation，不仅账单暴涨 10 倍，TTFT 也会突然尖刺飙升。",
+          "自查方法：把连续两轮发出的完整请求 JSON 做前缀 diff，定位第一个分叉字节。"
+        ],
+        kv: "<strong>排障金招：</strong>给每次 LLM 请求打印前缀分段 Hash（tools_hash / system_hash / msg_prefix_hash），1 秒揪出是谁改坏了前缀。"
+      },
+      {
+        badge: "底层顺序铁律",
+        title: "Tools → System → Messages 稳定性梯度",
+        desc: "主流模型 API 内部按 Tools → System → Messages 拼接完整输入序列。因此 Tools 必须最稳定，其次是 System，最后才是只增不减的 Messages。",
+        bullets: [
+          "多工具平台用 Tool Search 的 Append-Only 展开，避免改动顶部 tools[]。",
+          "定期用 Compaction 一次性深压历史，而不是每轮微调前部消息。"
+        ],
+        kv: "<strong>面试连招：</strong>把 Prompt Cache 与 Tool Search、Compaction 串起来讲——三者都在围绕“前缀稳定性 vs 上下文长度”做系统级权衡。"
+      }
+    ];
+
+    const panel = document.getElementById('pc-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = pcSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

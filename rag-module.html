@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG · 检索增强生成</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>RAG · 检索增强生成</span></div>
+      <div class="nav-links">
+        <a href="#s-pipe" class="active">01 生产级混合管道</a>
+        <a href="#s-chunk">02 分块与上下文增强</a>
+        <a href="#s-hybrid">03 混合检索与精排</a>
+        <a href="#s-agentic">04 静态 vs Agentic RAG</a>
+        <a href="#s-eval">05 评测铁三角与权限</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Production Hybrid RAG Pipeline -->
+    <section id="s-pipe">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>生产级 Hybrid RAG 离线索引 + 在线检索端到端管道</h2>
+        <span class="sec-hint">纯“切块 → 向量召回 → 塞 Prompt”的 Demo 级 RAG 线上必翻车</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="rg-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="rg-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="rg-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Offline Band -->
+            <text x="20" y="20" font-size="10.8" font-weight="700" fill="#78756d">离线索引流水线（Offline Indexing）</text>
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="16" y="28" width="290" height="72" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="161" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 文档解析与 Contextual Chunking</text>
+              <text x="161" y="69" text-anchor="middle" font-size="9.8" fill="#4a4945">保留标题层级/表格结构 · 给块补全文背景前缀</text>
+              <text x="161" y="85" text-anchor="middle" font-size="9.3" fill="#b85a3a">附带 ACL 权限标签、来源 URL 与版本号</text>
+            </g>
+
+            <line x1="306" y1="64" x2="332" y2="64" stroke="#d97757" stroke-width="1.8" marker-end="url(#rg-o)"/>
+
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="336" y="28" width="288" height="72" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="480" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 双路索引入库（Dual Index）</text>
+              <text x="480" y="69" text-anchor="middle" font-size="9.8" fill="#4a4945">BM25 倒排索引（精确词/报错码）</text>
+              <text x="480" y="85" text-anchor="middle" font-size="9.8" fill="#2f6db0">Dense Embedding 向量库（语义召回）</text>
+            </g>
+
+            <!-- Online Band -->
+            <text x="20" y="126" font-size="10.8" font-weight="700" fill="#78756d">在线检索生成流水线（Online Retrieval &amp; Generation）</text>
+
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="16" y="136" width="184" height="84" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+              <text x="108" y="160" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">3. Query 改写与路由</text>
+              <text x="108" y="178" text-anchor="middle" font-size="9.6" fill="#4a4945">多轮指代消解</text>
+              <text x="108" y="194" text-anchor="middle" font-size="9.6" fill="#4a4945">复杂问题拆分子 Query</text>
+              <text x="108" y="210" text-anchor="middle" font-size="9.2" fill="#6e52a8">下推 ACL 权限过滤条件</text>
+            </g>
+
+            <line x1="200" y1="178" x2="224" y2="178" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#rg-b)"/>
+
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="228" y="136" width="192" height="84" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="324" y="160" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">4. 混合召回 + 精排</text>
+              <text x="324" y="178" text-anchor="middle" font-size="9.6" fill="#4a4945">BM25 + Vector（各 Top-50）</text>
+              <text x="324" y="194" text-anchor="middle" font-size="9.6" fill="#4a4945">RRF 融合去重</text>
+              <text x="324" y="210" text-anchor="middle" font-size="9.3" fill="#2f6db0">Cross-Encoder Rerank → Top-5</text>
+            </g>
+
+            <line x1="420" y1="178" x2="444" y2="178" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#rg-g)"/>
+
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="448" y="136" width="176" height="84" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="536" y="160" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">5. 溯源生成与拒答</text>
+              <text x="536" y="178" text-anchor="middle" font-size="9.6" fill="#4a4945">注入来源引用 [1][2]</text>
+              <text x="536" y="194" text-anchor="middle" font-size="9.6" fill="#4a4945">证据不足触发拒答/重搜</text>
+              <text x="536" y="210" text-anchor="middle" font-size="9.3" fill="#2e7d5b">低幻觉、可核查</text>
+            </g>
+
+            <!-- Connection from Dual Index to Hybrid Retrieval -->
+            <line x1="480" y1="100" x2="346" y2="132" stroke="#2f6db0" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#rg-b)"/>
+
+            <!-- Bottom: Agentic Loop Feedback -->
+            <rect x="16" y="244" width="608" height="104" rx="9" fill="#ffffff" stroke="#d3cec0"/>
+            <text x="320" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">进阶：Agentic RAG 迭代检索（把检索变成 Agent 的工具）</text>
+            <text x="320" y="289" text-anchor="middle" font-size="10.2" fill="#4a4945">当首轮召回证据不足、存在跨文档多跳依赖或需要查结构化指标时：</text>
+            <text x="320" y="309" text-anchor="middle" font-size="10.2" fill="#b85a3a">Agent 自主换关键词二次检索 · 拉取父文档全文（Parent-Child）· 或切换 SQL / MCP 工具交叉验证</text>
+            <text x="320" y="330" text-anchor="middle" font-size="9.6" fill="#78756d">RAG 不再是死板的前置流水线，而是上下文工程里按需调用的 Select 原语之一</text>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="rg-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Chunking & Contextual Retrieval -->
+    <section id="s-chunk">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>分块策略与 Contextual Retrieval（决定召回天花板）</h2>
+        <span class="sec-hint">文档切碎丢上下文，再强的模型也答不对</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>分块策略</th><th>做法</th><th>优缺点与适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>结构化/递归分块</strong></td>
+              <td>按 Markdown 标题、段落、代码 AST 函数边界切分，保留 10%~15% Overlap</td>
+              <td>比固定字数切分更保语义完整，适合技术文档与代码</td>
+            </tr>
+            <tr>
+              <td><strong>Parent-Child（大小块）</strong></td>
+              <td>用 200 字小块做高精度检索命中，命中后回传所属的 1500 字父段落/整节给 LLM</td>
+              <td>兼顾“检索精准度”与“生成上下文完整性”，生产极常用</td>
+            </tr>
+            <tr>
+              <td><strong>Contextual Retrieval（Anthropic）</strong></td>
+              <td>入库前用廉价模型给每个 Chunk 补一句全局背景（如“本段出自 Q3 财报营收章节，讲述…”），再建 BM25 + 向量索引</td>
+              <td>解决“切块后丢主语/丢年份”痛点；Anthropic 实测检索失败率直降 <strong>49%</strong>（加 Rerank 降 <strong>67%</strong>）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Hybrid Retrieval + Rerank -->
+    <section id="s-hybrid">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>为什么生产必须上“BM25 + 向量 + Rerank”？</h2>
+        <span class="sec-hint">单靠 Dense Embedding 遇到精确专有名词、报错码、SKU 编号会高频漏召回</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-b">BM25 词法路</span> 守住精确匹配</h3>
+          <p>对错误码（<code>ERR_5023</code>）、API 字段名、产品型号、人名地名召回极准，恰好补足向量模型对低频精确词的盲区。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">Dense 向量路</span> 守住语义同义</h3>
+          <p>当用户问“怎么申请报销”而文档写的是“差旅费用核销流程”时，Embedding 跨越字面差异完成语义召回；双路用 <strong>RRF（倒数排名融合）</strong> 合并。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">Cross-Encoder 精排</span> 拉高 Top-5 纯度</h3>
+          <p>Bi-Encoder 召回快但交互浅；把融合后的 Top-50 交给 Cross-Encoder 对 <code>(Query, Chunk)</code> 做深度交叉注意力打分，只把最精纯的 Top-5 喂给 LLM。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Static vs Agentic RAG -->
+    <section id="s-agentic">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>传统静态 RAG vs Agentic RAG</h2>
+        <span class="sec-hint">简单 FAQ 用静态 RAG 省延迟；复杂多跳问答用 Agentic RAG 提上限</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>传统静态 RAG（固定流水线）</th><th>Agentic RAG（工具化迭代检索）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>检索次数</strong></td>
+              <td>固定 1 次检索 → 1 次生成</td>
+              <td>自主决定搜 0 次、1 次还是多跳连续追查</td>
+            </tr>
+            <tr>
+              <td><strong>多源协同</strong></td>
+              <td>通常只查单一向量库</td>
+              <td>可组合知识库搜索 + SQL 查表 + grep 代码 + 调实时 API</td>
+            </tr>
+            <tr>
+              <td><strong>自纠能力</strong></td>
+              <td>首轮搜偏了只能硬着头皮胡答</td>
+              <td>发现召回结果不相关时主动换词重搜或读父文档</td>
+            </tr>
+            <tr>
+              <td><strong>延迟与成本</strong></td>
+              <td>极低、可预测（适合高并发简单问答）</td>
+              <td>多轮推理延迟更高（需设最大检索步数上限）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05. RAG Triad & ACL -->
+    <section id="s-eval">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>RAG 评测铁三角与企业级权限铁律</h2>
+        <span class="sec-hint">排障先分清“没搜到（检索锅）”还是“搜到了但答错了（生成锅）”</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>① 检索侧：Recall@K / MRR / Context Relevance</h3>
+          <p>看正确证据块有没有进 Top-K、排在第几位。如果检索 Recall 只有 60%，拼命调生成 Prompt 毫无意义。</p>
+        </div>
+        <div class="card">
+          <h3>② 生成侧：Faithfulness（忠实度）与 Answer Relevance</h3>
+          <p>核查回答中的每个事实论断是否都能在召回片段中找到依据（反幻觉），以及是否真正回答了用户问题。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">安全红线</span> 权限必须 Pre-filtering</h3>
+          <p>企业知识库 RAG 必须把用户的 ACL 权限标签<strong>下推到索引检索前过滤</strong>，严禁先召回 Top-10 再过滤（否则无权文档占满 Top-10 导致有权文档搜不到，甚至误泄）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const rgSteps = [
+      {
+        badge: "步骤 1 · 离线解析与增强分块",
+        title: "文档质量决定 RAG 上限（Garbage In, Garbage Out）",
+        desc: "企业文档里藏着大量 PDF 双栏、合并单元格表格、图片和代码。粗暴按 500 字符硬切会把表头和数值拆散，导致向量检索彻底失效。",
+        bullets: [
+          "优先保留文档结构（Markdown 标题树、表格转 Markdown/HTML + 摘要）。",
+          "采用 Contextual Retrieval 为每个 Chunk 补一句所属文档/章节背景，极大降低断章取义。"
+        ],
+        kv: "<strong>元数据必带：</strong>doc_id、chunk_index、updated_at、source_url 和 acl_groups（权限组），缺一不可。"
+      },
+      {
+        badge: "步骤 2 · 双路索引",
+        title: "同时维护 BM25 倒排索引 + Dense 向量索引",
+        desc: "单靠向量数据库在精确代码符号、专有名词和数字编号上天然吃亏；生产标配是双路并存（如 Elasticsearch / OpenSearch / Postgres pgvector + pg_search）。",
+        bullets: [
+          "别忘了增量更新与删除同步：源文档被删或更新时，必须按 doc_id 原子级清理旧 Chunk，避免“僵尸过期知识”污染回答。"
+        ],
+        kv: "<strong>冷门坑：</strong>换 Embedding 模型必须全量重刷向量库，不可混用不同模型生成的向量空间。"
+      },
+      {
+        badge: "步骤 3 · Query 理解与权限下推",
+        title: "把口语化多轮提问改写成高召回检索词",
+        desc: "用户在第 3 轮问“那它超时了怎么配？”，直接拿这句话搜向量库必歪；必须先结合对话历史做指代消解，改写成“RocketMQ 消费超时参数配置”。",
+        bullets: [
+          "复杂对比题（如“对比方案 A 和 B”）拆分成 2 条子 Query 并发检索。",
+          "在同一阶段注入当前用户的 ACL 过滤条件（Pre-filtering）。"
+        ],
+        kv: "<strong>延迟控制：</strong>Query 改写可用极速轻量模型（Flash/Mini），单轮多跳则交给 Agentic RAG 按需触发。"
+      },
+      {
+        badge: "步骤 4 · 混合召回 + RRF + Rerank",
+        title: "粗排求全（Recall），精排求准（Precision）",
+        desc: "BM25 和向量路各取 Top-50 保证不错漏，通过 RRF（Reciprocal Rank Fusion）无参融合去重，再交给 Cross-Encoder Reranker 精排截出最相关的 Top-5~8。",
+        bullets: [
+          "RRF 不依赖两路打分量纲一致，极度稳健。",
+          "如果启用 Parent-Child，命中子块后在此阶段还原成父块并去重，同时控制总 Token 不超预算。"
+        ],
+        kv: "<strong>实战收益：</strong>加一层 Rerank 往往是投入产出比最高的 RAG 提准手段。"
+      },
+      {
+        badge: "步骤 5 · 溯源生成与诚实拒答",
+        title: "强制带引用编号，证据不足明确拒答",
+        desc: "将精排后的片段连同编号 [1][2] 与来源标题注入上下文，要求模型仅基于给定证据作答并标注引用，方便前端渲染可点击溯源链接。",
+        bullets: [
+          "当 Rerank 最高相关性分数低于阈值时，直接触发“知识库未找到相关记录”拒答或转交人工/二次检索，严禁让模型凭参数记忆瞎编。"
+        ],
+        kv: "<strong>面试连招：</strong>把 RAG 与 Prompt Injection 联系起来——检索回来的外部文档属于不可信数据，必须做角色/标签隔离，防文档内隐藏指令劫持生成。"
+      }
+    ];
+
+    const panel = document.getElementById('rg-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = rgSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

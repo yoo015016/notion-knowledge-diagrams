@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progressive Disclosure · 渐进披露</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-p { background: var(--purple-soft); color: var(--purple); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Progressive Disclosure · 渐进披露</span></div>
+      <div class="nav-links">
+        <a href="#s-funnel" class="active">01 三层披露漏斗</a>
+        <a href="#s-domains">02 四大落地场景</a>
+        <a href="#s-diff">03 vs 全量注入</a>
+        <a href="#s-meta">04 索引设计准则</a>
+        <a href="#s-hybrid">05 混合加载权衡</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Three-Level Progressive Disclosure Funnel -->
+    <section id="s-funnel">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>三层渐进披露漏斗（L1 索引 → L2 目录/摘要 → L3 按需正文）</h2>
+        <span class="sec-hint">把“无限大的外部知识库”与“有限的 Context Window”优雅解耦</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pd-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="pd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="pd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- External Universe -->
+            <rect x="14" y="14" width="612" height="54" rx="9" fill="#f4f2ec" stroke="#d3cec0" stroke-dasharray="5 3"/>
+            <text x="320" y="36" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a4945">外部全量资产（100K ~ 100M+ Token，绝不一次性灌入窗口）</text>
+            <text x="320" y="54" text-anchor="middle" font-size="10" fill="#78756d">大型代码仓库 · 100+ MCP 工具 · 数十套 Agent Skills · 企业 Wiki / 数据库 Schema</text>
+
+            <!-- L1 -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="48" y="84" width="544" height="66" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
+              <text x="320" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">L1 · 轻量元数据索引（常驻启动上下文，~0.5K ~ 2K Token）</text>
+              <text x="320" y="126" text-anchor="middle" font-size="10.2" fill="#4a4945">仅暴露 name + 1 行触发描述 / 顶层目录树 / 可用 Domain 列表</text>
+              <text x="320" y="141" text-anchor="middle" font-size="9.4" fill="#b85a3a">目标：让模型知道“有什么、什么时候该去查”</text>
+            </g>
+            <line x1="320" y1="150" x2="320" y2="170" stroke="#d97757" stroke-width="1.8" marker-end="url(#pd-o)"/>
+
+            <!-- L2 -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="96" y="174" width="448" height="66" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.5"/>
+              <text x="320" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">L2 · 命中项核心指令 / 结构大纲（按需加载，~2K ~ 5K Token）</text>
+              <text x="320" y="216" text-anchor="middle" font-size="10.2" fill="#4a4945">加载命中的 SKILL.md 正文 / Top-K Tool Schema / grep 命中行号与函数签名</text>
+              <text x="320" y="231" text-anchor="middle" font-size="9.4" fill="#2f6db0">目标：足以指导决策与下一步精准定位</text>
+            </g>
+            <line x1="320" y1="240" x2="320" y2="260" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#pd-b)"/>
+
+            <!-- L3 -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="148" y="264" width="344" height="72" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="320" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">L3 · 精确片段 / 深度参考 / 脚本执行</text>
+              <text x="320" y="306" text-anchor="middle" font-size="10.2" fill="#4a4945">仅按行范围读目标代码 · 读 references/*.md · 跑脚本只取输出</text>
+              <text x="320" y="323" text-anchor="middle" font-size="9.4" fill="#2e7d5b">目标：零冗余上下文完成精准执行</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="pd-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Four Domains -->
+    <section id="s-domains">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>渐进披露在 Agent 四大领域的统一范式</h2>
+        <span class="sec-hint">本质完全一致：先给廉价索引，再按需下钻</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3><span class="pill pill-o">代码库</span> Repo 探索</h3>
+          <p><code>glob / find</code> 看目录 → <code>grep / AST</code> 找符号与行号 → <code>read_file(L100-L180)</code> 只读目标函数，不把整仓库塞进窗口。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">工具层</span> Tool Search</h3>
+          <p>首轮只给核心工具 + <code>tool_search</code> → 按意图检索 Top-K → 尾部展开精确 JSON Schema，省 85%+ 工具定义 Token。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">技能层</span> Agent Skills</h3>
+          <p>启动只读所有 Skill 的 <code>name + description</code> → 命中才加载 <code>SKILL.md</code> → 遇细分场景再读 <code>references/</code> 或跑脚本。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-p">文档/DB</span> 知识与表结构</h3>
+          <p>先给表名列表或文档目录（TOC）→ 选中目标表再 <code>DESCRIBE</code> 查字段 → 最后精准跑 SQL 或读指定章节。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison -->
+    <section id="s-diff">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>渐进披露 vs 启动全量注入 / 单次静态 RAG</h2>
+        <span class="sec-hint">为什么 Coding Agent（如 Claude Code）宁可多走 1~2 步 grep，也不用静态向量库硬塞？</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>启动全量注入</th><th>单次静态 RAG</th><th>渐进披露（Agentic JIT）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>信噪比与精度</strong></td>
+              <td>极低，无关内容触发 Context Rot</td>
+              <td>依赖首轮 Query 切分与向量召回，易漏跨文件依赖</td>
+              <td><strong>最高</strong>：模型可根据上一轮发现动态调整下一次检索</td>
+            </tr>
+            <tr>
+              <td><strong>Token 成本</strong></td>
+              <td>极高（固定大底噪）</td>
+              <td>中等（固定 Top-K 切片）</td>
+              <td><strong>按需付费</strong>，简单任务几乎零额外开销</td>
+            </tr>
+            <tr>
+              <td><strong>延迟（轮次）</strong></td>
+              <td>最低（1 轮）</td>
+              <td>低（1 次检索 + 1 轮生成）</td>
+              <td>多 1~3 轮轻量探索（可用并行工具调用压缩）</td>
+            </tr>
+            <tr>
+              <td><strong>实时性</strong></td>
+              <td>静态快照</td>
+              <td>依赖异步索引更新，代码改动易过期</td>
+              <td><strong>强实时</strong>：直读当前文件系统/最新 API 状态</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Metadata Design -->
+    <section id="s-meta">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>设计高命中 L1 索引（元数据）的 4 条工程准则</h2>
+        <span class="sec-hint">L1 索引写得含糊，模型就会“不知道有这东西”或“把所有东西全点开”</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>① 写清触发条件与排除边界</h3>
+          <p>L1 描述必须包含<strong>何时用（Triggers）</strong>和<strong>何时不用（Non-goals）</strong>，避免两个相似 Skill/Tool 互相抢触发。</p>
+        </div>
+        <div class="card">
+          <h3>② 附带体量提示与分页游标</h3>
+          <p>返回索引时顺带标明文件行数/记录总数（如 <code>1240 lines</code>），并提供 <code>offset / limit / cursor</code>，让模型主动分段读取而不是一把拉爆窗口。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Hybrid Strategy -->
+    <section id="s-hybrid">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>工程权衡：用“混合加载（Hybrid）”避免过度披露</h2>
+        <span class="sec-hint">渐进披露不是教条——别让模型每次回答简单问题都要先翻 5 次目录</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>信息类型</th><th>推荐策略</th><th>典型例子</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>80% 高频必用（小体积）</strong></td>
+              <td><strong>静态预加载</strong>（免搜索延迟 + 吃 Prompt Cache）</td>
+              <td>项目核心规范（<code>CLAUDE.md</code>）、3~5 个高频基础工具、用户长期偏好</td>
+            </tr>
+            <tr>
+              <td><strong>长尾/大容量/动态变化</strong></td>
+              <td><strong>渐进披露（L1 → L2 → L3）</strong></td>
+              <td>数十个领域 Skill、上百个 MCP 工具、百万行代码库、历史日志与大文档</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pdSteps = [
+      {
+        badge: "L1 · 轻量元数据层",
+        title: "极低成本常驻：让模型“知道自己有什么”",
+        desc: "在会话启动时，只把极精简的清单（如 30 个 Skill 的 name + 一句话 description，或代码库顶层目录）放进上下文，通常只占几百到 2K Token。",
+        bullets: [
+          "L1 本身高度静态，可完美享受 Prompt Cache。",
+          "核心目标是“触发路由准确率”：描述太短会漏召回，描述太长又会退化成全量注入。"
+        ],
+        kv: "<strong>类比理解：</strong>L1 就像一本书的封面和目录——不占地方，但能瞬间告诉你该翻第几章。"
+      },
+      {
+        badge: "L2 · 按需展开层",
+        title: "命中后才拉取正文、Schema 或结构大纲",
+        desc: "只有当用户任务确实触发了某个 Skill / Domain / 模块时，模型才调用工具读取对应的 SKILL.md、拉取该域的 Top-K Tool Schema 或 grep 定位到具体文件与行号。",
+        bullets: [
+          "追加在对话尾部（Append-Only），不破坏前部静态前缀缓存。",
+          "如果一个任务需要多个域，模型可并行拉取多个 L2 资产以压缩探索延迟。"
+        ],
+        kv: "<strong>控制规模：</strong>单个 L2 文档（如 SKILL.md）建议控制在 500 行以内，超长细节继续下沉到 L3 references/。"
+      },
+      {
+        badge: "L3 · 深度参考与可执行脚本层",
+        title: "精准按需读取，脚本代码本身甚至无需进上下文",
+        desc: "进入具体执行阶段后，只按行号读取目标源码片段、只翻阅命中的某一份 API schema 文档；对于确定性数据处理脚本，直接运行脚本并只把精简结果送回上下文。",
+        bullets: [
+          "实现了“上下文无限扩展”：外部资料库哪怕涨到 10GB，单次任务入模的 Token 依然稳定在几千到几万。",
+          "配合 Subagent：海量 L2/L3 探索还可以放在子窗口完成，主窗口彻底保持洁净。"
+        ],
+        kv: "<strong>面试金句：</strong>渐进披露把“装多少知识”从 Context Window 大小限制，转化成了“文件系统 + 检索工具”的无限扩展能力。"
+      }
+    ];
+
+    const panel = document.getElementById('pd-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = pdSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

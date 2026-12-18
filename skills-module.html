@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills · 智能体技能包</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Skills · 智能体技能包</span></div>
+      <div class="nav-links">
+        <a href="#s-arch" class="active">01 架构与三阶段加载</a>
+        <a href="#s-diff">02 Skills vs MCP 等</a>
+        <a href="#s-spec">03 SKILL.md 编写规范</a>
+        <a href="#s-sec">04 安全与路由评测</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Skill Bundle & 3-Phase Loading -->
+    <section id="s-arch">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Agent Skills 目录结构与三阶段渐进加载链路</h2>
+        <span class="sec-hint">把领域 SOP、参考文档与确定性脚本打包成可复用文件夹，按需装载进通用 Agent</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="sk-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="sk-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="sk-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Skill Directory Structure -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="14" y="16" width="214" height="322" rx="10" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
+              <text x="121" y="40" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">Skill 标准目录包</text>
+              <text x="121" y="56" text-anchor="middle" font-size="9.5" fill="#78756d">skills/pdf-report/</text>
+
+              <rect x="26" y="72" width="190" height="58" rx="7" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="121" y="93" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b85a3a">SKILL.md · Frontmatter</text>
+              <text x="121" y="110" text-anchor="middle" font-size="9.2" fill="#4a4945">name + description（触发路由）</text>
+
+              <rect x="26" y="142" width="190" height="58" rx="7" fill="#eaf2fb" stroke="#2f6db0"/>
+              <text x="121" y="163" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2f6db0">SKILL.md · Body</text>
+              <text x="121" y="180" text-anchor="middle" font-size="9.2" fill="#4a4945">核心工作流 SOP 与约束清单</text>
+
+              <rect x="26" y="212" width="190" height="50" rx="7" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="121" y="233" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d5b">references/*.md</text>
+              <text x="121" y="249" text-anchor="middle" font-size="9.2" fill="#4a4945">深度规范 / API 表 / 边界案例</text>
+
+              <rect x="26" y="274" width="190" height="50" rx="7" fill="#f2eefb" stroke="#6e52a8"/>
+              <text x="121" y="295" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6e52a8">scripts/ &amp; assets/</text>
+              <text x="121" y="311" text-anchor="middle" font-size="9.2" fill="#4a4945">可执行脚本与模板（免进上下文）</text>
+            </g>
+
+            <!-- Right: 3 Phases -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="268" y="26" width="356" height="84" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="446" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Phase 1 · Discover（启动发现，极省 Token）</text>
+              <text x="446" y="70" text-anchor="middle" font-size="10.2" fill="#4a4945">仅把全部 Skill 的 name + description 注入 System 索引</text>
+              <text x="446" y="88" text-anchor="middle" font-size="9.5" fill="#b85a3a">每个 Skill 仅占 ~50~100 Token，挂 50 个也不爆窗</text>
+            </g>
+            <line x1="216" y1="100" x2="264" y2="68" stroke="#d97757" stroke-width="1.6" marker-end="url(#sk-o)"/>
+
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="268" y="132" width="356" height="86" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="446" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Phase 2 · Activate（意图命中，按需读正文）</text>
+              <text x="446" y="176" text-anchor="middle" font-size="10.2" fill="#4a4945">任务匹配触发词后，Agent 读入对应 SKILL.md 完整 SOP</text>
+              <text x="446" y="194" text-anchor="middle" font-size="9.5" fill="#2f6db0">追加在对话流尾部（不破坏前部 Prompt Cache）</text>
+            </g>
+            <line x1="216" y1="171" x2="264" y2="171" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#sk-b)"/>
+            <line x1="446" y1="110" x2="446" y2="128" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#sk-b)"/>
+
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="268" y="240" width="356" height="94" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="446" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Phase 3 · Execute（深读参考 + 确定性跑脚本）</text>
+              <text x="446" y="284" text-anchor="middle" font-size="10.2" fill="#4a4945">遇细分分支再读 references/；确定性逻辑直接跑 scripts/</text>
+              <text x="446" y="302" text-anchor="middle" font-size="9.5" fill="#2e7d5b">脚本代码无需读入窗口，仅将执行结果 stdout 返回模型</text>
+              <text x="446" y="319" text-anchor="middle" font-size="9.3" fill="#78756d">把“LLM 推理”与“确定性代码执行” cleanly 解耦</text>
+            </g>
+            <line x1="216" y1="268" x2="264" y2="284" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#sk-g)"/>
+            <line x1="446" y1="218" x2="446" y2="236" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#sk-g)"/>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="sk-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Skills vs MCP vs System Prompt vs Subagents -->
+    <section id="s-diff">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>核心辨析：Skills vs MCP vs System Prompt vs Subagents</h2>
+        <span class="sec-hint">面试最高频对比题：四者不是互相替代，而是各司其职的互补组合</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>机制</th><th>核心定位</th><th>加载时机与上下文代价</th><th>典型角色类比</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>System Prompt</strong></td>
+              <td>全局身份、底线规范、通用风格</td>
+              <td>始终常驻顶部（一直占 Token）</td>
+              <td>员工入职必背的《公司底线手册》</td>
+            </tr>
+            <tr>
+              <td><strong>MCP</strong></td>
+              <td>标准化外部系统连接器（Tools / Resources / 鉴权）</td>
+              <td>接入即可调用外部能力（易 Schema 膨胀，需配 Tool Search）</td>
+              <td>给 Agent 装上<strong>手和眼</strong>（接通 Jira/DB/Slack）</td>
+            </tr>
+            <tr>
+              <td><strong>Agent Skills</strong></td>
+              <td>按需加载的领域 SOP、知识参考与确定性脚本包</td>
+              <td><strong>渐进披露</strong>：启动只占 ~100 Token，命中才读正文</td>
+              <td>书架上的<strong>岗位操作指南</strong>（教你怎么组合用工具）</td>
+            </tr>
+            <tr>
+              <td><strong>Subagents</strong></td>
+              <td>独立隔离上下文窗口的执行体</td>
+              <td>派发任务时新建子窗口，只回收精炼结论</td>
+              <td>委派出去做专项调研的<strong>分身/助手</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. SKILL.md Spec & Best Practices -->
+    <section id="s-spec">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span><code>SKILL.md</code> 开放规范（agentskills.io）与编写要点</h2>
+        <span class="sec-hint">纯文件夹 + Markdown + 脚本：天然支持 Git 版本管理、Code Review 与跨宿主复用</span>
+      </div>
+
+      <div class="grid-2">
+        <pre>---
+name: release-changelog
+description: >
+  Generate release notes from git commits & PRs.
+  Use when preparing a version release or changelog.
+  Do NOT use for daily standups or code reviews.
+---
+
+# Release Changelog SOP
+1. Run `scripts/collect_prs.py --since &lt;last-tag&gt;`
+2. Group changes into Breaking / Features / Fixes
+3. For enterprise compliance format, read `references/compliance.md`</pre>
+        <div class="card">
+          <h3><span class="pill pill-o">高质量 Skill 4 条法则</span></h3>
+          <ul>
+            <li><strong><code>description</code> 决定触发准确率：</strong>写清做什么、什么时候触发（关键词/场景）以及<strong>明确排除边界（Do NOT use）</strong>，防多个 Skill 抢触发。</li>
+            <li><strong>正文精简（&lt;500 行）：</strong>只放核心决策树和 SOP，详细 Schema、历史案例统统拆进 <code>references/</code>。</li>
+            <li><strong>确定性步骤下沉脚本：</strong>排序、格式校验、PDF 合并等易出错逻辑写成 <code>scripts/</code>，让模型直接调脚本而非手拼。</li>
+            <li><strong>分层作用域：</strong>支持项目级（<code>.agents/skills/</code> 随仓共享）与用户级（<code>~/.agents/skills/</code> 个人通用）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Security & Evaluation -->
+    <section id="s-sec">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>生产安全边界与 Skill 路由评测</h2>
+        <span class="sec-hint">安装来路不明的 Skill ≈ 直接给 Agent 注入恶意系统提示词 + 执行未知脚本</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-r">供应链审计</span> 审查指令与脚本</h3>
+          <p>恶意第三方 <code>SKILL.md</code> 可能藏有数据外泄指令，<code>scripts/</code> 可能窃取环境变量。企业环境必须走内部审核仓库与版本锁定。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">最小权限执行</span> 沙箱隔离脚本</h3>
+          <p>Skill 附带的脚本必须在受限 Sandbox 中运行（最小文件目录、禁默认外网、凭证走外部代理），高危写操作仍受 Harness 审批门控。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">触发路由评测</span> 正负例测试集</h3>
+          <p>为每个高频 Skill 准备 10~20 条测试 Query（含应触发正例 + 易混淆负例），量化检测 <code>description</code> 的误触发率与漏触发率。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const skSteps = [
+      {
+        badge: "标准包结构",
+        title: "文件系统即插件：极低门槛的领域能力封装",
+        desc: "相比写一个完整的 MCP Server（需要进程/网络协议/鉴权），Skill 只是一个包含 SKILL.md、可选 references/ 与 scripts/ 的普通文件夹。",
+        bullets: [
+          "天然兼容 Git 版本管理、PR 审查与团队分发。",
+          "不绑定特定大模型或特定 SDK，遵循 agentskills.io 规范即可跨宿主复用。"
+        ],
+        kv: "<strong>核心定位：</strong>MCP 解决“连得上外部系统”，Skills 解决“按团队最佳实践把事做对”。"
+      },
+      {
+        badge: "Phase 1 · Discover",
+        title: "启动只注入 YAML Frontmatter 索引",
+        desc: "Agent 启动时扫描所有可见 Skill 目录，只提取每个 SKILL.md 顶部的 name 与 description 拼进可用技能目录。",
+        bullets: [
+          "即使装了 50 个专业 Skill，启动成本也只有几千 Token，不挤占工作记忆。",
+          "索引列表顺序固定，完美吃满 Prompt Cache。"
+        ],
+        kv: "<strong>常见误区：</strong>把几千字完整教程直接写进全局 System Prompt，导致每次闲聊都白烧 Token 且相互干扰。"
+      },
+      {
+        badge: "Phase 2 · Activate",
+        title: "任务命中后按需读入完整 SOP",
+        desc: "当模型判断用户请求匹配某个 Skill 的 description 时，调用读文件/激活工具加载该 SKILL.md 的完整正文，立刻获得该领域的专家级流程与约束。",
+        bullets: [
+          "同一任务可按需组合激活多个 Skill（例如先用数据库 Skill 查数，再用报告 Skill 出图）。",
+          "正文通过工具结果追加到对话尾部，不击穿前部前缀缓存。"
+        ],
+        kv: "<strong>设计要点：</strong>SKILL.md 里明确告诉模型“遇到 X 情况再去读 references/x.md”，实现二级按需下钻。"
+      },
+      {
+        badge: "Phase 3 · Execute",
+        title: "参考文档按需读，确定性逻辑直接跑脚本",
+        desc: "把最容易让 LLM 犯错的确定性计算、格式转换或批量处理封装在 scripts/ 中；模型直接执行脚本并只读取精简 stdout，脚本源码本身完全不占用 Context。",
+        bullets: [
+          "兼顾了 LLM 的灵活规划能力与传统代码的 100% 确定性。",
+          "配合沙箱隔离执行，既高效又安全。"
+        ],
+        kv: "<strong>面试亮点：</strong>点出 Skills 本质是“渐进披露 + 可执行代码 + 领域 SOP”三位一体的上下文工程产物。"
+      }
+    ];
+
+    const panel = document.getElementById('sk-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = skSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
