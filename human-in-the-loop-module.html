@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human-in-the-Loop · 人机协同与审批中断</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Human-in-the-Loop · 人机协同与审批中断</span></div>
+      <div class="nav-links">
+        <a href="#s-seq" class="active">01 审批中断时序</a>
+        <a href="#s-modes">02 四种决策动作</a>
+        <a href="#s-fatigue">03 防审批疲劳</a>
+        <a href="#s-prod">04 工程安全细节</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. HITL Interrupt / Suspend / Resume Sequence -->
+    <section id="s-seq">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>HITL 中断、零算力挂起与审批恢复时序图</h2>
+        <span class="sec-hint">高危动作前精准刹车，人类拍板后再原地续跑</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="hl-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="hl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="hl-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- 4 Lanes -->
+            <rect x="10" y="10" width="136" height="50" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+            <text x="78" y="30" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">Agent Runtime</text>
+            <text x="78" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">发起高危工具调用</text>
+
+            <rect x="168" y="10" width="140" height="50" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+            <text x="238" y="30" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">Approval Gate</text>
+            <text x="238" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">拦截 + 参数哈希绑定</text>
+
+            <rect x="330" y="10" width="142" height="50" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+            <text x="401" y="30" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">Durable Store</text>
+            <text x="401" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">状态落盘 + TTL 定时器</text>
+
+            <rect x="494" y="10" width="136" height="50" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+            <text x="562" y="30" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">Human 审批人</text>
+            <text x="562" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">UI 卡片 / IM / 飞书</text>
+
+            <line x1="78" y1="60" x2="78" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="238" y1="60" x2="238" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="401" y1="60" x2="401" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="562" y1="60" x2="562" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0 -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="6" y="74" width="628" height="44" rx="6" fill="transparent"/>
+              <line x1="78" y1="98" x2="232" y2="98" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
+              <text x="155" y="90" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">1. tool_use(refund_order / prod_sql)</text>
+            </g>
+
+            <!-- Step 1 -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="6" y="124" width="628" height="52" rx="6" fill="transparent"/>
+              <line x1="238" y1="146" x2="395" y2="146" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
+              <line x1="238" y1="164" x2="556" y2="164" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
+              <text x="319" y="140" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">2. Interrupt 落盘挂起（释放 Worker）</text>
+              <text x="399" y="159" text-anchor="middle" font-size="9.8" fill="#b85a3a">推送可视化审批卡片（含精确参数与 Diff 预览）</text>
+            </g>
+
+            <!-- Step 2 -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="6" y="184" width="628" height="48" rx="6" fill="transparent"/>
+              <line x1="562" y1="208" x2="244" y2="208" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#hl-g)"/>
+              <text x="403" y="201" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2e7d5b">3. 人类决策：Approve / Edit 参数 / Reject+理由 / Takeover</text>
+              <text x="403" y="221" text-anchor="middle" font-size="9.4" fill="#78756d">超时未批按 Fail-Closed 自动取消，绝不默认放行</text>
+            </g>
+
+            <!-- Step 3 -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="6" y="240" width="628" height="52" rx="6" fill="transparent"/>
+              <line x1="238" y1="262" x2="84" y2="262" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
+              <text x="161" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">4. 校验参数哈希 + 幂等唤醒</text>
+              <text x="340" y="279" text-anchor="middle" font-size="9.8" fill="#4a4945">批准 → 执行真实工具；拒绝 → 将人类理由作为 tool_result 喂回模型改方案</text>
+            </g>
+
+            <!-- Step 4 -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="6" y="298" width="628" height="44" rx="6" fill="transparent"/>
+              <rect x="26" y="306" width="588" height="28" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="320" y="324" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">5. 审批记录写入审计日志，Agent 沿着修正后的轨道继续闭环</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="hl-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Four Human Decision Actions -->
+    <section id="s-modes">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>人类审批的四种标准动作</h2>
+        <span class="sec-hint">好的 HITL 不只是冷冰冰的“同意/拒绝”，更支持纠偏和微调</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>决策动作</th><th>运行时行为</th><th>典型场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill pill-g">Approve</span> 批准</td>
+              <td>校验参数哈希一致后直接执行该工具，结果回传模型</td>
+              <td>参数准确、影响可控的高危动作（合并 PR、发通知）</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-b">Edit</span> 改参数后执行</td>
+              <td>人类直接修改邮件正文/金额/目标路径后放行，并把修改后的实际参数同步进对话历史</td>
+              <td>方向对但细节有瑕疵，省去让模型重新生成一轮</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-o">Reject + Feedback</span> 拒绝并反馈</td>
+              <td>不执行工具，将“被拒绝 + 人类具体修改意见”封装为 <code>tool_result(is_error: true)</code> 回传模型重规划</td>
+              <td>方案有漏洞，希望 Agent 换思路重做</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-r">Takeover</span> 人工接管</td>
+              <td>终止当前 Agent 自动执行权，将上下文与工作区交由人类手动完成</td>
+              <td>极端复杂故障、敏感公关/客诉或模型连续纠偏失败</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Preventing Approval Fatigue -->
+    <section id="s-fatigue">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>设计难题：如何防止“审批疲劳（Approval Fatigue）”？</h2>
+        <span class="sec-hint">弹窗太频繁 → 用户闭眼狂点同意 → HITL 安全形同虚设</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-o">精准分级 + 动态授权</span></h3>
+          <ul>
+            <li><strong>只拦真正不可逆/高影响动作：</strong>只读操作与沙箱内可逆改动默认放行。</li>
+            <li><strong>会话级白名单（Allow for Session）：</strong>对中低危重复操作（如跑 <code>pytest</code>）支持用户点一次“本会话始终允许”。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">高信噪比审批界面</span></h3>
+          <ul>
+            <li><strong>绝不甩原始大段 JSON 给业务人员看：</strong>把待审操作渲染成“做什么、影响谁、变更 Diff 预览、是否可逆”。</li>
+            <li><strong>批量合并审批：</strong>一次计划改 5 个文件，合并为 1 张 Plan 审批卡，而非连续弹 5 次窗。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Engineering Details -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>生产落地三大安全工程细节</h2>
+        <span class="sec-hint">防篡改、防双点、防永不超时</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>① 参数哈希绑定（防 TOCTOU）</h3>
+          <p>审批记录必须签名绑定精确的 <code>(tool_name, args_sha256)</code>；恢复执行前再次比对，杜绝“审的是 A、跑的是 B”。</p>
+        </div>
+        <div class="card">
+          <h3>② 审批回调幂等</h3>
+          <p>按 <code>approval_id</code> 维护一次性状态机（<code>PENDING → APPROVED/REJECTED</code>），防用户连点或 Webhook 重推导致工具执行两次。</p>
+        </div>
+        <div class="card">
+          <h3>③ 超时默认 Fail-Closed</h3>
+          <p>所有挂起审批必须带截止时间（如 24h），超时自动转为取消并通知发起人，<strong>严禁超时默认放行</strong>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const hlSteps = [
+      {
+        badge: "步骤 1 · 触发拦截",
+        title: "命中高影响策略，执行前精准刹车",
+        desc: "当模型发出涉及资金、外部发送、权限变更或生产库修改的 tool_use 时，Approval Gate 在真正调用执行器前拦截下来。",
+        bullets: [
+          "审批触发规则必须在 Harness 代码层硬编码/策略引擎判定，绝不能靠模型自己“自觉问一下用户”。"
+        ],
+        kv: "<strong>关键区分：</strong>模型主动在文本里向用户提问是“澄清需求”，而策略层强拦工具调用是“硬安全审批（HITL Gate）”。"
+      },
+      {
+        badge: "步骤 2 · 零算力挂起",
+        title: "状态快照落盘 + 异步多渠道通知",
+        desc: "系统将当前 Session Checkpoint、待审工具参数哈希与风险摘要存入 Durable Store，释放执行线程，并通过前端卡片、Slack 或飞书推送审批请求。",
+        bullets: [
+          "人类可能 3 分钟后批，也可能隔天早上才批，系统必须支持跨重启无缝恢复。"
+        ],
+        kv: "<strong>用户体验：</strong>审批卡片必须一目了然展示“目标对象 + 关键参数 + 变更 Diff”，让审批人 5 秒内能做判断。"
+      },
+      {
+        badge: "步骤 3 · 人类拍板",
+        title: "支持批准、改参、带理由拒绝与接管",
+        desc: "审批人不仅能点同意/拒绝，还能直接修正某个参数（Edit）或输入具体否定原因（Reject + Feedback），把人类领域知识实时注入 Agent 循环。",
+        bullets: [
+          "校验审批人身份与权限（RBAC），防止无权限人员越权替他人点批准。"
+        ],
+        kv: "<strong>超时策略：</strong>超过 TTL 未处理一律 Fail-Closed 自动取消。"
+      },
+      {
+        badge: "步骤 4 · 验签唤醒",
+        title: "二次比对参数哈希并幂等续跑",
+        desc: "收到审批 Signal 后，检查该 approval_id 尚未消费、且待执行载荷哈希与审批时一致，然后真正执行工具或把拒绝理由作为 tool_result 喂回模型。",
+        bullets: [
+          "注意协议闭合：即便人类拒绝执行，也必须给模型回传一条对应的 tool_result，绝不能留下悬空 tool_use 导致下一轮 API 报 400！"
+        ],
+        kv: "<strong>细节加分：</strong>拒绝后给模型明确原因，模型往往能立刻调整方案给出安全合规的替代做法。"
+      },
+      {
+        badge: "步骤 5 · 审计闭环",
+        title: "完整留痕，满足企业合规与责任追溯",
+        desc: "将审批人、审批时间、原始参数与修改后参数写入审计日志，形成“AI 提议 + 人类授权 + 系统执行”的完整责任链。",
+        bullets: [
+          "高频被人类拒绝的模式，可沉淀回 Evals 与 Prompt 规范，持续降低 Agent 的越界提议率。"
+        ],
+        kv: "<strong>飞轮效应：</strong>HITL 审批数据本身就是极高质量的偏好对齐与评测标注来源。"
+      }
+    ];
+
+    const panel = document.getElementById('hl-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = hlSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
