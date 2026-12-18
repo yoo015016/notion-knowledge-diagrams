@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandbox 沙箱管理与隔离 · 知识图解</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f3f1ea;
+      --border: #e6e2d8;
+      --text: #141413;
+      --muted: #5c5953;
+      --subtle: #78746c;
+      --accent: #d97757;
+      --accent-hover: #c6613f;
+      --accent-soft: #fdf3ef;
+      --accent-border: #f0c6b6;
+      --green: #2e7d5b;
+      --green-soft: #eef7f2;
+      --green-border: #bbe0ce;
+      --amber: #b4690e;
+      --amber-soft: #fdf6ec;
+      --amber-border: #f1d5a7;
+      --red: #b8423b;
+      --red-soft: #fdf1f0;
+      --red-border: #f0c2bf;
+      --purple: #6d549a;
+      --purple-soft: #f5f2fa;
+      --purple-border: #d7cbeb;
+      --code-bg: #1c1b1a;
+      --code-text: #eae6df;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 62px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .sec-hint { font-size: 12px; color: var(--subtle); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.88fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #ece8df;
+      color: #141413;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+
+    .side-panel {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .side-panel h3 { margin: 0; font-size: 14.5px; }
+    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .side-box {
+      font-size: 12.2px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .side-box strong { color: var(--accent-hover); }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
+    .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Sandbox 沙箱管理与隔离</div>
+      <nav class="nav-links">
+        <a href="#s-life" class="active">生命周期全景</a>
+        <a href="#s-tech">五级隔离谱系</a>
+        <a href="#s-bound">四维安全边界</a>
+        <a href="#s-opt">冷启动与升级</a>
+        <a href="#s-ops">观测与运维</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 01. Sandbox Management 4 Pillars SVG -->
+    <section id="s-life">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>沙箱管理生命周期全景</h2>
+        <span class="sec-hint">分配 → 使用 → 退出 + 贯穿全程的观测与运维</span>
+      </div>
+
+      <div class="split-layout">
+        <div class="svg-box">
+          <svg viewBox="0 0 560 256" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+            <defs>
+              <marker id="sb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="sb-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+            </defs>
+
+            <!-- Top root -->
+            <rect x="210" y="10" width="140" height="32" rx="7" fill="#1c1b1a"/>
+            <text x="280" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#faf9f5">沙箱管理</text>
+
+            <!-- Connectors -->
+            <path d="M 245 42 L 96 76" stroke="#78746c" stroke-width="1.5" marker-end="url(#sb-a)"/>
+            <line x1="280" y1="42" x2="280" y2="76" stroke="#78746c" stroke-width="1.5" marker-end="url(#sb-a)"/>
+            <path d="M 315 42 L 464 76" stroke="#78746c" stroke-width="1.5" marker-end="url(#sb-a)"/>
+
+            <!-- 1. Allocate -->
+            <g class="svg-node active" data-s="0">
+              <rect class="node-bg" x="14" y="80" width="164" height="86" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
+              <text x="96" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. 怎么分配</text>
+              <text x="96" y="122" text-anchor="middle" font-size="10.4" fill="#5c5953">建立与隔离</text>
+              <text x="96" y="138" text-anchor="middle" font-size="10.4" fill="#5c5953">环境规格（CPU/Mem）</text>
+              <text x="96" y="154" text-anchor="middle" font-size="10.4" fill="#5c5953">配额调度与暖池</text>
+            </g>
+            <line x1="178" y1="123" x2="194" y2="123" stroke="#d97757" stroke-width="1.6" marker-end="url(#sb-o)"/>
+
+            <!-- 2. Use -->
+            <g class="svg-node" data-s="1">
+              <rect class="node-bg" x="198" y="80" width="164" height="86" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="280" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">2. 怎么使用</text>
+              <text x="280" y="122" text-anchor="middle" font-size="10.4" fill="#5c5953">执行与连接（PTY/RPC）</text>
+              <text x="280" y="138" text-anchor="middle" font-size="10.4" fill="#5c5953">文件与权限边界</text>
+              <text x="280" y="154" text-anchor="middle" font-size="10.4" fill="#5c5953">租约与心跳续期</text>
+            </g>
+            <line x1="362" y1="123" x2="378" y2="123" stroke="#d97757" stroke-width="1.6" marker-end="url(#sb-o)"/>
+
+            <!-- 3. Exit -->
+            <g class="svg-node" data-s="2">
+              <rect class="node-bg" x="382" y="80" width="164" height="86" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="464" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">3. 怎么退出</text>
+              <text x="464" y="122" text-anchor="middle" font-size="10.4" fill="#5c5953">空闲回收 / Pause</text>
+              <text x="464" y="138" text-anchor="middle" font-size="10.4" fill="#5c5953">故障恢复与摘除</text>
+              <text x="464" y="154" text-anchor="middle" font-size="10.4" fill="#5c5953">镜像滚动升级</text>
+            </g>
+
+            <!-- 4. Observability & Ops -->
+            <line x1="280" y1="166" x2="280" y2="192" stroke="#78746c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sb-a)"/>
+            <g class="svg-node" data-s="3">
+              <rect class="node-bg" x="76" y="196" width="408" height="48" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+              <text x="280" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">4. 观测与运维（全生命周期贯通）</text>
+              <text x="280" y="235" text-anchor="middle" font-size="10.2" fill="#5c5953">冷启 P95 · 暖池命中率 · OOM/超时 · 外联阻断告警 · 孤儿清理</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="life-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. 5-Level Isolation Spectrum -->
+    <section id="s-tech">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>五级隔离技术谱系（安全强度 × 启动速度 × 兼容性）</h2>
+        <span class="sec-hint">没有银弹，按信任边界与延迟要求选型</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>隔离层级</th><th>代表技术</th><th>冷启动</th><th>隔离强度</th><th>典型场景与局限</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. WASM / V8 Isolate</strong></td>
+              <td>Pyodide、Cloudflare Workers</td>
+              <td>~1–10ms</td>
+              <td>强（语言运行时级）</td>
+              <td>纯 JS/轻量 Python 计算；<strong>无法运行原生 Linux 二进制与任意 CLI</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. OS 进程沙箱</strong></td>
+              <td>macOS Seatbelt、Linux <code>bubblewrap</code> + <code>seccomp-bpf</code></td>
+              <td>~5–20ms</td>
+              <td>中（共享宿主机内核）</td>
+              <td><strong>本地 Coding Agent 标配</strong>（如 Claude Code 本地沙箱）；不适合多租户云端</td>
+            </tr>
+            <tr>
+              <td><strong>3. 标准容器</strong></td>
+              <td>Docker / containerd（<code>namespaces</code> + <code>cgroups</code>）</td>
+              <td>~300ms–2s</td>
+              <td>中（共享宿主机内核）</td>
+              <td>可信企业内网或单租户环境；<strong>防误操作但不防内核漏洞提权逃逸</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4. 用户态内核 / 安全容器</strong></td>
+              <td>gVisor（runsc）、Kata Containers</td>
+              <td>~300ms–1.5s</td>
+              <td>高（拦截系统调用 / 独立内核）</td>
+              <td>兼容 Docker/K8s 生态且收窄内核攻击面；gVisor 存在 I/O 密集型性能损耗</td>
+            </tr>
+            <tr>
+              <td><strong>5. 微虚拟机（MicroVM）</strong></td>
+              <td>AWS Firecracker、Cloud Hypervisor（E2B / Modal）</td>
+              <td>~100–300ms<br/>(快照 ~50ms)</td>
+              <td><strong>最高</strong>（KVM 硬件虚拟化 + 独立内核）</td>
+              <td><strong>云端多租户不可信代码执行黄金标准</strong>；运维复杂度高于普通容器</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Four Security Boundaries -->
+    <section id="s-bound">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>四维硬边界：文件 / 网络 / 凭据 / 资源</h2>
+        <span class="sec-hint">防误操作、防 Prompt Injection 外泄、防资源耗尽</span>
+      </div>
+
+      <div class="tabs" id="bd-tabs">
+        <button class="tab-btn active" data-bd="fs">文件系统边界</button>
+        <button class="tab-btn" data-bd="net">网络出站控制</button>
+        <button class="tab-btn" data-bd="cred">凭据隔离（Zero-Secret）</button>
+        <button class="tab-btn" data-bd="res">资源配额与防炸弹</button>
+      </div>
+
+      <div class="grid-2" id="bd-detail"></div>
+    </section>
+
+    <!-- 04. Cold Start, Lease & Image Upgrade -->
+    <section id="s-opt">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>冷启动优化、租约续期与镜像升级</h2>
+        <span class="sec-hint">让高安全隔离同时具备秒级响应体验</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>⚡ 压低冷启动延迟</h3>
+          <ul>
+            <li><strong>Warm Pool（暖池预热）</strong>：提前按常用镜像起好 Idle 实例，请求到达直接秒级认领。</li>
+            <li><strong>内存快照（Snapshot / CRIU）</strong>：Firecracker / E2B 支持把已装好依赖的 VM 内存状态做快照，恢复仅需 ~50–150ms。</li>
+            <li><strong>依赖预烘焙</strong>：常用 Python/Node/Git 工具链打进基础镜像，避免运行时 <code>pip/npm install</code>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>⏱️ 租约（Lease）与 Pause</h3>
+          <ul>
+            <li><strong>TTL 租约 + 心跳续期</strong>：每次工具执行刷新租约，客户端异常断连后 TTL 到期自动回收，杜绝孤儿容器泄漏。</li>
+            <li><strong>Pause / Resume</strong>：等人工审批或用户离开数分钟时，把 VM 内存落盘暂停释放 CPU 计费，用户回来秒级拉起。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🔄 镜像升级与平滑排水</h3>
+          <ul>
+            <li><strong>不可变镜像（Immutable Digest）</strong>：线上按 SHA256 锁定镜像版本，避免 <code>latest</code> 标签静默漂移。</li>
+            <li><strong>Drain 排水策略</strong>：升级镜像只影响新建会话，存量正在执行命令的沙箱平滑跑完再销毁，绝不中途强杀。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Observability & Ops -->
+    <section id="s-ops">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>沙箱观测与运维指标</h2>
+        <span class="sec-hint">性能、稳定性、安全告警与成本四合一</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>核心 SLO 与成本指标</h3>
+          <ul>
+            <li><strong>分配延迟（Cold Start P95）</strong> 与 <strong>暖池命中率（Warm Hit Rate）</strong>。</li>
+            <li><strong>异常率</strong>：OOM Kill 占比、命令超时占比、FUSE/挂载失败率。</li>
+            <li><strong>资源泄漏</strong>：孤儿沙箱数量（无活跃 Session 却未释放的实例）、单任务沙箱计算成本。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>安全审计与逃逸告警</h3>
+          <ul>
+            <li><strong>网络出站阻断告警</strong>：沙箱试图连接非白名单域名或云元数据 IP（<code>169.254.169.254</code>），大概率是间接 Prompt Injection 或恶意代码触发！</li>
+            <li><strong>高频敏感命令审计</strong>：记录全量执行的命令、退出码与文件变更摘要，支持事后 Trace 复盘。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 01. 4 Pillars
+    const lifeData = [
+      {
+        badge: "阶段 1 · 怎么分配",
+        title: "建立隔离、环境规格与配额调度",
+        desc: "按任务类型与租户安全等级选择隔离方案（OS 沙箱 / 容器 / MicroVM）和资源档位（如 2C4G / 4C8G / GPU）。",
+        b1: "<strong>调度核心：</strong>优先从 Warm Pool 命中预热实例；执行租户并发配额校验与镜像版本兼容性检查。"
+      },
+      {
+        badge: "阶段 2 · 怎么使用",
+        title: "执行连接、文件权限与租约续期",
+        desc: "通过持久化 PTY（交互终端）或 RPC Agent 执行命令并流式回传 stdout/stderr；按最小权限挂载工作区与网络代理。",
+        b1: "<strong>状态保持：</strong>每次执行刷新 Lease TTL，长命令与等待人工审批期间维持心跳或切换 Pause 状态。"
+      },
+      {
+        badge: "阶段 3 · 怎么退出",
+        title: "空闲回收、故障恢复与镜像升级",
+        desc: "任务结束或空闲超阈值后先确认文件已同步至外部 VFS，再释放回池或彻底销毁；故障实例直接摘除。",
+        b1: "<strong>平滑演进：</strong>镜像升级采用不可变版本 + 存量会话 Drain 排水，新会话切新镜像。"
+      },
+      {
+        badge: "底层支撑 · 观测与运维",
+        title: "全生命周期指标、安全审计与防泄漏",
+        desc: "持续采集冷启耗时、OOM、命令超时、出站网络拦截告警与孤儿实例巡检，形成稳定性与安全闭环。",
+        b1: "<strong>安全信号：</strong>异常外联阻断日志是发现间接 Prompt Injection 数据外泄企图的最直接证据。"
+      }
+    ];
+    const lifeNodes = document.querySelectorAll('#s-life .svg-node');
+    function renderLife(i) {
+      const d = lifeData[i];
+      lifeNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      document.getElementById('life-panel').innerHTML = `
+        <span class="side-badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="side-box">${d.b1}</div>
+      `;
+    }
+    lifeNodes.forEach((n, idx) => n.onclick = () => renderLife(idx));
+    renderLife(0);
+
+    // 03. Four Security Boundaries
+    const bdData = {
+      fs: {
+        l: `<h3>文件系统隔离规则</h3><ul>
+          <li><strong>只读 RootFS + 可写工作区</strong>：系统目录只读，仅 <code>/workspace</code> 与 <code>/tmp</code> 可写。</li>
+          <li><strong>敏感目录不可见</strong>：宿主机 <code>~/.ssh</code>、<code>~/.aws</code>、其他 Session 私有盘严禁挂载进入。</li>
+          <li><strong>防符号链接逃逸</strong>：服务端 VFS 与工具层校验真实解析路径（<code>realpath</code>），防软链跳出工作目录。</li>
+        </ul>`,
+        r: `<h3>上传与共享盘权限</h3><ul>
+          <li>用户上传原件目录（如 <code>.uploads/</code>）设为只读挂载，防 Agent 误覆盖原始证据。</li>
+          <li>跨会话共享盘按配置区分只读发布盘与可写草稿盘。</li>
+        </ul>`
+      },
+      net: {
+        l: `<h3>网络出站控制（防数据外泄核心）</h3><ul>
+          <li><strong>默认断网（Default Deny）</strong>：纯代码测试/数据处理场景直接禁用公网，仅在需要拉包或调 API 时开白名单。</li>
+          <li><strong>域名白名单代理</strong>：所有流量经由宿主机代理（检查 SNI / Host），仅放行 <code>pypi.org / registry.npmjs.org / github.com</code> 等指定域名。</li>
+        </ul>`,
+        r: `<h3>SSRF 与内网防护（必考）</h3><ul>
+          <li>严格封禁云厂商元数据地址（<code>169.254.169.254</code>）与内网 RFC1918 网段（<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>）。</li>
+          <li>防止间接 Prompt Injection 诱导 Agent 用 <code>curl</code> 把仓库源码或环境变量外传到攻击者服务器。</li>
+        </ul>`
+      },
+      cred: {
+        l: `<h3>Zero-Secret Sandbox（零明文凭据）</h3><ul>
+          <li><strong>绝不把真实 API Key / DB 密码放进沙箱环境变量</strong>——只要进了沙箱，一行 <code>env</code> 或恶意依赖包就能直接偷走。</li>
+          <li>所有需鉴权的外部请求通过宿主机 <strong>Credential Proxy</strong> 转发，由代理在沙箱外部注入 Authorization Header 并校验目标域名。</li>
+        </ul>`,
+        r: `<h3>短期最小权限令牌</h3><ul>
+          <li>若某些工具（如 git push）确需临时凭证，仅签发短 TTL（如 10 分钟）、单仓库范围的受限 Token，用完即失效。</li>
+        </ul>`
+      },
+      res: {
+        l: `<h3>资源硬上限（cgroups / ulimits）</h3><ul>
+          <li><strong>CPU &amp; 内存上限</strong>：防死循环吃满宿主机或内存泄漏引发雪崩，超限触发沙箱内 OOM Kill。</li>
+          <li><strong>磁盘配额</strong>：限制 <code>/workspace</code> 与 <code>/tmp</code> 写入上限，防日志或无限大文件写爆宿主机磁盘。</li>
+          <li><strong>PID 上限（pids.max）</strong>：防止 <code>:(){ :|:&amp; };:</code> 类 Fork Bomb 耗尽宿主机进程表。</li>
+        </ul>`,
+        r: `<h3>命令超时与进程树清理</h3><ul>
+          <li>单条命令必设硬超时（如 60–300s），超时需按<strong>进程组（PGID）</strong>清理整棵子进程树，防止后台孤儿进程残留。</li>
+        </ul>`
+      }
+    };
+    const bdBtns = document.querySelectorAll('#bd-tabs .tab-btn');
+    function renderBD(k) {
+      document.getElementById('bd-detail').innerHTML = `<div class="card">${bdData[k].l}</div><div class="card">${bdData[k].r}</div>`;
+      bdBtns.forEach(b => b.classList.toggle('active', b.dataset.bd === k));
+    }
+    bdBtns.forEach(b => b.onclick = () => renderBD(b.dataset.bd));
+    renderBD('fs');
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
