@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durable Execution · 持久化执行</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Durable Execution · 持久化执行</span></div>
+      <div class="nav-links">
+        <a href="#s-replay" class="active">01 断点与崩溃重放</a>
+        <a href="#s-why">02 为什么需要</a>
+        <a href="#s-prim">03 核心原语</a>
+        <a href="#s-engines">04 主流引擎选型</a>
+        <a href="#s-rules">05 生产两大红线</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Checkpoint & Deterministic Replay Sequence -->
+    <section id="s-replay">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>断点存盘与确定性崩溃重放（Deterministic Replay）时序图</h2>
+        <span class="sec-hint">让运行数小时甚至数天的长程 Agent 在进程崩溃、发版重启后精准续跑，绝不重复烧钱</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="de-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="de-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="de-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- 3 Lanes -->
+            <rect x="14" y="10" width="184" height="50" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+            <text x="106" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Worker #1（原进程）</text>
+            <text x="106" y="46" text-anchor="middle" font-size="9.6" fill="#78756d">执行 Workflow &amp; Activity</text>
+
+            <rect x="228" y="10" width="184" height="50" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+            <text x="320" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Durable Event History</text>
+            <text x="320" y="46" text-anchor="middle" font-size="9.6" fill="#78756d">每步结果落盘（权威状态）</text>
+
+            <rect x="442" y="10" width="184" height="50" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+            <text x="534" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Worker #2（重启接管）</text>
+            <text x="534" y="46" text-anchor="middle" font-size="9.6" fill="#78756d">零损耗原地续跑</text>
+
+            <line x1="106" y1="60" x2="106" y2="210" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="320" y1="60" x2="320" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="534" y1="60" x2="534" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0: Activity 1 & 2 checkpointed -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="10" y="74" width="620" height="54" rx="6" fill="transparent"/>
+              <line x1="106" y1="94" x2="314" y2="94" stroke="#d97757" stroke-width="1.8" marker-end="url(#de-o)"/>
+              <line x1="106" y1="114" x2="314" y2="114" stroke="#d97757" stroke-width="1.8" marker-end="url(#de-o)"/>
+              <text x="210" y="88" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">1. Step 1 (LLM 规划) 完成 → 结果落盘</text>
+              <text x="210" y="108" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">2. Step 2 (Tool A) 完成 → 结果落盘</text>
+            </g>
+
+            <!-- Step 1: Sleep / HITL -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="10" y="132" width="620" height="40" rx="6" fill="transparent"/>
+              <rect x="34" y="138" width="366" height="28" rx="6" fill="#f2eefb" stroke="#6e52a8"/>
+              <text x="217" y="156" text-anchor="middle" font-size="10.2" font-weight="600" fill="#6e52a8">3. Step 3 · 等待审批 Signal（释放内存休眠 2 天，零算力占用）</text>
+            </g>
+
+            <!-- Step 2: Crash -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="10" y="178" width="620" height="44" rx="6" fill="transparent"/>
+              <rect x="28" y="185" width="156" height="30" rx="6" fill="#fbeaea" stroke="#b83d3d" stroke-width="1.5"/>
+              <text x="106" y="204" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b83d3d">✗ Worker #1 崩溃 / 发版</text>
+              <line x1="320" y1="200" x2="528" y2="200" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#de-b)"/>
+              <text x="424" y="193" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">调度器将任务移交 Worker #2</text>
+            </g>
+
+            <!-- Step 3: Deterministic Replay -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="10" y="228" width="620" height="58" rx="6" fill="transparent"/>
+              <line x1="320" y1="252" x2="528" y2="252" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#de-g)"/>
+              <text x="424" y="245" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2e7d5b">4. 确定性重放（Replay History）</text>
+              <text x="424" y="268" text-anchor="middle" font-size="9.6" fill="#4a4945">直接读取 Step 1~3 已存结果，零重调 LLM / 零双写工具</text>
+            </g>
+
+            <!-- Step 4: Resume Step 4 -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="10" y="292" width="620" height="52" rx="6" fill="transparent"/>
+              <line x1="534" y1="316" x2="326" y2="316" stroke="#d97757" stroke-width="1.8" marker-end="url(#de-o)"/>
+              <text x="430" y="309" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b85a3a">5. 精准从 Step 4 继续执行并落盘，直至收敛完成</text>
+              <text x="430" y="330" text-anchor="middle" font-size="9.5" fill="#78756d">对上层业务代码而言，仿佛进程从未重启过</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="de-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Why Durable Execution -->
+    <section id="s-why">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>为什么长程 Agent 不能只靠普通进程内 <code>while</code> 循环？</h2>
+        <span class="sec-hint">单次请求耗时几分钟到几天，HTTP 超时、K8s 滚动发版和限流是常态而非例外</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>生产故障场景</th><th>普通进程内 <code>while</code> 循环</th><th>Durable Execution 引擎</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第 18 步 K8s 发版重启</strong></td>
+              <td>内存状态全灭，前 17 步烧的数美元 Token 全部白费</td>
+              <td>新 Pod 毫秒级重放前 17 步历史结果，直接续跑第 18 步</td>
+            </tr>
+            <tr>
+              <td><strong>等待人工审批 2 天</strong></td>
+              <td>常驻协程/HTTP 连接必超时断开，或白白占死容器内存</td>
+              <td>挂起释放全部计算资源，收到审批 Signal 后自动唤醒</td>
+            </tr>
+            <tr>
+              <td><strong>LLM 429 限流 / 工具抖动</strong></td>
+              <td>单步异常直接炸掉整个任务，重跑又触发前面写工具双写</td>
+              <td>Activity 级独立指数退避重试，已成功步骤绝不重跑</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Core Primitives -->
+    <section id="s-prim">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>Durable Execution 三大核心原语</h2>
+        <span class="sec-hint">把“确定性控制流”与“非确定性外部调用”严格切开</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-b">Workflow</span> 确定性编排层</h3>
+          <p>负责推进 Agent 状态机与步骤调度。<strong>严禁直接做网络 IO、读系统时间或随机数</strong>，保证任意时刻重放都能走到完全相同的断点。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">Activity / Step</span> 非确定性执行层</h3>
+          <p>所有 LLM 调用、工具执行、数据库查询都封装成独立 Step/Activity：结果自动持久化，支持独立超时、心跳（Heartbeat）与自动重试。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">Signal &amp; Timer</span> 异步唤醒原语</h3>
+          <p>用 <code>waitForEvent / signal</code> 暂停等待人工审批或外部 Webhook，用 <code>sleep / timer</code> 实现定时追查与超时兜底，休眠期零计算成本。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Engine Selection -->
+    <section id="s-engines">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>主流持久化执行引擎选型对比</h2>
+        <span class="sec-hint">按团队运维能力与任务复杂度选择，不要盲目上最重的基础设施</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>引擎</th><th>实现模型</th><th>优势</th><th>代价 / 适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Temporal</strong></td>
+              <td>Event-Sourced Deterministic Replay（独立集群/Cloud）</td>
+              <td>工业级强一致、支持百万并发长程任务、完善 UI 与版本控制</td>
+              <td>心智与自建运维成本高；适合中大型核心 Agent 平台</td>
+            </tr>
+            <tr>
+              <td><strong>Inngest / Restate</strong></td>
+              <td>Step Memoization（Serverless 友好，HTTP/事件驱动）</td>
+              <td>极低接入成本，原生结合事件队列、防抖（Debounce）与限流</td>
+              <td>非常适合 TypeScript/Serverless 生态的异步 Agent</td>
+            </tr>
+            <tr>
+              <td><strong>LangGraph Checkpointer</strong></td>
+              <td>按 Superstep 序列化状态快照落 Postgres/Redis</td>
+              <td>与 Agent 图状态无缝贴合，支持 Time-travel 与分支 Fork</td>
+              <td>依赖框架图模型，跨语言分布式调度能力弱于 Temporal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05. Two Red Lines -->
+    <section id="s-rules">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>生产落地两大红线（面试深挖必答）</h2>
+        <span class="sec-hint">没守住这两条，上了 Durable Execution 照样出线上事故</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-r">红线 1</span> Activity 必须保证幂等（At-Least-Once）</h3>
+          <p>引擎保证的是“至少执行一次”：如果工具在外部已扣款成功但回包瞬间网络断开，引擎会重试该 Activity。所有有副作用的写工具必须传入基于 <code>(workflow_id, step_id)</code> 的 <strong>Idempotency Key</strong>。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">红线 2</span> Workflow 代码演进需版本兼容（Versioning）</h3>
+          <p>线上可能挂着 3 天前启动的老任务；如果直接发版改了 Workflow 步骤顺序，老任务唤醒重放时会因历史序列对不上直接报 <strong>Non-Determinism Error</strong>，必须使用引擎的 <code>patched()</code> 或 Build ID 版本路由。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const deSteps = [
+      {
+        badge: "步骤 1 · Activity 持久化",
+        title: "每完成一个非确定性步骤立即落盘 Checkpoint",
+        desc: "在 Agent Loop 中，每次 LLM 推理和每次工具调用都是昂贵且非确定性的。Durable Execution 将它们封装为独立 Step/Activity，执行完立刻把返回值写入持久化 Event History。",
+        bullets: [
+          "即使下一步马上 OOM 崩溃，前面已完成的推理和工具结果也绝不会丢失。",
+          "单个 Activity 可独立配置超时与指数退避重试（例如 LLM 429 自动重试 3 次）。"
+        ],
+        kv: "<strong>粒度权衡：</strong>不要把整个 20 轮 Agent Loop 塞进 1 个大 Activity（崩溃等于全重跑），应把每次 LLM 调用和工具执行拆成独立 Step。"
+      },
+      {
+        badge: "步骤 2 · 零算力挂起",
+        title: "等待人类审批或外部事件时释放全部计算资源",
+        desc: "当 Agent 命中高危操作需要人工审批，或等待 CI 跑 30 分钟时，Workflow 挂起并持久化当前指针，Worker 进程立刻去处理其他任务。",
+        bullets: [
+          "可以挂起几分钟、几小时甚至数周，不占线程、不占内存、不怕发版重启。",
+          "建议每个等待原语都配超时 Timer（如 24 小时未批自动提醒或取消），防僵尸任务无限堆积。"
+        ],
+        kv: "<strong>架构威力：</strong>把“同步阻塞等待”彻底改造成“异步事件休眠 + 唤醒”。"
+      },
+      {
+        badge: "步骤 3 · 故障无缝移交",
+        title: "Worker 崩溃 / 机器宕机 / 滚动发版自动接管",
+        desc: "当原 Worker 心跳丢失或进程退出，调度器自动把该任务派发给集群里任意健康的新 Worker。",
+        bullets: [
+          "如果是耗时极长的 Activity（如跑 10 分钟集成测试），需定期上报 Heartbeat，让调度器区分“还在干活”还是“已经僵死”。"
+        ],
+        kv: "<strong>无状态 Worker：</strong>计算节点彻底无状态，随时可弹性扩缩容和灰度发布。"
+      },
+      {
+        badge: "步骤 4 · 确定性重放",
+        title: "Replay History：跳过已完成步骤，绝不重复烧钱",
+        desc: "新 Worker 从头执行 Workflow 编排代码，每当遇到 Step 1、Step 2 时，SDK 拦截调用并直接从 Event History 返回当时存盘的结果，不真正发请求给 LLM 或外部工具。",
+        bullets: [
+          "正因如此，Workflow 编排层代码必须满足确定性（不能用未托管的 random / 系统时间决定分支）。"
+        ],
+        kv: "<strong>面试核心追问：</strong>问“Durable Execution 怎么做到重启不重复调 LLM？”——标准答案就是 Event-Sourced Deterministic Replay / Step Memoization。"
+      },
+      {
+        badge: "步骤 5 · 精准续跑",
+        title: "走到未记录的新步骤，恢复真实执行",
+        desc: "当重放走到 History 中尚无记录的 Step 4 时，Worker 退出重放模式，发起真实的 Step 4 执行并继续记录结果，直到任务完成。",
+        bullets: [
+          "同时要记得联动 Workspace：如果代码文件在持久 Volume 上，新 Worker 挂载同一 Volume 即可连同文件状态一起无缝续跑。"
+        ],
+        kv: "<strong>完整拼图：</strong>Durable Execution 管“执行流不丢”，Session 管“事件与对话不丢”，Workspace 管“文件产物不丢”。"
+      }
+    ];
+
+    const panel = document.getElementById('de-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = deSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

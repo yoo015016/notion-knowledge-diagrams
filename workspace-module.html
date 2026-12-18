@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace · 工作区隔离与文件状态管理</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Workspace · 工作区隔离与文件状态管理</span></div>
+      <div class="nav-links">
+        <a href="#s-topo" class="active">01 隔离与生命周期</a>
+        <a href="#s-iso">02 四种隔离方案</a>
+        <a href="#s-tri">03 三者概念辨析</a>
+        <a href="#s-prod">04 缓存安全与回收</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Workspace Lifecycle & Parallel Isolation Topology -->
+    <section id="s-topo">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>多 Agent 并发工作区隔离与生命周期拓扑</h2>
+        <span class="sec-hint">没有工作区隔离，两个并发 Agent 同时改代码会立刻互相覆盖、把构建搞炸</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ws-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="ws-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="ws-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Base Repo / Snapshot -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="150" y="14" width="340" height="58" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
+              <text x="320" y="36" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 基础代码库 / 只读快照（Base Repo / CoW Image）</text>
+              <text x="320" y="55" text-anchor="middle" font-size="9.8" fill="#78756d">共享 .git 对象库与只读依赖缓存，避免每次全量 git clone</text>
+            </g>
+
+            <!-- Fan out arrows -->
+            <line x1="230" y1="72" x2="115" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
+            <line x1="320" y1="72" x2="320" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
+            <line x1="410" y1="72" x2="525" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
+
+            <!-- 3 Isolated Workspaces -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="16" y="112" width="194" height="92" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="113" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">Worktree / WS #1</text>
+              <text x="113" y="152" text-anchor="middle" font-size="9.5" fill="#2f6db0">分支：feat/auth</text>
+              <text x="113" y="170" text-anchor="middle" font-size="9.2" fill="#4a4945">独立工作树 + 独立构建</text>
+              <text x="113" y="188" text-anchor="middle" font-size="9.2" fill="#78756d">挂载至 Sandbox #1</text>
+
+              <rect class="hl" x="223" y="112" width="194" height="92" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="320" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">Worktree / WS #2</text>
+              <text x="320" y="152" text-anchor="middle" font-size="9.5" fill="#2f6db0">分支：fix/timeout</text>
+              <text x="320" y="170" text-anchor="middle" font-size="9.2" fill="#4a4945">并发修改零互相覆盖</text>
+              <text x="320" y="188" text-anchor="middle" font-size="9.2" fill="#78756d">挂载至 Sandbox #2</text>
+
+              <rect class="hl" x="430" y="112" width="194" height="92" rx="9" fill="#f4f2ec" stroke="#d3cec0" stroke-width="1.4"/>
+              <text x="527" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">只读共享视图（Reader）</text>
+              <text x="527" y="152" text-anchor="middle" font-size="9.5" fill="#4a4945">Reviewer / Researcher</text>
+              <text x="527" y="170" text-anchor="middle" font-size="9.2" fill="#4a4945">只读挂载，无需建新分支</text>
+              <text x="527" y="188" text-anchor="middle" font-size="9.2" fill="#78756d">零磁盘开销</text>
+            </g>
+
+            <!-- Merge / Checkpoint -->
+            <line x1="113" y1="204" x2="260" y2="238" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ws-g)"/>
+            <line x1="320" y1="204" x2="320" y2="238" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ws-g)"/>
+
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="16" y="242" width="608" height="48" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="320" y="263" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 产物回收与验证（Git Diff / Patch / PR / Artifact Upload）</text>
+              <text x="320" y="280" text-anchor="middle" font-size="9.8" fill="#2e7d5b">变更通过独立分支提交 PR 或生成 Patch 合并，避免直接脏改主分支</text>
+            </g>
+
+            <line x1="320" y1="290" x2="320" y2="306" stroke="#d97757" stroke-width="1.6" marker-end="url(#ws-o)"/>
+
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="16" y="308" width="608" height="38" rx="8" fill="#ffffff" stroke="#d3cec0"/>
+              <text x="320" y="331" text-anchor="middle" font-size="10.8" font-weight="600" fill="#4a4945">4. 休眠快照与 TTL 销毁：先确认产物已合入/归档，再安全回收磁盘与 Worktree</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ws-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Four Isolation Approaches -->
+    <section id="s-iso">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>四种工作区隔离方案对比</h2>
+        <span class="sec-hint">按并发度、仓库大小与云端/本地形态选型</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>隔离方案</th><th>创建速度 &amp; 磁盘开销</th><th>并发安全度</th><th>适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>共享目录（无隔离）</strong></td>
+              <td>零开销</td>
+              <td>极低（多 Agent 必冲突）</td>
+              <td>仅限单 Agent 串行执行或纯只读调研</td>
+            </tr>
+            <tr>
+              <td><strong>Git Worktree（共享对象库）</strong></td>
+              <td>秒级创建，共享 <code>.git</code> 对象库极省盘</td>
+              <td>高（每任务独立分支与工作目录）</td>
+              <td>本地多 Agent 并发开发（如 Orca / Claude Code）</td>
+            </tr>
+            <tr>
+              <td><strong>OverlayFS / APFS CoW 克隆</strong></td>
+              <td>毫秒级写时复制，连 <code>node_modules</code> 一起零拷贝</td>
+              <td>极高（文件系统级完全隔离）</td>
+              <td>云端高频并发 Coding Agent / 大型 Monorepo 沙箱</td>
+            </tr>
+            <tr>
+              <td><strong>独立云端 Volume + 容器</strong></td>
+              <td>数秒（配预热快照池可压到亚秒）</td>
+              <td>最高（跨租户硬隔离，支持暂停/迁移）</td>
+              <td>多租户 SaaS 后台 Agent（如 E2B / Modal / Firecracker）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Session vs Workspace vs Sandbox -->
+    <section id="s-tri">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>面试必清：Session vs Workspace vs Sandbox 三者边界</h2>
+        <span class="sec-hint">三者解耦后，算力容器可随时销毁重建而任务状态不丢</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>概念</th><th>管什么</th><th>生命周期</th><th>核心职责</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Session</strong></td>
+              <td>对话消息、工具调用、审批与任务事件流</td>
+              <td>最长（可跨天休眠、永久归档审计）</td>
+              <td>记录“聊了什么、做了什么决策、走到哪一步”</td>
+            </tr>
+            <tr>
+              <td><strong>Workspace</strong></td>
+              <td>代码树、文件产物、临时脚本与构建目录</td>
+              <td>任务级（可打包快照、随任务结束回收）</td>
+              <td>持久化“改了哪些文件、产出了哪些交付物”</td>
+            </tr>
+            <tr>
+              <td><strong>Sandbox</strong></td>
+              <td>隔离的进程、CPU/内存、网络与系统调用边界</td>
+              <td>最短（按需拉起、空闲休眠、崩溃随时重建）</td>
+              <td>提供“安全可控的算力执行环境”，挂载 Workspace 工作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Production Details -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>生产落地三大工程细节</h2>
+        <span class="sec-hint">提速、防越界、防磁盘打爆</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-b">依赖加速</span> 共享只读构建缓存</h3>
+          <p>每个 Worktree 重装一次 <code>npm install / pip</code> 动辄数分钟。通过 pnpm 全局 store 硬链接、uv 缓存或 CoW 预装基础镜像，把环境就绪时间压到秒级。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">路径防逃逸</span> 严格 <code>realpath</code> 校验</h3>
+          <p>所有读写文件工具必须解析符号链接后校验路径严格落在 <code>workspace_root</code> 内，拦截 <code>../../.ssh</code> 或软链指向宿主机敏感目录的越权读取。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">安全回收</span> 先验交付再清理</h3>
+          <p>严禁在代码未提交或 PR 未推送前直接删除 Worktree；为闲置工作区设分级 TTL（先休眠快照、确认交付后再物理释放磁盘）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const wsSteps = [
+      {
+        badge: "阶段 1 · 基础资产复用",
+        title: "共享 .git 对象库与 CoW 基础镜像",
+        desc: "在多 Agent 并发写代码的平台中，每个任务都重新 git clone + 装依赖既慢又浪费带宽。标准做法是维护一份共享对象库或预装好依赖的只读基础快照。",
+        bullets: [
+          "本地多任务：同一仓库共享 .git 对象，通过 git worktree add 瞬时拉出独立目录。",
+          "云端多租户：用 OverlayFS / ZFS / Firecracker 快照实现毫秒级写时复制（Copy-on-Write）。"
+        ],
+        kv: "<strong>性能关键：</strong>环境准备时间（Cold Start）往往占 Coding Agent 首轮延迟的大头，必须通过快照池/缓存挂载压到秒级。"
+      },
+      {
+        badge: "阶段 2 · 并发隔离分配",
+        title: "作者（Writer）独占工作区，读者（Reader）可共享",
+        desc: "多个并发修改代码或跑单测的 Agent 必须各自拥有独立 Worktree/Workspace；而只做代码检索、文档阅读或 PR Review 的只读 Agent 可以安全共享同一只读工作区。",
+        bullets: [
+          "独立分支防止 git index.lock 冲突、未提交改动互相覆盖以及端口/临时文件踩踏。",
+          "配合独立端口段或容器网络命名空间，避免两个并发测试服务同时抢占 3000 端口。"
+        ],
+        kv: "<strong>真实工程坑：</strong>即便文件目录隔离了，如果在宿主机直接跑集成测试，仍可能因共享 localhost 端口或共享测试库互相打架。"
+      },
+      {
+        badge: "阶段 3 · 产物回收与合入",
+        title: "一切改动通过标准 Diff / PR / Artifact 出口交付",
+        desc: "工作区内的过程文件允许脏乱，但向外交付必须清晰受控：通过独立分支推送 PR、导出标准化 Patch，或将报告/截图上传至对象存储。",
+        bullets: [
+          "多 Worker 并行产出多个分支时，由主控协调者或人工按顺序 rebase / merge，避免无序合入引入隐蔽冲突。"
+        ],
+        kv: "<strong>解耦设计：</strong>Workspace 挂在可持久化 Volume 上，即使执行容器 OOM 重启，已写的代码和中间产物依然完整。"
+      },
+      {
+        badge: "阶段 4 · 生命周期回收",
+        title: "先确认已交付，再安全销毁释放磁盘",
+        desc: "大量并发任务会迅速堆满宿主机或云盘配额。销毁工作区前必须做前置检查（有无未提交改动、有无未合并分支），防止误删数小时的劳动成果。",
+        bullets: [
+          "采用分级回收：任务结束先标记休眠/快照归档，过期 TTL 后再彻底清理。"
+        ],
+        kv: "<strong>面试加分点：</strong>讲清楚 Session + Workspace + Sandbox 三层解耦，以及 git worktree / CoW 在多 Agent 并发中的真实作用。"
+      }
+    ];
+
+    const panel = document.getElementById('ws-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = wsSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
