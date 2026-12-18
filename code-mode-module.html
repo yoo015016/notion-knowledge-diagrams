@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Mode · Programmatic Tool Calling</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Code Mode · Programmatic Tool Calling</span></div>
+      <div class="nav-links">
+        <a href="#s-flow" class="active">01 执行链路</a>
+        <a href="#s-diff">02 为什么更快更省</a>
+        <a href="#s-impl">03 主流实现对比</a>
+        <a href="#s-sec">04 沙箱安全边界</a>
+        <a href="#s-when">05 选型边界</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Programmatic Tool Calling Sequence -->
+    <section id="s-flow">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Code Mode / Programmatic Tool Calling 执行链路</h2>
+        <span class="sec-hint">模型不逐个吐 JSON 工具调用，而是写一段代码在沙箱里循环、并发、过滤后再交卷</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cm-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="cm-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="cm-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+              <marker id="cm-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/>
+              </marker>
+            </defs>
+
+            <!-- 4 Lanes -->
+            <rect x="10" y="10" width="136" height="52" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+            <text x="78" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">LLM（规划写码）</text>
+            <text x="78" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">只看精简汇总输出</text>
+
+            <rect x="168" y="10" width="144" height="52" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+            <text x="240" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">隔离 Sandbox</text>
+            <text x="240" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">V8 Isolate / 容器（无密钥）</text>
+
+            <rect x="334" y="10" width="142" height="52" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+            <text x="405" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Host RPC Proxy</text>
+            <text x="405" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">鉴权 / 限流 / 凭证注入</text>
+
+            <rect x="498" y="10" width="132" height="52" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+            <text x="564" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">外部 API / MCP</text>
+            <text x="564" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">DB / Jira / 日志系统</text>
+
+            <!-- Lifelines -->
+            <line x1="78" y1="62" x2="78" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="240" y1="62" x2="240" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="405" y1="62" x2="405" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="564" y1="62" x2="564" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0 -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="6" y="76" width="628" height="44" rx="6" fill="transparent"/>
+              <line x1="78" y1="100" x2="234" y2="100" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#cm-b)"/>
+              <text x="156" y="92" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2f6db0">1. 输出编排代码（for / gather / filter）</text>
+            </g>
+
+            <!-- Step 1 -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="6" y="126" width="628" height="54" rx="6" fill="transparent"/>
+              <line x1="240" y1="146" x2="399" y2="146" stroke="#d97757" stroke-width="1.8" marker-end="url(#cm-o)"/>
+              <line x1="405" y1="156" x2="558" y2="156" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#cm-p)"/>
+              <line x1="564" y1="170" x2="246" y2="170" stroke="#2e7d5b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#cm-g)"/>
+              <text x="320" y="140" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">2. 沙箱挂起 → RPC 并发/分页调 N 次工具</text>
+              <text x="405" y="166" text-anchor="middle" font-size="9.8" fill="#2e7d5b">原始大 JSON（如 2MB）直回沙箱内存，不进 LLM Context</text>
+            </g>
+
+            <!-- Step 2 -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="6" y="186" width="628" height="48" rx="6" fill="transparent"/>
+              <rect x="160" y="194" width="160" height="32" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="240" y="208" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">3. 沙箱内确定性处理</text>
+              <text x="240" y="220" text-anchor="middle" font-size="9.4" fill="#78756d">过滤 / 聚合 / 排序 / 去重</text>
+            </g>
+
+            <!-- Step 3 -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="6" y="240" width="628" height="46" rx="6" fill="transparent"/>
+              <line x1="240" y1="264" x2="84" y2="264" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#cm-g)"/>
+              <text x="162" y="256" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2e7d5b">4. 仅把 stdout 精简结果（如 10 行）送回 LLM</text>
+            </g>
+
+            <!-- Step 4 -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="6" y="292" width="628" height="46" rx="6" fill="transparent"/>
+              <rect x="20" y="300" width="600" height="30" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="320" y="319" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2e7d5b">5. LLM 仅用 1~2 轮推理即生成最终结论（零中间上下文污染）</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="cm-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Traditional vs Code Mode -->
+    <section id="s-diff">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>传统逐轮 Tool Call vs Code Mode 核心收益对比</h2>
+        <span class="sec-hint">典型场景：拉取 20 个部门报销单、过滤超预算项并按金额 Top-5 排序</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>传统 JSON Tool Call（逐轮往返）</th><th>Code Mode / Programmatic Tool Calling</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LLM 推理轮次</strong></td>
+              <td>查部门列表 + 分批查 20 个部门 = <strong>5~21 轮模型推理</strong></td>
+              <td>写 1 段异步并发过滤脚本 + 最终总结 = <strong>2 轮模型推理</strong></td>
+            </tr>
+            <tr>
+              <td><strong>中间数据 Token 消耗</strong></td>
+              <td>20 份原始报销明细（可能 100K+ Token）全部灌入 Context 且每轮重复计费</td>
+              <td>原始明细留在沙箱内存被代码过滤，<strong>仅 Top-5 摘要（~300 Token）进入 Context</strong></td>
+            </tr>
+            <tr>
+              <td><strong>逻辑与计算准确性</strong></td>
+              <td>让模型肉眼求和、比大小、处理分页游标，极易漏项或算错</td>
+              <td>循环、条件分支、数值聚合与分页全部由 Python/TS <strong>100% 确定性执行</strong></td>
+            </tr>
+            <tr>
+              <td><strong>组合工具能力</strong></td>
+              <td>一次 <code>tool_use</code> 只能表达单步调用，依赖数据必须等下一轮</td>
+              <td>天然支持变量传递（把 A 的输出拆解喂给 B）、局部重试与异常兜底</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Mainstream Implementations -->
+    <section id="s-impl">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>三大主流架构落地形态</h2>
+        <span class="sec-hint">Anthropic PTC · Cloudflare Code Mode · smolagents</span>
+      </div>
+
+      <div class="tabs" id="cm-tabs">
+        <button class="tab-btn active" data-m="anthropic">Anthropic PTC（云端容器暂停/续跑）</button>
+        <button class="tab-btn" data-m="cloudflare">Cloudflare Code Mode（MCP → TS + Isolate）</button>
+        <button class="tab-btn" data-m="smol">smolagents CodeAgent（本地/容器）</button>
+      </div>
+      <div class="grid-2">
+        <pre id="cm-code"></pre>
+        <div class="card" id="cm-notes"></div>
+      </div>
+    </section>
+
+    <!-- 04. Security Boundaries -->
+    <section id="s-sec">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>沙箱安全边界与反失控护栏</h2>
+        <span class="sec-hint">执行模型生成的代码，核心铁律：沙箱内零凭证、默认断网、调用次数封顶</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-r">零凭证原则</span> Credentials Outside Sandbox</h3>
+          <p>绝不把 API Key / DB 密码通过环境变量塞进沙箱。沙箱代码只能调用宿主注入的 RPC Stub，真实鉴权与密钥注入全部在沙箱外的 Host RPC Proxy 完成。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">资源与调用配额</span> 防死循环打爆下游</h3>
+          <p>模型可能写出 <code>while True</code> 分页死循环。沙箱必须限制 CPU/内存/总超时（如 30s），且 RPC Proxy 限制单段脚本最大工具调用次数（如 ≤ 50 次）。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">写操作隔离</span> 高危工具禁入批量循环</h3>
+          <p>用 <code>allowed_callers</code> 白名单控制：只读查询、日志聚合开放给 Code Mode；删库、转账、发邮件等不可逆写工具禁止在脚本循环内静默执行，必须退回单步审批（HITL）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. When to Use -->
+    <section id="s-when">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>工程选型边界：何时用 Code Mode，何时回归普通 Tool Call？</h2>
+        <span class="sec-hint">不是所有工具都适合写代码调用</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-g">强烈推荐 Code Mode</span></h3>
+          <ul>
+            <li>需要 <strong>批量查询 / 分页遍历 / 多源 Join 聚合</strong> 的数据分析与排查任务。</li>
+            <li>工具原始返回体极大（数万行日志、上千条工单），但最终只需 Top-K 或统计值。</li>
+            <li>存在明确条件分支、循环依赖（如先查 A 再按结果批量查 B）且对延迟敏感。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-o">保持普通 Tool Call</span></h3>
+          <ul>
+            <li>单步简单查询（如查一条天气/用户信息）——启动沙箱与写码反而增加额外延迟。</li>
+            <li>需要每步都向用户展示可视化卡片、或逐步人工审批的高危写操作。</li>
+            <li>基础设施不允许运行代码沙箱（强合规/无容器隔离环境）的轻量应用。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cmSteps = [
+      {
+        badge: "步骤 1 · 编排写码",
+        title: "模型用代码替代多轮 JSON 工具调用",
+        desc: "系统将允许代码调用的工具编译成精简的函数签名（Python Stub 或 TypeScript 类型定义）放进提示词。模型直接写一段包含循环、并发与数据筛选的脚本。",
+        bullets: [
+          "LLM 在预训练阶段见过海量 Python / TypeScript 代码，写代码组合多个函数往往比嵌套多层 JSON Schema 更稳。",
+          "配合 Tool Search：先搜出需要的工具接口定义，再写一段 Code Mode 脚本批量执行。"
+        ],
+        kv: "<strong>核心转变：</strong>把“控制流（循环、条件、并发）”从昂贵的 LLM 推理轮次，下沉到廉价且确定性的代码运行时。"
+      },
+      {
+        badge: "步骤 2 · 挂起与 RPC 桥接",
+        title: "沙箱内调 Stub → 宿主代理执行真实工具",
+        desc: "脚本在隔离沙箱中运行，每当执行 await get_expenses(dept) 时，通过 IPC/RPC 通知沙箱外的 Host Proxy（或暂停容器返回 tool_use），由宿主带上凭证执行真实 API/MCP 调用。",
+        bullets: [
+          "支持 asyncio.gather / Promise.all 一键并发数十个工具请求。",
+          "原始响应数据直接写回沙箱变量内存，完全绕过 LLM 上下文窗口。"
+        ],
+        kv: "<strong>安全设计：</strong>即使模型代码被 Prompt Injection 劫持，也无法从沙箱里打印或偷走任何上游 API Key。"
+      },
+      {
+        badge: "步骤 3 · 确定性过滤与聚合",
+        title: "在沙箱内存里完成清洗、计算与排序",
+        desc: "代码在沙箱内直接完成正则过滤、字段裁剪、金额求和、去重、Top-K 截断等脏活累活。",
+        bullets: [
+          "彻底消除 LLM 做数值计算、日期比较或长列表统计时的幻觉误差。",
+          "如果中间代码抛异常（如 KeyError），捕获 traceback 回传给模型，模型修一处代码即可重跑。"
+        ],
+        kv: "<strong>成本收益：</strong>100KB~2MB 的原始数据在沙箱里压缩成几百字节摘要，输入 Token 成本可降 80%~95%。"
+      },
+      {
+        badge: "步骤 4 · 精简回传",
+        title: "仅 stdout / 最终返回值进入 LLM Context",
+        desc: "脚本执行结束后，只把 print() 输出或 return 的精简结构化结果作为单次 tool_result 回传给模型。",
+        bullets: [
+          "需对 stdout 设最大字节上限（如 16KB），防止模型写出 print(raw_all_data) 意外把大对象倒进上下文。"
+        ],
+        kv: "<strong>工程提示：</strong>在系统提示词中明确告知模型“只打印聚合后的结论或 Top-K 样本，不要打印整份原始数组”。"
+      },
+      {
+        badge: "步骤 5 · 极速收口",
+        title: "1~2 轮推理完成复杂多步任务",
+        desc: "模型拿到干净准确的聚合数据后，直接生成最终回答，端到端延迟和 Token 账单大幅优于传统逐轮 Agent Loop。",
+        bullets: [
+          "可与 MCP 无缝结合：MCP 负责统一外部连接器，Code Mode 负责在沙箱内高效编排多个 MCP 工具。"
+        ],
+        kv: "<strong>面试连招：</strong>把 MCP + Tool Search + Code Mode 串起来讲——MCP 解决接入标准化，Tool Search 解决工具太多塞不下，Code Mode 解决多步调用慢且中间数据撑爆上下文。"
+      }
+    ];
+
+    const panel = document.getElementById('cm-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = cmSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const implData = {
+      anthropic: {
+        code: `# Anthropic Programmatic Tool Calling (Python)
+# 工具声明 allowed_callers: ["code_execution_20250825"]
+import asyncio, json
+
+depts = await list_departments()
+results = await asyncio.gather(*[
+    get_expenses(dept_id=d["id"], quarter="Q3") for d in depts
+])
+over_budget = [
+    {"dept": d["name"], "total": sum(x["amount"] for x in r)}
+    for d, r in zip(depts, results)
+    if sum(x["amount"] for x in r) > d["budget"]
+]
+print(json.dumps(sorted(over_budget, key=lambda x: -x["total"])[:5]))`,
+        notes: `<h3>Anthropic PTC 机制要点</h3><ul>
+          <li>通过 <code>allowed_callers</code> 精确控制哪些工具允许被沙箱代码调用，哪些只能由模型直调。</li>
+          <li>代码调用外部工具时云端沙箱自动挂起，把请求以带 <code>caller</code> 标识的 <code>tool_use</code> 发回你的后端，拿到结果后再恢复沙箱继续执行。</li>
+          <li>原始 <code>tool_result</code> 直接回灌沙箱而不进模型上下文。</li>
+        </ul>`
+      },
+      cloudflare: {
+        code: `// Cloudflare Code Mode: MCP Schema -> TypeScript API
+// 模型直接编写跑在 V8 Isolate 里的 TypeScript
+const prs = await github.listPullRequests({ repo: "core", state: "open" });
+const stale = prs
+  .filter(pr => Date.now() - Date.parse(pr.updated_at) > 7 * 864e5)
+  .map(pr => ({ id: pr.number, author: pr.user, title: pr.title }));
+
+return { count: stale.length, top5: stale.slice(0, 5) };`,
+        notes: `<h3>Cloudflare Code Mode 要点</h3><ul>
+          <li>把任意 MCP Server 的 JSON Schema 动态转成 TypeScript <code>.d.ts</code> 接口声明，模型用强类型 TS 写编排脚本。</li>
+          <li>运行在毫秒级冷启动的 <strong>V8 Isolate</strong> 沙箱中，无互联网直连权限，只通过受控 RPC Binding 调外部 MCP。</li>
+          <li>核心洞察：LLM 写 TypeScript 调 SDK 的准确率显著高于手写复杂嵌套 JSON Tool Call。</li>
+        </ul>`
+      },
+      smol: {
+        code: `# HuggingFace smolagents CodeAgent 思路
+# 直接将 Python 代码块作为每一步的标准 Action
+pages = []
+cursor = None
+while len(pages) < 5:
+    res = fetch_logs(service="pay", cursor=cursor)
+    pages.extend(e for e in res["items"] if e["level"] == "ERROR")
+    cursor = res.get("next_cursor")
+    if not cursor:
+        break
+final_answer(f"Found {len(pages)} errors, top: {pages[:3]}")`,
+        notes: `<h3>smolagents CodeAgent 要点</h3><ul>
+          <li>开源框架代表，将 Agent 的每一步动作直接统一为可执行 Python 代码，天然支持循环分页与数据清洗。</li>
+          <li>支持本地受限 AST 解释器或 Docker / E2B 远端沙箱执行，适合自研 Agent 快速验证 Code Mode 范式。</li>
+        </ul>`
+      }
+    };
+    const mBtns = document.querySelectorAll('#cm-tabs .tab-btn');
+    function renderImpl(k) {
+      document.getElementById('cm-code').textContent = implData[k].code;
+      document.getElementById('cm-notes').innerHTML = implData[k].notes;
+      mBtns.forEach(b => b.classList.toggle('active', b.dataset.m === k));
+    }
+    mBtns.forEach(b => b.onclick = () => renderImpl(b.dataset.m));
+    renderImpl('anthropic');
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

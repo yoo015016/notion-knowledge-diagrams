@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Search · 动态工具搜索与延迟加载</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Tool Search · 动态工具搜索与延迟加载</span></div>
+      <div class="nav-links">
+        <a href="#s-flow" class="active">01 延迟加载链路</a>
+        <a href="#s-why">02 为什么需要</a>
+        <a href="#s-algo">03 检索策略对比</a>
+        <a href="#s-cache">04 Prompt Cache 保活</a>
+        <a href="#s-prod">05 生产实践</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Deferred Loading & Tool Search Sequence -->
+    <section id="s-flow">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>延迟加载（Deferred Loading）与按需工具发现链路</h2>
+        <span class="sec-hint">核心思路：海量工具留在索引库，上下文只加载当前任务真正需要的 Top-K Schema</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 358" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ts-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="ts-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="ts-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- 4 Lanes -->
+            <rect x="10" y="10" width="138" height="52" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+            <text x="79" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Harness / Runtime</text>
+            <text x="79" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">控制前缀与工具装载</text>
+
+            <rect x="170" y="10" width="138" height="52" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+            <text x="239" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">LLM（上下文窗口）</text>
+            <text x="239" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">仅见核心工具+元工具</text>
+
+            <rect x="330" y="10" width="142" height="52" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+            <text x="401" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Tool Search Index</text>
+            <text x="401" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">BM25 / Regex / 向量库</text>
+
+            <rect x="494" y="10" width="136" height="52" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+            <text x="562" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">工具库（100+）</text>
+            <text x="562" y="47" text-anchor="middle" font-size="9.8" fill="#78756d">defer_loading: true</text>
+
+            <!-- Lifelines -->
+            <line x1="79" y1="62" x2="79" y2="348" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="239" y1="62" x2="239" y2="348" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="401" y1="62" x2="401" y2="348" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="562" y1="62" x2="562" y2="348" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0 -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="6" y="76" width="628" height="46" rx="6" fill="transparent"/>
+              <line x1="79" y1="100" x2="233" y2="100" stroke="#d97757" stroke-width="1.8" marker-end="url(#ts-o)"/>
+              <text x="156" y="93" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">1. 首轮只注 3~5 核心工具 + tool_search</text>
+              <rect x="486" y="84" width="142" height="28" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
+              <text x="557" y="102" text-anchor="middle" font-size="9.8" fill="#4a4945">其余 95+ 工具保持休眠</text>
+            </g>
+
+            <!-- Step 1 -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="6" y="128" width="628" height="48" rx="6" fill="transparent"/>
+              <line x1="239" y1="148" x2="395" y2="148" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ts-b)"/>
+              <line x1="401" y1="164" x2="556" y2="164" stroke="#6e52a8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ts-b)"/>
+              <text x="318" y="142" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2f6db0">2. 模型调用 tool_search("github create pr")</text>
+              <text x="479" y="159" text-anchor="middle" font-size="9.8" fill="#6e52a8">检索匹配 Top-K（3~5 个）</text>
+            </g>
+
+            <!-- Step 2 -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="6" y="182" width="628" height="50" rx="6" fill="transparent"/>
+              <line x1="401" y1="202" x2="85" y2="202" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ts-g)"/>
+              <line x1="79" y1="220" x2="233" y2="220" stroke="#d97757" stroke-width="1.8" marker-end="url(#ts-o)"/>
+              <text x="242" y="196" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2e7d5b">3. 返回 tool_reference / 命中工具完整 Schema</text>
+              <text x="156" y="214" text-anchor="middle" font-size="9.8" fill="#b85a3a">追加至消息尾部展开（不改顶部前缀）</text>
+            </g>
+
+            <!-- Step 3 -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="6" y="238" width="628" height="50" rx="6" fill="transparent"/>
+              <line x1="239" y1="258" x2="556" y2="258" stroke="#d97757" stroke-width="1.8" marker-end="url(#ts-o)"/>
+              <line x1="562" y1="276" x2="245" y2="276" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ts-g)"/>
+              <text x="401" y="252" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">4. 模型直接调用刚激活的目标工具（如 github_create_pr）</text>
+              <text x="401" y="271" text-anchor="middle" font-size="9.8" fill="#2e7d5b">返回执行结果，完成任务</text>
+            </g>
+
+            <!-- Step 4 -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="6" y="294" width="628" height="44" rx="6" fill="transparent"/>
+              <rect x="26" y="302" width="588" height="28" rx="6" fill="#f9ebe5" stroke="#ecc6b6"/>
+              <text x="320" y="320" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">5. 长会话治理：单轮预算上限 + 跨压缩周期按需重搜，避免工具定义再次堆积</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ts-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Why Tool Search -->
+    <section id="s-why">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>为什么超过 20~30 个工具就必须做 Tool Search？</h2>
+        <span class="sec-hint">全量塞入 Schema 不只烧钱，更会直接拉垮模型选型准确率</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-r">Token 爆炸</span> 上下文被定义吃光</h3>
+          <p>接 5 个 MCP Server（GitHub + Slack + Jira + Sentry + DB）常有 50~100+ 工具，光 JSON Schema 就占 <strong>30K~55K Token</strong>——用户还没说一句话，预算先扣掉一大截。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">Tool Confusion</span> 选错工具与参数串台</h3>
+          <p>工具数超过 30~50 个后，相似命名的工具（如 <code>search_issues</code> vs <code>list_tickets</code>）在注意力中互相干扰，模型更容易选错工具或填错参数字段。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">按需加载收益</span> 省 80%+ Token 且提准</h3>
+          <p>Anthropic 实测开启 <code>defer_loading</code> + Tool Search 后，首轮工具定义 Token 下降 <strong>85%+</strong>，同时在多 MCP 场景下的工具选择准确率显著提升。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Retrieval Strategies -->
+    <section id="s-algo">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>四种工具检索策略对比</h2>
+        <span class="sec-hint">没有银弹：按工具规模、命名规范和延迟预算选型</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>检索策略</th><th>匹配方式</th><th>优点</th><th>局限 / 适用规模</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Regex / 前缀过滤</strong></td>
+              <td>模型输出正则（如 <code>github.*pr</code>）匹配工具名与描述</td>
+              <td>零外部依赖、亚毫秒级延迟、结果完全确定</td>
+              <td>要求工具命名规范清晰；适合 <strong>30~150 个</strong>结构化工具</td>
+            </tr>
+            <tr>
+              <td><strong>BM25 词法检索</strong></td>
+              <td>基于词频/逆文档频率对自然语言查询打分（如 Anthropic 内置 BM25 搜索）</td>
+              <td>无需猜精确前缀、容错率高、不需向量数据库</td>
+              <td>跨语种/强同义词召回较弱；适合 <strong>50~500 个</strong>工具（最稳妥默认项）</td>
+            </tr>
+            <tr>
+              <td><strong>Embedding 语义检索</strong></td>
+              <td>Query 与工具文档（名称+描述+示例）向量余弦相似度 + Rerank</td>
+              <td>理解抽象业务意图与同义词，支持千级工具库</td>
+              <td>增加 Embedding 延迟与索引同步运维；适合 <strong>500+</strong> 企业级工具市场</td>
+            </tr>
+            <tr>
+              <td><strong>分层目录（渐进披露）</strong></td>
+              <td>先给 10 个 Domain/Server 摘要，选中域后再展开该域工具列表</td>
+              <td>极低 Token、无检索黑盒、模型推理路径清晰</td>
+              <td>多 1 轮交互；非常适合按 MCP Server 或业务域天然分层的平台</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Prompt Cache Conflict & Solution -->
+    <section id="s-cache">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>架构核心坑：动态加载工具如何不击穿 Prompt Cache？</h2>
+        <span class="sec-hint">面试高频追问：工具列表变了，缓存岂不是全失效了？</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-r">反面做法</span> 直接改顶部 <code>tools[]</code> 数组</h3>
+          <ul>
+            <li>第 1 轮顶部 <code>tools[]</code> 有 5 个工具，第 2 轮搜到新工具后直接插进顶部 <code>tools[]</code>。</li>
+            <li>由于 <code>tools</code> 位于请求最前面的前缀区，任何增删排序变化都会导致 <strong>System + 历史消息前缀缓存 100% 失效</strong>，TTFT 和费用瞬间飙升。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">正确解法</span> Append-Only 尾部展开（<code>tool_reference</code>）</h3>
+          <ul>
+            <li>顶部静态前缀（System + 常驻核心工具 + <code>tool_search</code>）<strong>全程保持字节级不变</strong>。</li>
+            <li>搜到的工具定义作为 <code>tool_result</code>（或 API 原生 <code>tool_reference</code> 块）<strong>追加在对话尾部</strong>；服务端自动将其纳入可见工具集，前缀缓存命中率保持 90%+。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Production Practices -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>生产落地三大细节</h2>
+        <span class="sec-hint">决定 Tool Search 线上好用还是“搜不到/瞎调用”的关键</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>① 常驻白名单（Always-Loaded）</h3>
+          <p>把 80% 轮次都会用的 3~5 个核心工具（如 <code>read_file</code>、<code>bash</code>、<code>search_code</code>）设为常驻，避免每次简单操作都白白多走一轮搜索延迟。</p>
+        </div>
+        <div class="card">
+          <h3>② 检索友好型元数据</h3>
+          <p>给工具补充 <code>domain / tags / synonyms</code> 与典型用户说法（如把“发飞书/通知/群消息”写进检索索引），否则模型搜“通知同事”找不到 <code>im_post_card</code>。</p>
+        </div>
+        <div class="card">
+          <h3>③ 零命中兜底与命名空间提示</h3>
+          <p>当 <code>tool_search</code> 返回空时，返回可用域清单（如 <code>Available domains: github, jira, sql</code>），引导模型换关键词重搜，防止模型直接幻觉编造工具名。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tsSteps = [
+      {
+        badge: "步骤 1 · 极简首轮前缀",
+        title: "核心工具常驻 + 其余工具 defer_loading",
+        desc: "在多 MCP / 百级工具平台中，首轮只向模型暴露 3~5 个高频基础工具和 1 个 tool_search 元工具，其余工具在注册表标记 defer_loading: true，不占首轮 Context。",
+        bullets: [
+          "顶部 tools[] 保持极小且完全静态，最大化 Prompt Cache 复用。",
+          "可在 System Prompt 里附一行轻量目录（仅列 Server/Domain 名称，不列具体参数）帮助模型知道“能搜什么”。"
+        ],
+        kv: "<strong>工程经验：</strong>工具总数 ≤ 15~20 个时直接全量加载更省延迟；超过 25~30 个或接 3 个以上 MCP Server 时再开启 Tool Search。"
+      },
+      {
+        badge: "步骤 2 · 意图检索",
+        title: "模型按任务意图调用 tool_search",
+        desc: "当用户要求涉及长尾能力（如“帮我在 GitHub 提 PR 并同步 Jira 单号”）时，模型先调用 tool_search 传入关键词、自然语言意图或正则模式。",
+        bullets: [
+          "支持单轮并行发起多次 tool_search（如同时搜 github 和 jira 工具），把多域发现合并在 1 轮内完成。",
+          "索引层对工具名、description、参数名、domain 标签联合打分，只返回 Top-K（通常 3~5 个）。"
+        ],
+        kv: "<strong>防噪关键：</strong>Top-K 不要设太大（如 20 个），否则会把 Tool Confusion 问题重新带回上下文。"
+      },
+      {
+        badge: "步骤 3 · 尾部展开（保缓存）",
+        title: "以 tool_result / tool_reference 追加展开",
+        desc: "检索结果不回写修改顶部 tools[] 数组，而是作为本轮 tool_result 追加到消息历史尾部（如 Anthropic 原生 tool_reference 机制会在服务端自动展开完整 Schema）。",
+        bullets: [
+          "前文所有 System Prompt 和历史对话的前缀字节完全不变，Prompt Cache 零击穿。",
+          "若自研 Harness 面向不支持 tool_reference 的模型，也可把精简 Schema 文本放进 tool_result，并通过统一代理工具 call_tool(name, args) 转发执行。"
+        ],
+        kv: "<strong>架构对比：</strong>原生 tool_reference 能继续享受服务端 Strict Schema 校验；自研代理转发则需在 Harness 层补齐 Zod/Pydantic 校验。"
+      },
+      {
+        badge: "步骤 4 · 执行闭环",
+        title: "直接调用已激活的目标工具",
+        desc: "模型看到展开后的精确 Schema，生成规范参数并发起正式工具调用，走完常规的权限审批、执行与结果回传闭环。",
+        bullets: [
+          "如果模型首次搜偏了，仍可再次调用 tool_search 补充检索（需限制单任务最多连续搜 2~3 次防空转）。"
+        ],
+        kv: "<strong>延迟权衡：</strong>Tool Search 会增加 1 次轻量检索轮次，但省下的数万输入 Token 往往能把 TTFT 和整体成本拉低一大截。"
+      },
+      {
+        badge: "步骤 5 · 长会话治理",
+        title: "防止长对话中工具定义再次膨胀",
+        desc: "在几十轮的超长会话中，如果每次搜出的工具都永久留在上下文，尾部也会逐渐堆积。",
+        bullets: [
+          "配合 Context Compaction：压缩旧对话时顺带清理早已不再使用的历史 tool_reference，需要时模型重新按需搜索即可。"
+        ],
+        kv: "<strong>和渐进披露的关系：</strong>Tool Search 是渐进披露（Progressive Disclosure）在工具层的标准落地形态。"
+      }
+    ];
+
+    const panel = document.getElementById('ts-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = tsSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
