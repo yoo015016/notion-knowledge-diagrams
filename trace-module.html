@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace · 智能体链路追踪与归因</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Trace · 智能体链路追踪与归因</span></div>
+      <div class="nav-links">
+        <a href="#s-tree" class="active">01 嵌套 Span 瀑布图</a>
+        <a href="#s-apm">02 vs 传统 APM</a>
+        <a href="#s-otel">03 OTel 标准与选型</a>
+        <a href="#s-prod">04 脱敏采样与回流</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Hierarchical Span Waterfall & Trace Grading -->
+    <section id="s-tree">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Agent 多层 Span 嵌套瀑布图与步骤级归因（Trace Grading）</h2>
+        <span class="sec-hint">线上 Agent 跑偏或花掉 2 美元，全靠 Trace 定位是哪一步、哪一个工具、哪段上下文惹的祸</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <!-- Header timeline -->
+            <text x="20" y="22" font-size="10.5" font-weight="700" fill="#78756d">Span 树层级</text>
+            <text x="276" y="22" font-size="10.5" font-weight="700" fill="#78756d">执行时间轴（Total 8.4s · $0.042 · Cache 84%）</text>
+            <line x1="16" y1="30" x2="624" y2="30" stroke="#e5e2d8"/>
+
+            <!-- Row 0: Root Trace -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="12" y="38" width="616" height="44" rx="6" fill="transparent"/>
+              <text x="22" y="64" font-size="11" font-weight="700" fill="#141413">Root Trace · agent_run</text>
+              <rect x="276" y="48" width="336" height="24" rx="5" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="444" y="64" text-anchor="middle" font-size="9.6" font-weight="600" fill="#b85a3a">session_id · user_id · prompt_v12 (8.4s)</text>
+            </g>
+
+            <!-- Row 1: Generation Span -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="12" y="88" width="616" height="46" rx="6" fill="transparent"/>
+              <text x="36" y="115" font-size="10.8" font-weight="600" fill="#2f6db0">├─ LLM Generation #1</text>
+              <rect x="282" y="99" width="108" height="24" rx="5" fill="#eaf2fb" stroke="#2f6db0"/>
+              <text x="336" y="115" text-anchor="middle" font-size="9.4" fill="#2f6db0">TTFT 0.6s · 2.1s</text>
+            </g>
+
+            <!-- Row 2: Tool Span (with error) -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="12" y="140" width="616" height="46" rx="6" fill="transparent"/>
+              <text x="36" y="167" font-size="10.8" font-weight="600" fill="#b83d3d">├─ Tool · sql_query [ERR]</text>
+              <rect x="392" y="151" width="76" height="24" rx="5" fill="#fbeaea" stroke="#b83d3d"/>
+              <text x="430" y="167" text-anchor="middle" font-size="9.4" font-weight="600" fill="#b83d3d">0.9s · 400</text>
+            </g>
+
+            <!-- Row 3: Subagent Span -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="12" y="192" width="616" height="46" rx="6" fill="transparent"/>
+              <text x="36" y="219" font-size="10.8" font-weight="600" fill="#6e52a8">├─ Subagent · researcher</text>
+              <rect x="470" y="203" width="84" height="24" rx="5" fill="#f2eefb" stroke="#6e52a8"/>
+              <text x="512" y="219" text-anchor="middle" font-size="9.4" fill="#6e52a8">traceparent 透传</text>
+            </g>
+
+            <!-- Row 4: Final LLM + Guardrail -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="12" y="244" width="616" height="46" rx="6" fill="transparent"/>
+              <text x="36" y="271" font-size="10.8" font-weight="600" fill="#2e7d5b">└─ LLM #2 + Output DLP</text>
+              <rect x="556" y="255" width="56" height="24" rx="5" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="584" y="271" text-anchor="middle" font-size="9.2" fill="#2e7d5b">1.5s ✓</text>
+            </g>
+
+            <!-- Bottom: Trace Grading Bar -->
+            <g class="svg-node" data-step="5">
+              <rect class="hl" x="12" y="302" width="616" height="48" rx="8" fill="#f4f2ec" stroke="#d3cec0"/>
+              <text x="320" y="323" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">Trace Grading（步骤级归因）：锁定首次出错 Span → 区分检索锅 / 工具锅 / 模型锅</text>
+              <text x="320" y="340" text-anchor="middle" font-size="9.5" fill="#78756d">一键将含失败 Span 的线上 Trace 脱敏导出为离线 Eval Golden Case</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="tr-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Traditional APM vs Agent Tracing -->
+    <section id="s-apm">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>传统微服务 APM vs Agent Tracing 的核心差异</h2>
+        <span class="sec-hint">HTTP 200 不代表 Agent 答对了——语义级质量与 Token 账单才是核心观测面</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>观测维度</th><th>传统微服务 APM（Jaeger / SkyWalking）</th><th>Agent Tracing（OTel GenAI / Langfuse）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>成功判据</strong></td>
+              <td>HTTP 200、无 Exception</td>
+              <td>HTTP 200 仍可能幻觉/答非所问，必须叠加 <strong>Trace Grading / User Feedback</strong></td>
+            </tr>
+            <tr>
+              <td><strong>核心指标</strong></td>
+              <td>QPS、P99 延迟、错误率</td>
+              <td>TTFT、TPS、<code>input/cache_read/reasoning/output</code> Token 账单、步数、工具命中率</td>
+            </tr>
+            <tr>
+              <td><strong>载荷特点</strong></td>
+              <td>轻量短参数与状态码</td>
+              <td>动辄数十万字符的 Prompt、Tool Result 与 Thinking 轨迹（需脱敏与大对象外置）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Standards & Tools -->
+    <section id="s-otel">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>开放标准（OpenTelemetry GenAI）与观测平台选型</h2>
+        <span class="sec-hint">埋点优先走 OTel 标准语义属性，避免被单一观测 SaaS 绑定</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>标准 / 平台</th><th>特点</th><th>适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenTelemetry GenAI SemConv</strong></td>
+              <td>统一 <code>gen_ai.system</code>、<code>gen_ai.usage.input_tokens</code> 等字段，W3C <code>traceparent</code> 跨服务透传</td>
+              <td>所有中大型自研 Agent 平台的底层埋点标准</td>
+            </tr>
+            <tr>
+              <td><strong>Langfuse（开源可自托管）</strong></td>
+              <td>Trace + Prompt 版本管理 + 在线/离线 Evals + 成本看板一体，原生兼容 OTel</td>
+              <td>私有化/数据合规要求高的团队首选</td>
+            </tr>
+            <tr>
+              <td><strong>LangSmith / Arize Phoenix</strong></td>
+              <td>深度集成框架状态机可视化或 Embedding/RAG 检索质量诊断</td>
+              <td>重度使用 LangGraph 或重度调优 RAG 召回的团队</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. Production Details -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>生产级 Trace 落地四大工程细节</h2>
+        <span class="sec-hint">既要看得清故障，又不能把日志存储费用和隐私合规搞炸</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-r">隐私与体积</span> 写入前 PII 脱敏 + 大载荷截断</h3>
+          <p>Trace 写入前必须剥离用户密码、身份证、API Key；超长文件/图片内容只存对象存储引用链接，防止 ES/ClickHouse 被撑爆。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">智能采样</span> 尾部异常全采（Tail-Based Sampling）</h3>
+          <p>全量存 100% 请求成本高昂：对<strong>报错、用户点踩、耗时超 P95、Token 超预算</strong>的 Trace 100% 留存，正常平稳请求按 5%~10% 抽样。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const trSteps = [
+      {
+        badge: "Root Trace · 会话级总览",
+        title: "绑定业务元数据与代码/Prompt 版本",
+        desc: "每条顶层 Trace 必须打齐 session_id、user_id、prompt_version、harness_git_sha 与总费用，才能在版本发布后按维度切片对比指标变化。",
+        bullets: [
+          "没有打 prompt_version 和 model_id 的 Trace，出问题时根本没法做版本归因。"
+        ],
+        kv: "<strong>核心维度：</strong>按 Session 聚合多轮 Trace，才能看清一次完整长任务的真实成本与收敛步数。"
+      },
+      {
+        badge: "Generation Span · 模型推理",
+        title: "记录完整 Token 拆解与首字延迟",
+        desc: "单次 LLM 调用必须记录 model、temperature/reasoning_effort、TTFT、总耗时、stop_reason，以及 input / cache_creation / cache_read / reasoning / output 五项精确 Token。",
+        bullets: [
+          "通过比对相邻两轮的 cache_read 骤降，可瞬间揪出 Prompt Cache 击穿 Bug。"
+        ],
+        kv: "<strong>成本分析：</strong>一眼看出费用是被长上下文 input 吃掉，还是被过高的 reasoning token 吃掉。"
+      },
+      {
+        badge: "Tool Span · 工具执行",
+        title: "捕获参数校验、重试次数与返回体大小",
+        desc: "记录工具名、脱敏参数、耗时、是否报错（is_error）、重试次数以及返回字节数。",
+        bullets: [
+          "高频发现：某个工具单次返回 80KB 原始 JSON 瞬间撑爆上下文，在 Trace 瀑布图里一目了然。"
+        ],
+        kv: "<strong>跨边界关联：</strong>如果工具调用外部 MCP Server，通过请求头透传 traceparent 打通端到端调用链。"
+      },
+      {
+        badge: "Subagent Span · 多智能体协同",
+        title: "跨进程、跨子窗口的父子链路串联",
+        desc: "主 Agent 派发 Subagent 或异步 Worker 时，必须把 W3C traceparent 写入消息头，让子任务的几十个 Span 干净地挂在父节点之下。",
+        bullets: [
+          "避免多 Agent 系统变成一堆互相割裂的孤岛日志，一眼算出每个子 Agent 的真实花费。"
+        ],
+        kv: "<strong>排障效率：</strong>嵌套树能立刻看出“主控派了 3 个并发 Subagent，其中第 2 个拖慢了整体长尾”。"
+      },
+      {
+        badge: "Guardrail & DLP Span",
+        title: "安全策略命中与人工审批耗时独立计量",
+        desc: "把 Input/Output Guardrail 耗时、HITL 人工等待时长与模型纯执行时长分开统计，避免把“人类隔天审批的 12 小时”算成系统延迟故障。",
+        bullets: [
+          "统计护栏误杀率与拦截分布，指导策略规则持续迭代。"
+        ],
+        kv: "<strong>SLA 指标：</strong>区分 Wall-clock Time（含人等时间）与 Active Execution Time（纯机器耗时）。"
+      },
+      {
+        badge: "Trace Grading · 步骤级归因",
+        title: "定位“首次出错点（First Failure Step）”",
+        desc: "一个 15 步的 Agent 最终答错了，往往早在第 4 步检索漏关键文件或工具参数填错时就注定失败。Trace Grading 让人工或 Judge 精准标注出首次出错的 Span。",
+        bullets: [
+          "把标注出的典型失败 Trace 一键脱敏导入离线 Eval Dataset，形成持续改进飞轮。"
+        ],
+        kv: "<strong>面试金句：</strong>“没有 Trace 的 Agent 像黑盒盲飞；没有 Trace Grading 的日志只是占磁盘的垃圾。”"
+      }
+    ];
+
+    const panel = document.getElementById('tr-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = trSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
