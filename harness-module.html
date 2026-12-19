@@ -244,6 +244,111 @@
     }
     .link-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+    /* Interview Margin Comment (面试批注旁枝) */
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fffdf9;
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+      padding: 15px 16px;
+      z-index: 90;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaIn 0.16s ease-out; }
+    @keyframes qaIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: var(--surface-2); color: var(--text); }
+    .qa-q {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0 0 10px;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .qa-list li { margin-bottom: 6px; }
+    .qa-list strong { color: var(--text); }
+    .qa-tip {
+      font-size: 12.2px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .qa-tip strong { color: var(--accent-hover); }
+
     @media (max-width: 820px) {
       .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
     }
@@ -259,6 +364,7 @@
         <a href="#s-hooks">生命周期钩子</a>
         <a href="#s-comp">主流 Harness 对比</a>
         <a href="#s-build">自研 vs 选型</a>
+        <button class="qa-pin" id="qa-nav-btn" style="margin-left:4px;">面试批注 (5)</button>
       </nav>
     </div>
   </header>
@@ -268,7 +374,10 @@
     <section id="s-arch">
       <div class="sec-head">
         <h2><span class="sec-num">01</span>核心架构：Agent = Model + Harness</h2>
-        <span class="sec-hint">模型只管推理决策，Harness 承接全部工程运行底座</span>
+        <div class="sec-head-right">
+          <span class="sec-hint">模型只管推理决策，Harness 承接全部工程运行底座</span>
+          <button class="qa-pin" data-qa="0">面试批注 · Q1</button>
+        </div>
       </div>
 
       <div class="split-layout">
@@ -352,7 +461,10 @@
     <section id="s-prin">
       <div class="sec-head">
         <h2><span class="sec-num">02</span>Harness Engineering 4 条核心工程原则</h2>
-        <span class="sec-hint">同等模型下，决定生产上限的是 Harness 质量</span>
+        <div class="sec-head-right">
+          <span class="sec-hint">同等模型下，决定生产上限的是 Harness 质量</span>
+          <button class="qa-pin" data-qa="1">面试批注 · Q2</button>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -386,7 +498,10 @@
     <section id="s-hooks">
       <div class="sec-head">
         <h2><span class="sec-num">03</span>生命周期钩子（Hooks）与四大扩展边界</h2>
-        <span class="sec-hint">优秀 Harness 的可扩展性来自标准拦截点</span>
+        <div class="sec-head-right">
+          <span class="sec-hint">优秀 Harness 的可扩展性来自标准拦截点</span>
+          <button class="qa-pin" data-qa="2">面试批注 · Q3</button>
+        </div>
       </div>
 
       <div class="split-layout">
@@ -458,7 +573,10 @@
     <section id="s-comp">
       <div class="sec-head">
         <h2><span class="sec-num">04</span>主流 Agent Harness 横向对比（与通用框架辨析）</h2>
-        <span class="sec-hint">Harness 是完整运行骨架；通用框架是搭骨架的积木</span>
+        <div class="sec-head-right">
+          <span class="sec-hint">Harness 是完整运行骨架；通用框架是搭骨架的积木</span>
+          <button class="qa-pin" data-qa="3">面试批注 · Q4</button>
+        </div>
       </div>
 
       <div class="tabs" id="hm-tabs">
@@ -505,7 +623,10 @@
     <section id="s-build">
       <div class="sec-head">
         <h2><span class="sec-num">05</span>架构选型：直接用 SDK 还是自研 Harness？</h2>
-        <span class="sec-hint">按控制权需求与企业合规边界做取舍</span>
+        <div class="sec-head-right">
+          <span class="sec-hint">按控制权需求与企业合规边界做取舍</span>
+          <button class="qa-pin" data-qa="4">面试批注 · Q5</button>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -687,6 +808,107 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+
+    // Interview Margin Comment Drawer (面试批注旁枝)
+    const qaData = [
+      {
+        sec: "01 核心架构",
+        q: "Q1：什么是 Agent Harness？它和 LangGraph / OpenAI Agents SDK 这类通用开发框架有什么区别？",
+        pts: [
+          "<strong>核心公式：</strong>Agent = Model（推理决策）+ Harness（外层运行底座），涵盖上下文注入、循环/压缩控制、工具与安全沙箱、持久化、验证闭环与 Trace/预算。",
+          "<strong>本质差异：</strong>通用框架提供造轮子的积木（状态图、工具绑定、类型校验）；Agent Harness 是把压缩、工作区持久化、权限审批和防死循环全部组装好的完整生产运行骨架。"
+        ],
+        tip: "<strong>追问避坑：</strong>不要把二者说成互斥——Deep Agents 就是用 LangGraph 搭出来的 Harness。"
+      },
+      {
+        sec: "02 工程原则",
+        q: "Q2：为什么说同等模型下，决定 Agent 生产上限的是 Harness Engineering？",
+        pts: [
+          "<strong>构造可验证环境：</strong>模型本身无状态、看不到真实执行结果；Harness 提供确定性外部反馈（测试/Lint/日志/截图），把模糊任务变成可观测闭环。",
+          "<strong>实测效率差距：</strong>MiniMax Code 同模型横评 8 家 Harness 显示，成功率相近时单任务 Token 消耗可相差近 3 倍（17.3M vs 48.2M）。",
+          "<strong>Scaffolding 减法原则：</strong>模型变强时及时删掉过时硬编码脚手架，避免反过来束缚模型能力。"
+        ],
+        tip: "<strong>高分加分点：</strong>结合 Token 效率、注意力效率、杠杆效率三层框架展开。"
+      },
+      {
+        sec: "03 钩子与扩展",
+        q: "Q3：Harness 里的 MCP、Skill、Hook、Plugin 四种扩展机制分别负责什么？",
+        pts: [
+          "<strong>MCP：</strong>扩展外部工具与数据源连接协议（手和眼）。",
+          "<strong>Skill：</strong>按需渐进加载的领域 SOP、参考文档与确定性脚本（专业手册）。",
+          "<strong>Hook：</strong>生命周期事件上的确定性拦截与注入（如 PreToolUse 审批、OnStop 强制跑测试）。",
+          "<strong>Plugin：</strong>将工具 + Skill + Hook + 策略打包的完整能力分发单元。"
+        ],
+        tip: "<strong>追问避坑：</strong>强调 Hook 是确定性代码执行，拥有一票否决权，比写在 Prompt 里的约束可靠得多。"
+      },
+      {
+        sec: "04 主流对比",
+        q: "Q4：Pi、MiniMax Code、dsh、Claude Agent SDK 和 Deep Agents 在设计哲学上有什么核心差异？",
+        pts: [
+          "<strong>Pi / MiniMax Code：</strong>Pi 追求极简内核 + 扩展组装反臃肿；MiniMax Code 基于 Pi + sandbox-runtime 深耕三层效率工程，同模型少烧 57% Token。",
+          "<strong>dsh (DeepSeek)：</strong>主打 Everything is a Plugin 的全插件化解耦架构。",
+          "<strong>Claude Agent SDK / Deep Agents：</strong>前者暴露 Claude Code 生产级闭环开箱即用；后者基于 LangGraph 强项在文件系统上下文卸载与 Checkpointer 持久化。"
+        ],
+        tip: "<strong>面试策略：</strong>挑 2 个你读过源码或深度用过的讲透细节，比泛泛背 6 个名字更有说服力。"
+      },
+      {
+        sec: "05 架构选型",
+        q: "Q5：企业级项目什么时候直接用现成 Harness SDK，什么时候必须自研或深度封装？",
+        pts: [
+          "<strong>直接用 SDK：</strong>快速验证 MVP、模型单一且场景标准（如通用研发助手），把精力放在业务闭环而非基础设施。",
+          "<strong>自研/二次封装控制面：</strong>一旦涉及多模型 Auto 路由、企业级细粒度审批与凭据代理、多租户沙箱隔离，以及与公司工单/CI 系统深度集成，就必须掌控控制面。"
+        ],
+        tip: "<strong>务实结论：</strong>中大型团队常采用“开源极简内核（如 Pi）+ 自研企业安全/路由控制面”的折中路线。"
+      }
+    ];
+
+    const drawer = document.createElement('aside');
+    drawer.className = 'qa-drawer';
+    drawer.innerHTML = `
+      <div class="qa-drawer-top">
+        <span class="qa-tag" id="qa-tag"></span>
+        <div class="qa-controls">
+          <button class="qa-ctrl-btn" id="qa-prev" title="上一题">‹</button>
+          <button class="qa-ctrl-btn" id="qa-next" title="下一题">›</button>
+          <button class="qa-ctrl-btn" id="qa-close" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="qa-q" id="qa-q"></div>
+      <ul class="qa-list" id="qa-list"></ul>
+      <div class="qa-tip" id="qa-tip"></div>
+    `;
+    document.body.appendChild(drawer);
+
+    let curQA = -1;
+    const qaPins = document.querySelectorAll('.qa-pin[data-qa]');
+    const qaNavBtn = document.getElementById('qa-nav-btn');
+
+    function openQA(i) {
+      curQA = (i + qaData.length) % qaData.length;
+      const d = qaData[curQA];
+      document.getElementById('qa-tag').textContent = `面试批注 · ${curQA + 1}/${qaData.length} · ${d.sec}`;
+      document.getElementById('qa-q').textContent = d.q;
+      document.getElementById('qa-list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('qa-tip').innerHTML = d.tip;
+      drawer.classList.add('open');
+      qaPins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === curQA));
+      qaNavBtn.classList.add('open');
+    }
+    function closeQA() {
+      curQA = -1;
+      drawer.classList.remove('open');
+      qaPins.forEach(p => p.classList.remove('open'));
+      qaNavBtn.classList.remove('open');
+    }
+    qaPins.forEach(p => p.onclick = () => {
+      const idx = Number(p.dataset.qa);
+      if (curQA === idx) closeQA(); else openQA(idx);
+    });
+    qaNavBtn.onclick = () => { if (curQA >= 0) closeQA(); else openQA(0); };
+    document.getElementById('qa-prev').onclick = () => openQA(curQA - 1);
+    document.getElementById('qa-next').onclick = () => openQA(curQA + 1);
+    document.getElementById('qa-close').onclick = closeQA;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && curQA >= 0) closeQA(); });
   </script>
 </body>
 </html>
