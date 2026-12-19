@@ -216,6 +216,34 @@
     .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
     .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
 
+    a.ext-link {
+      color: var(--accent-hover);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(198, 97, 63, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover {
+      color: var(--accent);
+      border-bottom-style: solid;
+    }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .link-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     @media (max-width: 820px) {
       .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
     }
@@ -347,7 +375,7 @@
       </div>
 
       <div class="callout callout-good">
-        <strong>三层效率框架与实测证据（MiniMax Code, arXiv:2612.13801）：</strong>固定同一模型（MiniMax M4）横评 8 个主流 Coding Harness（230 任务），头部成功率高度收敛（56.8%–58.2%），但<strong>单任务 Token 消耗相差近 3 倍（17.3M vs 48.2M）</strong>。<br/>
+        <strong>三层效率框架与实测证据（<a class="ext-link" href="https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report_ZH.pdf" target="_blank" rel="noopener noreferrer">MiniMax Code, arXiv:2612.13801 ↗</a>）：</strong>固定同一模型（MiniMax M4）横评 8 个主流 Coding Harness（230 任务），头部成功率高度收敛（56.8%–58.2%），但<strong>单任务 Token 消耗相差近 3 倍（17.3M vs 48.2M）</strong>。<br/>
         • <strong>Token 效率层</strong>：稳前缀保缓存 + 按需工具发现（<code>tool_search</code>）+ 缓存友好压缩（保留有效命令、路径与已试 dead-ends）+ 默认 QuickJS <code>run_code</code>（PTC）。<br/>
         • <strong>注意力效率层</strong>：省 Token 不能靠累死人类盯多窗口——用长程 Coordinator（SQLite 状态账本 + 并行 <code>/space</code>）调度轻量 Flash Worker。<br/>
         • <strong>杠杆效率层</strong>：在质量门禁（<code>Q ≥ Q₀ - ε</code>）下把成熟工作流沉淀为可复用 Skills / Plugins / Mini Apps。
@@ -450,19 +478,26 @@
             <tr><th>Harness</th><th>核心设计哲学</th><th>扩展机制</th><th>上下文 / 持久化</th><th>典型定位</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Pi</strong></td><td>极简内核 + 扩展组装（反臃肿）</td><td>高度可定制扩展/插件</td><td>轻量文件与会话树</td><td>偏好完全掌控、深度定制的工程师</td></tr>
-            <tr><td><strong>MiniMax Code</strong></td><td>基于 Pi + sandbox-runtime 的三层效率工程</td><td><code>tool_search</code> + 远程 MCP OAuth + QuickJS PTC + Plugins</td><td>缓存友好压缩（保 dead-ends）+ SQLite 账本</td><td>极致 Token/成本效率的开源生产 Coding Harness</td></tr>
-            <tr><td><strong>dsh</strong></td><td>Everything is a Plugin（全插件化）</td><td>核心功能皆由插件拼装</td><td>插件化上下文与状态</td><td>研究极高模块化与插件解耦架构</td></tr>
-            <tr><td><strong>Claude Agent SDK</strong></td><td>复用 Claude Code 生产闭环</td><td>MCP + Skills + Hooks + Subagents</td><td>内置压缩、CLAUDE.md、会话持久化</td><td>开箱即用级 Coding / 通用生产 Agent</td></tr>
-            <tr><td><strong>Deep Agents</strong></td><td>基于 LangGraph 的电池齐全 Harness</td><td>LangGraph 节点 + 工具 + 子 Agent</td><td>文件系统上下文 + Checkpoint 持久化</td><td>深度绑定 LangGraph 生态的长程任务</td></tr>
-            <tr><td><strong>Antigravity SDK</strong></td><td>嵌入 Antigravity 运行时底座</td><td>原生工具、MCP、Skills、子 Agent</td><td>内置压缩、Artifact 与策略控制</td><td>嵌入桌面/云端统一代理运行时（Alpha）</td></tr>
+            <tr><td><a class="ext-link" href="https://docs.pi.dev/latest" target="_blank" rel="noopener noreferrer">Pi ↗</a></td><td>极简内核 + 扩展组装（反臃肿）</td><td>高度可定制扩展/插件</td><td>轻量文件与会话树</td><td>偏好完全掌控、深度定制的工程师</td></tr>
+            <tr><td><a class="ext-link" href="https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report_ZH.pdf" target="_blank" rel="noopener noreferrer">MiniMax Code ↗</a></td><td>基于 Pi + sandbox-runtime 的三层效率工程</td><td><code>tool_search</code> + 远程 MCP OAuth + QuickJS PTC + Plugins</td><td>缓存友好压缩（保 dead-ends）+ SQLite 账本</td><td>极致 Token/成本效率的开源生产 Coding Harness</td></tr>
+            <tr><td><a class="ext-link" href="https://deepseek-harness.github.io/deepseek-harness/reference/" target="_blank" rel="noopener noreferrer">dsh (DeepSeek) ↗</a></td><td>Everything is a Plugin（全插件化）</td><td>核心功能皆由插件拼装</td><td>插件化上下文与状态</td><td>研究极高模块化与插件解耦架构</td></tr>
+            <tr><td><a class="ext-link" href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Claude Agent SDK ↗</a></td><td>复用 Claude Code 生产闭环</td><td>MCP + Skills + Hooks + Subagents</td><td>内置压缩、CLAUDE.md、会话持久化</td><td>开箱即用级 Coding / 通用生产 Agent</td></tr>
+            <tr><td><a class="ext-link" href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank" rel="noopener noreferrer">Deep Agents ↗</a></td><td>基于 LangGraph 的电池齐全 Harness</td><td>LangGraph 节点 + 工具 + 子 Agent</td><td>文件系统上下文 + Checkpoint 持久化</td><td>深度绑定 LangGraph 生态的长程任务</td></tr>
+            <tr><td><a class="ext-link" href="https://antigravity.google/docs/sdk/overview/" target="_blank" rel="noopener noreferrer">Antigravity SDK ↗</a></td><td>嵌入 Antigravity 运行时底座</td><td>原生工具、MCP、Skills、子 Agent</td><td>内置压缩、Artifact 与策略控制</td><td>嵌入桌面/云端统一代理运行时（Alpha）</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout callout-warn">
-        <strong>面试必考辨析 — Agent Harness vs 通用开发框架（LangGraph / OpenAI Agents SDK / Mastra / Pydantic AI）：</strong><br/>
+        <strong>面试必考辨析 — Agent Harness vs 通用开发框架：</strong><br/>
         <strong>通用框架</strong>提供底层积木（状态图、工具绑定、类型校验、追踪），需要你自己写压缩、写文件工作区、写权限门卫和防死循环；<strong>Agent Harness</strong> 是已经把这些生产脏活全组装好的<strong>完整运行骨架</strong>，开箱就能跑长程真实任务。
+        <div class="link-pills">
+          <a class="link-pill" href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK ↗</a>
+          <a class="link-pill" href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener noreferrer">LangGraph ↗</a>
+          <a class="link-pill" href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener noreferrer">LangChain ↗</a>
+          <a class="link-pill" href="https://mastra.ai/docs" target="_blank" rel="noopener noreferrer">Mastra ↗</a>
+          <a class="link-pill" href="https://pydantic.dev/docs/ai/overview/" target="_blank" rel="noopener noreferrer">Pydantic AI ↗</a>
+        </div>
       </div>
     </section>
 
@@ -577,7 +612,7 @@
           <li><strong>理念</strong>：极力克制核心体积，拒绝过度封装与隐式魔法，所有进阶能力通过清晰扩展组装。</li>
           <li><strong>优势</strong>：心智负担低、极易读懂与二次魔改、符合 Scaffolding 减法原则。</li>
           <li><strong>取舍</strong>：企业级开箱即用周边需自己按需拼装。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://docs.pi.dev/latest" target="_blank" rel="noopener noreferrer">Pi 官方文档 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>看它如何把最小 Agent Loop 与会话树状态管理做到干净透明。</li>
           <li>适合作为自研轻量 Harness 时的最小骨架参考。</li>
@@ -588,7 +623,7 @@
           <li><strong>理念</strong>：基于 MIT <code>pi</code> + Apache-2.0 <code>sandbox-runtime</code> 组装，系统优化 Token / 注意力 / 杠杆三层效率。</li>
           <li><strong>实测亮点</strong>：同模型下持平 Claude Code 成功率（57.59% vs 58.18%），但原始 Token 少烧 <strong>57.1%</strong>（加权成本降 55.1%）。</li>
           <li><strong>工程特色</strong>：默认开启 QuickJS WASM <code>run_code</code>（PTC）、4 协议 BYOK、TUI/CI/SDK/ACP 多端形态。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report_ZH.pdf" target="_blank" rel="noopener noreferrer">技术报告 PDF ↗</a><a class="link-pill" href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>看它如何做<strong>缓存友好自动压缩</strong>（明确保留有效命令、工作路径与已踩过的 dead-ends）。</li>
           <li>看非对称模型协同：长程 Coordinator（SQLite 状态账本）+ 轻量 Flash Worker 分工降低人类监工负担。</li>
@@ -599,7 +634,7 @@
           <li><strong>理念</strong>：极致插件化，连核心运行能力都被抽象为标准插件边界。</li>
           <li><strong>优势</strong>：解耦彻底、可替换性极强，方便按场景自由插拔上下文、工具与策略。</li>
           <li><strong>取舍</strong>：插件间依赖与执行顺序治理需要清晰契约。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://deepseek-harness.github.io/deepseek-harness/reference/" target="_blank" rel="noopener noreferrer">dsh 参考文档 ↗</a><a class="link-pill" href="https://github.com/deepseek-ai/deepseek-harness/tree/master" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>对照源码看它如何设计生命周期钩子、插件注册与状态传递接口。</li>
           <li>适合做企业平台级可扩展底座架构参考。</li>
@@ -610,7 +645,7 @@
           <li><strong>理念</strong>：直接暴露经过大规模验证的 Claude Code 底层循环、工具、压缩、权限与子 Agent 体系。</li>
           <li><strong>优势</strong>：开箱即用能力最强，深度契合 Claude Prompt Caching 与 Extended Thinking。</li>
           <li><strong>取舍</strong>：生态与模型深度绑定 Anthropic。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Claude Agent SDK 文档 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>重点学它的 <strong>Hooks 体系、Skills 渐进披露、Subagents 隔离与权限审批交互</strong>。</li>
           <li>是目前一线生产级 Coding Harness 的标杆参照物。</li>
@@ -621,7 +656,7 @@
           <li><strong>理念</strong>：在 LangGraph 有状态编排底座上，补齐规划（Todo）、文件系统上下文、子 Agent 与持久化检查点。</li>
           <li><strong>优势</strong>：天然继承 LangGraph 的 Durable Execution、暂停恢复与人工介入能力。</li>
           <li><strong>取舍</strong>：抽象层次较深，强依赖 LangGraph 状态图心智模型。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank" rel="noopener noreferrer">Deep Agents 文档 ↗</a><a class="link-pill" href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener noreferrer">LangGraph 文档 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>重点看它如何用<strong>文件系统卸载大上下文</strong> + LangGraph Checkpointer 做长程恢复。</li>
         </ul>`
@@ -631,7 +666,7 @@
           <li><strong>理念</strong>：直接嵌入 Antigravity 运行时，统一提供工具、上下文压缩、权限策略、Artifacts 与子 Agent 编排。</li>
           <li><strong>优势</strong>：与桌面/云端宿主环境深度协同，免去重复搭建运行时周边。</li>
           <li><strong>取舍</strong>：处于早期演进阶段（Alpha），适合作为第二轮横向对照。</li>
-        </ul>`,
+        </ul><div class="link-pills"><a class="link-pill" href="https://antigravity.google/docs/sdk/overview/" target="_blank" rel="noopener noreferrer">Antigravity SDK 文档 ↗</a></div>`,
         r: `<h3>重点学习维度</h3><ul>
           <li>对照它的策略边界、上下文压缩时机与宿主环境集成方式。</li>
         </ul>`
