@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Use · 浏览器与桌面界面操作</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p { font-size: 12.8px; color: var(--text-2); }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Computer Use · 浏览器与桌面界面操作</span></div>
+      <div class="nav-links">
+        <a href="#s-loop" class="active">01 视觉操作闭环</a>
+        <a href="#s-routes">02 三种技术路线</a>
+        <a href="#s-prod">03 四大生产工程难点</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Observe -> Ground -> Act -> Verify Loop -->
+    <section id="s-loop">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Computer Use 感知-定位-执行-确认闭环图</h2>
+        <span class="sec-hint">定位原则：有 API / CLI 优先用 API / CLI；仅在无接口的老旧系统或需真实 UI 核验时用 GUI 操作</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cu-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="cu-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="cu-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- Step 0: Observe -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="18" y="16" width="286" height="78" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.5"/>
+              <text x="161" y="40" text-anchor="middle" font-size="11.6" font-weight="700" fill="#141413">1. Observe（环境感知）</text>
+              <text x="161" y="59" text-anchor="middle" font-size="9.8" fill="#4a4945">固定分辨率截图（如 1280×800）</text>
+              <text x="161" y="76" text-anchor="middle" font-size="9.4" fill="#2f6db0">或提取浏览器 Accessibility Tree / DOM</text>
+            </g>
+            <line x1="304" y1="55" x2="332" y2="55" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#cu-b)"/>
+
+            <!-- Step 1: Grounding & Plan -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="336" y="16" width="286" height="78" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
+              <text x="479" y="40" text-anchor="middle" font-size="11.6" font-weight="700" fill="#141413">2. Grounding（元素定位与动作）</text>
+              <text x="479" y="59" text-anchor="middle" font-size="9.8" fill="#4a4945">视觉坐标 (x, y) 或 a11y 元素 ref_id</text>
+              <text x="479" y="76" text-anchor="middle" font-size="9.4" fill="#b85a3a">输出原子指令：click / type / scroll / key</text>
+            </g>
+            <line x1="479" y1="94" x2="479" y2="124" stroke="#d97757" stroke-width="1.8" marker-end="url(#cu-o)"/>
+
+            <!-- Step 2: Isolated Sandbox Act -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="336" y="128" width="286" height="86" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.5"/>
+              <text x="479" y="152" text-anchor="middle" font-size="11.6" font-weight="700" fill="#141413">3. Act（隔离容器/浏览器执行）</text>
+              <text x="479" y="171" text-anchor="middle" font-size="9.8" fill="#4a4945">独立容器 X11 / Playwright Context 执行</text>
+              <text x="479" y="188" text-anchor="middle" font-size="9.6" fill="#b83d3d">遇高危提交强制 HITL · 遇 CAPTCHA 交人接管</text>
+            </g>
+            <line x1="336" y1="171" x2="308" y2="171" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#cu-g)"/>
+
+            <!-- Step 3: Wait & Verify -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="18" y="128" width="286" height="86" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="161" y="152" text-anchor="middle" font-size="11.6" font-weight="700" fill="#141413">4. Wait &amp; Verify（状态稳定与确认）</text>
+              <text x="161" y="171" text-anchor="middle" font-size="9.8" fill="#4a4945">等待页面加载/动画稳定 → 截新图核对结果</text>
+              <text x="161" y="188" text-anchor="middle" font-size="9.4" fill="#2e7d5b">丢弃旧历史截图（仅留最近 2~3 张控 Token）</text>
+            </g>
+
+            <!-- Loop back arrow -->
+            <line x1="161" y1="128" x2="161" y2="98" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#cu-g)"/>
+
+            <!-- Footer -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="18" y="242" width="604" height="96" rx="9" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
+              <text x="320" y="268" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">工程选型铁律：API / CLI 优先 → DOM / a11y 树次之 → 纯像素视觉兜底</text>
+              <text x="320" y="290" text-anchor="middle" font-size="10" fill="#4a4945">API/CLI：亚秒级、确定性高、Token 极省 · DOM/a11y（Playwright）：Web 自动化主力，稳且便宜</text>
+              <text x="320" y="312" text-anchor="middle" font-size="10" fill="#b85a3a">纯像素 Computer Use：专攻无 API 的桌面软件、Canvas/远程桌面与视觉验收测试</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="cu-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Three Approaches -->
+    <section id="s-routes">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>三种 GUI 自动化技术路线对比</h2>
+        <span class="sec-hint">别拿纯像素截图去点普通 Web 表单——DOM/a11y 树又快又省 10 倍</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>技术路线</th><th>感知输入</th><th>优势</th><th>局限 / 适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DOM / Accessibility 树</strong></td>
+              <td>精简 a11y 树 + 可交互元素编号（如 Playwright）</td>
+              <td>Token 极省、精准定位按钮/输入框、抗分辨率缩放</td>
+              <td>仅限 Web 浏览器，看不懂 Canvas / 图像内容</td>
+            </tr>
+            <tr>
+              <td><strong>纯视觉像素（Vision-only）</strong></td>
+              <td>屏幕截图 + 像素坐标 <code>(x, y)</code></td>
+              <td>跨一切软件（桌面客户端、ERP、Canvas、远程桌面）</td>
+              <td>图像 Token 贵、易受 DPI 偏移与弹窗遮挡影响</td>
+            </tr>
+            <tr>
+              <td><strong>Hybrid（a11y + 视觉标注）</strong></td>
+              <td>带 Set-of-Mark 编号框的截图 + a11y 摘要</td>
+              <td>兼顾视觉上下文理解与结构化精准点击</td>
+              <td>现代 Browser Agent 生产主流折中方案</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Four Production Challenges -->
+    <section id="s-prod">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>Computer Use 生产落地四大难点</h2>
+        <span class="sec-hint">控成本、防点歪、防视觉注入、守合规边界</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-o">图像 Token 裁剪</span> 滑动窗口留最近 2~3 张图</h3>
+          <p>每张截图约占 1.5K~2K Token，20 步操作全留历史会瞬间吃掉 40K。必须做 Image Observation Masking，早期截图折叠为文字摘要，仅保留最近 2~3 帧。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">DPI 与坐标映射</span> 锁定逻辑分辨率</h3>
+          <p>沙箱屏幕统一固定低中分辨率（如 <code>1280×800</code>，1x 缩放），杜绝 Retina 2x 截图与鼠标点击坐标 2 倍偏移的经典 Bug。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-r">视觉提示词注入</span> 隔离浏览器 Profile</h3>
+          <p>网页弹窗或广告图片上的文字可对多模态模型发起视觉注入。必须在隔离容器/独立 Browser Context 运行，绝不共享宿主机个人登录态 Cookie。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">人机校验与高危提交</span> 透明交还人类</h3>
+          <p>遇到支付提交、不可逆删除强制 HITL 确认；遇到 2FA 登录或 CAPTCHA 人机校验立刻暂停交由用户在可见窗口接管，严禁试图绕过安全机制。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cuSteps = [
+      {
+        badge: "步骤 1 · Observe",
+        title: "控制截图分辨率，优先提取结构化 a11y 树",
+        desc: "在浏览器场景中，Accessibility Tree 能以极少文本暴露所有按钮、输入框、链接的语义角色与状态；在桌面 GUI 或视觉核查场景中，按固定逻辑分辨率（如 1280×800）截屏输入多模态模型。",
+        bullets: [
+          "避免直接塞 4K 原图：既暴增图像 Token 成本，又降低模型坐标定位精度。"
+        ],
+        kv: "<strong>成本提示：</strong>图像是极昂贵的上下文资产，必须配合历史旧图裁剪策略。"
+      },
+      {
+        badge: "步骤 2 · Grounding",
+        title: "从视觉画面精准映射到可执行坐标或元素 ID",
+        desc: "模型结合当前子目标和画面内容，输出原子操作指令（如 click(x=420, y=310)、type('hello')、scroll(down)）。",
+        bullets: [
+          "Hybrid 方案可在截图上叠加 Set-of-Mark（SoM）数字标签，让模型直接输出元素编号而非裸像素坐标，点击命中率大幅提升。"
+        ],
+        kv: "<strong>动作合并：</strong>合理支持复合动作（如 click + type + enter），减少不必要的截图往返轮次。"
+      },
+      {
+        badge: "步骤 3 · Act",
+        title: "隔离沙箱内执行，高危与人机校验主动刹车",
+        desc: "动作在独立的虚拟桌面/无头浏览器沙箱中执行（如 Docker + Xvfb + Playwright），彻底隔离宿主机桌面与个人隐私会话。",
+        bullets: [
+          "涉及发帖、转账、删数据等不可逆点击前必须触发 HITL 审批。",
+          "遇 CAPTCHA / 登录验证码立即暂停并把可视化界面交还人类完成。"
+        ],
+        kv: "<strong>安全边界：</strong>绝不在用户主日常浏览器里让不可控 Agent 裸奔点击。"
+      },
+      {
+        badge: "步骤 4 · Wait & Verify",
+        title: "等页面稳定再截新图确认动作生效",
+        desc: "点击按钮后页面可能需要异步请求或渲染动画；立即截屏容易看到旧画面导致模型误以为没点到而重复下单！需等待网络空闲 / DOM 稳定后再截新图核验。",
+        bullets: [
+          "每产生新截图，自动把 3 步之前的历史截图替换为简短文字记录，防止上下文膨胀。"
+        ],
+        kv: "<strong>防误触：</strong>结合前一步动作与新截图做显式状态核对（如确认弹窗已关闭或 URL 已跳转）。"
+      },
+      {
+        badge: "架构选型铁律",
+        title: "能走 API/CLI 绝不走 GUI",
+        desc: "GUI 自动化是最后手段：它比 API 慢 10 倍、贵 10 倍且更脆弱（前端一改版就点偏）。只有在目标系统没有开放 API/MCP，或者任务本身就是做前端视觉验收测试时，才启用 Computer Use。",
+        bullets: [
+          "在 Coding Agent 中，Computer Use 极适合用来“起本地 Dev Server → 浏览器打开截图 → 核验页面布局与交互”。"
+        ],
+        kv: "<strong>面试清醒认知：</strong>能清晰界定 API / MCP / Playwright DOM / Vision Computer Use 的适用阶梯，远比盲目吹捧 GUI Agent 更加分。"
+      }
+    ];
+
+    const panel = document.getElementById('cu-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = cuSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

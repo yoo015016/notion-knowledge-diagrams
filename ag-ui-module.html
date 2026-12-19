@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG-UI · 智能体与前端交互协议</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>AG-UI · 智能体与前端交互协议</span></div>
+      <div class="nav-links">
+        <a href="#s-flow" class="active">01 双向事件与状态流</a>
+        <a href="#s-events">02 五大标准事件族</a>
+        <a href="#s-state">03 Snapshot vs Patch</a>
+        <a href="#s-genui">04 Generative UI 价值</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. AG-UI Bidirectional Event & State Architecture -->
+    <section id="s-flow">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>AG-UI 前后端标准化事件与共享状态同步图</h2>
+        <span class="sec-hint">解决“每个 Agent 后端自造一套私有 SSE 格式、换框架前端全重写”的碎片化痛点</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ag-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="ag-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="ag-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- 2 Main Sides -->
+            <rect x="14" y="12" width="184" height="50" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
+            <text x="106" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Agent 后端 Runtime</text>
+            <text x="106" y="48" text-anchor="middle" font-size="9.5" fill="#78756d">LangGraph / 自研 / CrewAI</text>
+
+            <rect x="442" y="12" width="184" height="50" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.5"/>
+            <text x="534" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Frontend 应用 / UI</text>
+            <text x="534" y="48" text-anchor="middle" font-size="9.5" fill="#78756d">React / 卡片 / 画布 / 审批</text>
+
+            <line x1="106" y1="62" x2="106" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="534" y1="62" x2="534" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0: Run Lifecycle -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="10" y="74" width="620" height="46" rx="6" fill="transparent"/>
+              <line x1="106" y1="98" x2="528" y2="98" stroke="#d97757" stroke-width="1.8" marker-end="url(#ag-o)"/>
+              <text x="317" y="90" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">1. 生命周期事件：RUN_STARTED → STEP_STARTED → RUN_FINISHED</text>
+            </g>
+
+            <!-- Step 1: Streaming Text -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="10" y="126" width="620" height="46" rx="6" fill="transparent"/>
+              <line x1="106" y1="150" x2="528" y2="150" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ag-b)"/>
+              <text x="317" y="142" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2f6db0">2. 文本流：TEXT_MESSAGE_START → CONTENT (delta) → END</text>
+            </g>
+
+            <!-- Step 2: Tool Call Streaming -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="10" y="178" width="620" height="48" rx="6" fill="transparent"/>
+              <line x1="106" y1="202" x2="528" y2="202" stroke="#d97757" stroke-width="1.8" marker-end="url(#ag-o)"/>
+              <text x="317" y="194" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">3. 工具进度：TOOL_CALL_START → ARGS (delta) → END → RESULT</text>
+              <text x="317" y="216" text-anchor="middle" font-size="9.4" fill="#78756d">前端实时渲染加载态、参数预览与结构化工具卡片</text>
+            </g>
+
+            <!-- Step 3: Shared State Sync -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="10" y="232" width="620" height="50" rx="6" fill="transparent"/>
+              <line x1="106" y1="254" x2="528" y2="254" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ag-g)"/>
+              <text x="317" y="246" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2e7d5b">4. 共享状态同步：STATE_SNAPSHOT + STATE_DELTA (RFC 6902 JSON Patch)</text>
+              <text x="317" y="270" text-anchor="middle" font-size="9.4" fill="#78756d">画布、表格、Todo 列表增量实时同步，无需整对象全量重发</text>
+            </g>
+
+            <!-- Step 4: Frontend Tools & HITL Return -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="10" y="288" width="620" height="54" rx="6" fill="transparent"/>
+              <line x1="534" y1="312" x2="112" y2="312" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ag-b)"/>
+              <text x="323" y="304" text-anchor="middle" font-size="10.4" font-weight="600" fill="#2f6db0">5. 双向回传：前端工具执行结果 / HITL 审批决策 / 用户修改后的 State</text>
+              <text x="323" y="328" text-anchor="middle" font-size="9.4" fill="#78756d">前端不再只是被动展示气泡，而是 Agent 协同时的交互式工作台</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ag-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Five Event Families -->
+    <section id="s-events">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>AG-UI 五大标准事件族</h2>
+        <span class="sec-hint">轻量化、传输无关（默认 SSE，也兼容 WebSocket / HTTP Binary）</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>事件族</th><th>核心事件类型</th><th>前端渲染用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lifecycle（生命周期）</strong></td>
+              <td><code>RUN_STARTED</code> / <code>STEP_STARTED</code> / <code>RUN_FINISHED</code> / <code>RUN_ERROR</code></td>
+              <td>控制全局 Loading、步骤条高亮、错误态与停止按钮</td>
+            </tr>
+            <tr>
+              <td><strong>Text Message（文本流）</strong></td>
+              <td><code>TEXT_MESSAGE_START</code> / <code>CONTENT</code> / <code>END</code></td>
+              <td>按 <code>messageId</code> 拼装打字机流式 Markdown 回复</td>
+            </tr>
+            <tr>
+              <td><strong>Tool Call（工具调用）</strong></td>
+              <td><code>TOOL_CALL_START</code> / <code>ARGS</code> / <code>END</code> / <code>RESULT</code></td>
+              <td>渲染工具执行折叠条、代码 Diff、审批确认卡片</td>
+            </tr>
+            <tr>
+              <td><strong>State Management（状态同步）</strong></td>
+              <td><code>STATE_SNAPSHOT</code> / <code>STATE_DELTA</code> / <code>MESSAGES_SNAPSHOT</code></td>
+              <td>驱动右侧画布、计划清单、表单等富交互工作区</td>
+            </tr>
+            <tr>
+              <td><strong>Special（扩展事件）</strong></td>
+              <td><code>RAW</code> / <code>CUSTOM</code></td>
+              <td>透传厂商私有事件或业务自定义卡片事件，不破坏主协议</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Snapshot vs Delta -->
+    <section id="s-state">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>共享状态同步：<code>STATE_SNAPSHOT</code> vs <code>STATE_DELTA</code></h2>
+        <span class="sec-hint">兼顾“低带宽增量更新”与“断线重连快速对齐”</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="pill pill-b">STATE_SNAPSHOT</span> 全量状态基线</h3>
+          <p>在会话首连、页面刷新重连或大版本重置时下发完整 JSON 状态树，让前端 1 步对齐权威状态，消除增量丢失引发的状态漂移。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">STATE_DELTA</span> JSON Patch 增量同步</h3>
+          <p>运行中只推 RFC 6902 补丁（<code>add / replace / remove</code>），如只更新 100 行表格里的第 12 行状态，极大降低带宽和前端重渲染开销。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Generative UI -->
+    <section id="s-genui">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>AG-UI 带来的三大前端工程价值</h2>
+        <span class="sec-hint">从“聊天机器人 UI”迈向“人机协作式应用界面（Agentic App）”</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>① 后端框架彻底解耦</h3>
+          <p>前端只对接标准 AG-UI 事件流，后端从 LangGraph 换成自研 Harness 或 CrewAI，前端组件零重写。</p>
+        </div>
+        <div class="card">
+          <h3>② Generative UI（生成式组件）</h3>
+          <p>后端通过 <code>TOOL_CALL</code> 触发注册在前端的交互组件（图表、日历选座、审批卡），让 Agent 直接驱动富交互 UI。</p>
+        </div>
+        <div class="card">
+          <h3>③ 双向状态共编</h3>
+          <p>用户在右侧画布手动编辑计划或表单后，最新 State 随下次请求自动回传给后端 Agent，实现真正的人机共编。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const agSteps = [
+      {
+        badge: "事件族 1 · 生命周期",
+        title: "清晰界定一次 Agent Run 与内部多步骤边界",
+        desc: "通过 RUN_STARTED / RUN_FINISHED 标识一次完整用户请求的起止，通过 STEP_STARTED / STEP_FINISHED 暴露内部多阶段（如“检索中 → 规划中 → 校验中”）。",
+        bullets: [
+          "前端据此精准控制“停止生成”按钮显隐、骨架屏和阶段进度条。"
+        ],
+        kv: "<strong>异常处理：</strong>后端异常必发 RUN_ERROR 带明确错误码，防止前端永远卡在转圈态。"
+      },
+      {
+        badge: "事件族 2 · 文本流",
+        title: "按 messageId 归组的流式文本协议",
+        desc: "每条回复先发 TEXT_MESSAGE_START 分配唯一 messageId，随后持续推小颗粒 CONTENT delta，最后以 END 闭合。",
+        bullets: [
+          "支持单次 Run 内穿插多条独立文本消息与工具调用块，前端按 ID 归组零错乱。"
+        ],
+        kv: "<strong>体验优化：</strong>即使后端底层切换不同 LLM 厂商，前端文本流解析器完全无需修改。"
+      },
+      {
+        badge: "事件族 3 · 工具调用流",
+        title: "边生成参数边可视化工具执行状态",
+        desc: "模型吐出工具意图时，前端立刻收到 TOOL_CALL_START 与增量 ARGS，无需等工具执行完才突然闪现结果。",
+        bullets: [
+          "对于前端工具（Frontend Tool），前端收到 END 后直接在浏览器执行（如弹出审批确认框），再把结果发回后端继续。"
+        ],
+        kv: "<strong>透明感：</strong>让用户实时看见 Agent 正在查什么、改哪里，大幅提升长任务等待耐心。"
+      },
+      {
+        badge: "事件族 4 · 共享状态同步",
+        title: "前后端共用一份结构化业务状态树",
+        desc: "Agent 不仅会吐聊天文本，还能通过 STATE_SNAPSHOT 和 STATE_DELTA（JSON Patch）实时更新右侧文档、看板、Todo 列表或代码编辑器状态。",
+        bullets: [
+          "用户在 UI 上手动改了其中某一项，下次发消息时把最新 State 带给后端，Agent 立刻感知人类修改。"
+        ],
+        kv: "<strong>核心价值：</strong>这是 AG-UI 区别于传统纯聊天 SSE 协议的最大亮点。"
+      },
+      {
+        badge: "双向闭环 · 交互回传",
+        title: "人类操作直接驱动 Agent 下一步决策",
+        desc: "无论是点击 Generative UI 卡片里的选项、审批高危工具，还是直接修改共享画布，都会以标准协议回传后端，形成流畅的人机协同闭环。",
+        bullets: [
+          "天然兼容 HITL（Human-in-the-Loop）与实时 Steer 纠偏。"
+        ],
+        kv: "<strong>面试连招：</strong>把 MCP（连工具）、A2A（连 Agent）、AG-UI（连前端）放在一张架构图里讲，层次极其清晰。"
+      }
+    ];
+
+    const panel = document.getElementById('ag-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = agSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

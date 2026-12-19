@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steer · 运行中纠偏与中途干预</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
+      --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
+      --accent: #d97757;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
+      --green: #2e7d5b;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.3px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p { font-size: 12.8px; color: var(--text-2); }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-o { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-b { background: var(--blue-soft); color: var(--blue); }
+    .pill-g { background: var(--green-soft); color: var(--green); }
+    .pill-r { background: var(--red-soft); color: var(--red); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .88; }
+    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Steer · 运行中纠偏与中途干预</span></div>
+      <div class="nav-links">
+        <a href="#s-flow" class="active">01 运行中安全注入时序</a>
+        <a href="#s-modes">02 三种干预模式对比</a>
+        <a href="#s-rules">03 协议与状态红线</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01. Mid-Run Steering & Safe Injection Boundary -->
+    <section id="s-flow">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>Agent 运行中实时纠偏与安全注入边界时序图</h2>
+        <span class="sec-hint">无需等 10 分钟任务跑偏结束再返工——在不写烂协议的前提下，半路丝滑拉回方向盘</span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="st-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
+              </marker>
+              <marker id="st-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
+              </marker>
+              <marker id="st-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              </marker>
+            </defs>
+
+            <!-- 3 Lanes -->
+            <rect x="14" y="10" width="184" height="50" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+            <text x="106" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">User（中途插话/打断）</text>
+            <text x="106" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">发现方向跑偏随时介入</text>
+
+            <rect x="228" y="10" width="184" height="50" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+            <text x="320" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Steer Queue / Gate</text>
+            <text x="320" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">暂存纠偏 + 找安全注入点</text>
+
+            <rect x="442" y="10" width="184" height="50" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+            <text x="534" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">Agent Loop Worker</text>
+            <text x="534" y="46" text-anchor="middle" font-size="9.5" fill="#78756d">工具执行与下轮推理</text>
+
+            <line x1="106" y1="60" x2="106" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="320" y1="60" x2="320" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+            <line x1="534" y1="60" x2="534" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
+
+            <!-- Step 0: Mid-run tool executing + user steers -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="10" y="74" width="620" height="52" rx="6" fill="transparent"/>
+              <rect x="454" y="82" width="160" height="36" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="534" y="104" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">正在跑 Tool #3...</text>
+              <line x1="106" y1="100" x2="314" y2="100" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#st-b)"/>
+              <text x="210" y="92" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">1. 中途插话：“别改 auth，只改 login”</text>
+            </g>
+
+            <!-- Step 1: Safe Boundary Wait -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="10" y="132" width="620" height="52" rx="6" fill="transparent"/>
+              <rect x="236" y="140" width="380" height="36" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="426" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b85a3a">2. 安全边界对齐：等 Tool #3 结束并闭合 tool_result</text>
+              <text x="426" y="170" text-anchor="middle" font-size="9.2" fill="#78756d">（若是 Hard Interrupt 则发 AbortSignal 立刻中止 + 补合成 is_error 闭合）</text>
+            </g>
+
+            <!-- Step 2: Inject Steer -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="10" y="190" width="620" height="48" rx="6" fill="transparent"/>
+              <line x1="320" y1="214" x2="528" y2="214" stroke="#d97757" stroke-width="1.8" marker-end="url(#st-o)"/>
+              <text x="424" y="206" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">3. 下轮调 LLM 前消费 Steer Queue 追加至消息尾部</text>
+              <text x="424" y="227" text-anchor="middle" font-size="9.2" fill="#78756d">前文前缀 100% 不变（零缓存击穿）· 借近因效应立刻覆盖旧方向</text>
+            </g>
+
+            <!-- Step 3: Re-plan -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="10" y="244" width="620" height="48" rx="6" fill="transparent"/>
+              <line x1="534" y1="268" x2="112" y2="268" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#st-g)"/>
+              <text x="323" y="260" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2e7d5b">4. 模型感知纠偏，立即切换轨道执行新方案</text>
+            </g>
+
+            <!-- Step 4: Rewind fallback -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="10" y="298" width="620" height="44" rx="6" fill="transparent"/>
+              <rect x="24" y="306" width="592" height="28" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
+              <text x="320" y="324" text-anchor="middle" font-size="10.2" font-weight="600" fill="#4a4945">5. 若此前已改脏文件：配合 Checkpoint Rewind + Git 回滚再重跑</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="st-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Three Intervention Modes -->
+    <section id="s-modes">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>三种运行中干预模式对比</h2>
+        <span class="sec-hint">按跑偏严重程度选择最合适刹车力度</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr><th>干预模式</th><th>触发时机</th><th>行为与协议处理</th><th>适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill pill-g">Queued Steer</span> 安全边界插话</td>
+              <td>正在运行工具或即将进入下一轮</td>
+              <td>等当前工具返回并闭合 <code>tool_result</code>，再把用户新指令追加尾部</td>
+              <td>方向微调、补充约束（最丝滑默认方案）</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-o">Hard Interrupt</span> 立即打断</td>
+              <td>模型正狂吐错误长文或跑错耗时命令</td>
+              <td>发 <code>AbortSignal</code> 掐断流/杀子进程 + 自动补合成 <code>is_error</code> 闭合协议</td>
+              <td>明显跑偏、紧急止损防浪费 Token 或破坏文件</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-b">Rewind &amp; Fork</span> 回退重来</td>
+              <td>已经连续跑偏多轮、上下文被错误污染</td>
+              <td>切回早期 Session Checkpoint（可选同步回滚 Workspace Git 状态）重新出发</td>
+              <td>早期关键假设错了，继续补救反而越改越乱</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Three Protocol Red Lines -->
+    <section id="s-rules">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>实现 Steer 的三大工程红线</h2>
+        <span class="sec-hint">防止插话把会话写砖</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="pill pill-r">红线 1</span> 绝不劈开 <code>tool_use/result</code></h3>
+          <p>严禁在未闭合的 <code>tool_use</code> 后直接插普通 <code>user</code> 纠偏消息，否则 API 必报 400；必须先闭合当前工具（真实结果或取消占位），再追加 Steer 消息。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-b">红线 2</span> 消除新旧目标冲突</h3>
+          <p>显式标记 Steer 消息为最新最高优先级指令，避免模型在旧任务目标和新插话要求之间产生 Context Clash 反复横跳。</p>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-g">红线 3</span> 队列幂等消费</h3>
+          <p>Steer Queue 中的指令一旦消费写入 Session Event Log 立即标记已消费，防网络重试或 Worker 重放时重复注入。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const stSteps = [
+      {
+        badge: "步骤 1 · 中途插话入队",
+        title: "用户随时发声，无需干等长任务结束",
+        desc: "在长程 Coding 或调研任务中，用户盯着实时 Event Stream 往往第 10 秒就能看出 Agent 理解偏了。Steer 允许用户在运行中直接发补充或纠偏指令，请求写入该 Session 的 Steer Queue。",
+        bullets: [
+          "入口与普通聊天一致，但由 Session 并发控制器识别当前处于 RUNNING 态并转入 Steer 路径。"
+        ],
+        kv: "<strong>体验价值：</strong>大幅减少“看着它跑偏 3 分钟却只能等它跑完再重说”的挫败感。"
+      },
+      {
+        badge: "步骤 2 · 安全边界对齐",
+        title: "找准 Turn 边界，守住 API 协议合法性",
+        desc: "对于温和纠偏（Queued Steer），Harness 等待当前耗时极短的工具执行完、完整写入 tool_result；对于紧急止损（Hard Interrupt），则发 AbortSignal 中止当前流或子进程，并自动补一条 is_error: true 的取消占位 result。",
+        bullets: [
+          "保证无论怎么打断，Session History 永远符合严格的协议配对铁律。"
+        ],
+        kv: "<strong>并发安全：</strong>同一 Session 始终只有 1 个主循环在推进，避免出现“旧循环没停、新循环又起”的竞态灾难。"
+      },
+      {
+        badge: "步骤 3 · 尾部注入保缓存",
+        title: "将 Steer 指令追加至最新消息尾部",
+        desc: "在下一轮调用 LLM 前，Harness 取出 Steer Queue 中的用户指令，附带清晰时间戳或优先级提示追加在消息末尾。",
+        bullets: [
+          "前文几十万 Token 的前缀一字未改，Prompt Cache 零击穿。",
+          "处于窗口最末端（Recency 最高权重区），模型几乎 100% 立刻遵从新方向。"
+        ],
+        kv: "<strong>优雅协同：</strong>这正是 Claude Code / Orca 等现代交互式 Agent 丝滑手感的底层秘诀。"
+      },
+      {
+        badge: "步骤 4 · 实时转向",
+        title: "模型平滑吸收纠偏，无缝切换新方案",
+        desc: "模型看到刚闭合的工具结果和紧随其后的用户最新指示，立刻调整后续计划并反馈确认，无需重新从头解释整个背景。",
+        bullets: [
+          "已完成的正确前置调研成果全部保留复用，不浪费已花掉的 Token。"
+        ],
+        kv: "<strong>对比重启：</strong>Steer 保留了有用的工作记忆，只修正局部航向。"
+      },
+      {
+        badge: "兜底 · 回退重来",
+        title: "污染过重时果断 Rewind + Git 回滚",
+        desc: "如果 Agent 已经连续跑偏 5 轮、改坏了 8 个文件，继续靠 Steer 补救反而会被上下文里的大量错误轨迹干扰；此时应提供一键 Rewind 回退到跑偏前的 Checkpoint 与代码快照。",
+        bullets: [
+          "前提是做好了 Session Checkpoint 与 Workspace Git 状态联动。"
+        ],
+        kv: "<strong>完整工具箱：</strong>Queued Steer（微调）+ Hard Interrupt（急刹）+ Rewind（倒车）。"
+      }
+    ];
+
+    const panel = document.getElementById('st-panel');
+    const nodes = document.querySelectorAll('.svg-node');
+    function renderStep(i) {
+      const d = stSteps[i];
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="kv-box">${d.kv}</div>
+      `;
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+    }
+    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
+    renderStep(0);
+
+    const navAs = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
