@@ -204,6 +204,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -216,7 +323,7 @@
         <a href="#s-hybrid">03 混合检索与精排</a>
         <a href="#s-agentic">04 静态 vs Agentic RAG</a>
         <a href="#s-eval">05 评测铁三角与权限</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -313,7 +420,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>分块策略与 Contextual Retrieval（决定召回天花板）</h2>
         <span class="sec-hint">文档切碎丢上下文，再强的模型也答不对</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -332,7 +439,7 @@
               <td>兼顾“检索精准度”与“生成上下文完整性”，生产极常用</td>
             </tr>
             <tr>
-              <td><strong>Contextual Retrieval（Anthropic）</strong></td>
+              <td><strong><a class="ext-link" href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual Retrieval ↗</a>（Anthropic）</strong></td>
               <td>入库前用廉价模型给每个 Chunk 补一句全局背景（如“本段出自 Q3 财报营收章节，讲述…”），再建 BM25 + 向量索引</td>
               <td>解决“切块后丢主语/丢年份”痛点；Anthropic 实测检索失败率直降 <strong>49%</strong>（加 Rerank 降 <strong>67%</strong>）</td>
             </tr>
@@ -346,7 +453,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>为什么生产必须上“BM25 + 向量 + Rerank”？</h2>
         <span class="sec-hint">单靠 Dense Embedding 遇到精确专有名词、报错码、SKU 编号会高频漏召回</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -369,7 +476,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>传统静态 RAG vs Agentic RAG</h2>
         <span class="sec-hint">简单 FAQ 用静态 RAG 省延迟；复杂多跳问答用 Agentic RAG 提上限</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -407,7 +514,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>RAG 评测铁三角与企业级权限铁律</h2>
         <span class="sec-hint">排障先分清“没搜到（检索锅）”还是“搜到了但答错了（生成锅）”</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -501,6 +608,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "03 为什么生产必须上“BM25 + 向量 + ", "q": "Q1：为什么生产级 RAG 不能只用纯向量检索，必须上“BM25 + Dense Vector + Rerank”？", "pts": ["<strong>双路互补：</strong>Dense Embedding 擅长语义同义召回，但对精确报错码（ERR_5023）、代码符号、SKU 编号高频漏召回；BM25 词法路恰好守住精确匹配，两路通过 RRF 融合。", "<strong>Rerank 精排：</strong>Bi-Encoder 召回快但交互浅；Cross-Encoder 对 Top-50 做深度交叉注意力精排截出 Top-5，投入产出比最高。"]}, {"sec": "02 分块策略与 Contextual Retr", "q": "Q2：什么是 Anthropic 的 Contextual Retrieval 和 Parent-Child 分块？分别解决什么问题？", "pts": ["<strong>Contextual Retrieval：</strong>入库前给每个 Chunk 补一句说明其所属文档/章节背景的前缀，解决切块后丢主语、丢年份的问题，实测检索失败率直降 49%~67%。", "<strong>Parent-Child（大小块）：</strong>用小块做高精度命中，命中后回传所属大块父段落给 LLM，同时兼顾召回精度和生成上下文完整性。"]}, {"sec": "04 传统静态 RAG vs Agentic R", "q": "Q3：传统静态 RAG 和 Agentic RAG 有什么区别？分别适合什么场景？", "pts": ["<strong>核心差异：</strong>静态 RAG 固定 1 次检索 + 1 次生成，延迟低、成本稳，适合高频简单 FAQ；Agentic RAG 把检索当工具，支持多轮指代消解、换词重搜、多跳推理以及跨知识库+SQL+API 联合验证，适合复杂排查与研报分析。"]}, {"sec": "05 RAG 评测铁三角与企业级权限铁律", "q": "Q4：企业知识库 RAG 怎么做权限控制（ACL）？为什么严禁检索后再过滤（Post-filtering）？", "pts": ["<strong>必须 Pre-filtering：</strong>必须把用户 ACL 权限标签下推到向量/BM25 检索前过滤；如果先召回 Top-10 再过滤，一旦 Top-10 全是无权文档，过滤后变成 0 条结果，导致明明有权限看的相关文档搜不到，还存在越权泄漏风险。"]}, {"sec": "05 RAG 评测铁三角与企业级权限铁律", "q": "Q5：RAG 系统答错了怎么定位是“检索的锅”还是“生成的锅”？看哪三个指标？", "pts": ["<strong>RAG Triad 铁三角：</strong>① Context Relevance / Recall@K（检索侧：正确证据进了 Top-K 没有）；② Faithfulness / Groundedness（生成侧：回答有没有脱离证据胡编）；③ Answer Relevance（端到端：答没答到用户点上）。先修检索 Recall，再调生成 Prompt。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

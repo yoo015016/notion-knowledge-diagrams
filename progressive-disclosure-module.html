@@ -205,6 +205,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -217,7 +324,7 @@
         <a href="#s-diff">03 vs 全量注入</a>
         <a href="#s-meta">04 索引设计准则</a>
         <a href="#s-hybrid">05 混合加载权衡</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -227,7 +334,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>三层渐进披露漏斗（L1 索引 → L2 目录/摘要 → L3 按需正文）</h2>
         <span class="sec-hint">把“无限大的外部知识库”与“有限的 Context Window”优雅解耦</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -286,7 +393,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>渐进披露在 Agent 四大领域的统一范式</h2>
         <span class="sec-hint">本质完全一致：先给廉价索引，再按需下钻</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="grid-4">
         <div class="card">
@@ -313,7 +420,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>渐进披露 vs 启动全量注入 / 单次静态 RAG</h2>
         <span class="sec-hint">为什么 Coding Agent（如 Claude Code）宁可多走 1~2 步 grep，也不用静态向量库硬塞？</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -355,7 +462,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>设计高命中 L1 索引（元数据）的 4 条工程准则</h2>
         <span class="sec-hint">L1 索引写得含糊，模型就会“不知道有这东西”或“把所有东西全点开”</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -374,7 +481,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>工程权衡：用“混合加载（Hybrid）”避免过度披露</h2>
         <span class="sec-hint">渐进披露不是教条——别让模型每次回答简单问题都要先翻 5 次目录</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -455,6 +562,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 三层渐进披露漏斗（L1 索引 → L2 目", "q": "Q1：什么是渐进披露（Progressive Disclosure）？它在 Agent 架构中解决什么根本矛盾？", "pts": ["<strong>核心矛盾：</strong>外部世界知识（代码库、文档、百级工具、数十套 SOP）近乎无限，而 LLM 有效工作记忆（Context Window）既有限又会随长度腐化。", "<strong>三层漏斗：</strong>L1 常驻极轻量索引（名称+一句话描述）→ L2 命中后按需展开核心指令/大纲/Top-K Schema → L3 执行时精准读行片段或直接跑脚本只取输出。"]}, {"sec": "02 渐进披露在 Agent 四大领域的统一范式", "q": "Q2：渐进披露在代码库、工具、Skills 和数据库四个领域分别怎么落地？", "pts": ["<strong>统一模式：</strong>代码库：glob 看树 → grep 定位 → read_file 按行读；工具层：常驻核心 + tool_search 按需展开；Skills：Frontmatter 索引 → SKILL.md → references/scripts；数据库：表清单 → DESCRIBE 目标表 → 精准 SQL。"]}, {"sec": "03 渐进披露 vs 启动全量注入 / 单次静态", "q": "Q3：相比启动全量注入或单次静态向量 RAG，渐进披露（Agentic JIT）有什么优缺点？", "pts": ["<strong>优势：</strong>信噪比最高、按需付费省 Token、强实时（直读当前文件/API 无需等向量索引同步）、模型能根据上一轮线索动态调整下钻方向。", "<strong>代价：</strong>会多 1~3 轮轻量探索延迟，需靠并行工具调用和合理混合预加载来对冲。"]}, {"sec": "05 工程权衡：用“混合加载（Hybrid）”避", "q": "Q4：如何避免“过度披露”导致简单任务也要翻 5 次目录？", "pts": ["<strong>混合加载（Hybrid Context）：</strong>把 80% 轮次都会用的小体积高频内容（项目核心规范 CLAUDE.md、3~5 个基础工具、用户核心偏好）静态预加载吃满缓存；仅对长尾、大容量、动态变化资源做渐进披露。"]}, {"sec": "04 设计高命中 L1 索引（元数据）的 4 条", "q": "Q5：设计高质量 L1 元数据索引有哪些关键细节？", "pts": ["<strong>四条准则：</strong>① 描述写清触发场景（Triggers）与排除边界（Do NOT use）；② 命名空间清晰结构化；③ 附带体量提示（如文件行数/记录总数）；④ 提供分页游标（offset/limit/cursor）防单次展开爆窗。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

@@ -217,6 +217,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -229,7 +336,7 @@
         <a href="#s-strat">03 压缩策略对比</a>
         <a href="#s-anchor">04 锚点摘要模板</a>
         <a href="#s-prod">05 缓存与评测</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -299,7 +406,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>经典工程案例：为什么 1M 模型要在 ~400K（37%）就提前触发压缩？</h2>
         <span class="sec-hint">源自 Claude Code 生产调优：不是装不下，而是“更早压 = 更省钱 + 更聪明”</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -322,7 +429,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>四种上下文压缩策略对比</h2>
         <span class="sec-hint">没有单一最佳：生产系统通常串联“微压缩 + 锚点压缩”</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -364,7 +471,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>防失忆核心：结构化锚点摘要（Anchored Summary）必保 5 字段</h2>
         <span class="sec-hint">自由写“请总结以上对话”极易丢路径、丢报错、丢硬约束</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="grid-2">
         <pre>## 1. Session Intent（原始目标与验收标准）
@@ -397,7 +504,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>生产调优：Prompt Cache 权衡与压缩质量评测</h2>
         <span class="sec-hint">压缩做不好，要么缓存全废，要么 Agent 像换了个失忆的人</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -483,6 +590,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "02 经典工程案例：为什么 1M 模型要在 ~4", "q": "Q1：模型支持 1M 上下文，为什么 Claude Code 等生产系统要在 ~400K（约 367K / 37%）就提前自动压缩？", "pts": ["<strong>总成本更低：</strong>多轮 Agent 每轮都要重传全部前缀，呈二次方累积；在 400K 压回 40K 后，后续几十轮每轮少传 360K Token，长会话总账单反而显著下降。", "<strong>质量与缓冲：</strong>避开 400K 之后的 Context Rot 退化区，同时在 367K 触发能为“生成压缩摘要本身 + 当轮输出”预留 ~33K 安全缓冲，防撞上限报错。"]}, {"sec": "03 四种上下文压缩策略对比", "q": "Q2：Observation Masking（微压缩）和 LLM 摘要压缩有什么区别？生产中怎么组合？", "pts": ["<strong>Tier 1 微压缩：</strong>纯代码把早期超大 tool_result 折叠成 1 行占位索引（保留工具名和参数），零额外 LLM 成本、不引入摘要幻觉，先砍掉 50%+ 工具噪音。", "<strong>Tier 2 锚点压缩：</strong>当微压缩后仍超水位时，再调用模型把旧历史按固定结构化模板压成工作交接单，同时保留最近 N 轮热区原文。"]}, {"sec": "04 防失忆核心：结构化锚点摘要（Anchore", "q": "Q3：直接让模型“总结以上对话”为什么经常导致 Agent 失忆？Anchored Summary 必须保住哪些字段？", "pts": ["<strong>自由摘要痛点：</strong>模型天然爱写空泛叙事，极易把精确文件路径、行号、已拍板约束、报错根因和未完成项顺手概括丢掉。", "<strong>必保 5 字段：</strong>① 原始目标与验收标准；② 精确文件/符号/Artifact 清单；③ 已拍板的架构决策；④ 已验证行不通的失败尝试与根因；⑤ 当前进度与精确下一步。"]}, {"sec": "05 生产调优：Prompt Cache 权衡与", "q": "Q4：上下文压缩和 Prompt Cache 之间有什么冲突？多轮连续压缩怎么防信息衰减？", "pts": ["<strong>与 Cache 的博弈：</strong>全量压缩会改写前部历史，必然触发一次高价 Cache Creation；因此策略是“一次压深、拉长两次压缩间隔”，绝不能每轮微调前部历史。", "<strong>防电话传话失真：</strong>第 2 次压缩时采用增量合并（Iterative Merge），把旧锚点摘要的各字段与新增跨度合并更新，绝不把旧摘要当普通对话再做“摘要的摘要”；同时注意切分边界绝不能劈断 tool_use + tool_result 配对。"]}, {"sec": "03 四种上下文压缩策略对比", "q": "Q5：怎么客观评测一套上下文压缩策略做得好不好？", "pts": ["<strong>断点续跑评测（Factory.ai 4 维）：</strong>在真实长会话中途强制触发压缩后继续提问/执行，评测 ① Accuracy（事实无失真）、② Context Awareness（约束与目标不丢）、③ Artifact Trail（文件路径与符号不丢）、④ Continuity（能否无需重复追问直接衔接下一步）。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

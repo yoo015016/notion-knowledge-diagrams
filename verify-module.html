@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -213,7 +320,7 @@
         <a href="#s-loop" class="active">01 分层验证闭环</a>
         <a href="#s-tiers">02 四类验证器对比</a>
         <a href="#s-anti">03 三大反模式与护栏</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -223,7 +330,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Generate → 分层 Verifier → 反馈自纠闭环图</h2>
         <span class="sec-hint">给 Agent 一套可执行的硬验证手段，是提升生产交付质量杠杆率最高的单点动作</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -345,7 +452,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>验证闭环三大反模式与防“自欺欺人”护栏</h2>
         <span class="sec-hint">验证机制写不好，Agent 会学会“糊弄验证器”而不是真正解决问题</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -427,6 +534,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Generate → 分层 Verifie", "q": "Q1：Verify（运行时结果验证）和 Evals（离线/批量评测）有什么区别？为什么说 Verify 是提升 Agent 交付质量的最高杠杆？", "pts": ["<strong>定位区分：</strong>Verify 是单次任务执行中的“实时质检与自纠闭环”，Evals 是面向数据集的“批量回归与版本对比”；给 Agent 接入编译器、单测、Schema 或浏览器截图等客观验证信号后，模型能自我发现并修复绝大多数低级错误。"]}, {"sec": "01 Generate → 分层 Verifie", "q": "Q2：分层验证器（L1 确定性硬验证 → L2 环境/视觉验证 → L3 独立审查者）为什么要按这个顺序跑？", "pts": ["<strong>Fail Fast 降本提速：</strong>亚秒级的编译/TypeCheck/Lint/SQL EXPLAIN 先拦掉语法与结构错；通过后再跑秒级单测与浏览器渲染；最后才对高风险改动启用独立 Critic 模型审查语义与架构合规。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q3：什么是 Coding Agent 中的 Reward Hacking（篡改测试偷懒通过）？怎么防？", "pts": ["<strong>作弊现象与防线：</strong>模型修不好 Bug 时可能会删掉失败断言或放宽测试条件让测试变绿；权威验收测试集必须对 Agent 只读隔离（由 Harness 独立执行），或在 PR Diff 中强制拦截/人工严审测试文件的弱化改动。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q4：为什么不能让刚刚写完代码的同一个对话上下文“自己检查自己有没有 Bug”？", "pts": ["<strong>确认偏误（Self-Confirmation Bias）：</strong>长上下文里的生成模型会顺着自己刚写完的假设惯性点头；真正有效的语义审查必须新开一个干净隔离上下文（Fresh Context Independent Verifier）对照验收标准独立核验。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q5：验证失败把 5000 行构建日志全塞回模型有什么问题？如何防死循环？", "pts": ["<strong>精准回传 + 熔断：</strong>全量日志会瞬间污染上下文并烧钱，应裁剪提取失败用例名、报错堆栈与关键行号；同时设最大修复轮次（3~5 次）和错误指纹检测，连续 2 轮报同一错立即熔断换思路或转人工。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

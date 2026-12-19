@@ -238,6 +238,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -250,7 +357,7 @@
         <a href="#s-impl">03 主流实现对比</a>
         <a href="#s-sec">04 沙箱安全边界</a>
         <a href="#s-when">05 选型边界</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -260,7 +367,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Code Mode / Programmatic Tool Calling 执行链路</h2>
         <span class="sec-hint">模型不逐个吐 JSON 工具调用，而是写一段代码在沙箱里循环、并发、过滤后再交卷</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -353,7 +460,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>传统逐轮 Tool Call vs Code Mode 核心收益对比</h2>
         <span class="sec-hint">典型场景：拉取 20 个部门报销单、过滤超预算项并按金额 Top-5 排序</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -409,7 +516,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>沙箱安全边界与反失控护栏</h2>
         <span class="sec-hint">执行模型生成的代码，核心铁律：沙箱内零凭证、默认断网、调用次数封顶</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -432,7 +539,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>工程选型边界：何时用 Code Mode，何时回归普通 Tool Call？</h2>
         <span class="sec-hint">不是所有工具都适合写代码调用</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -594,6 +701,54 @@ final_answer(f"Found {len(pages)} errors, top: {pages[:3]}")`,
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "02 传统逐轮 Tool Call vs Cod", "q": "Q1：什么是 Code Mode（Programmatic Tool Calling）？它相比传统逐轮 Tool Call 解决了什么痛点？", "pts": ["<strong>核心机制：</strong>模型不再逐轮输出 JSON tool_use，而是编写一段编排代码（Python/TS）在隔离沙箱中通过循环、并发（gather/Promise.all）和条件分支批量调用工具桩。", "<strong>三大收益：</strong>① 推理轮次从 N 轮压到 1~2 轮，端到端延迟骤降；② 海量原始中间数据（如数万行日志/多页明细）留在沙箱内存过滤聚合，不进 LLM Context，省 80%~95% Token；③ 求和、排序、分页等由代码 100% 确定性执行，消除模型算错漏项。"]}, {"sec": "04 沙箱安全边界与反失控护栏", "q": "Q2：沙箱里的代码怎么安全地调用外部 API/MCP，同时保证密钥不泄露？", "pts": ["<strong>凭证零入沙箱（Credentials Outside Sandbox）：</strong>绝不把 API Key 或数据库密码注入沙箱环境变量。沙箱内只暴露工具 RPC Stub，代码调用时挂起并通过 IPC/RPC 请求沙箱外的 Host Proxy。", "<strong>外层统一管控：</strong>真实的鉴权凭证注入、RBAC 校验、审计日志、限流与脱敏全部在沙箱外的 Host RPC Proxy 完成，即使代码被 Prompt Injection 劫持也无法偷走密钥。"]}, {"sec": "04 沙箱安全边界与反失控护栏", "q": "Q3：如何防止模型写出的编排代码出现死循环、打爆下游接口或把大对象全 print 出来？", "pts": ["<strong>资源与调用配额：</strong>沙箱层强制限制 CPU、内存、总超时（如 30s）并默认禁用公网直连；Host RPC Proxy 限制单段脚本最大工具调用次数（如 ≤ 50 次）与单工具 QPS。", "<strong>输出与写操作护栏：</strong>对 stdout 设硬性字节截断上限（如 16KB），防止 print(raw_data) 撑爆上下文；高危不可逆写工具不加入 allowed_callers，禁止在代码循环里静默批量执行。"]}, {"sec": "01 Code Mode / Programma", "q": "Q4：Cloudflare Code Mode 为什么把 MCP JSON Schema 转成 TypeScript 接口？和 Anthropic PTC 有什么异同？", "pts": ["<strong>转 TS 的洞察：</strong>LLM 在预训练中见过海量 TypeScript/Python SDK 调用代码，远多于复杂嵌套 JSON Tool Call，用强类型接口写编排脚本的准确率更高。", "<strong>两者异同：</strong>共同点是都通过隔离沙箱执行代码、通过 RPC 桥接外部工具并屏蔽中间大数据；差异在于 Cloudflare 侧重毫秒级 V8 Isolate + MCP-to-TS 边缘执行，Anthropic PTC 侧重云端 Python 容器挂起/恢复与 API 原生 allowed_callers 集成。"]}, {"sec": "05 工程选型边界：何时用 Code Mode，", "q": "Q5：面试官问“MCP、Tool Search、Code Mode 三者怎么组合在一个企业级 Agent 平台里？”怎么答？", "pts": ["<strong>三层协同架构：</strong>① 接入层用 MCP 统一连接企业内外部系统（解决 M×N 协议碎片化）；② 发现层用 Tool Search + defer_loading 按需检索当前任务所需工具并保住 Prompt Cache（解决百级工具 Schema 膨胀与 Tool Confusion）；③ 执行层对批量查询/分页聚合类只读任务启用 Code Mode（解决多轮往返慢和中间数据撑爆上下文），对单步高危写操作保留普通 Tool Call + 人工审批。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

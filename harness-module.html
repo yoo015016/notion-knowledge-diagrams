@@ -364,7 +364,7 @@
         <a href="#s-hooks">生命周期钩子</a>
         <a href="#s-comp">主流 Harness 对比</a>
         <a href="#s-build">自研 vs 选型</a>
-        <button class="qa-pin" id="qa-nav-btn" style="margin-left:4px;">面试批注 (5)</button>
+        <button class="qa-pin" id="qa-nav-btn" style="margin-left:4px;">批注 (5)</button>
       </nav>
     </div>
   </header>
@@ -376,7 +376,7 @@
         <h2><span class="sec-num">01</span>核心架构：Agent = Model + Harness</h2>
         <div class="sec-head-right">
           <span class="sec-hint">模型只管推理决策，Harness 承接全部工程运行底座</span>
-          <button class="qa-pin" data-qa="0">面试批注 · Q1</button>
+          <button class="qa-pin" data-qa="0">批注 · Q1</button>
         </div>
       </div>
 
@@ -463,7 +463,7 @@
         <h2><span class="sec-num">02</span>Harness Engineering 4 条核心工程原则</h2>
         <div class="sec-head-right">
           <span class="sec-hint">同等模型下，决定生产上限的是 Harness 质量</span>
-          <button class="qa-pin" data-qa="1">面试批注 · Q2</button>
+          <button class="qa-pin" data-qa="1">批注 · Q2</button>
         </div>
       </div>
 
@@ -500,7 +500,7 @@
         <h2><span class="sec-num">03</span>生命周期钩子（Hooks）与四大扩展边界</h2>
         <div class="sec-head-right">
           <span class="sec-hint">优秀 Harness 的可扩展性来自标准拦截点</span>
-          <button class="qa-pin" data-qa="2">面试批注 · Q3</button>
+          <button class="qa-pin" data-qa="2">批注 · Q3</button>
         </div>
       </div>
 
@@ -575,7 +575,7 @@
         <h2><span class="sec-num">04</span>主流 Agent Harness 横向对比（与通用框架辨析）</h2>
         <div class="sec-head-right">
           <span class="sec-hint">Harness 是完整运行骨架；通用框架是搭骨架的积木</span>
-          <button class="qa-pin" data-qa="3">面试批注 · Q4</button>
+          <button class="qa-pin" data-qa="3">批注 · Q4</button>
         </div>
       </div>
 
@@ -625,7 +625,7 @@
         <h2><span class="sec-num">05</span>架构选型：直接用 SDK 还是自研 Harness？</h2>
         <div class="sec-head-right">
           <span class="sec-hint">按控制权需求与企业合规边界做取舍</span>
-          <button class="qa-pin" data-qa="4">面试批注 · Q5</button>
+          <button class="qa-pin" data-qa="4">批注 · Q5</button>
         </div>
       </div>
 
@@ -886,7 +886,7 @@
     function openQA(i) {
       curQA = (i + qaData.length) % qaData.length;
       const d = qaData[curQA];
-      document.getElementById('qa-tag').textContent = `面试批注 · ${curQA + 1}/${qaData.length} · ${d.sec}`;
+      document.getElementById('qa-tag').textContent = `批注 · ${curQA + 1}/${qaData.length} · ${d.sec}`;
       document.getElementById('qa-q').textContent = d.q;
       document.getElementById('qa-list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
       document.getElementById('qa-tip').innerHTML = d.tip;

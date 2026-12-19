@@ -235,6 +235,113 @@
     @media (max-width: 820px) {
       .grid-2, .grid-3, .split-layout, .spec-bar { grid-template-columns: 1fr; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -248,7 +355,7 @@
         <a href="#s-par">并行与汇合</a>
         <a href="#s-choose">选型防过度设计</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -257,7 +364,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>核心命题：每一步由程序决定，还是由模型决定？</h2>
         <span class="sec-hint">从确定性代码到自主 Agent 的 5 级连续谱</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="spec-bar">
         <div class="spec-step">
@@ -318,7 +425,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>Planner–Executor 与动态重规划（Re-planning）</h2>
         <span class="sec-hint">静态计划必过时，必须按环境反馈修订</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="split-layout">
         <div class="svg-box">
@@ -388,7 +495,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>并行与汇合（Fan-out / Fan-in）工程细节</h2>
         <span class="sec-hint">并发提速的同时，必须处理局部失败与结果冲突</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -420,7 +527,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>选型决策：何时简单 Loop 就够，何时上显式编排？</h2>
         <span class="sec-hint">先从简单起步，有明确瓶颈再加编排复杂度</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -622,6 +729,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 核心命题：每一步由程序决定，还是由模型决定", "q": "Q1：任务编排（Orchestration）和 Agent Loop 的本质区别是什么？生产中两者是什么关系？", "pts": ["Agent Loop 是单兵微观的 while 循环（管单任务内观察、调工具、防死循环与退出）；任务编排是宏观全局拓扑，核心解决「每一步由确定性代码决定，还是由模型决定」。", "两者是嵌套关系：生产系统通常用外层确定性编排固化主干与并行汇合，在需要模糊探索的局部节点内嵌短而稳的 Agent Loop。"]}, {"sec": "01 核心命题：每一步由程序决定，还是由模型决定", "q": "Q2：Parallelization（固定并行）和 Orchestrator–Workers（动态派发）的核心区别是什么？", "pts": ["固定并行的分支数量与职责在写代码时就确定（如 PR 审查固定起安全/性能/单测 3 个分支），适合结构化切片与多视角投票。", "Orchestrator–Workers 的子任务数量和内容无法预知，由中枢模型在运行时动态拆解派发（如跨多仓库重构、Deep Research 多路调研）。"]}, {"sec": "03 Planner–Executor 与动态重", "q": "Q3：为什么 Planner–Executor 架构必须带 Re-planning（动态重规划）？如何防止无限重规划？", "pts": ["初始计划基于执行前的局部信息，执行中极易遇到接口不存在、数据为空或测试暴露深层冲突，死按静态计划跑必然跑偏。", "Re-planner 需保留已完成步骤结果，仅修订剩余计划，同时必须设硬上限 max_replans（如 ≤ 3 次），超限后停止重规划并交人工决策。"]}, {"sec": "04 并行与汇合（Fan-out / Fan-i", "q": "Q4：并行 Fan-out / Fan-in 场景里，如果 5 个分支有 1 个超时或两个分支结论冲突怎么处理？", "pts": ["部分失败按依赖等级区分：强依赖走 Fail-Fast，弱依赖走 Best-Effort 降级汇总，且必须在最终输出显式标注缺失分支，绝不伪装完整。", "结论冲突由 Reducer 汇合节点按证据可信度排序，保留双边依据触发仲裁或交用户拍板；同时做好 max_concurrency 限流与写文件锁。"]}, {"sec": "05 选型决策：何时简单 Loop 就够，何时上", "q": "Q5：面试官问“什么时候一个简单 Agent Loop 就够，什么时候必须上复杂编排图”怎么答？", "pts": ["先从简单起步，避免过度设计：步骤数少（<10）、强依赖上步反馈的探索任务，单 Agent Loop 往往比硬画状态图更强。", "只有出现明确瓶颈才引入显式编排：强合规固定步骤（用 Workflow）、串行太慢或上下文过胖（用 Fan-out/Fan-in 并行隔离）、跨阶段长链路易跑偏（用 Planner–Executor + 外层阶段门禁）。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

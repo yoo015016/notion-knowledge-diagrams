@@ -202,6 +202,113 @@
     @media (max-width: 820px) {
       .grid-2, .split-layout { grid-template-columns: 1fr; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -215,7 +322,7 @@
         <a href="#s-iso">共享 vs 强隔离</a>
         <a href="#s-fail">故障无损换手</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -224,7 +331,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>为什么必须手脑分离？（单体 Pet → 三元解耦 Cattle）</h2>
         <span class="sec-hint">控制面无状态扩缩 + 执行面按需租用替换 + 状态外置</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -246,7 +353,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>手脑分离双路径架构图（Brain / HandPool / VFS）</h2>
         <span class="sec-hint">不为纯文件操作创建沙箱，仅在需要进程执行时租用 Hand</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="split-layout">
         <div class="svg-box">
@@ -321,7 +428,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>HandPool 生命周期、FS 挂载与写者交接</h2>
         <span class="sec-hint">外置 VFS 挂载是「随时换手不丢文件」的物理桥梁</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="svg-box" style="margin-bottom: 12px;">
         <svg viewBox="0 0 760 116" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
@@ -364,7 +471,7 @@
           <h3>与 <code>workspace</code>（含 Git Worktree）的边界</h3>
           <ul>
             <li>本页关注<strong>控制面与执行面如何安全挂载和交接文件系统</strong>。</li>
-            <li>多任务并行改代码时的 <strong>Git Worktree 分支隔离、文件快照与 Artifacts 管理</strong>，归属 <code>workspace</code> 模块深入展开。</li>
+            <li>多任务并行改代码时的 <strong><a class="ext-link" href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer">Git Worktree ↗</a> 分支隔离、文件快照与 Artifacts 管理</strong>，归属 <code>workspace</code> 模块深入展开。</li>
           </ul>
         </div>
       </div>
@@ -375,7 +482,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>共享 Sandbox（mount namespace）vs 强隔离权衡</h2>
         <span class="sec-hint">清醒认识隔离边界与故障爆炸半径</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -415,7 +522,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>执行面故障无损换手（Cattle 容灾闭环）</h2>
         <span class="sec-hint">Hand 挂了只丢临时进程，不丢会话也不丢文件</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="svg-box">
         <svg viewBox="0 0 760 112" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
@@ -506,6 +613,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 为什么必须手脑分离？（单体 Pet → 三", "q": "Q1：为什么生产级 Agent 要做「手脑分离」（控制面与执行面解耦）？解决了单体容器的什么痛点？", "pts": ["单体容器（Pet 模式）把循环、会话状态、文件和沙箱进程绑死：容器 OOM 重启会丢全部状态，纯问答或等审批时白白占死重型沙箱，且凭据与不可信代码混在一起。", "三元解耦（Cattle 模式）拆为无状态 Brain + 可随时替换的 Hands + 外部追加式 Session 日志与外部 VFS：独立扩缩、按需租用、执行面零明文凭据、挂了无损换手。"]}, {"sec": "02 手脑分离双路径架构图（Brain / Ha", "q": "Q2：双路径文件访问（Brain 直连 VFS vs 租用 Hand 经 FUSE 访问）有什么好处？怎么防止双写冲突？", "pts": ["纯文件读写（读文档、查配置、写草稿）直接走 Brain 适配器访问外部 VFS，不为纯文件操作启动沙箱，显著降低 TTFT 和容器成本。", "防双写冲突：由 Runtime 通过检查点与版本锁做「写者交接（Writer Handoff）」，在 Brain 直写和 Hand 经 FUSE 写入切换前同步状态，避免脏写或缓存不一致。"]}, {"sec": "04 共享 Sandbox（mount name", "q": "Q3：同一 Workspace 下多个 Session 共享一个 Sandbox（用 mount namespace + FUSE 隔离），有哪些收益与风险边界？", "pts": ["收益：省计算资源、低冷启动、通过 mount namespace 让各 Session 看到隔离的逻辑盘视图（私有盘不互通、.uploads 只读）。", "风险边界：同一 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，存在噪声邻居与单点 OOM 故障连带；因此只适用于同信任域（同 Workspace/租户），跨租户或不可信代码必须上独立容器或 Firecracker MicroVM。"]}, {"sec": "03 HandPool 生命周期、FS 挂载与写", "q": "Q4：HandPool 调度分配执行环境时，需要做哪些检查与生命周期管理？", "pts": ["分配前做兼容性检查：同一 Workspace、权限范围、镜像模板版本、存储与执行配置；优先从 Idle 暖池复用以消除冷启动。", "运行期通过独立租约（Lease）管理占用与保存协调；空闲超时自动释放回池，异常或超时直接摘除销毁。"]}, {"sec": "05 执行面故障无损换手（Cattle 容灾闭环", "q": "Q5：执行面 Hand 突然 OOM 或崩溃了，系统怎么做到无损恢复？", "pts": ["因为会话事件日志在外部 Session Store、文件在外部 VFS，Hand 本身无持久状态：直接销毁坏 Hand 并解绑租约。", "从 HandPool 租一只新 Hand，按 VfsWorkspace 授权清单用 FUSE 挂回同一套外部逻辑盘，Brain 回放最近检查点继续执行即可。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

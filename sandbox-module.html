@@ -219,6 +219,113 @@
     @media (max-width: 820px) {
       .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -232,7 +339,7 @@
         <a href="#s-opt">冷启动与升级</a>
         <a href="#s-ops">观测与运维</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -308,7 +415,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>五级隔离技术谱系（安全强度 × 启动速度 × 兼容性）</h2>
         <span class="sec-hint">没有银弹，按信任边界与延迟要求选型</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -346,7 +453,7 @@
             </tr>
             <tr>
               <td><strong>5. 微虚拟机（MicroVM）</strong></td>
-              <td>AWS Firecracker、Cloud Hypervisor（E2B / Modal）</td>
+              <td>AWS Firecracker、Cloud Hypervisor（<a class="ext-link" href="https://docs.e2b.dev/sandbox" target="_blank" rel="noopener noreferrer">E2B ↗</a> / Modal）</td>
               <td>~100–300ms<br/>(快照 ~50ms)</td>
               <td><strong>最高</strong>（KVM 硬件虚拟化 + 独立内核）</td>
               <td><strong>云端多租户不可信代码执行黄金标准</strong>；运维复杂度高于普通容器</td>
@@ -378,7 +485,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>冷启动优化、租约续期与镜像升级</h2>
         <span class="sec-hint">让高安全隔离同时具备秒级响应体验</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -411,7 +518,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>沙箱观测与运维指标</h2>
         <span class="sec-hint">性能、稳定性、安全告警与成本四合一</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -533,6 +640,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "02 五级隔离技术谱系（安全强度 × 启动速度 ", "q": "Q1：OS 进程沙箱、Docker、gVisor 和 Firecracker MicroVM 在隔离强度、冷启动和适用场景上怎么选？", "pts": ["OS 进程沙箱（Seatbelt / bubblewrap）：5–20ms 零开销，共享宿主机内核，适合本地 Coding Agent。", "标准 Docker：300ms–2s，共享宿主机内核，防误操作但不防内核提权逃逸，仅限可信内网或单租户。", "gVisor / Kata：拦截系统调用或轻量 VM 隔离内核，兼顾 K8s 生态；Firecracker MicroVM：KVM 硬件虚拟化 + 独立内核，100–300ms 启动（快照 ~50ms），是云端多租户不可信代码执行的黄金标准。"]}, {"sec": "05 沙箱观测与运维指标", "q": "Q2：Agent 沙箱为什么要做网络出站控制（Egress Filtering）？重点拦截什么？", "pts": ["防止间接 Prompt Injection 或恶意依赖通过 curl/脚本把仓库源码或环境数据外泄到攻击者服务器。", "核心策略：默认断网（Default Deny）或经宿主机代理做域名白名单（仅放行 pypi/npm/github 等），同时严禁访问云元数据 IP（169.254.169.254）和内网 RFC1918 网段防 SSRF。"]}, {"sec": "05 沙箱观测与运维指标", "q": "Q3：为什么严禁把真实 API Key / 数据库密码作为环境变量放进沙箱？正确做法是什么？", "pts": ["只要密钥进入沙箱进程空间，Agent 一条 env 命令或恶意依赖包就能直接读取并外传。", "正确做法（Zero-Secret Sandbox）：真实凭据留在宿主机/控制面的 Credential Proxy 中，由代理在沙箱外部自动注入 Authorization Header 并校验目标域名；若确需临时令牌，只签发短 TTL、最小权限范围 Token。"]}, {"sec": "04 冷启动优化、租约续期与镜像升级", "q": "Q4：MicroVM 沙箱如何把冷启动压到百毫秒级，同时兼顾长等待期间不白烧钱？", "pts": ["压冷启动：预热 Warm Pool + 常用依赖预烘焙分层镜像 + 内存快照恢复（Firecracker Snapshot / CRIU，恢复仅 ~50–150ms）。", "省空闲费：结合 TTL 租约与 Pause/Resume——等待人工审批或用户离开时将内存落盘暂停释放 CPU 计费，回来时秒级拉起。"]}, {"sec": "04 冷启动优化、租约续期与镜像升级", "q": "Q5：沙箱资源限制除了 CPU 和内存，还有哪些容易漏掉的防炸弹与防泄漏点？", "pts": ["必须配 PID 上限（pids.max 防 Fork Bomb）、磁盘写入配额（防日志写爆宿主机磁盘）、单命令硬超时且按进程组（PGID）清理整棵子进程树。", "运维侧需配租约过期自动回收与孤儿沙箱巡检，镜像升级采用不可变 SHA256 Digest + 存量会话平滑 Drain 排水。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

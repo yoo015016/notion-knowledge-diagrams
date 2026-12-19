@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -214,7 +321,7 @@
         <a href="#s-iso">02 四种隔离方案</a>
         <a href="#s-tri">03 三者概念辨析</a>
         <a href="#s-prod">04 缓存安全与回收</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -224,7 +331,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>多 Agent 并发工作区隔离与生命周期拓扑</h2>
         <span class="sec-hint">没有工作区隔离，两个并发 Agent 同时改代码会立刻互相覆盖、把构建搞炸</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -302,7 +409,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>四种工作区隔离方案对比</h2>
         <span class="sec-hint">按并发度、仓库大小与云端/本地形态选型</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -317,7 +424,7 @@
               <td>仅限单 Agent 串行执行或纯只读调研</td>
             </tr>
             <tr>
-              <td><strong>Git Worktree（共享对象库）</strong></td>
+              <td><strong><a class="ext-link" href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer">Git Worktree ↗</a>（共享对象库）</strong></td>
               <td>秒级创建，共享 <code>.git</code> 对象库极省盘</td>
               <td>高（每任务独立分支与工作目录）</td>
               <td>本地多 Agent 并发开发（如 Orca / Claude Code）</td>
@@ -332,7 +439,7 @@
               <td><strong>独立云端 Volume + 容器</strong></td>
               <td>数秒（配预热快照池可压到亚秒）</td>
               <td>最高（跨租户硬隔离，支持暂停/迁移）</td>
-              <td>多租户 SaaS 后台 Agent（如 E2B / Modal / Firecracker）</td>
+              <td>多租户 SaaS 后台 Agent（如 <a class="ext-link" href="https://docs.e2b.dev/sandbox" target="_blank" rel="noopener noreferrer">E2B ↗</a> / Modal / Firecracker）</td>
             </tr>
           </tbody>
         </table>
@@ -344,7 +451,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>面试必清：Session vs Workspace vs Sandbox 三者边界</h2>
         <span class="sec-hint">三者解耦后，算力容器可随时销毁重建而任务状态不丢</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -380,7 +487,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>生产落地三大工程细节</h2>
         <span class="sec-hint">提速、防越界、防磁盘打爆</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -464,6 +571,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "03 面试必清：Session vs Works", "q": "Q1：Session、Workspace、Sandbox 三者的边界是什么？为什么要把它们解耦？", "pts": ["<strong>三层解耦：</strong>Session 管对话与事件流（控制面记录）；Workspace 管代码、文件与产物（持久数据面）；Sandbox 管进程、CPU/内存与网络隔离（无状态计算面）。", "<strong>核心价值：</strong>Sandbox 可以空闲休眠、OOM 重启或跨节点迁移，只要新 Sandbox 挂回原 Workspace Volume 并读取 Session Log，任务就能原地续跑。"]}, {"sec": "02 四种工作区隔离方案对比", "q": "Q2：多个 Coding Agent 并发改同一个代码库，有哪些工作区隔离方案？怎么选？", "pts": ["<strong>方案对比：</strong>本地多 Agent 首选 Git Worktree（共享 .git 对象秒级拉出独立目录与分支）；云端高频/大型 Monorepo 用 OverlayFS / APFS CoW（连 node_modules 一起毫秒级写时复制）；多租户 SaaS 用独立云端 Volume + 容器快照池。", "<strong>读写分离：</strong>Writer 独占工作区，纯只读 Reviewer/Researcher 可安全共享只读视图。"]}, {"sec": "04 生产落地三大工程细节", "q": "Q3：每个新 Worktree 重装依赖太慢、占盘太大，生产怎么优化？", "pts": ["<strong>缓存复用：</strong>使用 pnpm 全局硬链接 Store、uv/pip 共享只读缓存、或基于预装依赖的 CoW 基础镜像快照，把冷启动时间从几分钟压到秒级。"]}, {"sec": "04 生产落地三大工程细节", "q": "Q4：工作区文件工具最容易出什么安全漏洞？怎么防？", "pts": ["<strong>路径穿越与软链逃逸：</strong>所有读写工具必须先执行 realpath 解析符号链接，再校验目标路径严格位于 workspace_root 之下，拦截 ../../.ssh 或指向宿主机敏感文件的软链。"]}, {"sec": "01 多 Agent 并发工作区隔离与生命周期拓", "q": "Q5：工作区回收销毁前必须做哪些检查？", "pts": ["<strong>防误删与防爆盘：</strong>销毁前检查是否存在未提交改动或未推送分支（确保 Diff/PR/Artifact 已安全交付）；闲置工作区采用“先休眠快照 → TTL 过期再物理清理”的分级回收策略。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

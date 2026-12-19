@@ -207,6 +207,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -219,7 +326,7 @@
         <a href="#s-metrics">03 pass@k vs pass^k</a>
         <a href="#s-pitfalls">04 常见陷阱与防偏</a>
         <a href="#s-mvp">05 从 0 落地路径</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -317,7 +424,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>三类评分器（Graders）选型对比</h2>
         <span class="sec-hint">铁律：能用确定性代码判的绝不用模型判；用模型判必须配 Rubric 与人工校准</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -353,7 +460,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>核心指标：<code>pass@k</code> vs <code>pass^k</code>，以及评结果还是评过程？</h2>
         <span class="sec-hint">面试高频区分：模型非确定性下，单次跑分毫无统计意义</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -376,7 +483,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>LLM-as-a-Judge 四大偏差与评测常见坑</h2>
         <span class="sec-hint">不校准的裁判模型，往往是在用幻觉给幻觉打分</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -404,7 +511,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>面试实战：从 0 搭建 Agent 评测体系的 MVP 路径</h2>
         <span class="sec-hint">不要等攒齐 1000 道题再开工，20~50 条高质量真实任务就足够跑通闭环</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -515,6 +622,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "04 LLM-as-a-Judge 四大偏差与评", "q": "Q1：Agent 评测中 Capability Evals 和 Regression Evals 有什么区别？评测集饱和了怎么办？", "pts": ["<strong>两类评测分工：</strong>Capability Evals 面向高难新能力爬坡（初期通过率低，用来牵引 Prompt/工具/架构升级）；Regression Evals 面向已上线核心功能护栏（要求近 100% 通过，接入 CI 门禁防改一处坏三处）。", "<strong>饱和晋升机制：</strong>当 Capability Eval 通过率逼近 95%~100% 失去区分度时，将其晋升并入 Regression Eval，同时从线上真实难例补充新一代更难考题。"]}, {"sec": "03 核心指标： pass@k vs pass^", "q": "Q2：pass@k 和 pass^k 的数学含义与业务场景区别是什么？（高频面试题）", "pts": ["<strong>pass@k（能力上限）：</strong>跑 k 次只要至少成功 1 次即算过，随 k 增大上升；适合 Coding / 研究类有自动单测验真的场景。", "<strong>pass^k（生产稳定性）：</strong>连续跑 k 次必须全部成功；若单次成功率 75%，pass^3 暴跌至 42%。面向用户的客服、交易、审批类生产 Agent 必须紧盯 pass^k。"]}, {"sec": "02 三类评分器（Graders）选型对比", "q": "Q3：三类评分器（Code-based / LLM-as-a-Judge / Human）怎么组合？为什么评测优先看 Outcome 而不是死抠工具顺序？", "pts": ["<strong>分层组合：</strong>能写确定性代码断言（单测、DB/文件状态、Schema）的优先用 Code Grader；语义/开放质量用带细粒度二元 Rubric 的 LLM Judge；定期由 Human 专家抽检校准 Judge 一致率。", "<strong>Outcome 优先原则：</strong>达成正确结果的合理路径不止一条，硬编码校验每一步工具顺序会误杀更优解；应以最终环境状态（Outcome）为主，Transcript 仅用于检查越权、死循环与冗余步数。"]}, {"sec": "04 LLM-as-a-Judge 四大偏差与评", "q": "Q4：LLM-as-a-Judge 有哪些典型偏差？工程上怎么纠偏和校准？", "pts": ["<strong>常见偏差：</strong>位置偏好（Pairwise 偏爱第一个选项）、长度偏好（偏爱啰嗦回答）、自我偏好（同模型自评打高分）以及 1~10 分制分数漂移。", "<strong>纠偏手段：</strong>改用逐条 Rubric 二元 Pass/Fail + 先写理由再判分；Pairwise 交换顺序双评；跨强模型裁判；定期抽 50 条样本对比人类金标计算 Cohen's κ 一致性。"]}, {"sec": "05 面试实战：从 0 搭建 Agent 评测体", "q": "Q5：如果让你在公司从 0 到 1 给一个新 Agent 搭评测体系，第一步做什么？", "pts": ["<strong>最小可行路径（MVP）：</strong>① 先别写复杂框架，人工通读 30~50 条真实失败 Transcript 做 Error Analysis 归类 Top 痛点；② 沉淀 20~50 条带隔离环境快照的高价值 Golden Tasks（含负例）；③ 先写确定性 Code Grader + 1 个校准过的二元 Judge；④ 接进发布前 CI 门禁，并建立线上坏例每周回流飞轮。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

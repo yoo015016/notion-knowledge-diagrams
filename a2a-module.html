@@ -200,6 +200,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -211,7 +318,7 @@
         <a href="#s-tri">02 A2A vs MCP vs AG-UI</a>
         <a href="#s-sub">03 vs 内部 Subagent</a>
         <a href="#s-sec">04 企业安全边界</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -221,7 +328,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>A2A 能力发现、黑盒任务协同与产物交付时序图</h2>
         <span class="sec-hint">让跨团队、跨厂商、不同框架的异构 Agent 像微服务一样标准协作，而不暴露各自内部实现</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -306,7 +413,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>三大 Agent 开放协议全景对比：MCP × A2A × AG-UI</h2>
         <span class="sec-hint">面试高分总览：三者各管一个连接面，完全互补而非竞争</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -321,13 +428,13 @@
               <td>给 Agent 接入 GitHub、Notion、数据库、企业内网 API</td>
             </tr>
             <tr>
-              <td><strong>A2A</strong></td>
+              <td><strong><a class="ext-link" href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener noreferrer">A2A ↗</a></strong></td>
               <td>Agent ↔ 外部 Agent（水平）</td>
               <td>Agent Card / Task 状态机 / Message / Artifacts</td>
               <td>跨部门/跨公司异构 Agent 委派长程任务（如 HR Agent 调薪资 Agent）</td>
             </tr>
             <tr>
-              <td><strong>AG-UI</strong></td>
+              <td><strong><a class="ext-link" href="https://docs.ag-ui.com/introduction" target="_blank" rel="noopener noreferrer">AG-UI ↗</a></strong></td>
               <td>Agent 后端 ↔ 前端 UI（交互面）</td>
               <td>生命周期 / 文本流 / 工具进度 / Shared State Patch</td>
               <td>标准化前端渲染打字机、工具卡片、审批弹窗与双向共享状态</td>
@@ -342,7 +449,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>A2A vs 内部 Subagents：什么时候需要上 A2A？</h2>
         <span class="sec-hint">同仓库同团队别硬上重协议，跨信任边界才是 A2A 主场</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -353,7 +460,7 @@
             <tr>
               <td><strong>信任与代码边界</strong></td>
               <td>同一团队/同一 Harness 内，共享部分工具或工作区</td>
-              <td>跨组织/跨系统/异构框架（如 LangGraph 调外部 SaaS Agent）</td>
+              <td>跨组织/跨系统/异构框架（如 <a class="ext-link" href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph ↗</a> 调外部 SaaS Agent）</td>
             </tr>
             <tr>
               <td><strong>通信开销</strong></td>
@@ -375,12 +482,12 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>A2A 企业落地三大关注点</h2>
         <span class="sec-hint">跨组织委派比单 Agent 更考验身份与超时治理</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
           <h3><span class="pill pill-b">鉴权对齐</span> 企业级 OAuth / OIDC</h3>
-          <p>Agent Card 声明认证方式（OAuth 2.1 / mTLS / API Key），委派任务需带合法租户与用户委托身份，防止跨组织越权。</p>
+          <p>Agent Card 声明认证方式（<a class="ext-link" href="https://oauth.net/2.1/" target="_blank" rel="noopener noreferrer">OAuth 2.1 ↗</a> / mTLS / API Key），委派任务需带合法租户与用户委托身份，防止跨组织越权。</p>
         </div>
         <div class="card">
           <h3><span class="pill pill-o">长任务异步</span> Push + 超时取消</h3>
@@ -466,6 +573,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "02 三大 Agent 开放协议全景对比：MCP", "q": "Q1：MCP、A2A、AG-UI 三大开放协议各自解决什么连接面？它们是竞争还是互补？", "pts": ["<strong>完全互补：</strong>MCP 管垂直方向（Agent ↔ 外部工具/数据源）；A2A 管水平方向（跨团队/跨厂商异构 Agent ↔ Agent 黑盒任务协同）；AG-UI 管交互面（Agent 后端 ↔ 前端 UI 事件流与共享状态）。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时", "q": "Q2：A2A 的 Agent Card 是什么？为什么强调“黑盒不透明（Opaque Execution）”原则？", "pts": ["<strong>能力名片与隐私边界：</strong>远端在 /.well-known/agent.json 暴露机器可读的能力清单、模态与鉴权方式；黑盒原则确保远端 Agent 只通过 Task 状态和 Artifacts 交付结果，不向外暴露私有 Prompt、内部工具和商业逻辑。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时", "q": "Q3：A2A 任务状态机里 input-required 和 Webhook Push 分别解决什么场景？", "pts": ["<strong>异步与澄清：</strong>input-required 支持远端 Agent 在缺少关键参数时暂停并向发起方追问；Push Notification Webhook 让耗时数小时的长任务无需死撑 SSE 长连接，完成后异步回调通知。"]}, {"sec": "03 A2A vs 内部 Subagents：什", "q": "Q4：同一个代码库/团队内的多 Agent 协作，该用内部 Subagents 还是上 A2A？", "pts": ["<strong>选型边界：</strong>同团队同 Harness 内部直接用 Subagent（进程内/轻量 IPC，毫秒级且易共享 Trace 与工作区）；跨部门、跨公司、异构框架集成时才上 A2A。"]}, {"sec": "04 A2A 企业落地三大关注点", "q": "Q5：向外部 A2A Agent 委派任务时，有哪些核心安全注意事项？", "pts": ["<strong>三大要点：</strong>① 严格按 Agent Card 走企业 OAuth/OIDC 鉴权；② 数据最小化，只传完成子任务所需最小上下文，绝不转发全量私有对话；③ Webhook 回调验签并支持 tasks/cancel 超时取消。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

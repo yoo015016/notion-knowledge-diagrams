@@ -201,6 +201,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -211,7 +318,7 @@
         <a href="#s-loop" class="active">01 视觉操作闭环</a>
         <a href="#s-routes">02 三种技术路线</a>
         <a href="#s-prod">03 四大生产工程难点</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -221,7 +328,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Computer Use 感知-定位-执行-确认闭环图</h2>
         <span class="sec-hint">定位原则：有 API / CLI 优先用 API / CLI；仅在无接口的老旧系统或需真实 UI 核验时用 GUI 操作</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -305,7 +412,7 @@
           <tbody>
             <tr>
               <td><strong>DOM / Accessibility 树</strong></td>
-              <td>精简 a11y 树 + 可交互元素编号（如 Playwright）</td>
+              <td>精简 a11y 树 + 可交互元素编号（如 <a class="ext-link" href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer">Playwright ↗</a>）</td>
               <td>Token 极省、精准定位按钮/输入框、抗分辨率缩放</td>
               <td>仅限 Web 浏览器，看不懂 Canvas / 图像内容</td>
             </tr>
@@ -331,7 +438,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>Computer Use 生产落地四大难点</h2>
         <span class="sec-hint">控成本、防点歪、防视觉注入、守合规边界</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -427,6 +534,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Computer Use 感知-定位-执行", "q": "Q1：在 Agent 工具架构中，API/CLI、Playwright（DOM/a11y 树）和纯视觉 Computer Use 怎么选型？", "pts": ["<strong>明确阶梯：</strong>能走 API/MCP/CLI 绝对优先（快 10 倍、省 10 倍、100% 确定）；Web 界面自动化优先用 DOM / Accessibility 树（Playwright，精准便宜）；只有在无接口桌面软件、Canvas 或前端视觉验收测试时，才用纯像素视觉 Computer Use。"]}, {"sec": "03 Computer Use 生产落地四大难点", "q": "Q2：Computer Use 跑 20 步就会产生 20 张高清截图，怎么防止图像 Token 瞬间撑爆上下文？", "pts": ["<strong>两招控成本：</strong>① 锁定中低逻辑分辨率（如 1280×800，1x 缩放），同时解决 Retina 2x DPI 坐标偏移问题；② 做 Image Observation Masking 滑动窗口，只保留最近 2~3 张完整截图，更早截图替换为简短文字操作记录。"]}, {"sec": "03 Computer Use 生产落地四大难点", "q": "Q3：点击网页按钮后为什么不能立刻截屏进入下一轮？", "pts": ["<strong>防状态未稳误判：</strong>页面可能正在异步加载或播放动画，立刻截屏会看到旧画面导致模型误以为没点到而重复点击/重复下单；必须等待网络空闲/DOM 稳定后再截新图核对状态。"]}, {"sec": "03 Computer Use 生产落地四大难点", "q": "Q4：Computer Use 面临哪些独特安全风险（如视觉提示词注入）？如何隔离？", "pts": ["<strong>隔离与审批：</strong>网页广告或弹窗里的文字截屏后能对多模态模型发起视觉注入；必须在独立容器/隔离 Browser Context 运行（绝不共享宿主机个人 Cookie），且涉及支付/发帖/删除等不可逆提交强制 HITL 审批。"]}, {"sec": "03 Computer Use 生产落地四大难点", "q": "Q5：Browser Agent 遇到登录 2FA 或 CAPTCHA 人机校验时应该怎么处理？", "pts": ["<strong>合规接管：</strong>立即暂停自动操作，把可见浏览器界面交还人类亲自完成认证后再恢复任务，严禁试图绕过反爬或人机校验安全机制。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

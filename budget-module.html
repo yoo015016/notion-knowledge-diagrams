@@ -205,6 +205,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -215,7 +322,7 @@
         <a href="#s-gov" class="active">01 四维预算与三级水位</a>
         <a href="#s-killers">02 五大成本杀手</a>
         <a href="#s-tenant">03 多租户限流与分账</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -225,7 +332,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>四维预算控制与三级水位优雅降级架构图</h2>
         <span class="sec-hint">没有硬预算上限的自主 Agent，一个死循环就能在一夜之间刷爆整月 API 额度</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -286,7 +393,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>生产 Agent 五大成本杀手与降本杠杆</h2>
         <span class="sec-hint">不靠换弱模型降智，仅靠工程治理常可将运行成本压降 60%~80%</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -329,7 +436,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>多租户限流、容错与分账体系</h2>
         <span class="sec-hint">面向平台化产品，预算不仅是单次任务的事，更是租户级 SLA 与风控</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -412,6 +519,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 四维预算控制与三级水位优雅降级架构图", "q": "Q1：为什么不能只靠 max_steps 控制 Agent 预算？生产级 Budget Envelope 应该管哪四个维度？", "pts": ["<strong>四维联合封顶：</strong>① Cost / Token 上限（计入 input/cache/reasoning/output 折算总美元）；② Steps / 工具调用次数上限；③ Wall Time 超时（不含人等审批时间）；④ Subagent 并发扇出与子预算切分上限。"]}, {"sec": "01 四维预算控制与三级水位优雅降级架构图", "q": "Q2：预算快耗尽时，为什么不能直接粗暴 kill 进程抛 500？三级水位优雅降级怎么做？", "pts": ["<strong>绿/黄/红三级治理：</strong>绿区（<70%）正常执行；黄区（70%~90%）尾部注入剩余步数提醒、调低 reasoning_effort、禁新派 Subagent 引导收敛；红区（100%）强制设 tool_choice: none，给最后 1 轮生成“已完成 + 阻塞点 + 续跑建议”的优雅交卷。"]}, {"sec": "02 生产 Agent 五大成本杀手与降本杠杆", "q": "Q3：不靠换弱模型降智，有哪些高杠杆工程手段能把生产 Agent 成本压降 60%~80%？", "pts": ["<strong>五大降本杠杆：</strong>① 修复 Prompt Cache 击穿（读费降 90%）；② Trace 治理砍掉死循环与无效重调（实战可省 2/3）；③ 分级模型路由（简单步用轻模型 + 调低 Reasoning Effort）；④ Tool Search + Code Mode 压掉大 Schema 与原始大返回；⑤ 父子 Subagent 预算切分。"]}, {"sec": "03 多租户限流、容错与分账体系", "q": "Q4：为什么不能只盯“单次 API 调用越便宜越好”？应该看什么北极星成本指标？", "pts": ["<strong>Cost per Successful Task：</strong>便宜弱模型如果反复出错返工 8 轮，总账单反而高于强模型 2 轮一次做对；真实 ROI 必须以“单次成功交付成本（总费用 ÷ 成功任务数）”为准。"]}, {"sec": "03 多租户限流、容错与分账体系", "q": "Q5：多租户 Agent 平台如何防单一异常用户刷爆全平台额度或触发上游 429 雪崩？", "pts": ["<strong>三层配额 + 网关容错：</strong>按 tenant_id → user_id → task_id 三级设日/月硬预算与 80% 预警；网关层用令牌桶平滑 RPM/TPM 突刺，遇 429/529 自动指数退避并 Fallback 至备用区域或备用厂商模型。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

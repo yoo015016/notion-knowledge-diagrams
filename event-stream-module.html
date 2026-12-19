@@ -201,6 +201,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -211,7 +318,7 @@
         <a href="#s-seq" class="active">01 解耦流与断线补齐</a>
         <a href="#s-proto">02 SSE vs WebSocket</a>
         <a href="#s-prod">03 生产四大工程细节</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -221,7 +328,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>解耦事件流与断线重连补齐（Catch-up + Live Tail）时序图</h2>
         <span class="sec-hint">核心原则：Agent 执行生命周期与前端 HTTP 连接彻底解耦，刷页面/切后台不丢进度</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -312,7 +419,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>传输协议选型：SSE vs WebSocket vs 长轮询</h2>
         <span class="sec-hint">90% 的 Agent 产品选“SSE + 独立 POST 控制端点”是最简单稳健的架构</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -348,7 +455,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>生产级事件流四大高频工程坑</h2>
         <span class="sec-hint">本地开发一切正常，一上测试/生产环境流式卡死，多半是这四个坑</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -443,6 +550,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 解耦事件流与断线重连补齐（Catch-up", "q": "Q1：为什么绝不能把 Agent Loop 直接写在前端请求的 HTTP SSE Handler 里？断线重连怎么补齐？", "pts": ["<strong>生产消费解耦：</strong>如果强绑 HTTP 连接，用户刷新页面或切后台断网就会直接杀掉跑了几分钟的任务；正确做法是 Worker 后台独立跑并往 Redis Stream/PG 追加单调递增 seq 事件，前端断线带 Last-Event-ID 重连，先 Catch-up 回放积压事件再切入 Live Tail。"]}, {"sec": "02 传输协议选型：SSE vs WebSock", "q": "Q2：SSE + 独立 POST 和 WebSocket 怎么选型？", "pts": ["<strong>选型建议：</strong>绝大多数文本/工具/审批型 Agent 首选 SSE + 独立 POST（/cancel、/approve、/steer）——纯 HTTP/2 多路复用、过防火墙/CDN 友好、原生 Last-Event-ID；只有实时语音对话或高频多人协同画布才需要 WebSocket。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q3：本地流式丝滑，上线经过 Nginx 后变成“卡 10 秒突然吐出一大段”，原因和解法是什么？", "pts": ["<strong>代理缓冲坑：</strong>Nginx/网关默认开启响应缓冲，攒满缓冲区才转发；必须在响应头加 X-Accel-Buffering: no 与 Cache-Control: no-cache，并每 15 秒发 : keepalive 心跳防代理空闲超时断连。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q4：前端每秒收到 100+ 个 Token delta 导致页面卡顿怎么优化？Catch-up 切 Live Tail 重复事件怎么去重？", "pts": ["<strong>前端渲染与去重：</strong>用内存缓冲 + requestAnimationFrame 按 16ms 帧率批量合并 setState；客户端记录 lastSeenSeq，丢弃所有 event.seq <= lastSeenSeq 的事件即可严格去重。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q5：细粒度单字 delta 直接一条条写进 Postgres 会把库打爆，怎么设计存储层？", "pts": ["<strong>冷热分离：</strong>高频单字 delta 写 Redis Stream（配 TTL）专供实时推送与短时断线补齐；落盘 Postgres 时按完整文本块/工具块聚合写入，兼顾低延迟与存储成本。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

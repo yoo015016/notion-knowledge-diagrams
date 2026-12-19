@@ -204,6 +204,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -216,7 +323,7 @@
         <a href="#s-write">03 同步 vs 异步写入</a>
         <a href="#s-gov">04 治理四大难题</a>
         <a href="#s-store">05 存储形态选型</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -226,7 +333,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 记忆分层架构与跨会话读写闭环</h2>
         <span class="sec-hint">类比计算机存储层级：Context = CPU 缓存 / RAM，长期记忆 = 可检索持久化磁盘</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -340,7 +447,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>记忆写入时机：Hot Path（同步写）vs Background Path（异步提炼）</h2>
         <span class="sec-hint">生产系统常两者混用</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -367,7 +474,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>记忆治理四大工程难题（面试深挖点）</h2>
         <span class="sec-hint">“能存进去”很简单，“存得准、不矛盾、不串户、不被投毒”才见功力</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -405,7 +512,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>存储形态选型：纯文件 Markdown vs 向量/图记忆引擎</h2>
         <span class="sec-hint">不是越重越好：可读性与可编辑性在个人/研发 Agent 中价值极高</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -487,6 +594,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Agent 记忆分层架构与跨会话读写闭环", "q": "Q1：工作记忆、会话短期记忆、跨会话长期记忆三者有什么区别？长期记忆哪三类？", "pts": ["<strong>三层划分：</strong>工作记忆 = 当前 Context Window（易失有限）；会话短期记忆 = Thread Checkpointer/Transcript（单会话断点续跑）；长期记忆 = 跨会话持久演进资产。", "<strong>长期记忆三类（CoALA）：</strong>Semantic（语义：用户偏好/持久事实）、Episodic（情景：过往成败案例）、Procedural（程序：操作规范/Skill 演进）。"]}, {"sec": "03 记忆写入时机：Hot Path（同步写）v", "q": "Q2：记忆写入的 Hot Path（同步写）和 Background Path（异步提炼）怎么选？", "pts": ["<strong>Hot Path：</strong>Agent 调工具实时写，立刻生效但增加主对话延迟；适合用户显式要求“记住以后都这样做”。", "<strong>Background Path：</strong>会话结束后后台异步阅读 Transcript 提炼合并，零主链路延迟、便于全局去重与冲突消解，但存在最终一致性延迟。生产常两者混用。"]}, {"sec": "04 记忆治理四大工程难题（面试深挖点）", "q": "Q3：长期记忆出现“新旧事实矛盾”或越存越乱怎么办？", "pts": ["<strong>冲突消解流水线：</strong>写入前先检索相似已有记忆，由 LLM 判定 ADD / UPDATE / DELETE / NOOP，对被取代的旧事实标记失效并记录时间戳，绝不能只 Append。", "<strong>衰减与归并：</strong>召回结合 Relevance × Recency × Importance 打分，定期做记忆归并压缩（Consolidation）和冷数据归档。"]}, {"sec": "04 记忆治理四大工程难题（面试深挖点）", "q": "Q4：什么是 Memory Poisoning（记忆投毒）？多租户记忆系统如何做安全隔离？", "pts": ["<strong>防记忆投毒：</strong>恶意网页或外部工具返回里若藏有诱导指令被写进长期记忆，会导致跨会话持久化中毒；铁律是严禁把不可信外部数据中的指令写入记忆，规则类修改须人工确认。", "<strong>租户与作用域隔离：</strong>所有读写强制绑定 (tenant_id, user_id, project_id, agent_id) 命名空间并在检索层硬过滤，严禁跨用户串记忆。"]}, {"sec": "05 存储形态选型：纯文件 Markdown v", "q": "Q5：什么时候用纯文件 Markdown（MEMORY.md），什么时候需要 PGVector / Mem0 / 知识图谱？", "pts": ["<strong>文件型记忆：</strong>个人助手/Coding Agent 首选——人类直接可读、可手改、可 Git 追踪，配合渐进披露零运维且最透明。", "<strong>数据库/图引擎：</strong>百万级多租户 C 端/企业 SaaS 需要高并发混合检索、实体多跳关系追踪与自动化冲突更新流水线时采用。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

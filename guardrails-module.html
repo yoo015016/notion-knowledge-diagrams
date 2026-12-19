@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -214,7 +321,7 @@
         <a href="#s-rule">02 确定性 vs 模型护栏</a>
         <a href="#s-tier">03 四级权限矩阵</a>
         <a href="#s-lat">04 同步 vs 乐观并行</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -224,7 +331,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 四道纵深安全护栏链路（Defense in Depth）</h2>
         <span class="sec-hint">永远不要只靠 Prompt 里写“请遵守安全规范”——真正的安全必须在代码执行层强制拦截</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -286,7 +393,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>确定性代码护栏 vs 模型分类器护栏</h2>
         <span class="sec-hint">核心铁律：能用确定性规则写死的边界，绝不交给概率性的 LLM 去“自觉遵守”</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -316,7 +423,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>工具四级权限策略矩阵（最小权限原则）</h2>
         <span class="sec-hint">平衡“自主效率”与“生产安全”的标准分级</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -354,7 +461,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>延迟权衡：同步阻塞 vs 并行乐观护栏（Tripwire）</h2>
         <span class="sec-hint">别让安全护栏把正常对话 TTFT 拖慢 500ms，也绝不能对写工具搞乐观执行</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -435,6 +542,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Agent 四道纵深安全护栏链路（Defe", "q": "Q1：为什么不能只在 System Prompt 里写安全规范？Agent 纵深防御的四道护栏分别拦什么？", "pts": ["<strong>核心认知：</strong>Prompt 是概率性引导，随时可能被间接注入绕过；真正的安全边界必须建在确定性代码层。", "<strong>四道护栏：</strong>① Input Guardrail（鉴权/配额/PII 脱敏/越狱预检）；② Tool Policy Gate（最核心，RBAC、路径/命令/SQL 白名单、高危转 HITL）；③ Output Guardrail（DLP 防密钥与隐私泄露）；④ 审计日志 + 异常行为熔断（Kill-Switch）。"]}, {"sec": "02 确定性代码护栏 vs 模型分类器护栏", "q": "Q2：确定性代码护栏和 LLM 分类器护栏怎么分工？", "pts": ["<strong>分工原则：</strong>凡是能用确定性代码校验的硬边界（RBAC、租户隔离、realpath 路径限制、SQL AST 只读、正则扫密钥）100% 走代码（亚毫秒且不可绕过）；轻量分类器只用于辅助识别语义级越狱、社工话术和违规内容。"]}, {"sec": "03 工具四级权限策略矩阵（最小权限原则）", "q": "Q3：如何设计工具的四级权限策略矩阵（最小权限原则）？", "pts": ["<strong>四级分层：</strong>L0 自动放行（授权范围内只读）；L1 受控写（隔离 Worktree/草稿态内允许）；L2 高影响写（发外网邮件/合并主干/生产库/资金操作强制 HITL 审批）；L3 硬拒绝（读 ~/.ssh、访问 169.254.169.254 云元数据等，不可通过审批绕过）。"]}, {"sec": "04 延迟权衡：同步阻塞 vs 并行乐观护栏（T", "q": "Q4：安全护栏会拖慢 TTFT，工程上怎么优化延迟？哪些护栏绝对不能做成异步/乐观执行？", "pts": ["<strong>延迟权衡：</strong>纯文本对话的 Input 语义分类器可与主模型并行乐观执行（Tripwire 命中立即 abort 流式输出）；但 Tool Execution Policy Gate 涉及真实副作用，必须 100% 同步阻塞校验，绝不允许先执行后撤回。"]}, {"sec": "01 Agent 四道纵深安全护栏链路（Defe", "q": "Q5：流式输出场景下，Output DLP 怎么防止把 API Key 吐给用户？", "pts": ["<strong>短滑窗缓冲：</strong>在流式返回前端前加 32~64 字符的滑动窗口缓冲，实时跑高置信度密钥/PII 正则（sk-、AKIA、私钥头等），命中立即脱敏替换；同时前端禁用未知域名的 Markdown 图片自动渲染防外泄。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

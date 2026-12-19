@@ -411,6 +411,113 @@
       .grid-2, .grid-3, .sse-grid, .seq-layout { grid-template-columns: 1fr; }
       .p-row { grid-template-columns: 1fr; gap: 3px; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -427,7 +534,7 @@
         <a href="#s-caps">能力边界</a>
         <a href="#s-route">模型路由</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -530,7 +637,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>推理强度与思考签名</h2>
         <span class="sec-hint">Test-Time Compute</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="tabs" id="reason-tabs">
         <button class="tab-btn" data-lv="off">关闭 / None</button>
@@ -576,7 +683,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>流式输出与 SSE 事件状态机</h2>
         <span class="sec-hint">实时音视频改用 WebSocket</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="seq-bar">
         <strong id="sse-status">0 / 10 事件</strong>
@@ -624,7 +731,7 @@
     <section id="s-cache">
       <div class="sec-head">
         <h2><span class="sec-num">04</span>Token 用量与 Prompt Cache 前缀击穿</h2>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="toggle-row">
         <label class="toggle-label"><input type="checkbox" id="chk-rem" checked /> 尾部追加 <code>&lt;system-reminder&gt;</code></label>
@@ -693,7 +800,7 @@
     <section id="s-caps">
       <div class="sec-head">
         <h2><span class="sec-num">06</span>模型能力与硬边界</h2>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -715,7 +822,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">07</span>模型选择、分层路由与接入权衡</h2>
         <span class="sec-hint">铁三角：质量 × 延迟 (TTFT/TPS) × 成本</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-3">
         <div class="tier" style="border-top: 3px solid var(--purple);">
@@ -739,8 +846,8 @@
           </thead>
           <tbody>
             <tr><td><strong>厂商原生 SDK</strong></td><td>第一时间用全原生特性（Cache 断点、Thinking Signature、Responses API）</td><td>切模型需自行维护协议适配层</td></tr>
-            <tr><td><strong>统一抽象 SDK</strong>（如 Vercel AI SDK）</td><td>统一流式与工具接口，支持 <code>providerOptions</code> 透传</td><td>前沿特性略有滞后</td></tr>
-            <tr><td><strong>兼容网关</strong>（LiteLLM / OpenRouter）</td><td>统一计费、限流、429/529 自动 Fallback、审计日志</td><td>非标高级字段易被“最小公分母”抹平</td></tr>
+            <tr><td><strong>统一抽象 SDK</strong>（如 <a class="ext-link" href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling" target="_blank" rel="noopener noreferrer">Vercel AI SDK ↗</a>）</td><td>统一流式与工具接口，支持 <code>providerOptions</code> 透传</td><td>前沿特性略有滞后</td></tr>
+            <tr><td><strong>兼容网关</strong>（<a class="ext-link" href="https://docs.litellm.ai/docs/proxy/users" target="_blank" rel="noopener noreferrer">LiteLLM ↗</a> / OpenRouter）</td><td>统一计费、限流、429/529 自动 Fallback、审计日志</td><td>非标高级字段易被“最小公分母”抹平</td></tr>
           </tbody>
         </table>
       </div>
@@ -989,6 +1096,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "04 Token 用量与 Prompt Cach", "q": "Q1：Prompt Cache 的底层原理是什么？在 Agent 场景最容易被什么操作击穿，怎么防？", "pts": ["原理：前缀字节级严格匹配，命中时直接复用 KV Cache，大幅降低 TTFT 与 75%~90% 输入费用。", "高频击穿：System 头部插实时时间戳、动态增删/乱序 Tool & MCP、中途改 Thinking 预算、逐轮滑动窗口丢 Turn 1、回删历史旧 <system-reminder> 或事后截断旧 tool_result、空闲超 5 分钟 TTL 过期。", "解法：稳定前缀放最前；动态信息用尾部 <system-reminder> 只追加不回改；历史保持不可变，攒到阈值再做阶梯批量 Compaction；长间隔场景评估 1h TTL。"]}, {"sec": "02 推理强度与思考签名", "q": "Q2：多轮工具调用叠加推理模型（Extended Thinking）时，为什么必须原样回传 Thinking Signature？", "pts": ["Signature 是模型内部推理状态的加密完整性校验凭证；多轮工具调用本质是推理中途暂停等待外部观测。", "原样回传可保持推理连贯性并通过 API 校验；丢失或篡改会导致 API 拒收或推理断层。", "计费与配额坑：Thinking Token 按 Output 计费，且 Anthropic 要求 max_tokens 必须大于 budget_tokens。"]}, {"sec": "03 流式输出与 SSE 事件状态机", "q": "Q3：流式输出（SSE）中 TTFT 和 TPOT/TPS 分别受什么影响？收到 tool_use 时怎么安全处理？", "pts": ["TTFT（首字延迟）主要受 Prefill 长度、Prompt Cache 命中率、网络往返与内部思考时长影响；TPOT/TPS（吐字速度）受 Decode 阶段显存带宽与模型规模影响。", "处理 tool_use：增量拼接 input_json_delta，必须等到 content_block_stop 且确认 stop_reason 为 tool_use（而非 max_tokens 截断）后再 JSON.parse 执行。"]}, {"sec": "07 模型选择、分层路由与接入权衡", "q": "Q4：生产环境怎么做多模型路由？原生 SDK、统一抽象 SDK 与兼容网关怎么权衡？", "pts": ["分层路由：旗舰强推理（规划/排错）→ 均衡主力（日常工具循环）→ 轻量无推理（意图路由/摘要/记忆抽取），围绕质量×延迟×成本权衡。", "接入权衡：原生 SDK 第一时间支持全特性（缓存断点、签名、Responses API）但切模型成本高；统一抽象（如 Vercel AI SDK）兼顾接口统一与 providerOptions 透传；兼容网关（LiteLLM/OpenRouter）便于统一限流、计费和 429/529 Fallback，但非标高级字段易被抹平。"]}, {"sec": "06 模型能力与硬边界", "q": "Q5：temperature 设为 0 能保证 100% 确定性输出吗？开启推理模式后采样参数有什么变化？", "pts": ["不能：受 MoE 路由、GPU 浮点并行归约与服务端批处理调度影响，temperature=0 仅近似确定性。", "开启推理模式后多数厂商会锁定或忽略 temperature；生产稳定性应靠 Structured Outputs + 运行时校验 + 回归评测，而非依赖 temp=0。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

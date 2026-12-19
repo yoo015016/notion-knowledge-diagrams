@@ -204,6 +204,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -216,7 +323,7 @@
         <a href="#s-bust">03 六大击穿陷阱</a>
         <a href="#s-layout">04 三层前缀布局</a>
         <a href="#s-tradeoff">05 缓存 vs 短上下文</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -226,7 +333,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>KV-Cache 严格前缀匹配与三轮状态演进图</h2>
         <span class="sec-hint">按 Token 序列从头逐位比对：前面改 1 个字符，后面整段 KV 缓存全部失效</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -294,7 +401,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>三大厂商 Prompt Caching 机制与计费对比</h2>
         <span class="sec-hint">原理同源（KV-Cache 复用），但控制粒度与 TTL 机制各有差异</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -330,7 +437,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>生产环境六大缓存击穿陷阱与修复</h2>
         <span class="sec-hint">线上缓存命中率掉到 30% 以下，90% 是踩了下面某一条</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -378,7 +485,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>高命中率三层前缀布局规范</h2>
         <span class="sec-hint">用“变更频率”决定摆放位置：越静态越靠前，越动态越靠后</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -401,7 +508,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>前沿权衡：保长前缀缓存 vs 短上下文频繁压缩（arXiv:2611.05306）</h2>
         <span class="sec-hint">Prompt Cache 不是唯一答案：超长程任务下要算清“长序列二次方注意力成本”总账</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -489,6 +596,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 KV-Cache 严格前缀匹配与三轮状态演", "q": "Q1：Prompt Caching 底层原理是什么？为什么前部改动 1 个字符会导致后面整段缓存失效？", "pts": ["<strong>KV-Cache 前缀复用：</strong>Transformer 解码器的因果自注意力（Causal Attention）决定了第 i 个 Token 的 Key/Value 矩阵严格依赖 1..i-1 所有前序 Token。", "<strong>严格前缀匹配：</strong>只要前部变动 1 个字节，该位置之后所有 Token 的 KV 矩阵都会变化，必须全量重新 Prefill，触发高价 cache_creation 并拉高 TTFT。"]}, {"sec": "03 生产环境六大缓存击穿陷阱与修复", "q": "Q2：生产 Agent 中最常见的 4 种缓存击穿陷阱是什么？如何排查？", "pts": ["<strong>四大高频陷阱：</strong>① System Prompt 顶部塞精确到秒的动态时间/UUID；② 每轮动态增删或重排顶部 tools[]；③ 每轮原地修改/裁剪早期历史消息；④ 跨请求路由漂移（未按 session_id 做粘性路由）或超 TTL 失效。", "<strong>快速排障：</strong>为每轮请求打印分段哈希（tools_hash / system_hash / msg_prefix_hash），对比相邻两轮即可 1 秒定位第一个分叉点。"]}, {"sec": "04 高命中率三层前缀布局规范", "q": "Q3：如何设计上下文布局最大化 Prompt Cache 命中率？动态提醒放哪里？", "pts": ["<strong>三层稳定性梯度：</strong>按 Tools（最稳）→ System + 项目规范 → 历史消息（Append-Only）从前向后排列，在静态边界埋缓存断点。", "<strong>动态提醒放尾部：</strong>把环境变化、Todo 进度、纠偏提醒封装成 <system-reminder> 追加在最新消息尾部，既利用近因效应又 100% 保住前缀缓存。"]}, {"sec": "02 三大厂商 Prompt Caching 机", "q": "Q4：Anthropic、OpenAI、Gemini 三家 Prompt Caching 机制有哪些关键差异？", "pts": ["<strong>Anthropic：</strong>支持显式 cache_control 断点（5m/1h TTL），读低至 0.1x，写 1.25x/2x，需要关注 TTL 续命与断点摆放。", "<strong>OpenAI：</strong>全自动前缀路由（≥1024 Token、128 步长），写不加价、读 0.25x~0.5x，高并发需传 prompt_cache_key 稳住路由命中。", "<strong>Gemini：</strong>同时提供 Implicit 自动缓存和 Explicit CachedContent 对象，后者适合跨多会话复用超大静态语料。"]}, {"sec": "05 前沿权衡：保长前缀缓存 vs 短上下文频繁", "q": "Q5：什么时候“死守长前缀缓存”反而不如“高频压缩维持短上下文”？", "pts": ["<strong>算清总账（arXiv:2611.05306 视角）：</strong>中短会话 + 云端 90% 读折扣下，保前缀缓存极划算；但超长程任务（如跑 50 轮攒到 400K+）不仅会出现 Context Rot，在开源自部署/长序列下后期生成成本可达早期 7x，此时提前压缩回短上下文（并把状态外置）往往总成本更低、精度更稳。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

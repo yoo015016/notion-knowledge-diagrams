@@ -318,6 +318,113 @@
       .hier-item { grid-template-columns: 32px 1fr; }
       .hier-tag { display: none; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -331,7 +438,7 @@
         <a href="#s-edge">边界情况</a>
         <a href="#s-ver">版本管理</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -340,7 +447,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>指令层级与冲突仲裁</h2>
         <span class="sec-hint">高优先级覆盖低优先级</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split-layout">
         <div class="hier-stack" id="hier-stack">
@@ -385,7 +492,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>任务规范解剖</h2>
         <span class="sec-hint">目标明确 + 结构隔离 + 契约可校验</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="tabs" id="spec-tabs">
         <button class="tab-btn active" data-sp="good">✅ 工程化规范（XML 分段）</button>
@@ -418,7 +525,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>Few-shot 示例工程</h2>
         <span class="sec-hint">用输入输出样本锚定风格、格式与边界判断</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="tabs" id="fs-tabs">
         <button class="tab-btn" data-fs="zero">Zero-shot（0 例）</button>
@@ -451,7 +558,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>边界情况与逃生舱（Escape Hatches）</h2>
         <span class="sec-hint">不定义兜底动作，模型就会靠猜测硬编</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="tabs" id="edge-tabs">
         <button class="tab-btn active" data-eg="missing">信息缺失</button>
@@ -470,7 +577,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>版本管理与变更回归</h2>
         <span class="sec-hint">Prompt-as-Code：解耦发布 + 回归门禁 + 绑定模型版本</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="split-layout">
         <div class="svg-box">
@@ -786,6 +893,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 指令层级与冲突仲裁", "q": "Q1：什么是指令层级（Instruction Hierarchy）？如何防范间接 Prompt Injection？", "pts": ["权限顺序：Root > System > Developer > User > External（RAG/网页/Tool Result），高优先级覆盖低优先级，外部数据零指令权限。", "防间接注入组合拳：硬规则全放 Developer 层；用 XML 标签（如 <untrusted_content>）隔离外部文本并显式声明忽略其中指令；高危动作必须叠加代码侧 Guardrails 与人工审批，不能只靠 Prompt 防守。"]}, {"sec": "02 任务规范解剖", "q": "Q2：给普通模型和给推理模型（Reasoning Model）写 Prompt 有什么核心区别？", "pts": ["普通模型常需显式拆解步骤、给 CoT 引导和格式脚手架。", "推理模型已内建多步搜索，Prompt 应转向目标导向（清晰目标、硬约束、验收标准、逃生舱），避免规定死板的逐步思考模板，以免限制其内部推理空间。"]}, {"sec": "03 Few-shot 示例工程", "q": "Q3：Few-shot 示例怎么选才不会过拟合或适得其反？动态检索 Few-shot 有什么代价？", "pts": ["3–5 例为甜点区，需覆盖常规正例 + 边界兜底 + 注入对抗样本，且贴近生产真实噪声。", "规则变更必须同步改示例：示例权重极高，与文字规则冲突时模型往往优先模仿旧示例。", "动态检索 Few-shot 虽贴合当前输入，但每轮改动前缀会破坏 Prompt Cache；多轮高频场景优先固定静态高质量示例。"]}, {"sec": "04 边界情况与逃生舱（Escape Hatch", "q": "Q4：如何在 Prompt 中设计边界兜底（Escape Hatches），减少信息不足时的幻觉？", "pts": ["显式授权模型承认“信息不足”，定义明确的兜底输出（如返回 needs_info 并最多提 2 个关键追问、空检索固定模板、高风险歧义先确认范围）。", "在 Few-shot 中至少放 1 个边界兜底正例，破除模型“无论如何都要编一个答案”的倾向。"]}, {"sec": "05 版本管理与变更回归", "q": "Q5：生产级 Prompt 如何做版本管理与变更回归，避免“修好一个坏掉十个”？", "pts": ["Prompt-as-Code：模板与业务代码解耦，语义化版本同时绑定 model_id 与推理参数（换模型必重测）。", "变更合并前用 Promptfoo/CI 跑 Golden Set（常规集 + 历史线上 bad cases）；线上用环境标签（staging/prod）灰度发布，结合 Trace 记录版本号实现秒级回滚。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

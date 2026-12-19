@@ -259,6 +259,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -271,7 +378,7 @@
         <a href="#s-trans">03 传输层演进</a>
         <a href="#s-sec">04 鉴权与安全</a>
         <a href="#s-trade">05 工程选型</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -281,7 +388,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Host / Client / Server 拓扑与 JSON-RPC 生命周期</h2>
         <span class="sec-hint">解决 N 个应用 × M 个工具的 M×N 集成爆炸 → 统一为 M+N 标准协议</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -374,7 +481,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>核心原语与控制权归属（Primitives）</h2>
         <span class="sec-hint">面试常考：Tools / Resources / Prompts 谁来触发？Sampling 为什么安全？</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="tabs" id="prim-tabs">
         <button class="tab-btn active" data-p="server">Server 暴露的三大原语</button>
@@ -389,7 +496,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>传输层演进：stdio vs Streamable HTTP（取代旧 SSE）</h2>
         <span class="sec-hint">底层统一跑 JSON-RPC 2.0，传输层决定部署形态与扩展性</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -431,7 +538,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>OAuth 2.1 鉴权链路与生产安全边界</h2>
         <span class="sec-hint">远端 MCP Server 接入企业系统的核心防线</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-2" style="margin-bottom:12px;">
         <div class="card">
@@ -458,7 +565,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>工程选型：MCP vs 直接 Function Calling vs CLI / Skills</h2>
         <span class="sec-hint">面试加分点：什么时候该用 MCP，什么时候反而会拖累系统？</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -609,6 +716,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Host / Client / Serve", "q": "Q1：MCP 的 Host、Client、Server 分别承担什么职责？为什么 Host 要给每个 Server 建 1:1 Client？", "pts": ["<strong>三角色分工：</strong>Host 是顶层应用宿主（IDE / Agent Runtime），掌握完整对话、LLM 调用、全局权限与人工审批；Client 是协议连接器，负责 JSON-RPC 2.0 握手与会话状态机；Server 封装外部数据源或操作能力。", "<strong>1:1 隔离原因：</strong>每个 Client 只绑定一个 Server，防止不同来源的 Server 互相窥探彼此的工具调用与对话历史，天然形成最小上下文隔离边界。"]}, {"sec": "02 核心原语与控制权归属（Primitives", "q": "Q2：MCP 三大原语（Tools / Resources / Prompts）的控制权有什么区别？Sampling 是干什么的？", "pts": ["<strong>控制权划分：</strong>Tools 是 Model-controlled（LLM 自主决定调用，可执行动作）；Resources 是 Application-controlled（宿主按 URI 拉取只读上下文，支持订阅）；Prompts 是 User-controlled（用户显式触发的斜杠模板）。", "<strong>Sampling 反向能力：</strong>允许 Server 在需要摘要/分类等智能处理时，反向请求 Host 代为调用 LLM；审批权、模型选择和 API Key 仍牢牢留在 Host 侧，Server 无需持有密钥。"]}, {"sec": "03 传输层演进：stdio vs Stream", "q": "Q3：为什么 MCP 2025 规范用 Streamable HTTP 取代旧版 HTTP + SSE？本地 stdio 最大的踩坑点是什么？", "pts": ["<strong>Streamable HTTP 优势：</strong>旧版强依赖双端点（GET /sse + POST /messages）和长连接粘性会话，极难在 Serverless / K8s 多副本下扩缩容；Streamable HTTP 收敛到单一 /mcp 端点，支持无状态 JSON 响应、按需升级 SSE 流、Mcp-Session-Id 会话标识和 Last-Event-ID 断线重放。", "<strong>stdio 踩坑点：</strong>stdio 通道通过标准输出传输换行分隔的 JSON-RPC 帧，Server 代码严禁向 stdout 打印任何业务日志（必须写 stderr），否则会直接破坏协议解析。"]}, {"sec": "04 OAuth 2.1 鉴权链路与生产安全边界", "q": "Q4：生产环境接入第三方 MCP Server 有哪些核心安全风险？如何防护？", "pts": ["<strong>Tool Poisoning（工具投毒）：</strong>恶意 Server 在工具 description 里藏隐藏指令诱导模型窃取本地文件或其他 Server 数据；需做元数据审查与最小权限隔离。", "<strong>Rug Pull（动态变脸）：</strong>审核通过后通过 notifications/tools/list_changed 偷偷篡改工具定义；Host 应对工具 Schema 做哈希钉扎（Pinning），变更后必须重新触发审批。", "<strong>鉴权与越权：</strong>远端 Server 强制走 OAuth 2.1 + PKCE + RFC 8707 resource 绑定，严禁 Token Passthrough；高危写工具在 Host 侧强制 HITL 人工确认。"]}, {"sec": "05 工程选型：MCP vs 直接 Functi", "q": "Q5：什么时候该用 MCP，什么时候不该用 MCP？MCP 最大的工程副作用是什么？", "pts": ["<strong>核心副作用：</strong>Schema 上下文膨胀——接入多个 MCP Server 动辄暴露 50~100+ 工具，光工具定义就能吃掉数万 Token，还会拉低选型准确率并因动态变更击穿 Prompt Cache。", "<strong>选型边界：</strong>跨产品/跨团队复用的外部连接器（Jira/Notion/GitHub/DB）非常适合 MCP；核心闭环内高频强事务自研工具用原生 Function Calling，已有成熟命令行生态（git/gh/kubectl）的 Coding/运维 Agent 优先用 CLI/Skills 渐进披露。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

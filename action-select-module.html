@@ -276,6 +276,113 @@
     @media (max-width: 820px) {
       .grid-2, .grid-3, .split-layout, .act-grid, .pain-grid, .cost-compare { grid-template-columns: 1fr; }
     }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -289,7 +396,7 @@
         <a href="#s-tape">纸带约束案例</a>
         <a href="#s-eval">决策评估</a>
       </nav>
-    </div>
+    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
   </header>
 
   <main class="wrap">
@@ -298,7 +405,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>动作空间与触发边界</h2>
         <span class="sec-hint">信息充分度 × 动作副作用风险</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split-layout">
         <div class="act-grid" id="act-grid">
@@ -337,7 +444,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>四级决策实现与概率校准</h2>
         <span class="sec-hint">越靠前越快越确定，越靠后越灵活越贵</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -419,7 +526,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>架构案例：用 Decision Model 打破 KV Cache「纸带约束」</h2>
         <span class="sec-hint">一个病根引发 6 个怪现象，用概率决策算账破局</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="split-layout">
         <div>
@@ -493,7 +600,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>决策评估、代价矩阵与影子上线</h2>
         <span class="sec-hint">极度不平衡样本下，Accuracy 会骗人</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -713,6 +820,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 动作空间与触发边界", "q": "Q1：Agent 如何决定“直接回答 / 查工具 / 追问用户 / 执行写操作 / 转人工”？", "pts": ["按「信息充分度 × 动作副作用风险」二维矩阵决策：信息足且无副作用直接回答；缺信息但可自查调只读工具；只有用户知道的歧义/缺参才追问（尽量给有限选项）。", "有外部副作用的写操作分级控制（低风险自动、高风险进人工审批 HITL）；越权、连续失败或置信度跌破底线则附带证据转人工。"]}, {"sec": "02 四级决策实现与概率校准", "q": "Q2：规则、轻量分类器、LLM Logprobs 和主 LLM 判别联合四种决策实现怎么选型？", "pts": ["按延迟、成本与确定性从前到后做成漏斗：L1 确定性规则/AST（<1ms）兜住绝对安全禁区；L2 轻量分类器/Embedding（5–30ms）做高频路由与粗排。", "L3 LLM+Logprobs 做零样本概率门卫（如读完脚本再判定）；L4 主 LLM 判别联合处理复杂多步推理与开放追问。"]}, {"sec": "02 四级决策实现与概率校准", "q": "Q3：为什么不能直接把 LLM 输出的 JSON confidence（如 0.95）拿来做安全阈值？", "pts": ["口头自信度（Verbalized Confidence）普遍严重过度自信，模型胡编时也常给自己打 0.9+，缺乏统计意义。", "正确做法：提取有限选项的 Token Logprobs 并在验证集上做温度缩放/Platt 校准，或训练专用小分类器输出可校准概率分。"]}, {"sec": "04 架构案例：用 Decision Model", "q": "Q4：为什么“简单任务换便宜模型”在 Agent 里有时反而更贵？Decision Model 怎么破局？", "pts": ["KV Cache 形成“纸带约束”：从 Opus 切到 Sonnet 再切回 Opus，新模型无缓存必须整卷重读，估算总成本（6.19）反超全程 Opus（4.15）。", "破局思路：入口先算账（沿用旧缓存 vs 剪开重拼），用低成本概率打分把历史块分 4 档（全文/长摘要/短摘要/不显示）按需重组；前提是打分本身足够快、便宜且高召回。"]}, {"sec": "05 决策评估、代价矩阵与影子上线", "q": "Q5：评估权限拦截或敏感路由的决策模型时，为什么不能只看 Accuracy？上线前怎么验证？", "pts": ["样本极度不平衡（如 99% 安全、1% 危险，全放行也有 99% Accuracy）；且错误代价高度不对称（漏拦危险命令远比误打扰一次人工致命）。", "必须看危险类 Recall、误升级率（Over-escalation）与代价矩阵，并先用 Shadow Mode（影子模式只打分不拦截）在线验证阈值后再灰度放量。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -214,7 +321,7 @@
         <a href="#s-fsm">02 会话状态机</a>
         <a href="#s-persist">03 持久化模式对比</a>
         <a href="#s-prod">04 并发与恢复工程坑</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -224,7 +331,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>核心架构铁律：三大状态面严格解耦</h2>
         <span class="sec-hint">把“会话历史、入模上下文、沙箱文件”混成一团，是长程 Agent 架构崩盘的根源</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -293,7 +400,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>Session 生命周期状态流转</h2>
         <span class="sec-hint">支撑长任务异步挂起、审批等待与优雅取消的核心状态机</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -336,7 +443,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>三种会话持久化方案对比</h2>
         <span class="sec-hint">自研 Agent 平台通常选“自持 Event Store”，避免被单一厂商状态黑盒锁定</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -358,7 +465,7 @@
             </tr>
             <tr>
               <td><strong>Graph Checkpointer</strong></td>
-              <td>LangGraph PostgresSaver</td>
+              <td><a class="ext-link" href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph ↗</a> PostgresSaver</td>
               <td>按 Superstep 自动存盘，原生支持 Time-travel、中断恢复与分支 Fork</td>
               <td>依赖框架图状态模型，与非图式自由循环耦合时不够灵活</td>
             </tr>
@@ -372,7 +479,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>生产级会话并发与恢复三大坑</h2>
         <span class="sec-hint">线上多端同时打开同一会话、或运行中突然插话，最容易把状态写烂</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -458,6 +565,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 核心架构铁律：三大状态面严格解耦", "q": "Q1：为什么生产级 Agent 必须把 Session Event Log、Active LLM Context、Workspace State 三者解耦？", "pts": ["<strong>三态职责：</strong>Session Event Log 是不可变权威事件源（Append-Only，用于审计、重放、Fork）；Active Context 只是经压缩/裁剪编译出的入模视图（可随时重建）；Workspace/外部状态承载真实文件与副作用。", "<strong>解耦收益：</strong>压缩上下文不丢原始历史，切换模型厂商不改底层存储，且明确边界——回退对话上下文并不会自动撤销已发生的磁盘或外部写操作。"]}, {"sec": "04 生产级会话并发与恢复三大坑", "q": "Q2：用户在 Agent 执行到一半连续发两条新消息，或者多端同时打开同一会话，怎么防止状态写烂？", "pts": ["<strong>并发控制：</strong>按 session_id 做串行任务队列 + 版本乐观锁（expected_version），保证同一时刻只有一个执行流修改会话；支持 Steer 插队时也必须通过受控的 Turn 边界安全注入。"]}, {"sec": "04 生产级会话并发与恢复三大坑", "q": "Q3：前端页面刷新或移动端断网重连后，怎么无缝补齐正在运行的工具进度与流式输出？", "pts": ["<strong>游标重放机制：</strong>Session Event Log 里每个事件带单调递增序号（event_seq）；前端重连时携带 last_seen_seq，服务端从持久化存储补发缺失事件流，再切回实时订阅。"]}, {"sec": "03 三种会话持久化方案对比", "q": "Q4：自研 Event Store 和使用厂商托管 Session（如 OpenAI previous_response_id）怎么选型？", "pts": ["<strong>权衡：</strong>厂商托管省带宽、免自建压缩，但强绑定单一模型商且难以深度定制裁剪；多模型路由或企业级自研 Agent 平台应自持 Event Store（Postgres/SQLite），掌握完整数据主权。"]}, {"sec": "02 Session 生命周期状态流转", "q": "Q5：Session 处于 WAITING_APPROVAL（等审批）或崩溃中断后恢复，有哪些关键细节？", "pts": ["<strong>挂起与恢复：</strong>等待审批时释放计算线程/Worker 内存，仅持久化状态；崩溃恢复加载历史前必须先跑 Transcript Repair 自动补全悬空 tool_use（is_error: true），防止续聊直接报 400。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

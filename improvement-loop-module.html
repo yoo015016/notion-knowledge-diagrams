@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -213,7 +320,7 @@
         <a href="#s-fly" class="active">01 反思评估五步飞轮</a>
         <a href="#s-art">02 五类沉淀产物</a>
         <a href="#s-gov">03 反思治理四大实战</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -223,7 +330,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>持续改进飞轮：Trace / 评估 → 反思归因 → 资产沉淀 → 离线复测</h2>
         <span class="sec-hint">让 Agent 越用越强且越跑越省钱，绝不只是靠人肉往 Prompt 里不断叠补丁</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -300,7 +407,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>反思产物的五类工程沉淀形态（别只会往 Prompt 叠补丁）</h2>
         <span class="sec-hint">按根因层把经验沉淀到最稳固的工程资产中</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -343,7 +450,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>反思效果治理四大一线实战经验</h2>
         <span class="sec-hint">让反思闭环真正好用、敢用、省钱的 4 个关键设计</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -440,6 +547,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 持续改进飞轮：Trace / 评估 → 反", "q": "Q1：如何把“线上评估 + 反思（Reflection）+ 离线复测”串成真正的持续改进闭环？", "pts": ["<strong>五步闭环：</strong>① 多源采集（低分评估会话 + 高耗 Token Trace + 用户纠错）；② 跨会话反思归因；③ 将反思产物分项可视化确认并沉淀为工程资产；④ 把坏例转成新考题跑离线全量回归复测，对比采纳前后效果；⑤ 确认净正向收益后灰度发布。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q2：反思系统做异常采样时，为什么“只看最近 1 天”和“纯按频次 Top-K 聚类”都会漏掉高价值问题？", "pts": ["<strong>两大采样盲区：</strong>① 单日窗口会漏掉“每天错 1 次、连续 7 天都在错”的慢性高频痛点（价值远高于某天偶发 3 次），需用跨多日滑动窗口；② 纯频次过滤会误杀“只出现 1 次但极其关键的用户显式纠错”，应对低频高价值纠错设直通通道。"]}, {"sec": "02 反思产物的五类工程沉淀形态（别只会往 Pr", "q": "Q3：反思发现问题后，为什么不能只会往 System Prompt 里不断叠补丁？有哪些更优的沉淀产物？", "pts": ["<strong>五类工程沉淀：</strong>① 高频重复操作或读文件脚本 → 固化为 Agent Skill + scripts/；② 高频固定格式产物（HTML/报告）→ 固化为复用模板；③ 参数常填错 → 优化 Tool Schema 与报错提示；④ 状态丢失 → 修 Harness 与环境持久化；⑤ 真正指令冲突才改 Prompt，且要持续做减法防臃肿。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q4：反思产物直接批量静默应用、且满屏输出工程黑话会带来什么问题？怎么改进？", "pts": ["<strong>用户友好化与安全感：</strong>批量黑盒改动会让用户缺乏掌控感与安全感；应拆分为单项预览确认，并把底层术语（permission、agent.md、工程目录）结合产品上下文转译为自然业务语言（如“当前会话发起者无编辑权限”）。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q5：如何通过 Improvement Loop 治理 Agent 的高 Token 消耗？", "pts": ["<strong>Trace 驱动 Token 治理：</strong>将高耗 Token 会话重点纳入反思物料，通过 Trace 定位反复调用、无效纠错和冗长探索路径，针对性固化 Skill/模板或修剪冗余步骤（实战中可将运行成本压降 2/3），并用离线评估复测确保降本不降质。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

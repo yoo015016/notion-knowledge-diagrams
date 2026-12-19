@@ -203,6 +203,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -214,7 +321,7 @@
         <a href="#s-apm">02 vs 传统 APM</a>
         <a href="#s-otel">03 OTel 标准与选型</a>
         <a href="#s-prod">04 脱敏采样与回流</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -224,7 +331,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 多层 Span 嵌套瀑布图与步骤级归因（Trace Grading）</h2>
         <span class="sec-hint">线上 Agent 跑偏或花掉 2 美元，全靠 Trace 定位是哪一步、哪一个工具、哪段上下文惹的祸</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -292,7 +399,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>传统微服务 APM vs Agent Tracing 的核心差异</h2>
         <span class="sec-hint">HTTP 200 不代表 Agent 答对了——语义级质量与 Token 账单才是核心观测面</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -334,19 +441,19 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>OpenTelemetry GenAI SemConv</strong></td>
+              <td><strong><a class="ext-link" href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener noreferrer">OpenTelemetry ↗</a> GenAI SemConv</strong></td>
               <td>统一 <code>gen_ai.system</code>、<code>gen_ai.usage.input_tokens</code> 等字段，W3C <code>traceparent</code> 跨服务透传</td>
               <td>所有中大型自研 Agent 平台的底层埋点标准</td>
             </tr>
             <tr>
-              <td><strong>Langfuse（开源可自托管）</strong></td>
+              <td><strong><a class="ext-link" href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener noreferrer">Langfuse ↗</a>（开源可自托管）</strong></td>
               <td>Trace + Prompt 版本管理 + 在线/离线 Evals + 成本看板一体，原生兼容 OTel</td>
               <td>私有化/数据合规要求高的团队首选</td>
             </tr>
             <tr>
-              <td><strong>LangSmith / Arize Phoenix</strong></td>
+              <td><strong><a class="ext-link" href="https://docs.langchain.com/langsmith/observability-concepts" target="_blank" rel="noopener noreferrer">LangSmith ↗</a> / Arize Phoenix</strong></td>
               <td>深度集成框架状态机可视化或 Embedding/RAG 检索质量诊断</td>
-              <td>重度使用 LangGraph 或重度调优 RAG 召回的团队</td>
+              <td>重度使用 <a class="ext-link" href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph ↗</a> 或重度调优 RAG 召回的团队</td>
             </tr>
           </tbody>
         </table>
@@ -358,7 +465,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>生产级 Trace 落地四大工程细节</h2>
         <span class="sec-hint">既要看得清故障，又不能把日志存储费用和隐私合规搞炸</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -454,6 +561,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "02 传统微服务 APM vs Agent Tr", "q": "Q1：传统微服务 APM（Jaeger/SkyWalking）为什么不足以支撑 Agent 可观测性？", "pts": ["<strong>核心差异：</strong>传统 APM 只关注 HTTP 200 和延迟，但 Agent 返回 200 依然可能严重幻觉或死循环；Agent Tracing 必须记录完整长文本 Prompt/Tool 载荷、5 维 Token 拆解（input/cache_creation/cache_read/reasoning/output）、Prompt/Harness 版本号与语义级质量打分。"]}, {"sec": "01 Agent 多层 Span 嵌套瀑布图与步", "q": "Q2：多 Agent（Subagent）和跨 MCP Server 场景下，怎么把整条调用链串成一棵完整的 Trace 树？", "pts": ["<strong>分布式上下文传播：</strong>遵循 W3C Trace Context 标准，在派发 Subagent 或调用外部 MCP Server 时通过请求头/消息元数据透传 traceparent，使子任务的所有 LLM 与工具 Span 准确挂载在父 Span 下并汇总成本。"]}, {"sec": "01 Agent 多层 Span 嵌套瀑布图与步", "q": "Q3：什么是 Trace Grading（步骤级归因）？它对排查复杂 Agent 故障有什么价值？", "pts": ["<strong>锁定首次出错点：</strong>一个 15 步的 Agent 最终答错，根因往往在第 3 步检索漏文件或工具参数填错；Trace Grading 通过人工或 Judge 精准标注首次出错 Span，区分检索锅、工具锅、上下文锅还是模型锅，并一键导出为离线 Eval 用例。"]}, {"sec": "04 生产级 Trace 落地四大工程细节", "q": "Q4：全量记录所有对话和工具输出会导致存储爆炸和隐私合规风险，生产怎么处理？", "pts": ["<strong>脱敏 + 尾部异常全采：</strong>写入前必须跑 PII/密钥脱敏，超大文件/图片仅存对象存储链接；采样采用 Tail-Based Sampling——报错、点踩、超 P95 延迟或超预算的 Trace 100% 留存，正常平稳请求按比例抽样。"]}, {"sec": "02 传统微服务 APM vs Agent Tr", "q": "Q5：统计 Agent 延迟时，为什么必须把 HITL 人工审批等待时间单独拆分出来？", "pts": ["<strong>区分两类耗时：</strong>区分 Wall-clock Time（总挂起时长，含人类隔天审批的 12 小时）与 Active Execution Time（纯机器推理与工具执行耗时），避免把人类慢审批误报为系统延迟 P99 故障。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

@@ -204,6 +204,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -216,7 +323,7 @@
         <a href="#s-prim">03 核心原语</a>
         <a href="#s-engines">04 主流引擎选型</a>
         <a href="#s-rules">05 生产两大红线</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -226,7 +333,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>断点存盘与确定性崩溃重放（Deterministic Replay）时序图</h2>
         <span class="sec-hint">让运行数小时甚至数天的长程 Agent 在进程崩溃、发版重启后精准续跑，绝不重复烧钱</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -312,7 +419,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>为什么长程 Agent 不能只靠普通进程内 <code>while</code> 循环？</h2>
         <span class="sec-hint">单次请求耗时几分钟到几天，HTTP 超时、K8s 滚动发版和限流是常态而非例外</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -345,7 +452,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>Durable Execution 三大核心原语</h2>
         <span class="sec-hint">把“确定性控制流”与“非确定性外部调用”严格切开</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -377,19 +484,19 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Temporal</strong></td>
+              <td><strong><a class="ext-link" href="https://docs.temporal.io/evaluate/understanding-temporal" target="_blank" rel="noopener noreferrer">Temporal ↗</a></strong></td>
               <td>Event-Sourced Deterministic Replay（独立集群/Cloud）</td>
               <td>工业级强一致、支持百万并发长程任务、完善 UI 与版本控制</td>
               <td>心智与自建运维成本高；适合中大型核心 Agent 平台</td>
             </tr>
             <tr>
-              <td><strong>Inngest / Restate</strong></td>
+              <td><strong><a class="ext-link" href="https://www.inngest.com/docs/durable-execution/primitives" target="_blank" rel="noopener noreferrer">Inngest ↗</a> / Restate</strong></td>
               <td>Step Memoization（Serverless 友好，HTTP/事件驱动）</td>
               <td>极低接入成本，原生结合事件队列、防抖（Debounce）与限流</td>
               <td>非常适合 TypeScript/Serverless 生态的异步 Agent</td>
             </tr>
             <tr>
-              <td><strong>LangGraph Checkpointer</strong></td>
+              <td><strong><a class="ext-link" href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph ↗</a> Checkpointer</strong></td>
               <td>按 Superstep 序列化状态快照落 Postgres/Redis</td>
               <td>与 Agent 图状态无缝贴合，支持 Time-travel 与分支 Fork</td>
               <td>依赖框架图模型，跨语言分布式调度能力弱于 Temporal</td>
@@ -404,7 +511,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>生产落地两大红线（面试深挖必答）</h2>
         <span class="sec-hint">没守住这两条，上了 Durable Execution 照样出线上事故</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-2">
         <div class="card">
@@ -493,6 +600,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 断点存盘与确定性崩溃重放（Determin", "q": "Q1：Durable Execution 怎么做到 Worker 崩溃重启后“原地续跑且不重复调 LLM、不重复执行写工具”？", "pts": ["<strong>Event-Sourced Replay / Step Memoization：</strong>每次 LLM 推理和工具调用都封装为独立 Activity/Step，执行完立刻将结果落盘写入 Event History；重启接管后重放 Workflow 代码，遇到已完成步骤直接从 History 读缓存返回值跳过，直到走到未记录的新步骤才恢复真实执行。"]}, {"sec": "03 Durable Execution 三大核", "q": "Q2：Workflow（编排层）和 Activity（执行层）的边界是什么？为什么 Workflow 必须满足确定性？", "pts": ["<strong>严格切分：</strong>Workflow 只负责控制流编排，严禁直接发网络请求、读系统当前时间或随机数，否则重放时走入不同分支会报 Non-Determinism Error；所有非确定性外部调用（LLM、API、DB）必须包进 Activity。"]}, {"sec": "02 为什么长程 Agent 不能只靠普通进程内", "q": "Q3：Agent 等待人工审批 2 天时，Durable Execution 为什么不浪费计算资源？", "pts": ["<strong>零算力挂起：</strong>调用 Signal / waitForEvent 原语后，当前执行状态落盘持久化，Worker 立即释放内存去跑其他任务；直到审批回调或超时 Timer 到达才重新调度唤醒。"]}, {"sec": "05 生产落地两大红线（面试深挖必答）", "q": "Q4：上了 Durable Execution 就不会出现工具双写（重复扣款/发邮件）了吗？", "pts": ["<strong>仍然会！：</strong>引擎提供的是 At-Least-Once 语义——若外部扣款成功但回包瞬间网络断开，引擎会重试该 Activity。所有有副作用的写工具必须基于 (workflow_id, step_id) 传 Idempotency Key 实现业务幂等。"]}, {"sec": "05 生产落地两大红线（面试深挖必答）", "q": "Q5：线上还有 3 天前挂起的老 Workflow，今天发版改了 Workflow 逻辑怎么办？", "pts": ["<strong>版本兼容（Versioning / Patching）：</strong>直接改老 Workflow 的分支顺序会导致重放报错；必须使用引擎的 patched() 版本分叉或 Worker Build ID 路由，让老任务继续按旧逻辑跑完、新任务走新代码。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>

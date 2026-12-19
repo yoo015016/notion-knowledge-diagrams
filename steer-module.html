@@ -201,6 +201,113 @@
     .svg-node { cursor: pointer; transition: opacity .15s; }
     .svg-node:hover { opacity: .88; }
     .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
+  
+    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    a.ext-link {
+      color: #b85a3a;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
+      transition: all 0.15s;
+    }
+    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    .qa-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #eef5fc;
+      color: #1d5b96;
+      border: 1px solid #c6ddf5;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .qa-pin:hover, .qa-pin.open {
+      background: #1d5b96;
+      color: #fff;
+      border-color: #1d5b96;
+    }
+    .qa-pin-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .qa-drawer {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: #fbfdff;
+      border: 1px solid #c6ddf5;
+      border-left: 4px solid #1d5b96;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
+      padding: 15px 16px;
+      z-index: 99;
+      display: none;
+    }
+    .qa-drawer.open { display: block; animation: qaSlideIn 0.16s ease-out; }
+    @keyframes qaSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .qa-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #deecf9;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d5b96;
+      background: #eef5fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .qa-controls { display: flex; align-items: center; gap: 4px; }
+    .qa-ctrl-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #c6ddf5;
+      background: #fff;
+      color: #1d5b96;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
+    .qa-q {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .qa-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #4a4945;
+      line-height: 1.62;
+    }
+    .qa-list li { margin-bottom: 7px; }
+    .qa-list strong { color: #132238; }
+
   </style>
 </head>
 <body>
@@ -211,7 +318,7 @@
         <a href="#s-flow" class="active">01 运行中安全注入时序</a>
         <a href="#s-modes">02 三种干预模式对比</a>
         <a href="#s-rules">03 协议与状态红线</a>
-      </div>
+      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
     </div>
   </nav>
 
@@ -221,7 +328,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 运行中实时纠偏与安全注入边界时序图</h2>
         <span class="sec-hint">无需等 10 分钟任务跑偏结束再返工——在不写烂协议的前提下，半路丝滑拉回方向盘</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
 
       <div class="split">
         <div class="diagram-box">
@@ -305,7 +412,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">02</span>三种运行中干预模式对比</h2>
         <span class="sec-hint">按跑偏严重程度选择最合适刹车力度</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -341,7 +448,7 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>实现 Steer 的三大工程红线</h2>
         <span class="sec-hint">防止插话把会话写砖</span>
-      </div>
+      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
 
       <div class="grid-3">
         <div class="card">
@@ -433,6 +540,54 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
+  
+    (() => {
+      const _qaData = [{"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q1：Agent 正在运行第 3 步工具时用户中途插话纠偏，为什么不能直接把用户消息塞进消息数组？", "pts": ["<strong>协议红线：</strong>此时历史尾部存在未闭合的 assistant tool_use；若在 tool_use 和 tool_result 之间硬插普通 user 消息，主流 LLM API 会直接报 400。必须先闭合当前工具（等完成写真实 result，或强杀后补合成 is_error 占位），再追加 Steer 消息。"]}, {"sec": "02 三种运行中干预模式对比", "q": "Q2：Queued Steer（排队插话）、Hard Interrupt（立即打断）、Rewind（回退）三种模式怎么选？", "pts": ["<strong>按跑偏程度分层：</strong>方向微调/补充约束用 Queued Steer（等当前短工具结束平滑转向）；明显跑错耗时命令用 Hard Interrupt（AbortSignal 急刹止损）；已经连续改脏多轮文件用 Rewind 回退 Checkpoint + Git 快照。"]}, {"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q3：运行中注入 Steer 纠偏消息，会不会把前面几十万 Token 的 Prompt Cache 击穿？", "pts": ["<strong>零击穿且高权重：</strong>Steer 消息以 Append-Only 方式追加在最新消息尾部，前文静态前缀一字未改，Prompt Cache 100% 保活；同时位于窗口最末端（Recency 最高权重区），模型能立刻服从新方向。"]}, {"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q4：如何防止用户中途插话时触发“旧 Agent Loop 没停、新 Loop 又拉起”的并发写乱？", "pts": ["<strong>单会话串行控制：</strong>同一 session_id 严格保持单一主循环，中途插话只写入该会话的 Steer Queue（或发 AbortSignal）；由主循环在安全边界统一消费并标记已读，避免竞态。"]}, {"sec": "03 实现 Steer 的三大工程红线", "q": "Q5：当 Steer 指令与最初任务目标冲突时，怎么防止模型反复横跳（Context Clash）？", "pts": ["<strong>显式优先级标记：</strong>在注入 Steer 消息时附加明确的最新指令优先级与时间戳，指示模型以最新纠偏要求覆盖冲突的旧子目标。"]}];
+      const _drawer = document.createElement('aside');
+      _drawer.className = 'qa-drawer';
+      _drawer.innerHTML = `
+        <div class="qa-drawer-top">
+          <span class="qa-tag" id="_qa_tag"></span>
+          <div class="qa-controls">
+            <button class="qa-ctrl-btn" id="_qa_prev" title="上一题">‹</button>
+            <button class="qa-ctrl-btn" id="_qa_next" title="下一题">›</button>
+            <button class="qa-ctrl-btn" id="_qa_close" title="关闭">×</button>
+          </div>
+        </div>
+        <div class="qa-q" id="_qa_q"></div>
+        <ul class="qa-list" id="_qa_list"></ul>
+      `;
+      document.body.appendChild(_drawer);
+      let _cur = -1;
+      const _pins = document.querySelectorAll('.qa-pin[data-qa]');
+      const _navBtn = document.getElementById('_qa_nav_btn');
+      function _open(i) {
+        _cur = (i + _qaData.length) % _qaData.length;
+        const d = _qaData[_cur];
+        document.getElementById('_qa_tag').textContent = `批注 · ${_cur + 1}/${_qaData.length} · ${d.sec}`;
+        document.getElementById('_qa_q').textContent = d.q;
+        document.getElementById('_qa_list').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+        _drawer.classList.add('open');
+        _pins.forEach(p => p.classList.toggle('open', Number(p.dataset.qa) === _cur));
+        if (_navBtn) _navBtn.classList.add('open');
+      }
+      function _close() {
+        _cur = -1;
+        _drawer.classList.remove('open');
+        _pins.forEach(p => p.classList.remove('open'));
+        if (_navBtn) _navBtn.classList.remove('open');
+      }
+      _pins.forEach(p => p.addEventListener('click', () => {
+        const idx = Number(p.dataset.qa);
+        if (_cur === idx) _close(); else _open(idx);
+      }));
+      if (_navBtn) _navBtn.addEventListener('click', () => { if (_cur >= 0) _close(); else _open(0); });
+      document.getElementById('_qa_prev').addEventListener('click', () => _open(_cur - 1));
+      document.getElementById('_qa_next').addEventListener('click', () => _open(_cur + 1));
+      document.getElementById('_qa_close').addEventListener('click', _close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
+    })();
+
   </script>
 </body>
 </html>
