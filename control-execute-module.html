@@ -488,7 +488,7 @@
     const ceNodes = document.querySelectorAll('#s-arch .svg-node');
     function renderCE(i) {
       const d = ceData[i];
-      ceNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      ceNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.c) === i));
       document.getElementById('ce-panel').innerHTML = `
         <span class="side-badge">${d.badge}</span>
         <h3>${d.title}</h3>
@@ -496,7 +496,7 @@
         <div class="side-box">${d.b1}</div>
       `;
     }
-    ceNodes.forEach((n, idx) => n.onclick = () => renderCE(idx));
+    ceNodes.forEach(n => n.onclick = () => renderCE(Number(n.dataset.c)));
     renderCE(0);
 
     const navAs = document.querySelectorAll('.nav-links a');

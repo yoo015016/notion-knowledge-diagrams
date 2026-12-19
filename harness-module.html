@@ -537,7 +537,7 @@
     const archNodes = document.querySelectorAll('#s-arch .svg-node');
     function renderArch(i) {
       const d = archData[i];
-      archNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      archNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.h) === i));
       document.getElementById('arch-panel').innerHTML = `
         <span class="side-badge">${d.badge}</span>
         <h3>${d.title}</h3>
@@ -545,7 +545,7 @@
         <div class="side-box">${d.b1}</div>
       `;
     }
-    archNodes.forEach((n, idx) => n.onclick = () => renderArch(idx));
+    archNodes.forEach(n => n.onclick = () => renderArch(Number(n.dataset.h)));
     renderArch(0);
 
     // 03. Lifecycle Hooks
