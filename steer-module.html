@@ -25,6 +25,8 @@
       --purple-soft: #f2eefb;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,8 +78,8 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -97,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +191,113 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.6px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Section 02 Interruption Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mode-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.orange { background: var(--accent-soft); border-color: #ecc6b6; }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.green { background: var(--green-soft); border-color: #bbe0ce; }
+    .m-box.red { background: var(--red-soft); border-color: #f0c9c9; }
+    .m-title { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .m-val { font-family: var(--mono); font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .m-sub { font-size: 11.4px; color: var(--text-2); margin-top: 3px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
@@ -189,20 +340,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -228,18 +366,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -268,14 +396,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -291,23 +412,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -316,9 +424,11 @@
       <div class="brand"><span class="brand-dot"></span><span>Steer · 运行中纠偏与中途干预</span></div>
       <div class="nav-links">
         <a href="#s-flow" class="active">01 运行中安全注入时序</a>
-        <a href="#s-modes">02 三种干预模式对比</a>
-        <a href="#s-rules">03 协议与状态红线</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-sim">02 中途干预推演</a>
+        <a href="#s-modes">03 三种干预模式对比</a>
+        <a href="#s-rules">04 协议与状态红线</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -328,21 +438,26 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 运行中实时纠偏与安全注入边界时序图</h2>
         <span class="sec-hint">无需等 10 分钟任务跑偏结束再返工——在不写烂协议的前提下，半路丝滑拉回方向盘</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="st-play">▶ 动态推演</button>
+              <button class="play-btn" id="st-prev">‹</button>
+              <button class="play-btn" id="st-next">›</button>
+            </div>
+            <div class="step-dots" id="st-dots"></div>
+            <span class="step-counter" id="st-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="st-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
-              </marker>
-              <marker id="st-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
-              </marker>
-              <marker id="st-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
-              </marker>
+              <marker id="st-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/></marker>
+              <marker id="st-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/></marker>
+              <marker id="st-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/></marker>
             </defs>
 
             <!-- 3 Lanes -->
@@ -362,42 +477,44 @@
             <line x1="320" y1="60" x2="320" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
             <line x1="534" y1="60" x2="534" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
 
-            <!-- Step 0: Mid-run tool executing + user steers -->
+            <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="10" y="74" width="620" height="52" rx="6" fill="transparent"/>
               <rect x="454" y="82" width="160" height="36" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
               <text x="534" y="104" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">正在跑 Tool #3...</text>
-              <line x1="106" y1="100" x2="314" y2="100" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#st-b)"/>
+              <path class="flow-edge active" data-edge="0" d="M 106 100 L 314 100" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#st-b)"/>
               <text x="210" y="92" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">1. 中途插话：“别改 auth，只改 login”</text>
             </g>
 
-            <!-- Step 1: Safe Boundary Wait -->
+            <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="10" y="132" width="620" height="52" rx="6" fill="transparent"/>
               <rect x="236" y="140" width="380" height="36" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <path class="flow-edge" data-edge="1" d="M 534 118 L 534 140" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#st-o)"/>
               <text x="426" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b85a3a">2. 安全边界对齐：等 Tool #3 结束并闭合 tool_result</text>
               <text x="426" y="170" text-anchor="middle" font-size="9.2" fill="#78756d">（若是 Hard Interrupt 则发 AbortSignal 立刻中止 + 补合成 is_error 闭合）</text>
             </g>
 
-            <!-- Step 2: Inject Steer -->
+            <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="10" y="190" width="620" height="48" rx="6" fill="transparent"/>
-              <line x1="320" y1="214" x2="528" y2="214" stroke="#d97757" stroke-width="1.8" marker-end="url(#st-o)"/>
+              <path class="flow-edge" data-edge="2" d="M 320 214 L 528 214" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#st-o)"/>
               <text x="424" y="206" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">3. 下轮调 LLM 前消费 Steer Queue 追加至消息尾部</text>
               <text x="424" y="227" text-anchor="middle" font-size="9.2" fill="#78756d">前文前缀 100% 不变（零缓存击穿）· 借近因效应立刻覆盖旧方向</text>
             </g>
 
-            <!-- Step 3: Re-plan -->
+            <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="10" y="244" width="620" height="48" rx="6" fill="transparent"/>
-              <line x1="534" y1="268" x2="112" y2="268" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#st-g)"/>
+              <path class="flow-edge" data-edge="3" d="M 534 268 L 112 268" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#st-g)"/>
               <text x="323" y="260" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2e7d5b">4. 模型感知纠偏，立即切换轨道执行新方案</text>
             </g>
 
-            <!-- Step 4: Rewind fallback -->
+            <!-- Step 4 -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="10" y="298" width="620" height="44" rx="6" fill="transparent"/>
               <rect x="24" y="306" width="592" height="28" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
+              <path class="flow-edge" data-edge="4" d="M 534 292 L 534 306" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#st-b)"/>
               <text x="320" y="324" text-anchor="middle" font-size="10.2" font-weight="600" fill="#4a4945">5. 若此前已改脏文件：配合 Checkpoint Rewind + Git 回滚再重跑</text>
             </g>
           </svg>
@@ -407,12 +524,62 @@
       </div>
     </section>
 
-    <!-- 02. Three Intervention Modes -->
+    <!-- 02. Mid-Run Interruption & Course-Correction Simulator -->
+    <section id="s-sim">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>运行中打断与转向策略推演器（Course-Correction Lab）</h2>
+        <span class="sec-hint">对比三种运行中干预策略在工具处置、状态一致性、Prompt Cache 保活与转向延迟上的权衡</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="mode-tabs" id="st-sim-tabs">
+            <button class="mode-btn active" data-m="soft">软纠偏（Soft Steer）</button>
+            <button class="mode-btn" data-m="hard">硬中断 + 回滚（Hard Abort + Rollback）</button>
+            <button class="mode-btn" data-m="prio">高优队列注入（Priority Queue Inject）</button>
+          </div>
+          <svg id="st-sim-svg" viewBox="0 0 540 198" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">当前活跃工具处置</div>
+                <div class="m-val" id="st-tool" style="color:var(--blue)">等待闭合</div>
+                <div class="m-sub" id="st-tool-sub">真实 tool_result 落盘后再转向</div>
+              </div>
+              <div class="m-box green">
+                <div class="m-title" style="color:var(--green)">状态与协议一致性</div>
+                <div class="m-val" id="st-state" style="color:var(--green)">100% 合法</div>
+                <div class="m-sub" id="st-state-sub">零孤立 tool_use · 零缓存击穿</div>
+              </div>
+            </div>
+            <div class="metric-pair" style="margin-bottom:0;">
+              <div class="m-box orange">
+                <div class="m-title" style="color:var(--accent-dark)">转向响应延迟</div>
+                <div class="m-val" id="st-lat" style="color:var(--accent-dark)">~1.2 s</div>
+                <div class="m-sub" id="st-lat-sub">取决于当前短工具剩余耗时</div>
+              </div>
+              <div class="m-box red">
+                <div class="m-title" style="color:var(--red)">Prompt Cache 保活</div>
+                <div class="m-val" id="st-cache" style="color:var(--red)">100% 命中</div>
+                <div class="m-sub" id="st-cache-sub">尾部 Append-Only 零重算</div>
+              </div>
+            </div>
+          </div>
+          <div class="kv-box" id="st-verdict" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Three Intervention Modes -->
     <section id="s-modes">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>三种运行中干预模式对比</h2>
+        <h2><span class="sec-num">03</span>三种运行中干预模式对比</h2>
         <span class="sec-hint">按跑偏严重程度选择最合适刹车力度</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -443,12 +610,13 @@
       </div>
     </section>
 
-    <!-- 03. Three Protocol Red Lines -->
+    <!-- 04. Three Protocol Red Lines -->
     <section id="s-rules">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>实现 Steer 的三大工程红线</h2>
+        <h2><span class="sec-num">04</span>实现 Steer 的三大工程红线</h2>
         <span class="sec-hint">防止插话把会话写砖</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -472,66 +640,269 @@
       {
         badge: "步骤 1 · 中途插话入队",
         title: "用户随时发声，无需干等长任务结束",
-        desc: "在长程 Coding 或调研任务中，用户盯着实时 Event Stream 往往第 10 秒就能看出 Agent 理解偏了。Steer 允许用户在运行中直接发补充或纠偏指令，请求写入该 Session 的 Steer Queue。",
-        bullets: [
-          "入口与普通聊天一致，但由 Session 并发控制器识别当前处于 RUNNING 态并转入 Steer 路径。"
-        ],
-        kv: "<strong>体验价值：</strong>大幅减少“看着它跑偏 3 分钟却只能等它跑完再重说”的挫败感。"
+        mech: {
+          desc: "在长程 Coding 或调研任务中，用户盯着实时 Event Stream 往往第 10 秒就能看出 Agent 理解偏了。Steer 允许用户在运行中直接发补充或纠偏指令，请求写入该 Session 的 Steer Queue。",
+          bullets: [
+            "入口与普通聊天一致，但由 Session 并发控制器识别当前处于 RUNNING 态并转入 Steer 路径。",
+            "绝不拉起第二个并发 Agent Loop，确保同一会话永远只有 1 个主循环在推进。"
+          ],
+          kv: "<strong>体验价值：</strong>大幅减少“看着它跑偏 3 分钟却只能等它跑完再重说”的挫败感。"
+        },
+        example: `POST /api/sessions/sess_42/steer
+{
+  "steer_id": "st_901",
+  "priority": "normal",
+  "content": "别改 auth.ts，只修复 login.ts 的空指针"
+}
+// -> 写入 Redis List / Steer Queue，返回 202 Queued`,
+        pitfall: {
+          bullets: [
+            "<strong>直接启动新 Loop：</strong>旧 Loop 还在改文件、新 Loop 又开始读文件，直接把 Worktree 和消息历史写乱。",
+            "<strong>没有 steer_id 去重：</strong>前端超时重试发了两遍相同纠偏，模型重复看到两遍干扰判断。"
+          ],
+          kv: "<strong>解法：</strong>单 session_id 严格单主循环，所有中途消息统一进带幂等 ID 的 Steer Queue。"
+        }
       },
       {
         badge: "步骤 2 · 安全边界对齐",
         title: "找准 Turn 边界，守住 API 协议合法性",
-        desc: "对于温和纠偏（Queued Steer），Harness 等待当前耗时极短的工具执行完、完整写入 tool_result；对于紧急止损（Hard Interrupt），则发 AbortSignal 中止当前流或子进程，并自动补一条 is_error: true 的取消占位 result。",
-        bullets: [
-          "保证无论怎么打断，Session History 永远符合严格的协议配对铁律。"
-        ],
-        kv: "<strong>并发安全：</strong>同一 Session 始终只有 1 个主循环在推进，避免出现“旧循环没停、新循环又起”的竞态灾难。"
+        mech: {
+          desc: "对于温和纠偏（Queued Steer），Harness 等待当前耗时极短的工具执行完、完整写入 tool_result；对于紧急止损（Hard Interrupt），则发 AbortSignal 中止当前流或子进程，并自动补一条 is_error: true 的取消占位 result。",
+          bullets: [
+            "保证无论怎么打断，Session History 永远符合严格的 assistant(tool_use) → user(tool_result) 配对铁律。",
+            "清理半截未闭合的 SSE 文本块或损坏的 JSON 参数，不让脏数据落盘。"
+          ],
+          kv: "<strong>协议红线：</strong>绝不允许未闭合的 tool_use 后直接跟普通 user 消息。"
+        },
+        example: `// Hard Interrupt 时自动合成闭合占位
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "toolu_03",
+      "is_error": true,
+      "content": "[INTERRUPTED_BY_USER] 命令已中止，请优先执行用户最新纠偏指令。"
+    }
+  ]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>直接截断数组塞 user 消息：</strong>Anthropic / OpenAI 校验发现 tool_use_id 缺失对应 result，次轮必报 400 彻底写砖。",
+            "<strong>只断 HTTP 流不杀子进程：</strong>后台 npm test / docker build 变成孤儿进程持续吃光 CPU。"
+          ],
+          kv: "<strong>解法：</strong>AbortController 联动进程组 SIGTERM + 协议闭合器自动补 is_error 占位。"
+        }
       },
       {
         badge: "步骤 3 · 尾部注入保缓存",
         title: "将 Steer 指令追加至最新消息尾部",
-        desc: "在下一轮调用 LLM 前，Harness 取出 Steer Queue 中的用户指令，附带清晰时间戳或优先级提示追加在消息末尾。",
-        bullets: [
-          "前文几十万 Token 的前缀一字未改，Prompt Cache 零击穿。",
-          "处于窗口最末端（Recency 最高权重区），模型几乎 100% 立刻遵从新方向。"
-        ],
-        kv: "<strong>优雅协同：</strong>这正是 Claude Code / Orca 等现代交互式 Agent 丝滑手感的底层秘诀。"
+        mech: {
+          desc: "在下一轮调用 LLM 前，Harness 取出 Steer Queue 中的用户指令，附带清晰时间戳或优先级提示追加在消息末尾。",
+          bullets: [
+            "前文几十万 Token 的前缀一字未改，Prompt Cache 100% 零击穿。",
+            "处于窗口最末端（Recency 最高权重区），模型几乎 100% 立刻遵从新方向。"
+          ],
+          kv: "<strong>优雅协同：</strong>Append-Only 尾部注入是现代交互式 Agent 既快又省钱的核心秘诀。"
+        },
+        example: `{
+  "role": "user",
+  "content": [
+    { "type": "tool_result", "tool_use_id": "toolu_03", "content": "..." },
+    {
+      "type": "text",
+      "text": "<user_steer priority='high'>新指令：别改 auth.ts，只修复 login.ts 的空指针。</user_steer>"
+    }
+  ]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>回改第一条 User Prompt：</strong>虽然看似干净，但直接击穿前面整段几十万 Token 的 Prompt Cache。",
+            "<strong>未标注优先级：</strong>模型在旧目标与新插话之间产生 Context Clash 反复横跳。"
+          ],
+          kv: "<strong>解法：</strong>只追加不回改，并显式声明新指令覆盖冲突的旧子目标。"
+        }
       },
       {
         badge: "步骤 4 · 实时转向",
         title: "模型平滑吸收纠偏，无缝切换新方案",
-        desc: "模型看到刚闭合的工具结果和紧随其后的用户最新指示，立刻调整后续计划并反馈确认，无需重新从头解释整个背景。",
-        bullets: [
-          "已完成的正确前置调研成果全部保留复用，不浪费已花掉的 Token。"
-        ],
-        kv: "<strong>对比重启：</strong>Steer 保留了有用的工作记忆，只修正局部航向。"
+        mech: {
+          desc: "模型看到刚闭合的工具结果和紧随其后的用户最新指示，立刻调整后续计划并反馈确认，无需重新从头解释整个背景。",
+          bullets: [
+            "已完成的正确前置调研成果全部保留复用，不浪费已花掉的 Token。",
+            "消费完 Steer 后立刻在持久化日志标记 consumed，防 Worker 崩溃恢复时重复注入。"
+          ],
+          kv: "<strong>对比重启：</strong>Steer 保留了有用的工作记忆，只修正局部航向。"
+        },
+        example: `// 模型下一轮首句响应
+"收到，不再修改 auth.ts。基于刚才读取的调用栈，我将直接修复 login.ts:48 的空指针校验并补充单测。"`,
+        pitfall: {
+          bullets: [
+            "<strong>队列未标记已消费：</strong>Worker 重试时把同一条 Steer 又塞了一遍，导致模型反复重置计划。"
+          ],
+          kv: "<strong>解法：</strong>消费与追加消息历史放在同一事务/检查点里原子提交。"
+        }
       },
       {
         badge: "兜底 · 回退重来",
         title: "污染过重时果断 Rewind + Git 回滚",
-        desc: "如果 Agent 已经连续跑偏 5 轮、改坏了 8 个文件，继续靠 Steer 补救反而会被上下文里的大量错误轨迹干扰；此时应提供一键 Rewind 回退到跑偏前的 Checkpoint 与代码快照。",
-        bullets: [
-          "前提是做好了 Session Checkpoint 与 Workspace Git 状态联动。"
-        ],
-        kv: "<strong>完整工具箱：</strong>Queued Steer（微调）+ Hard Interrupt（急刹）+ Rewind（倒车）。"
+        mech: {
+          desc: "如果 Agent 已经连续跑偏 5 轮、改坏了 8 个文件，继续靠 Steer 补救反而会被上下文里的大量错误轨迹干扰；此时应提供一键 Rewind 回退到跑偏前的 Checkpoint 与代码快照。",
+          bullets: [
+            "前提是做好了 Session Checkpoint 与 Workspace Git 状态（如 git stash / commit 快照）联动。",
+            "支持从历史节点 Fork 新分支，保留原轨迹供复盘对比。"
+          ],
+          kv: "<strong>完整工具箱：</strong>Queued Steer（微调）+ Hard Interrupt（急刹）+ Rewind（倒车）。"
+        },
+        example: `// 回退到 Step #2 检查点
+await session.rewind({ checkpointId: "ckpt_02", restoreGitTree: true });
+await session.appendUser("重来：直接用策略模式重构，不要动原有鉴权中间件");`,
+        pitfall: {
+          bullets: [
+            "<strong>只回退对话不回退文件：</strong>模型以为文件没改过，结果磁盘上全是半截脏代码，越改越崩。"
+          ],
+          kv: "<strong>解法：</strong>每次写文件工具前记录 Git tree hash，Rewind 时对话与文件系统原子对齐。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('st-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = stSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('st-dots');
+    const counter = document.getElementById('st-counter');
+    const playBtn = document.getElementById('st-play');
+
+    stSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = stSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + stSteps.length) % stSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${stSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('st-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('st-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Mid-Run Interruption Simulator
+    const stSimData = {
+      soft: {
+        tool: "等待闭合", toolSub: "Tool #3 (1.2s) 跑完写入真实 result",
+        state: "100% 合法", stateSub: "无孤立 tool_use，保留全部调研结果",
+        lat: "~1.2 s", latSub: "等当前短工具结束后立即转向",
+        cache: "100% 命中", cacheSub: "Append-Only 尾部追加，零重算",
+        verdict: "<strong>最丝滑默认方案（Soft Steer）：</strong>适合方向微调与补充约束。不粗暴杀进程，等当前短工具闭合后把新指示附在尾部，既保住 Prompt Cache 又复用前置调研成果。",
+        steps: [
+          { x: 18, w: 120, t: "Tool #3 运行中", s: "继续至完成", bg: "#e7f4ee", st: "#2e7d5b" },
+          { x: 158, w: 132, t: "写入 tool_result", s: "真实观测闭合", bg: "#eaf2fb", st: "#2f6db0" },
+          { x: 310, w: 212, t: "尾部追加 Steer → 转向", s: "Cache 100% 命中 · 零回滚", bg: "#f9ebe5", st: "#d97757" }
+        ],
+        barPct: 0.28, barCol: "#2e7d5b", barLbl: "转向延迟：低 (~1.2s，等当前工具完)"
+      },
+      hard: {
+        tool: "SIGTERM 强杀", toolSub: "AbortSignal 立刻掐断流/子进程",
+        state: "合成闭合 + 回滚", stateSub: "补 is_error 占位 + Git 恢复脏文件",
+        lat: "< 150 ms", latSub: "毫秒级急刹止损",
+        cache: "部分失效", cacheSub: "若 Rewind 回退检查点需重算分支后段",
+        verdict: "<strong>紧急止损方案（Hard Abort + Rollback）：</strong>当 Agent 正在执行耗时 2 分钟的错误脚本或已改脏文件时，发 <code>AbortSignal</code> 立刻中止并补 <code>is_error</code> 闭合协议，必要时联动 Git 回滚。",
+        steps: [
+          { x: 18, w: 120, t: "AbortSignal 急刹", s: "强杀子进程/SSE", bg: "#fbeaea", st: "#b83d3d" },
+          { x: 158, w: 146, t: "合成 is_error 闭合", s: "+ Git 回滚脏改动", bg: "#fdf6ec", st: "#b4690e" },
+          { x: 324, w: 198, t: "注入新目标重跑", s: "杜绝继续浪费 Token", bg: "#eaf2fb", st: "#2f6db0" }
+        ],
+        barPct: 0.08, barCol: "#b83d3d", barLbl: "转向延迟：极速 (< 150ms 立即刹车)"
+      },
+      prio: {
+        tool: "按优先级排队", toolSub: "多条插话按紧急度排序/合并",
+        state: "事务幂等消费", stateSub: "防重放重复注入，合并冲突指令",
+        lat: "~0.8 s", latSub: "高优审批/安全插话插队队首",
+        cache: "100% 命中", cacheSub: "下轮统一打包进单条尾部消息",
+        verdict: "<strong>多源高并发场景（Priority Queue Inject）：</strong>当用户连发 3 条补充说明或同时触发系统安全告警时，Steer Queue 在安全边界前自动按优先级合并去重，一次性写入最新尾部，避免反复打断与 Context Clash。",
+        steps: [
+          { x: 18, w: 136, t: "多条插话/告警入队", s: "P0 安全 > P1 纠偏", bg: "#f2eefb", st: "#6e52a8" },
+          { x: 174, w: 140, t: "边界合并去重", s: "消除新旧目标冲突", bg: "#eaf2fb", st: "#2f6db0" },
+          { x: 334, w: 188, t: "单次原子尾部注入", s: "标记 consumed 幂等", bg: "#e7f4ee", st: "#2e7d5b" }
+        ],
+        barPct: 0.2, barCol: "#6e52a8", barLbl: "转向延迟：低 (~0.8s，合并后单次注入)"
+      }
+    };
+
+    const stSimBtns = document.querySelectorAll('#st-sim-tabs .mode-btn');
+    function renderStSim(m) {
+      const d = stSimData[m];
+      stSimBtns.forEach(b => b.classList.toggle('active', b.dataset.m === m));
+      document.getElementById('st-tool').textContent = d.tool;
+      document.getElementById('st-tool-sub').textContent = d.toolSub;
+      document.getElementById('st-state').textContent = d.state;
+      document.getElementById('st-state-sub').textContent = d.stateSub;
+      document.getElementById('st-lat').textContent = d.lat;
+      document.getElementById('st-lat-sub').textContent = d.latSub;
+      document.getElementById('st-cache').textContent = d.cache;
+      document.getElementById('st-cache-sub').textContent = d.cacheSub;
+      document.getElementById('st-verdict').innerHTML = d.verdict;
+
+      const barW = 504;
+      const fillW = Math.max(40, Math.round(barW * d.barPct));
+      document.getElementById('st-sim-svg').innerHTML = `
+        <text x="18" y="20" font-size="11.2" font-weight="700" fill="#141413">运行中状态机切换轨迹</text>
+        ${d.steps.map(s => `
+          <rect x="${s.x}" y="34" width="${s.w}" height="58" rx="8" fill="${s.bg}" stroke="${s.st}" stroke-width="1.5"/>
+          <text x="${s.x + s.w / 2}" y="58" text-anchor="middle" font-size="10.8" font-weight="700" fill="#141413">${s.t}</text>
+          <text x="${s.x + s.w / 2}" y="76" text-anchor="middle" font-size="9.5" fill="#4a4945">${s.s}</text>
+        `).join('')}
+        <path class="flow-edge active" d="M ${d.steps[0].x + d.steps[0].w} 63 L ${d.steps[1].x - 2} 63" fill="none" stroke="${d.barCol}" stroke-width="2"/>
+        <path class="flow-edge active" d="M ${d.steps[1].x + d.steps[1].w} 63 L ${d.steps[2].x - 2} 63" fill="none" stroke="${d.barCol}" stroke-width="2"/>
+
+        <text x="18" y="122" font-size="11" font-weight="700" fill="#141413">${d.barLbl}</text>
+        <rect x="18" y="132" width="${barW}" height="22" rx="6" fill="#f4f2ec" stroke="#e5e2d8"/>
+        <rect x="18" y="132" width="${fillW}" height="22" rx="6" fill="${d.barCol}"/>
+        <text x="18" y="176" font-size="9.8" fill="#78756d">不变式：无论何种打断模式，下一轮发给 LLM 的 messages 必须 100% 满足 tool_use / tool_result 严格配对。</text>
+      `;
+    }
+    stSimBtns.forEach(b => b.onclick = () => renderStSim(b.dataset.m));
+    renderStSim('soft');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -540,9 +911,15 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q1：Agent 正在运行第 3 步工具时用户中途插话纠偏，为什么不能直接把用户消息塞进消息数组？", "pts": ["<strong>协议红线：</strong>此时历史尾部存在未闭合的 assistant tool_use；若在 tool_use 和 tool_result 之间硬插普通 user 消息，主流 LLM API 会直接报 400。必须先闭合当前工具（等完成写真实 result，或强杀后补合成 is_error 占位），再追加 Steer 消息。"]}, {"sec": "02 三种运行中干预模式对比", "q": "Q2：Queued Steer（排队插话）、Hard Interrupt（立即打断）、Rewind（回退）三种模式怎么选？", "pts": ["<strong>按跑偏程度分层：</strong>方向微调/补充约束用 Queued Steer（等当前短工具结束平滑转向）；明显跑错耗时命令用 Hard Interrupt（AbortSignal 急刹止损）；已经连续改脏多轮文件用 Rewind 回退 Checkpoint + Git 快照。"]}, {"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q3：运行中注入 Steer 纠偏消息，会不会把前面几十万 Token 的 Prompt Cache 击穿？", "pts": ["<strong>零击穿且高权重：</strong>Steer 消息以 Append-Only 方式追加在最新消息尾部，前文静态前缀一字未改，Prompt Cache 100% 保活；同时位于窗口最末端（Recency 最高权重区），模型能立刻服从新方向。"]}, {"sec": "01 Agent 运行中实时纠偏与安全注入边界时", "q": "Q4：如何防止用户中途插话时触发“旧 Agent Loop 没停、新 Loop 又拉起”的并发写乱？", "pts": ["<strong>单会话串行控制：</strong>同一 session_id 严格保持单一主循环，中途插话只写入该会话的 Steer Queue（或发 AbortSignal）；由主循环在安全边界统一消费并标记已读，避免竞态。"]}, {"sec": "03 实现 Steer 的三大工程红线", "q": "Q5：当 Steer 指令与最初任务目标冲突时，怎么防止模型反复横跳（Context Clash）？", "pts": ["<strong>显式优先级标记：</strong>在注入 Steer 消息时附加明确的最新指令优先级与时间戳，指示模型以最新纠偏要求覆盖冲突的旧子目标。"]}];
+      const _qaData = [
+        {"sec": "01 Agent 运行中实时纠偏与安全注入", "q": "Q1：Agent 正在运行第 3 步工具时用户中途插话纠偏，为什么不能直接把用户消息塞进消息数组？", "pts": ["<strong>协议红线：</strong>此时历史尾部存在未闭合的 assistant tool_use；若在 tool_use 和 tool_result 之间硬插普通 user 消息，主流 LLM API 会直接报 400。必须先闭合当前工具（等完成写真实 result，或强杀后补合成 is_error 占位），再追加 Steer 消息。"]},
+        {"sec": "03 三种运行中干预模式对比", "q": "Q2：Queued Steer（排队插话）、Hard Interrupt（立即打断）、Rewind（回退）三种模式怎么选？", "pts": ["<strong>按跑偏程度分层：</strong>方向微调/补充约束用 Queued Steer（等当前短工具结束平滑转向）；明显跑错耗时命令用 Hard Interrupt（AbortSignal 急刹止损）；已经连续改脏多轮文件用 Rewind 回退 Checkpoint + Git 快照。"]},
+        {"sec": "01 Agent 运行中实时纠偏与安全注入", "q": "Q3：运行中注入 Steer 纠偏消息，会不会把前面几十万 Token 的 Prompt Cache 击穿？", "pts": ["<strong>零击穿且高权重：</strong>Steer 消息以 Append-Only 方式追加在最新消息尾部，前文静态前缀一字未改，Prompt Cache 100% 保活；同时位于窗口最末端（Recency 最高权重区），模型能立刻服从新方向。"]},
+        {"sec": "01 Agent 运行中实时纠偏与安全注入", "q": "Q4：如何防止用户中途插话时触发“旧 Agent Loop 没停、新 Loop 又拉起”的并发写乱？", "pts": ["<strong>单会话串行控制：</strong>同一 session_id 严格保持单一主循环，中途插话只写入该会话的 Steer Queue（或发 AbortSignal）；由主循环在安全边界统一消费并标记已读，避免竞态。"]},
+        {"sec": "04 实现 Steer 的三大工程红线", "q": "Q5：当 Steer 指令与最初任务目标冲突时，怎么防止模型反复横跳（Context Clash）？", "pts": ["<strong>显式优先级标记：</strong>在注入 Steer 消息时附加明确的最新指令优先级与时间戳，指示模型以最新纠偏要求覆盖冲突的旧子目标。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -587,7 +964,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

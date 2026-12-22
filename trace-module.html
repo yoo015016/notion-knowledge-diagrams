@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +118,60 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +192,129 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 11.7px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Interactive Waterfall & Bottleneck Inspector */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sc-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sc-btn:hover { border-color: var(--accent); color: var(--text); }
+    .sc-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .wf-table {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .wf-row:last-child { margin-bottom: 0; }
+    .wf-name { font-family: var(--mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wf-track { position: relative; height: 18px; background: var(--border); border-radius: 5px; overflow: hidden; }
+    .wf-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .wf-ms { font-family: var(--mono); text-align: right; color: var(--text-2); font-size: 11.5px; }
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 780px) { .share-grid { grid-template-columns: 1fr; } }
+    .sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .sim-title { font-size: 11.5px; color: var(--text-3); margin-bottom: 3px; }
+    .sim-num { font-family: var(--mono); font-size: 16px; font-weight: 700; }
+    .sim-sub { font-size: 11.8px; color: var(--text-2); margin-top: 2px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -200,10 +368,6 @@
       color: var(--accent-dark);
     }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -309,7 +473,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -318,10 +481,12 @@
       <div class="brand"><span class="brand-dot"></span><span>Trace · 智能体链路追踪与归因</span></div>
       <div class="nav-links">
         <a href="#s-tree" class="active">01 嵌套 Span 瀑布图</a>
-        <a href="#s-apm">02 vs 传统 APM</a>
-        <a href="#s-otel">03 OTel 标准与选型</a>
-        <a href="#s-prod">04 脱敏采样与回流</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-lab">02 瀑布瓶颈诊断台</a>
+        <a href="#s-apm">03 vs 传统 APM</a>
+        <a href="#s-otel">04 OTel 标准与选型</a>
+        <a href="#s-prod">05 脱敏采样与回流</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -331,15 +496,33 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent 多层 Span 嵌套瀑布图与步骤级归因（Trace Grading）</h2>
         <span class="sec-hint">线上 Agent 跑偏或花掉 2 美元，全靠 Trace 定位是哪一步、哪一个工具、哪段上下文惹的祸</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="tr-play">▶ 动态推演</button>
+              <button class="play-btn" id="tr-prev">‹</button>
+              <button class="play-btn" id="tr-next">›</button>
+            </div>
+            <div class="step-dots" id="tr-dots"></div>
+            <span class="step-counter" id="tr-counter">1 / 6</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <!-- Header timeline -->
             <text x="20" y="22" font-size="10.5" font-weight="700" fill="#78756d">Span 树层级</text>
             <text x="276" y="22" font-size="10.5" font-weight="700" fill="#78756d">执行时间轴（Total 8.4s · $0.042 · Cache 84%）</text>
             <line x1="16" y1="30" x2="624" y2="30" stroke="#e5e2d8"/>
+
+            <!-- Vertical propagation spine -->
+            <line class="flow-edge active" data-edge="0" x1="28" y1="74" x2="28" y2="112" stroke="#2f6db0" stroke-width="1.8"/>
+            <line class="flow-edge" data-edge="1" x1="28" y1="112" x2="28" y2="164" stroke="#b83d3d" stroke-width="1.8"/>
+            <line class="flow-edge" data-edge="2" x1="28" y1="164" x2="28" y2="216" stroke="#6e52a8" stroke-width="1.8"/>
+            <line class="flow-edge" data-edge="3" x1="28" y1="216" x2="28" y2="268" stroke="#2e7d5b" stroke-width="1.8"/>
+            <line class="flow-edge" data-edge="4" x1="28" y1="268" x2="28" y2="302" stroke="#d97757" stroke-width="1.8"/>
 
             <!-- Row 0: Root Trace -->
             <g class="svg-node active" data-step="0">
@@ -394,12 +577,31 @@
       </div>
     </section>
 
-    <!-- 02. Traditional APM vs Agent Tracing -->
+    <!-- 02. Nested Span Waterfall & Bottleneck Inspector -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>嵌套瀑布与瓶颈诊断台（Span Waterfall Inspector）</h2>
+        <span class="sec-hint">对比健康链路、慢工具拖尾与重试风暴下的 LLM / Tool / Retrieval 耗时占比与归因结论</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="scenario-bar" id="tr-sc-bar">
+          <button class="sc-btn active" data-sc="healthy">Healthy Run · 健康链路 (4.2s)</button>
+          <button class="sc-btn" data-sc="slowtool">Slow Tool Bottleneck · 慢工具瓶颈 (11.6s)</button>
+          <button class="sc-btn" data-sc="retry">Retry Storm · 重试风暴与缓存击穿 (16.8s)</button>
+        </div>
+        <div class="wf-table" id="tr-wf"></div>
+        <div class="share-grid" id="tr-share"></div>
+      </div>
+    </section>
+
+    <!-- 03. Traditional APM vs Agent Tracing -->
     <section id="s-apm">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>传统微服务 APM vs Agent Tracing 的核心差异</h2>
+        <h2><span class="sec-num">03</span>传统微服务 APM vs Agent Tracing 的核心差异</h2>
         <span class="sec-hint">HTTP 200 不代表 Agent 答对了——语义级质量与 Token 账单才是核心观测面</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -427,10 +629,10 @@
       </div>
     </section>
 
-    <!-- 03. Standards & Tools -->
+    <!-- 04. Standards & Tools -->
     <section id="s-otel">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>开放标准（OpenTelemetry GenAI）与观测平台选型</h2>
+        <h2><span class="sec-num">04</span>开放标准（OpenTelemetry GenAI）与观测平台选型</h2>
         <span class="sec-hint">埋点优先走 OTel 标准语义属性，避免被单一观测 SaaS 绑定</span>
       </div>
 
@@ -460,12 +662,13 @@
       </div>
     </section>
 
-    <!-- 04. Production Details -->
+    <!-- 05. Production Details -->
     <section id="s-prod">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>生产级 Trace 落地四大工程细节</h2>
+        <h2><span class="sec-num">05</span>生产级 Trace 落地四大工程细节</h2>
         <span class="sec-hint">既要看得清故障，又不能把日志存储费用和隐私合规搞炸</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -485,74 +688,288 @@
       {
         badge: "Root Trace · 会话级总览",
         title: "绑定业务元数据与代码/Prompt 版本",
-        desc: "每条顶层 Trace 必须打齐 session_id、user_id、prompt_version、harness_git_sha 与总费用，才能在版本发布后按维度切片对比指标变化。",
-        bullets: [
-          "没有打 prompt_version 和 model_id 的 Trace，出问题时根本没法做版本归因。"
-        ],
-        kv: "<strong>核心维度：</strong>按 Session 聚合多轮 Trace，才能看清一次完整长任务的真实成本与收敛步数。"
+        mech: {
+          desc: "每条顶层 Trace 必须打齐 session_id、user_id、prompt_version、harness_git_sha 与总费用，才能在版本发布后按维度切片对比指标变化。",
+          bullets: [
+            "没有打 prompt_version 和 model_id 的 Trace，出问题时根本没法做版本归因。"
+          ],
+          kv: "<strong>核心维度：</strong>按 Session 聚合多轮 Trace，才能看清一次完整长任务的真实成本与收敛步数。"
+        },
+        example: `{
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "span_name": "agent_run",
+  "attrs": {
+    "session.id": "sess_881a", "user.id": "u_204",
+    "prompt.version": "v12.4", "harness.sha": "9e1a4c2",
+    "gen_ai.total_cost_usd": 0.042
+  }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只记单轮不挂 session_id：</strong>无法看清一次 15 轮长任务的整体账单与收敛率。",
+            "<strong>漏打 prompt_version：</strong>线上效果回退时无法定位是改了模型还是改了提示词。"
+          ],
+          kv: "<strong>原则：</strong>版本元数据与会话 ID 是后续所有看板切片的地基。"
+        }
       },
       {
         badge: "Generation Span · 模型推理",
         title: "记录完整 Token 拆解与首字延迟",
-        desc: "单次 LLM 调用必须记录 model、temperature/reasoning_effort、TTFT、总耗时、stop_reason，以及 input / cache_creation / cache_read / reasoning / output 五项精确 Token。",
-        bullets: [
-          "通过比对相邻两轮的 cache_read 骤降，可瞬间揪出 Prompt Cache 击穿 Bug。"
-        ],
-        kv: "<strong>成本分析：</strong>一眼看出费用是被长上下文 input 吃掉，还是被过高的 reasoning token 吃掉。"
+        mech: {
+          desc: "单次 LLM 调用必须记录 model、temperature/reasoning_effort、TTFT、总耗时、stop_reason，以及 input / cache_creation / cache_read / reasoning / output 五项精确 Token。",
+          bullets: [
+            "通过比对相邻两轮的 cache_read 骤降，可瞬间揪出 Prompt Cache 击穿 Bug。"
+          ],
+          kv: "<strong>成本分析：</strong>一眼看出费用是被长上下文 input 吃掉，还是被过高的 reasoning token 吃掉。"
+        },
+        example: `{
+  "span_name": "gen_ai.chat",
+  "gen_ai.request.model": "claude-sonnet-4",
+  "gen_ai.usage.input_tokens": 4200,
+  "gen_ai.usage.cache_read_input_tokens": 38500,
+  "gen_ai.usage.output_tokens": 480,
+  "latency.ttft_ms": 610, "latency.total_ms": 2120
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只存 total_tokens 不拆 cache_read：</strong>无法发现缓存击穿导致的 10 倍账单暴涨。",
+            "<strong>把 500KB 原始 Prompt 直接塞进 ES 索引字段：</strong>日志存储成本迅速超过模型推理成本。"
+          ],
+          kv: "<strong>工程要点：</strong>元数据入指标库，大载荷先脱敏再外置对象存储。"
+        }
       },
       {
         badge: "Tool Span · 工具执行",
         title: "捕获参数校验、重试次数与返回体大小",
-        desc: "记录工具名、脱敏参数、耗时、是否报错（is_error）、重试次数以及返回字节数。",
-        bullets: [
-          "高频发现：某个工具单次返回 80KB 原始 JSON 瞬间撑爆上下文，在 Trace 瀑布图里一目了然。"
-        ],
-        kv: "<strong>跨边界关联：</strong>如果工具调用外部 MCP Server，通过请求头透传 traceparent 打通端到端调用链。"
+        mech: {
+          desc: "记录工具名、脱敏参数、耗时、是否报错（is_error）、重试次数以及返回字节数。",
+          bullets: [
+            "高频发现：某个工具单次返回 80KB 原始 JSON 瞬间撑爆上下文，在 Trace 瀑布图里一目了然。"
+          ],
+          kv: "<strong>跨边界关联：</strong>如果工具调用外部 MCP Server，通过请求头透传 traceparent 打通端到端调用链。"
+        },
+        example: `{
+  "span_name": "tool.sql_query",
+  "tool.is_error": true,
+  "tool.error_code": "400_SYNTAX",
+  "tool.retry_count": 1,
+  "tool.response_bytes": 1420,
+  "latency.total_ms": 890
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>工具异常被吞掉当普通文本返回：</strong>Trace 标绿 200，统计口径完全掩盖了工具高失败率。",
+            "<strong>忽略 response_bytes 指标：</strong>难以揪出撑爆上下文窗口的“噪音大户工具”。"
+          ],
+          kv: "<strong>指标建议：</strong>必挂 tool.is_error 与 tool.response_bytes 两个黄金字段。"
+        }
       },
       {
         badge: "Subagent Span · 多智能体协同",
         title: "跨进程、跨子窗口的父子链路串联",
-        desc: "主 Agent 派发 Subagent 或异步 Worker 时，必须把 W3C traceparent 写入消息头，让子任务的几十个 Span 干净地挂在父节点之下。",
-        bullets: [
-          "避免多 Agent 系统变成一堆互相割裂的孤岛日志，一眼算出每个子 Agent 的真实花费。"
-        ],
-        kv: "<strong>排障效率：</strong>嵌套树能立刻看出“主控派了 3 个并发 Subagent，其中第 2 个拖慢了整体长尾”。"
+        mech: {
+          desc: "主 Agent 派发 Subagent 或异步 Worker 时，必须把 W3C traceparent 写入消息头，让子任务的几十个 Span 干净地挂在父节点之下。",
+          bullets: [
+            "避免多 Agent 系统变成一堆互相割裂的孤岛日志，一眼算出每个子 Agent 的真实花费。"
+          ],
+          kv: "<strong>排障效率：</strong>嵌套树能立刻看出“主控派了 3 个并发 Subagent，其中第 2 个拖慢了整体长尾”。"
+        },
+        example: `// 跨进程 / MCP / Subagent 透传 W3C Trace Context
+headers["traceparent"] = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01";
+dispatchSubagent({ role: "researcher", traceparent: headers["traceparent"] });`,
+        pitfall: {
+          bullets: [
+            "<strong>异步队列派发忘记透传 traceparent：</strong>父子链路断裂，线上排查像大海捞针。",
+            "<strong>并发子 Agent 费用未汇总回 Root Trace：</strong>主链路显示 $0.02，实际子链路偷偷花了 $1.80。"
+          ],
+          kv: "<strong>铁律：</strong>所有跨进程边界强制传播 W3C traceparent 并做费用向上聚合。"
+        }
       },
       {
         badge: "Guardrail & DLP Span",
         title: "安全策略命中与人工审批耗时独立计量",
-        desc: "把 Input/Output Guardrail 耗时、HITL 人工等待时长与模型纯执行时长分开统计，避免把“人类隔天审批的 12 小时”算成系统延迟故障。",
-        bullets: [
-          "统计护栏误杀率与拦截分布，指导策略规则持续迭代。"
-        ],
-        kv: "<strong>SLA 指标：</strong>区分 Wall-clock Time（含人等时间）与 Active Execution Time（纯机器耗时）。"
+        mech: {
+          desc: "把 Input/Output Guardrail 耗时、HITL 人工等待时长与模型纯执行时长分开统计，避免把“人类隔天审批的 12 小时”算成系统延迟故障。",
+          bullets: [
+            "统计护栏误杀率与拦截分布，指导策略规则持续迭代。"
+          ],
+          kv: "<strong>SLA 指标：</strong>区分 Wall-clock Time（含人等时间）与 Active Execution Time（纯机器耗时）。"
+        },
+        example: `{
+  "span_name": "guardrail.output_dlp",
+  "dlp.matched_rules": ["API_KEY_PREFIX"],
+  "dlp.action": "REDACTED",
+  "hitl.wait_ms": 43200000,   // 独立计量，不计入机器 P99
+  "active_exec_ms": 8410
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>把人类等待审批的时间混入系统 P99：</strong>监控大盘天天误报延迟雪崩。",
+            "<strong>护栏拦截不打 Span：</strong>安全团队无法量化误杀率与策略开销。"
+          ],
+          kv: "<strong>口径隔离：</strong>Wall-clock Time ≠ Active Execution Time。"
+        }
       },
       {
         badge: "Trace Grading · 步骤级归因",
         title: "定位“首次出错点（First Failure Step）”",
-        desc: "一个 15 步的 Agent 最终答错了，往往早在第 4 步检索漏关键文件或工具参数填错时就注定失败。Trace Grading 让人工或 Judge 精准标注出首次出错的 Span。",
-        bullets: [
-          "把标注出的典型失败 Trace 一键脱敏导入离线 Eval Dataset，形成持续改进飞轮。"
-        ],
-        kv: "<strong>面试金句：</strong>“没有 Trace 的 Agent 像黑盒盲飞；没有 Trace Grading 的日志只是占磁盘的垃圾。”"
+        mech: {
+          desc: "一个 15 步的 Agent 最终答错了，往往早在第 4 步检索漏关键文件或工具参数填错时就注定失败。Trace Grading 让人工或 Judge 精准标注出首次出错的 Span。",
+          bullets: [
+            "把标注出的典型失败 Trace 一键脱敏导入离线 Eval Dataset，形成持续改进飞轮。"
+          ],
+          kv: "<strong>面试金句：</strong>“没有 Trace 的 Agent 像黑盒盲飞；没有 Trace Grading 的日志只是占磁盘的垃圾。”"
+        },
+        example: `// Trace Grading 归因标注 → 回流 Eval 数据集
+{
+  "trace_id": "4bf92f35...",
+  "first_failure_span": "span_tool_sql_02",
+  "root_cause": "TOOL_SCHEMA_AMBIGUOUS",
+  "exported_to_eval": "golden_sql_regression_v8"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只给最终答案打 0/1 分：</strong>知道错了却不知道该修检索、修工具还是改 Prompt。",
+            "<strong>标注完就丢在一边不回流 Evals：</strong>同类线上故障下周换个姿势继续复发。"
+          ],
+          kv: "<strong>数据飞轮：</strong>线上失败 Trace → 脱敏 → 首次出错归因 → 离线回归用例。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('tr-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = trSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('tr-dots');
+    const counter = document.getElementById('tr-counter');
+    const playBtn = document.getElementById('tr-play');
+
+    trSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = trSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">Span 样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + trSteps.length) % trSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep || (curStep === 5 && Number(e.dataset.edge) === 4)));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${trSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('tr-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('tr-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Nested Span Waterfall & Bottleneck Inspector
+    const trScenarios = {
+      healthy: {
+        totalMs: 4200,
+        spans: [
+          { name: "retrieval.vector_search", start: 0, dur: 450, col: "#6e52a8", tag: "450ms" },
+          { name: "llm.generation #1", start: 450, dur: 1450, col: "#2f6db0", tag: "TTFT 420ms · Cache 88%" },
+          { name: "tool.sql_query (OK)", start: 1900, dur: 620, col: "#2e7d5b", tag: "620ms · 1.2KB" },
+          { name: "llm.generation #2", start: 2520, dur: 1680, col: "#2f6db0", tag: "Cache 91% · Final" }
+        ],
+        llmPct: "74%", toolPct: "15%", retPct: "11%",
+        diag: "健康分布：Prompt Cache 命中率 ~90%，检索与工具均在亚秒级返回，无冗余重试。"
+      },
+      slowtool: {
+        totalMs: 11600,
+        spans: [
+          { name: "retrieval.vector_search", start: 0, dur: 520, col: "#6e52a8", tag: "520ms" },
+          { name: "llm.generation #1", start: 520, dur: 1580, col: "#2f6db0", tag: "1.58s" },
+          { name: "tool.legacy_erp_sync [SLOW]", start: 2100, dur: 7900, col: "#d97757", tag: "7.9s · 84KB JSON!" },
+          { name: "llm.generation #2", start: 10000, dur: 1600, col: "#2f6db0", tag: "1.60s" }
+        ],
+        llmPct: "27%", toolPct: "68%", retPct: "5%",
+        diag: "瓶颈定位：68% 耗时卡在 legacy_erp_sync 且吐回 84KB 原始 JSON；应给工具加字段投影过滤与超时缓存。"
+      },
+      retry: {
+        totalMs: 16800,
+        spans: [
+          { name: "llm.generation #1", start: 0, dur: 2200, col: "#2f6db0", tag: "2.2s · Cache 85%" },
+          { name: "tool.api_write [ERR 400]", start: 2200, dur: 1100, col: "#b83d3d", tag: "1.1s · 参数缺字段" },
+          { name: "llm.retry #2 [CACHE MISS]", start: 3300, dur: 4600, col: "#b83d3d", tag: "4.6s · 前缀击穿!" },
+          { name: "tool.api_write [ERR 400]", start: 7900, dur: 1200, col: "#b83d3d", tag: "1.2s · 同错重试" },
+          { name: "llm.retry #3 + wrap-up", start: 9100, dur: 7700, col: "#b4741c", tag: "7.7s · 触发熔断" }
+        ],
+        llmPct: "86%", toolPct: "14%", retPct: "0%",
+        diag: "风暴归因：首次出错点在 api_write 参数说明模糊，导致连环重试 + 前缀缓存击穿；应优化工具报错提示并设同错熔断。"
+      }
+    };
+
+    function renderTrLab(key) {
+      const s = trScenarios[key];
+      document.querySelectorAll('#tr-sc-bar .sc-btn').forEach(b => b.classList.toggle('active', b.dataset.sc === key));
+      document.getElementById('tr-wf').innerHTML = s.spans.map(sp => {
+        const left = (sp.start / s.totalMs * 100).toFixed(1);
+        const width = Math.max(4, sp.dur / s.totalMs * 100).toFixed(1);
+        return `
+          <div class="wf-row">
+            <span class="wf-name" title="${sp.name}">${sp.name}</span>
+            <div class="wf-track">
+              <div class="wf-bar" style="left:${left}%;width:${width}%;background:${sp.col};">${sp.tag}</div>
+            </div>
+            <span class="wf-ms">${(sp.dur / 1000).toFixed(2)}s</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('tr-share').innerHTML = `
+        <div class="sim-box">
+          <div class="sim-title">LLM 推理耗时占比</div>
+          <div class="sim-num" style="color:var(--blue)">${s.llmPct}</div>
+          <div class="sim-sub">总耗时 ${(s.totalMs / 1000).toFixed(1)}s</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">Tool / Retrieval 占比</div>
+          <div class="sim-num" style="color:var(--accent-dark)">Tool ${s.toolPct} · Ret ${s.retPct}</div>
+          <div class="sim-sub">拆清外部 IO vs 模型推理</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">Trace 诊断结论</div>
+          <div class="sim-sub" style="margin-top:0;color:var(--text);">${s.diag}</div>
+        </div>
+      `;
+    }
+    document.querySelectorAll('#tr-sc-bar .sc-btn').forEach(b => b.onclick = () => renderTrLab(b.dataset.sc));
+    renderTrLab('healthy');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -561,9 +978,9 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "02 传统微服务 APM vs Agent Tr", "q": "Q1：传统微服务 APM（Jaeger/SkyWalking）为什么不足以支撑 Agent 可观测性？", "pts": ["<strong>核心差异：</strong>传统 APM 只关注 HTTP 200 和延迟，但 Agent 返回 200 依然可能严重幻觉或死循环；Agent Tracing 必须记录完整长文本 Prompt/Tool 载荷、5 维 Token 拆解（input/cache_creation/cache_read/reasoning/output）、Prompt/Harness 版本号与语义级质量打分。"]}, {"sec": "01 Agent 多层 Span 嵌套瀑布图与步", "q": "Q2：多 Agent（Subagent）和跨 MCP Server 场景下，怎么把整条调用链串成一棵完整的 Trace 树？", "pts": ["<strong>分布式上下文传播：</strong>遵循 W3C Trace Context 标准，在派发 Subagent 或调用外部 MCP Server 时通过请求头/消息元数据透传 traceparent，使子任务的所有 LLM 与工具 Span 准确挂载在父 Span 下并汇总成本。"]}, {"sec": "01 Agent 多层 Span 嵌套瀑布图与步", "q": "Q3：什么是 Trace Grading（步骤级归因）？它对排查复杂 Agent 故障有什么价值？", "pts": ["<strong>锁定首次出错点：</strong>一个 15 步的 Agent 最终答错，根因往往在第 3 步检索漏文件或工具参数填错；Trace Grading 通过人工或 Judge 精准标注首次出错 Span，区分检索锅、工具锅、上下文锅还是模型锅，并一键导出为离线 Eval 用例。"]}, {"sec": "04 生产级 Trace 落地四大工程细节", "q": "Q4：全量记录所有对话和工具输出会导致存储爆炸和隐私合规风险，生产怎么处理？", "pts": ["<strong>脱敏 + 尾部异常全采：</strong>写入前必须跑 PII/密钥脱敏，超大文件/图片仅存对象存储链接；采样采用 Tail-Based Sampling——报错、点踩、超 P95 延迟或超预算的 Trace 100% 留存，正常平稳请求按比例抽样。"]}, {"sec": "02 传统微服务 APM vs Agent Tr", "q": "Q5：统计 Agent 延迟时，为什么必须把 HITL 人工审批等待时间单独拆分出来？", "pts": ["<strong>区分两类耗时：</strong>区分 Wall-clock Time（总挂起时长，含人类隔天审批的 12 小时）与 Active Execution Time（纯机器推理与工具执行耗时），避免把人类慢审批误报为系统延迟 P99 故障。"]}];
+      const _qaData = [{"sec": "03 vs 传统 APM", "q": "Q1：传统微服务 APM（Jaeger/SkyWalking）为什么不足以支撑 Agent 可观测性？", "pts": ["<strong>核心差异：</strong>传统 APM 只关注 HTTP 200 和延迟，但 Agent 返回 200 依然可能严重幻觉或死循环；Agent Tracing 必须记录完整长文本 Prompt/Tool 载荷、5 维 Token 拆解（input/cache_creation/cache_read/reasoning/output）、Prompt/Harness 版本号与语义级质量打分。"]}, {"sec": "01 嵌套 Span 瀑布图", "q": "Q2：多 Agent（Subagent）和跨 MCP Server 场景下，怎么把整条调用链串成一棵完整的 Trace 树？", "pts": ["<strong>分布式上下文传播：</strong>遵循 W3C Trace Context 标准，在派发 Subagent 或调用外部 MCP Server 时通过请求头/消息元数据透传 traceparent，使子任务的所有 LLM 与工具 Span 准确挂载在父 Span 下并汇总成本。"]}, {"sec": "01 嵌套 Span 瀑布图", "q": "Q3：什么是 Trace Grading（步骤级归因）？它对排查复杂 Agent 故障有什么价值？", "pts": ["<strong>锁定首次出错点：</strong>一个 15 步的 Agent 最终答错，根因往往在第 3 步检索漏文件或工具参数填错；Trace Grading 通过人工或 Judge 精准标注首次出错 Span，区分检索锅、工具锅、上下文锅还是模型锅，并一键导出为离线 Eval 用例。"]}, {"sec": "05 脱敏采样与回流", "q": "Q4：全量记录所有对话和工具输出会导致存储爆炸和隐私合规风险，生产怎么处理？", "pts": ["<strong>脱敏 + 尾部异常全采：</strong>写入前必须跑 PII/密钥脱敏，超大文件/图片仅存对象存储链接；采样采用 Tail-Based Sampling——报错、点踩、超 P95 延迟或超预算的 Trace 100% 留存，正常平稳请求按比例抽样。"]}, {"sec": "03 vs 传统 APM", "q": "Q5：统计 Agent 延迟时，为什么必须把 HITL 人工审批等待时间单独拆分出来？", "pts": ["<strong>区分两类耗时：</strong>区分 Wall-clock Time（总挂起时长，含人类隔天审批的 12 小时）与 Active Execution Time（纯机器推理与工具执行耗时），避免把人类慢审批误报为系统延迟 P99 故障。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -608,7 +1025,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

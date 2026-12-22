@@ -25,6 +25,8 @@
       --purple-soft: #f2eefb;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,8 +78,8 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -97,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +191,113 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.6px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Section 02 Backpressure Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mode-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.orange { background: var(--accent-soft); border-color: #ecc6b6; }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.green { background: var(--green-soft); border-color: #bbe0ce; }
+    .m-box.red { background: var(--red-soft); border-color: #f0c9c9; }
+    .m-title { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .m-val { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .m-sub { font-size: 11.4px; color: var(--text-2); margin-top: 3px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -189,20 +340,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -228,18 +366,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -268,14 +396,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -291,23 +412,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -316,9 +424,11 @@
       <div class="brand"><span class="brand-dot"></span><span>Event Stream · 前端事件流与断线补齐</span></div>
       <div class="nav-links">
         <a href="#s-seq" class="active">01 解耦流与断线补齐</a>
-        <a href="#s-proto">02 SSE vs WebSocket</a>
-        <a href="#s-prod">03 生产四大工程细节</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-bp">02 背压与重连推演</a>
+        <a href="#s-proto">03 SSE vs WebSocket</a>
+        <a href="#s-prod">04 生产四大工程细节</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -328,21 +438,26 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>解耦事件流与断线重连补齐（Catch-up + Live Tail）时序图</h2>
         <span class="sec-hint">核心原则：Agent 执行生命周期与前端 HTTP 连接彻底解耦，刷页面/切后台不丢进度</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="es-play">▶ 动态推演</button>
+              <button class="play-btn" id="es-prev">‹</button>
+              <button class="play-btn" id="es-next">›</button>
+            </div>
+            <div class="step-dots" id="es-dots"></div>
+            <span class="step-counter" id="es-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="es-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
-              </marker>
-              <marker id="es-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
-              </marker>
-              <marker id="es-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
-              </marker>
+              <marker id="es-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/></marker>
+              <marker id="es-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/></marker>
+              <marker id="es-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/></marker>
             </defs>
 
             <!-- 4 Lanes -->
@@ -367,44 +482,45 @@
             <line x1="403" y1="60" x2="403" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
             <line x1="562" y1="60" x2="562" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
 
-            <!-- Step 0: Append -->
+            <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="6" y="74" width="628" height="46" rx="6" fill="transparent"/>
-              <line x1="78" y1="98" x2="234" y2="98" stroke="#d97757" stroke-width="1.8" marker-end="url(#es-o)"/>
-              <line x1="240" y1="98" x2="556" y2="98" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#es-b)"/>
+              <path class="flow-edge active" data-edge="0" d="M 78 98 L 234 98" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#es-o)"/>
+              <path class="flow-edge active" data-edge="0" d="M 240 98 L 556 98" fill="none" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#es-b)"/>
               <text x="156" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#b85a3a">1. XADD seq=1..42</text>
               <text x="403" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">SSE 实时推送 + 15s Keepalive 心跳</text>
             </g>
 
-            <!-- Step 1: Disconnect -->
+            <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="6" y="128" width="628" height="50" rx="6" fill="transparent"/>
-              <line x1="78" y1="152" x2="234" y2="152" stroke="#d97757" stroke-width="1.8" marker-end="url(#es-o)"/>
+              <path class="flow-edge" data-edge="1" d="M 78 152 L 234 152" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#es-o)"/>
               <text x="156" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#b85a3a">2. 后台续写 seq=43..58</text>
               <rect x="448" y="138" width="174" height="30" rx="6" fill="#fbeaea" stroke="#b83d3d"/>
               <text x="535" y="157" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b83d3d">✗ 前端断网/刷新（停在 42）</text>
             </g>
 
-            <!-- Step 2: Reconnect -->
+            <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="6" y="186" width="628" height="46" rx="6" fill="transparent"/>
-              <line x1="562" y1="210" x2="409" y2="210" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#es-g)"/>
+              <path class="flow-edge" data-edge="2" d="M 562 210 L 409 210" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#es-g)"/>
               <text x="485" y="202" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2e7d5b">3. 带 Last-Event-ID: 42 重连</text>
             </g>
 
-            <!-- Step 3: Catch-up + Tail -->
+            <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="6" y="240" width="628" height="54" rx="6" fill="transparent"/>
-              <line x1="403" y1="260" x2="246" y2="260" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#es-b)"/>
-              <line x1="240" y1="278" x2="556" y2="278" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#es-g)"/>
+              <path class="flow-edge" data-edge="3" d="M 403 260 L 246 260" fill="none" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#es-b)"/>
+              <path class="flow-edge" data-edge="3" d="M 240 278 L 556 278" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#es-g)"/>
               <text x="322" y="254" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2f6db0">4. 查 seq &gt; 42 积压事件</text>
               <text x="403" y="272" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">先补齐 43..58，追平后无缝切回实时 Live Tail</text>
             </g>
 
-            <!-- Step 4: Control API -->
+            <!-- Step 4 -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="6" y="300" width="628" height="44" rx="6" fill="transparent"/>
               <rect x="24" y="308" width="592" height="28" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
+              <path class="flow-edge" data-edge="4" d="M 562 322 L 84 322" fill="none" stroke="#d97757" stroke-width="1.6" marker-end="url(#es-o)"/>
               <text x="320" y="326" text-anchor="middle" font-size="10.2" font-weight="600" fill="#4a4945">5. 下行 SSE 读流 + 上行独立 POST（/cancel · /approve · /steer）实现读写分离</text>
             </g>
           </svg>
@@ -414,12 +530,62 @@
       </div>
     </section>
 
-    <!-- 02. SSE vs WebSocket -->
+    <!-- 02. Unified Event Bus & Backpressure Simulator -->
+    <section id="s-bp">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>统一事件总线与背压推演器（Backpressure &amp; Replay）</h2>
+        <span class="sec-hint">切换 3 种典型流量场景，观察事件队列深度、游标回放与前端合批策略</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="mode-tabs" id="bp-tabs">
+            <button class="mode-btn active" data-m="normal">正常流式（Normal Stream）</button>
+            <button class="mode-btn" data-m="burst">工具输出风暴（Burst Tool Output）</button>
+            <button class="mode-btn" data-m="reconnect">断线重连补齐（Disconnect &amp; Reconnect）</button>
+          </div>
+          <svg id="bp-svg" viewBox="0 0 540 196" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box orange">
+                <div class="m-title" style="color:var(--accent-dark)">事件队列深度</div>
+                <div class="m-val" id="bp-qdepth">4 / 1000</div>
+                <div class="m-sub" id="bp-qsub">平稳消费，无积压</div>
+              </div>
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">游标回放状态</div>
+                <div class="m-val" id="bp-cursor" style="color:var(--blue)">Live Tail</div>
+                <div class="m-sub" id="bp-csub">lastSeenSeq = 42</div>
+              </div>
+            </div>
+            <div class="metric-pair" style="margin-bottom:0;">
+              <div class="m-box green">
+                <div class="m-title" style="color:var(--green)">前端渲染帧率</div>
+                <div class="m-val" id="bp-fps" style="color:var(--green)">60 fps</div>
+                <div class="m-sub" id="bp-fps-sub">rAF 16ms 合批无掉帧</div>
+              </div>
+              <div class="m-box red">
+                <div class="m-title" style="color:var(--red)">背压/丢弃策略</div>
+                <div class="m-val" id="bp-policy" style="color:var(--red);font-size:15px;padding-top:4px;">直通透传</div>
+                <div class="m-sub" id="bp-psub">零丢包 · 严格保序</div>
+              </div>
+            </div>
+          </div>
+          <div class="kv-box" id="bp-verdict" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SSE vs WebSocket -->
     <section id="s-proto">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>传输协议选型：SSE vs WebSocket vs 长轮询</h2>
+        <h2><span class="sec-num">03</span>传输协议选型：SSE vs WebSocket vs 长轮询</h2>
         <span class="sec-hint">90% 的 Agent 产品选“SSE + 独立 POST 控制端点”是最简单稳健的架构</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -450,12 +616,13 @@
       </div>
     </section>
 
-    <!-- 03. Production Details -->
+    <!-- 04. Production Details -->
     <section id="s-prod">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>生产级事件流四大高频工程坑</h2>
+        <h2><span class="sec-num">04</span>生产级事件流四大高频工程坑</h2>
         <span class="sec-hint">本地开发一切正常，一上测试/生产环境流式卡死，多半是这四个坑</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -483,65 +650,286 @@
       {
         badge: "步骤 1 · 生产消费解耦",
         title: "Agent Worker 永远只写持久化事件流，不直接绑死 HTTP 连接",
-        desc: "新手常把 LLM 流式循环直接写在 HTTP SSE Handler 里——用户一刷新页面，TCP 断开直接触发后端取消，跑了 3 分钟的任务瞬间作废。正确架构是 Worker 后台独立跑，事件顺序写入 Redis Stream / PG。",
-        bullets: [
-          "多端同屏天然支持：手机端和电脑端同时订阅同一个 run_id 看到完全一致的实时进度。"
-        ],
-        kv: "<strong>心跳保活：</strong>SSE Gateway 每 15 秒发一次注释帧 : keepalive，防止企业防火墙或 ALB 在模型长时间 Thinking 时误判空闲断连。"
+        mech: {
+          desc: "新手常把 LLM 流式循环直接写在 HTTP SSE Handler 里——用户一刷新页面，TCP 断开直接触发后端取消，跑了 3 分钟的任务瞬间作废。正确架构是 Worker 后台独立跑，事件顺序写入 Redis Stream / PG。",
+          bullets: [
+            "多端同屏天然支持：手机端和电脑端同时订阅同一个 run_id 看到完全一致的实时进度。",
+            "SSE Gateway 每 15 秒发一次注释帧 : keepalive，防止企业防火墙或 ALB 误判空闲断连。"
+          ],
+          kv: "<strong>核心铁律：</strong>执行面（Worker）与展示面（SSE Gateway）彻底解耦。"
+        },
+        example: `// Worker 追加事件到 Redis Stream（单调 seq）
+XADD run:9f2a:events MAXLEN ~ 2000 * \\
+  seq 42 type "text_delta" payload '{"text":"已定位根因"}'
+
+// SSE Gateway 推送格式
+HTTP/1.1 200 OK
+Content-Type: text/event-stream
+Cache-Control: no-cache
+X-Accel-Buffering: no
+
+id: 42
+event: text_delta
+data: {"seq":42,"text":"已定位根因"}`,
+        pitfall: {
+          bullets: [
+            "<strong>忘记 X-Accel-Buffering: no：</strong>Nginx 攒满 4KB 缓冲才吐出，流式体验直接崩坏。",
+            "<strong>单字 delta 直写 Postgres：</strong>高并发下把关系型数据库 IOPS 打满。"
+          ],
+          kv: "<strong>解法：</strong>细粒度 delta 走 Redis Stream 热流，完整块聚合落盘 Postgres。"
+        }
       },
       {
         badge: "步骤 2 · 断网容错",
         title: "前端断网/切后台时，后台任务照常推进不中断",
-        desc: "移动端锁屏、地铁进隧道或浏览器刷新导致 SSE 断开后，Worker 仍在后台正常调工具、写入 seq=43..58，零进度丢失。",
-        bullets: [
-          "客户端每次成功处理事件后，将最新 seq 存入内存/本地状态作为续传游标。"
-        ],
-        kv: "<strong>体验差距：</strong>这是生产级 Agent 应用（如 ChatGPT / Claude / Orca）和 Demo 脚本最直观的体感分水岭。"
+        mech: {
+          desc: "移动端锁屏、地铁进隧道或浏览器刷新导致 SSE 断开后，Worker 仍在后台正常调工具、写入 seq=43..58，零进度丢失。",
+          bullets: [
+            "客户端每次成功处理事件后，将最新 seq 存入内存/本地状态作为续传游标。",
+            "Gateway 仅回收当前断掉的 TCP 连接，绝不向后台 Worker 发送取消信号。"
+          ],
+          kv: "<strong>体验差距：</strong>这是生产级 Agent 应用和 Demo 脚本最直观的体感分水岭。"
+        },
+        example: `// 客户端状态游标维护
+let lastSeenSeq = 42;
+es.addEventListener('text_delta', (e) => {
+  const evt = JSON.parse(e.data);
+  if (evt.seq <= lastSeenSeq) return; // 幂等去重
+  lastSeenSeq = evt.seq;
+  appendToBuffer(evt.text);
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>把 req.on('close') 绑到 AbortController：</strong>用户切个标签页或网络闪断，直接把跑了 5 分钟的后台任务杀掉。",
+            "<strong>未保存 lastSeenSeq：</strong>断线重连后只能全量重拉历史，造成 UI 闪烁与流量浪费。"
+          ],
+          kv: "<strong>解法：</strong>只有用户显式点击“停止”调用 POST /cancel 才取消 Worker。"
+        }
       },
       {
         badge: "步骤 3 · 游标重连",
-        title: "携带 Last-Event-ID 发起增量重连",
-        desc: "网络恢复或刷新重新进入页面时，客户端把上次收到的最后序号（如 42）通过 Last-Event-ID 请求头或 Query 参数发给 SSE Gateway。",
-        bullets: [
-          "同时配指数退避重连（1s → 2s → 4s + Jitter），避免服务重启瞬间全量客户端同时重连打垮网关（Thundering Herd）。"
-        ],
-        kv: "<strong>极端兜底：</strong>如果断线太久导致 Redis 热流已过期，Gateway 自动降级返回最新 STATE_SNAPSHOT / 全量历史消息基线。"
+        title: "携带 Last-Event-ID 发起增量重连与退避保护",
+        mech: {
+          desc: "网络恢复或刷新重新进入页面时，客户端把上次收到的最后序号（如 42）通过 Last-Event-ID 请求头或 Query 参数发给 SSE Gateway。",
+          bullets: [
+            "配指数退避重连（1s → 2s → 4s + Jitter），避免服务重启瞬间全量客户端同时重连打垮网关（Thundering Herd）。",
+            "若断线过久导致 Redis 热流已过期，Gateway 自动降级返回最新 STATE_SNAPSHOT 基线。"
+          ],
+          kv: "<strong>协议优势：</strong>浏览器原生 EventSource 自动支持 Last-Event-ID 续传。"
+        },
+        example: `GET /api/runs/9f2a/stream HTTP/1.1
+Accept: text/event-stream
+Last-Event-ID: 42
+Authorization: Bearer <token>
+
+// 若 Redis 热流已过期（min_seq > 42）
+event: state_snapshot
+data: {"seq":58,"messages":[...],"status":"running"}`,
+        pitfall: {
+          bullets: [
+            "<strong>无抖动固定 1s 重连：</strong>网关重启瞬间几千个连接同时重打，引发雪崩。",
+            "<strong>不做热流过期兜底：</strong>Redis TTL 过期后增量查询返回空，前端永久漏掉中间状态。"
+          ],
+          kv: "<strong>解法：</strong>指数退避 + 随机 Jitter，且服务端检测 cursor < min_seq 时自动发全量快照。"
+        }
       },
       {
         badge: "步骤 4 · Catch-up 转 Live Tail",
         title: "先回放积压事件，追平后无缝接管实时流",
-        desc: "Gateway 先从 Event Store 读取 seq > 42 的全部历史事件推给前端，追到最新水位后立刻切入实时订阅模式；前端按 seq <= lastSeenSeq 做幂等去重。",
-        bullets: [
-          "如果是已结束的任务，回放完毕直接发 DONE 事件并关闭连接。"
-        ],
-        kv: "<strong>数据一致：</strong>严格单调递增 seq 保证了事件顺序永不乱序、永不漏帧、永不重复渲染。"
+        mech: {
+          desc: "Gateway 先从 Event Store 读取 seq > 42 的全部历史事件推给前端，追到最新水位后立刻切入实时订阅模式；前端按 seq <= lastSeenSeq 做幂等去重。",
+          bullets: [
+            "如果是已结束的任务，回放完毕直接发 DONE 事件并关闭连接。",
+            "切换瞬间即使重叠 1~2 条事件，客户端也能靠单调 seq 严格去重。"
+          ],
+          kv: "<strong>数据一致：</strong>严格单调递增 seq 保证了事件顺序永不乱序、永不漏帧、永不重复渲染。"
+        },
+        example: `// Gateway Catch-up + Live Tail 伪代码
+async function streamRun(runId, afterSeq, res) {
+  const sub = redis.subscribe(\`run:\${runId}:live\`); // 先订阅防缝隙丢消息
+  const backlog = await redis.xrange(key, afterSeq + 1, '+');
+  for (const ev of backlog) writeSSE(res, ev);       // 1. 回放积压
+  for await (const ev of sub) {
+    if (ev.seq > lastSentSeq) writeSSE(res, ev);     // 2. 无缝切 Live Tail
+  }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>先回放再订阅：</strong>回放结束到建立订阅之间的几十毫秒内产生的新事件会永久丢失！",
+            "<strong>忽略前端渲染帧率：</strong>Catch-up 瞬间涌入 500 条 delta，逐条 setState 直接卡死浏览器。"
+          ],
+          kv: "<strong>解法：</strong>必须“先订阅缓冲 → 再读积压 → 最后排空切实时”；前端用 rAF 每 16ms 合批渲染。"
+        }
       },
       {
         badge: "步骤 5 · 读写分离控制面",
         title: "下行 SSE 只读流 + 上行独立 POST 控制接口",
-        desc: "停止生成（/cancel）、人工审批（/approve）、运行中插话纠偏（/steer）全部走幂等 POST 请求写入控制队列，不与下行 SSE 强耦合。",
-        bullets: [
-          "架构极其简洁、天然兼容无状态负载均衡与标准 HTTP 鉴权体系。"
-        ],
-        kv: "<strong>面试加分点：</strong>一口气讲清“解耦 Worker + Redis Stream seq + Last-Event-ID Catch-up + Nginx X-Accel-Buffering: no”，前端/后端面试官都会眼前一亮。"
+        mech: {
+          desc: "停止生成（/cancel）、人工审批（/approve）、运行中插话纠偏（/steer）全部走幂等 POST 请求写入控制队列，不与下行 SSE 强耦合。",
+          bullets: [
+            "架构极其简洁、天然兼容无状态负载均衡与标准 HTTP 鉴权体系。",
+            "每个控制指令自带 idempotency_key，重复点击不会触发多次审批或重复注入。"
+          ],
+          kv: "<strong>架构黄金组合：</strong>下行 SSE 只读推流 + 上行幂等 POST 控制面。"
+        },
+        example: `POST /api/runs/9f2a/steer HTTP/1.1
+Content-Type: application/json
+Idempotency-Key: steer-88c1a
+
+{
+  "instruction": "别改 auth.ts，只修复 login.ts 的空指针"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>为简单聊天硬上 WebSocket：</strong>被迫自研鉴权续期、断线游标回放、多实例粘性会话与心跳保活。",
+            "<strong>控制接口不幂等：</strong>用户网络卡顿连点两次审批按钮，导致危险工具被重复放行。"
+          ],
+          kv: "<strong>选型建议：</strong>除非做实时语音或高频协同画布，否则 SSE + 独立 POST 永远是首选。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('es-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = esSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('es-dots');
+    const counter = document.getElementById('es-counter');
+    const playBtn = document.getElementById('es-play');
+
+    esSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = esSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + esSteps.length) % esSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${esSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('es-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('es-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Unified Event Bus & Backpressure Simulator
+    const bpModes = {
+      normal: {
+        qDepth: "4 / 1000", qPct: 0.08, qColor: "#2e7d5b", qSub: "生产 45 ev/s ≈ 消费 45 ev/s",
+        cursor: "Live Tail", cSub: "lastSeenSeq = 42 · 实时直通",
+        fps: "60 fps", fpsSub: "rAF 16ms 合批，主线程占用 < 4%",
+        policy: "直通透传", pSub: "零丢包 · 严格保序",
+        verdict: "<strong>稳态运行：</strong>Worker 写 Redis Stream 后毫秒级推送至 SSE Gateway，客户端按 16ms 帧率合批渲染，内存与队列深度保持极低水位。",
+        badge: "正常流式 · 45 ev/s",
+        blocks: [
+          { x: 16, lbl: "Worker", sub: "45 ev/s", col: "#f9ebe5", st: "#d97757" },
+          { x: 196, lbl: "Redis Stream", sub: "深度 4", col: "#e7f4ee", st: "#2e7d5b" },
+          { x: 376, lbl: "Browser UI", sub: "rAF 60fps", col: "#eaf2fb", st: "#2f6db0" }
+        ],
+        note: "SSE Keepalive 15s 保活 · 单调 seq 连续推进 40 → 41 → 42"
+      },
+      burst: {
+        qDepth: "780 / 1000", qPct: 0.78, qColor: "#b83d3d", qSub: "工具日志暴涨 2,400 行/s（背压触发）",
+        cursor: "Coalescing", cSub: "delta 合并块推送 · 防主线程假死",
+        fps: "58 fps", fpsSub: "折叠中间 stdout + 尾部采样",
+        policy: "合并 + 截断", pSub: "高优状态必达，高频日志降采样",
+        verdict: "<strong>背压保护生效：</strong>当构建日志/grep 工具瞬间吐出 2,400 行/s 时，网关对高频 stdout 做 100ms 窗口合并与尾部截断，绝不阻塞高优先级的 <code>tool_result</code> / <code>approval</code> 控制事件。",
+        badge: "突发风暴 · 2400 ev/s → 合并输出",
+        blocks: [
+          { x: 16, lbl: "Tool Storm", sub: "2400 行/s", col: "#fbeaea", st: "#b83d3d" },
+          { x: 196, lbl: "Ring Buffer", sub: "78% 水位·合批", col: "#fdf6ec", st: "#b4690e" },
+          { x: 376, lbl: "Browser UI", sub: "58fps 稳态", col: "#e7f4ee", st: "#2e7d5b" }
+        ],
+        note: "策略：控制帧（state/approval）走高优通道；高频 stdout 合并为 100ms 块并限制最大展示行数"
+      },
+      reconnect: {
+        qDepth: "16 积压待补", qPct: 0.34, qColor: "#2f6db0", qSub: "断线期间后台续写 seq=43..58",
+        cursor: "Catch-up → Live", cSub: "Last-Event-ID: 42 → 追平 58",
+        fps: "60 fps", fpsSub: "积压块批量合并 1 帧提交",
+        policy: "游标回放去重", pSub: "丢弃 seq <= 42，零漏帧零重复",
+        verdict: "<strong>无缝断线补齐：</strong>客户端携带 <code>Last-Event-ID: 42</code> 重连后，Gateway 先订阅实时频道再回放 43..58 积压，前端对重叠帧按 <code>seq &lt;= lastSeenSeq</code> 幂等丢弃，切回 Live Tail。",
+        badge: "断线恢复 · Replay 43..58 → Live Tail",
+        blocks: [
+          { x: 16, lbl: "Worker 续跑", sub: "写 43..58", col: "#f9ebe5", st: "#d97757" },
+          { x: 196, lbl: "XRANGE 补齐", sub: "seq > 42", col: "#eaf2fb", st: "#2f6db0" },
+          { x: 376, lbl: "Client 去重", sub: "追平 58", col: "#e7f4ee", st: "#2e7d5b" }
+        ],
+        note: "极端兜底：若断线超 TTL 导致 42 已被淘汰，自动下发全量 STATE_SNAPSHOT 重建基线"
+      }
+    };
+
+    const bpBtns = document.querySelectorAll('#bp-tabs .mode-btn');
+    function renderBP(m) {
+      const d = bpModes[m];
+      bpBtns.forEach(b => b.classList.toggle('active', b.dataset.m === m));
+      document.getElementById('bp-qdepth').textContent = d.qDepth;
+      document.getElementById('bp-qsub').textContent = d.qSub;
+      document.getElementById('bp-cursor').textContent = d.cursor;
+      document.getElementById('bp-csub').textContent = d.cSub;
+      document.getElementById('bp-fps').textContent = d.fps;
+      document.getElementById('bp-fps-sub').textContent = d.fpsSub;
+      document.getElementById('bp-policy').textContent = d.policy;
+      document.getElementById('bp-psub').textContent = d.pSub;
+      document.getElementById('bp-verdict').innerHTML = d.verdict;
+
+      const barW = 496;
+      const fillW = Math.max(24, Math.round(barW * d.qPct));
+      document.getElementById('bp-svg').innerHTML = `
+        <text x="16" y="20" font-size="11.2" font-weight="700" fill="#141413">${d.badge}</text>
+        ${d.blocks.map(b => `
+          <rect x="${b.x}" y="34" width="144" height="54" rx="8" fill="${b.col}" stroke="${b.st}" stroke-width="1.5"/>
+          <text x="${b.x + 72}" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">${b.lbl}</text>
+          <text x="${b.x + 72}" y="75" text-anchor="middle" font-size="10" fill="#4a4945">${b.sub}</text>
+        `).join('')}
+        <path class="flow-edge active" d="M 160 61 L 192 61" fill="none" stroke="${d.qColor}" stroke-width="2"/>
+        <path class="flow-edge active" d="M 340 61 L 372 61" fill="none" stroke="#2f6db0" stroke-width="2"/>
+
+        <text x="16" y="116" font-size="11" font-weight="700" fill="#141413">事件总线缓冲水位（Buffer Occupancy）</text>
+        <rect x="16" y="126" width="${barW}" height="24" rx="6" fill="#f4f2ec" stroke="#e5e2d8"/>
+        <rect x="16" y="126" width="${fillW}" height="24" rx="6" fill="${d.qColor}"/>
+        <text x="${Math.max(88, 16 + fillW - 8)}" y="142" text-anchor="end" font-size="10.2" font-weight="700" fill="${fillW > 80 ? '#fff' : '#141413'}">${d.qDepth}</text>
+        <text x="16" y="172" font-size="10" fill="#4a4945">${d.note}</text>
+      `;
+    }
+    bpBtns.forEach(b => b.onclick = () => renderBP(b.dataset.m));
+    renderBP('normal');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -550,9 +938,15 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 解耦事件流与断线重连补齐（Catch-up", "q": "Q1：为什么绝不能把 Agent Loop 直接写在前端请求的 HTTP SSE Handler 里？断线重连怎么补齐？", "pts": ["<strong>生产消费解耦：</strong>如果强绑 HTTP 连接，用户刷新页面或切后台断网就会直接杀掉跑了几分钟的任务；正确做法是 Worker 后台独立跑并往 Redis Stream/PG 追加单调递增 seq 事件，前端断线带 Last-Event-ID 重连，先 Catch-up 回放积压事件再切入 Live Tail。"]}, {"sec": "02 传输协议选型：SSE vs WebSock", "q": "Q2：SSE + 独立 POST 和 WebSocket 怎么选型？", "pts": ["<strong>选型建议：</strong>绝大多数文本/工具/审批型 Agent 首选 SSE + 独立 POST（/cancel、/approve、/steer）——纯 HTTP/2 多路复用、过防火墙/CDN 友好、原生 Last-Event-ID；只有实时语音对话或高频多人协同画布才需要 WebSocket。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q3：本地流式丝滑，上线经过 Nginx 后变成“卡 10 秒突然吐出一大段”，原因和解法是什么？", "pts": ["<strong>代理缓冲坑：</strong>Nginx/网关默认开启响应缓冲，攒满缓冲区才转发；必须在响应头加 X-Accel-Buffering: no 与 Cache-Control: no-cache，并每 15 秒发 : keepalive 心跳防代理空闲超时断连。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q4：前端每秒收到 100+ 个 Token delta 导致页面卡顿怎么优化？Catch-up 切 Live Tail 重复事件怎么去重？", "pts": ["<strong>前端渲染与去重：</strong>用内存缓冲 + requestAnimationFrame 按 16ms 帧率批量合并 setState；客户端记录 lastSeenSeq，丢弃所有 event.seq <= lastSeenSeq 的事件即可严格去重。"]}, {"sec": "03 生产级事件流四大高频工程坑", "q": "Q5：细粒度单字 delta 直接一条条写进 Postgres 会把库打爆，怎么设计存储层？", "pts": ["<strong>冷热分离：</strong>高频单字 delta 写 Redis Stream（配 TTL）专供实时推送与短时断线补齐；落盘 Postgres 时按完整文本块/工具块聚合写入，兼顾低延迟与存储成本。"]}];
+      const _qaData = [
+        {"sec": "01 解耦事件流与断线重连补齐", "q": "Q1：为什么绝不能把 Agent Loop 直接写在前端请求的 HTTP SSE Handler 里？断线重连怎么补齐？", "pts": ["<strong>生产消费解耦：</strong>如果强绑 HTTP 连接，用户刷新页面或切后台断网就会直接杀掉跑了几分钟的任务；正确做法是 Worker 后台独立跑并往 Redis Stream/PG 追加单调递增 seq 事件，前端断线带 Last-Event-ID 重连，先 Catch-up 回放积压事件再切入 Live Tail。"]},
+        {"sec": "03 传输协议选型：SSE vs WebSocket", "q": "Q2：SSE + 独立 POST 和 WebSocket 怎么选型？", "pts": ["<strong>选型建议：</strong>绝大多数文本/工具/审批型 Agent 首选 SSE + 独立 POST（/cancel、/approve、/steer）——纯 HTTP/2 多路复用、过防火墙/CDN 友好、原生 Last-Event-ID；只有实时语音对话或高频多人协同画布才需要 WebSocket。"]},
+        {"sec": "04 生产级事件流四大高频工程坑", "q": "Q3：本地流式丝滑，上线经过 Nginx 后变成“卡 10 秒突然吐出一大段”，原因和解法是什么？", "pts": ["<strong>代理缓冲坑：</strong>Nginx/网关默认开启响应缓冲，攒满缓冲区才转发；必须在响应头加 X-Accel-Buffering: no 与 Cache-Control: no-cache，并每 15 秒发 : keepalive 心跳防代理空闲超时断连。"]},
+        {"sec": "04 生产级事件流四大高频工程坑", "q": "Q4：前端每秒收到 100+ 个 Token delta 导致页面卡顿怎么优化？Catch-up 切 Live Tail 重复事件怎么去重？", "pts": ["<strong>前端渲染与去重：</strong>用内存缓冲 + requestAnimationFrame 按 16ms 帧率批量合并 setState；客户端记录 lastSeenSeq，丢弃所有 event.seq <= lastSeenSeq 的事件即可严格去重。"]},
+        {"sec": "04 生产级事件流四大高频工程坑", "q": "Q5：细粒度单字 delta 直接一条条写进 Postgres 会把库打爆，怎么设计存储层？", "pts": ["<strong>冷热分离：</strong>高频单字 delta 写 Redis Stream（配 TTL）专供实时推送与短时断线补齐；落盘 Postgres 时按完整文本块/工具块聚合写入，兼顾低延迟与存储成本。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -597,7 +991,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

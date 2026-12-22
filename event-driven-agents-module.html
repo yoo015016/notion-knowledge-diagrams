@@ -25,6 +25,8 @@
       --purple-soft: #f2eefb;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,8 +78,8 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -97,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +191,113 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.6px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Section 02 Trigger/Debounce/Idempotency Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mode-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.orange { background: var(--accent-soft); border-color: #ecc6b6; }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.green { background: var(--green-soft); border-color: #bbe0ce; }
+    .m-box.purple { background: var(--purple-soft); border-color: #d7cbeb; }
+    .m-title { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .m-val { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .m-sub { font-size: 11.4px; color: var(--text-2); margin-top: 3px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -191,20 +342,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -230,18 +368,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -270,14 +398,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -293,23 +414,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -318,10 +426,12 @@
       <div class="brand"><span class="brand-dot"></span><span>Event-Driven Agents · 事件驱动智能体</span></div>
       <div class="nav-links">
         <a href="#s-arch" class="active">01 异步唤醒架构</a>
-        <a href="#s-diff">02 Chat vs Event-Driven</a>
-        <a href="#s-trig">03 四大触发原语</a>
-        <a href="#s-guard">04 防失控四大护栏</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-sim">02 防抖与幂等推演</a>
+        <a href="#s-diff">03 Chat vs Event-Driven</a>
+        <a href="#s-trig">04 四大触发原语</a>
+        <a href="#s-guard">05 防失控四大护栏</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -331,56 +441,62 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Event-Driven Agent 异步接入、路由与唤醒架构图</h2>
         <span class="sec-hint">从“人发一句动一下的聊天框”，进化为“24 小时响应系统事件的后台自主同事”</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="ed-play">▶ 动态推演</button>
+              <button class="play-btn" id="ed-prev">‹</button>
+              <button class="play-btn" id="ed-next">›</button>
+            </div>
+            <div class="step-dots" id="ed-dots"></div>
+            <span class="step-counter" id="ed-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="ed-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
-              </marker>
-              <marker id="ed-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
-              </marker>
-              <marker id="ed-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
-              </marker>
+              <marker id="ed-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/></marker>
+              <marker id="ed-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/></marker>
+              <marker id="ed-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/></marker>
             </defs>
 
-            <!-- Step 0: Event Sources -->
+            <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="16" y="14" width="608" height="58" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
               <text x="320" y="36" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 多源外部事件（Event Sources）</text>
               <text x="320" y="55" text-anchor="middle" font-size="10" fill="#4a4945">GitHub PR/CI 失败 · Slack @mention · Linear 新工单 · 监控告警 Webhook · Cron 定时</text>
             </g>
-            <line x1="320" y1="72" x2="320" y2="92" stroke="#d97757" stroke-width="1.8" marker-end="url(#ed-o)"/>
+            <path class="flow-edge active" data-edge="0" d="M 320 72 L 320 92" fill="none" stroke="#d97757" stroke-width="1.9" marker-end="url(#ed-o)"/>
 
-            <!-- Step 1: Ingress Gate -->
+            <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="16" y="96" width="608" height="66" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
               <text x="320" y="119" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. Ingress 过滤与防风暴网关（Verify → Dedup → Debounce）</text>
               <text x="320" y="138" text-anchor="middle" font-size="10" fill="#4a4945">HMAC 验签 · 按 delivery_id 幂等去重 · 过滤 bot 自身回环 · 发送者权限校验（Who Can Ask）</text>
               <text x="320" y="153" text-anchor="middle" font-size="9.4" fill="#2f6db0">高频抖动事件做 Debounce 合并（如 5s 内多次 push 合并成 1 次唤醒）</text>
             </g>
-            <line x1="320" y1="162" x2="320" y2="182" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ed-b)"/>
+            <path class="flow-edge" data-edge="1" d="M 320 162 L 320 182" fill="none" stroke="#2f6db0" stroke-width="1.9" marker-end="url(#ed-b)"/>
 
-            <!-- Step 2: Queue & Session Router -->
+            <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="16" y="186" width="608" height="64" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
               <text x="320" y="209" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 事件队列 &amp; 会话路由器（Subject Key → Session）</text>
               <text x="320" y="228" text-anchor="middle" font-size="10" fill="#4a4945">按 subject_key（如 pr:repo#42 / slack:thread_ts）路由：命中已有会话续跑，否则新建独立会话</text>
               <text x="320" y="243" text-anchor="middle" font-size="9.4" fill="#6e52a8">同 Subject 串行排队防并发踩踏，失败事件自动落死信队列（DLQ）</text>
             </g>
-            <line x1="320" y1="250" x2="320" y2="270" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#ed-b)"/>
+            <path class="flow-edge" data-edge="2" d="M 320 250 L 320 270" fill="none" stroke="#6e52a8" stroke-width="1.9" marker-end="url(#ed-p)"/>
 
-            <!-- Step 3: Agent Execution & Outcome -->
+            <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="16" y="274" width="608" height="74" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
               <text x="320" y="297" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. 异步唤醒 Agent Worker 执行 → 动作反馈或静默收口</text>
               <text x="320" y="316" text-anchor="middle" font-size="10" fill="#4a4945">加载 Session + Workspace 执行诊断/修复/评论 · 需要继续等后续事件则注册一次性 Wait + Deadline</text>
               <text x="320" y="334" text-anchor="middle" font-size="9.5" fill="#2e7d5b">无需打扰人类时返回 NO_REPLY 静默结束，杜绝群聊/工单通知轰炸</text>
             </g>
+            <path class="flow-edge" data-edge="3" d="M 624 311 L 634 311 L 634 43 L 626 43" fill="none" stroke="#d97757" stroke-width="1.6" marker-end="url(#ed-o)"/>
           </svg>
         </div>
 
@@ -388,10 +504,59 @@
       </div>
     </section>
 
-    <!-- 02. Chat-Driven vs Event-Driven -->
+    <!-- 02. Trigger / Debounce / Idempotency Simulator -->
+    <section id="s-sim">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>触发、防抖合并与幂等去重推演器</h2>
+        <span class="sec-hint">对比 3 种真实 Webhook 流量，直观看到 Ingress 网关如何拦掉冗余唤醒并省下 Worker 算力</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="mode-tabs" id="ed-sim-tabs">
+            <button class="mode-btn active" data-m="single">单次触发（Single Webhook）</button>
+            <button class="mode-btn" data-m="storm">连续提交风暴（PR Push Storm）</button>
+            <button class="mode-btn" data-m="dup">网络重放（Duplicate Delivery）</button>
+          </div>
+          <svg id="ed-sim-svg" viewBox="0 0 540 198" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">入站 Webhook 总数</div>
+                <div class="m-val" id="ed-in" style="color:var(--blue)">1</div>
+                <div class="m-sub" id="ed-in-sub">HMAC 验签通过 · 202 Accepted</div>
+              </div>
+              <div class="m-box green">
+                <div class="m-title" style="color:var(--green)">实际唤醒 Worker 数</div>
+                <div class="m-val" id="ed-spawn" style="color:var(--green)">1</div>
+                <div class="m-sub" id="ed-spawn-sub">精准路由至 pr:repo#42</div>
+              </div>
+            </div>
+            <div class="metric-pair" style="margin-bottom:0;">
+              <div class="m-box orange">
+                <div class="m-title" style="color:var(--accent-dark)">节省无效唤醒</div>
+                <div class="m-val" id="ed-saved" style="color:var(--accent-dark)">0 次</div>
+                <div class="m-sub" id="ed-saved-sub">无冗余事件</div>
+              </div>
+              <div class="m-box purple">
+                <div class="m-title" style="color:var(--purple)">生效护栏机制</div>
+                <div class="m-val" id="ed-mech" style="color:var(--purple);font-size:15px;padding-top:4px;">直通路由</div>
+                <div class="m-sub" id="ed-mech-sub">串行队列无竞态</div>
+              </div>
+            </div>
+          </div>
+          <div class="kv-box" id="ed-verdict" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Chat-Driven vs Event-Driven -->
     <section id="s-diff">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>Chat-Driven vs Event-Driven Agent 架构对比</h2>
+        <h2><span class="sec-num">03</span>Chat-Driven vs Event-Driven Agent 架构对比</h2>
         <span class="sec-hint">从同步问答到后台异步协同的工程跨越</span>
       </div>
 
@@ -426,10 +591,10 @@
       </div>
     </section>
 
-    <!-- 03. Four Trigger Primitives -->
+    <!-- 04. Four Trigger Primitives -->
     <section id="s-trig">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>四大事件触发原语选型</h2>
+        <h2><span class="sec-num">04</span>四大事件触发原语选型</h2>
         <span class="sec-hint">能用事件推送就别盲目轮询；一次性等待必须带超时兜底</span>
       </div>
 
@@ -464,12 +629,13 @@
       </div>
     </section>
 
-    <!-- 04. Four Production Guardrails -->
+    <!-- 05. Four Production Guardrails -->
     <section id="s-guard">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>事件驱动 Agent 防失控四大护栏（面试必考）</h2>
+        <h2><span class="sec-num">05</span>事件驱动 Agent 防失控四大护栏（面试必考）</h2>
         <span class="sec-hint">线上把账单打爆或把 Slack 群刷屏，99% 是漏了这四道闸门</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -497,58 +663,257 @@
       {
         badge: "步骤 1 · 外部事件源",
         title: "让 Agent 接入真实工作流事件总线",
-        desc: "Event-Driven Agent 不等人打开聊天窗口，而是直接订阅研发与业务系统的实时事件（PR 打开、CI 挂了、告警触发、工单指派、定时巡检）。",
-        bullets: [
-          "入口端点必须在几十毫秒内验签并入队返回 202，绝不能在 Webhook HTTP 请求里同步跑完几分钟的 Agent Loop（必触发源站超时重发风暴）。"
-        ],
-        kv: "<strong>核心理念：</strong>事件源只负责“通知发生了什么”，不承载执行逻辑。"
+        mech: {
+          desc: "Event-Driven Agent 不等人打开聊天窗口，而是直接订阅研发与业务系统的实时事件（PR 打开、CI 挂了、告警触发、工单指派、定时巡检）。",
+          bullets: [
+            "入口端点必须在几十毫秒内验签并入队返回 202 Accepted，绝不在 Webhook HTTP 请求里同步跑 Agent Loop。",
+            "标准化不同来源（GitHub / Slack / Linear / Cron）的 Payload 为统一 Event Envelope。"
+          ],
+          kv: "<strong>核心理念：</strong>事件源只负责“通知发生了什么”，不承载执行逻辑。"
+        },
+        example: `POST /webhooks/github HTTP/1.1
+X-GitHub-Delivery: d8f3a1c0-9b42-4e11
+X-Hub-Signature-256: sha256=9a8f...
+
+{
+  "action": "completed",
+  "workflow_run": { "id": 9102, "conclusion": "failure" },
+  "repository": { "full_name": "acme/web-app" }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>Webhook 同步跑 Agent：</strong>GitHub/Slack 超过 3~10 秒没收到 2xx 就会超时重发，引发雪崩风暴。",
+            "<strong>不做源站签名校验：</strong>公网暴露的 Webhook URL 易被伪造请求触发任意工具。"
+          ],
+          kv: "<strong>铁律：</strong>验签 → 入队 → 立即返回 202，全程控制在 50ms 以内。"
+        }
       },
       {
         badge: "步骤 2 · Ingress 防风暴网关",
         title: "在唤醒昂贵的 LLM 之前，用廉价确定性代码过滤 90% 噪音",
-        desc: "直接把所有 Webhook 喂给大模型既烧钱又危险。Ingress 层必须完成 4 道硬过滤：HMAC 签名校验、delivery_id 去重、自身回环过滤、发送者权限校验。",
-        bullets: [
-          "结合规则预筛（例如只关心 conclusion=failure 的 CI 事件，success 直接丢弃）。",
-          "对高频连发事件启用 Debounce（例如等待 5~10 秒合并同一分支的连续提交）。"
-        ],
-        kv: "<strong>成本铁律：</strong>能用 1 行确定性条件拦掉的无效事件，绝不花 1 个 Token 唤醒模型。"
+        mech: {
+          desc: "直接把所有 Webhook 喂给大模型既烧钱又危险。Ingress 层必须完成 4 道硬过滤：HMAC 签名校验、delivery_id 去重、自身回环过滤、发送者权限校验。",
+          bullets: [
+            "结合规则预筛（例如只关心 conclusion=failure 的 CI 事件，success 直接丢弃）。",
+            "对高频连发事件启用 Debounce（如 8 秒合并窗口），将连续多次 push 合并为 1 次最新提交唤醒。"
+          ],
+          kv: "<strong>成本铁律：</strong>能用 1 行确定性条件拦掉的无效事件，绝不花 1 个 Token 唤醒模型。"
+        },
+        example: `// Ingress 确定性四道闸门
+if (!verifyHmac(req)) return 401;
+if (await redis.setnx(\`dedup:\${deliveryId}\`, 1, 'EX', 86400) === 0) return 200;
+if (evt.sender === SELF_BOT_ID) return 200;        // 防自激死循环
+if (!allowList.includes(evt.sender)) return notifyOwnerOnly(evt);
+await debounceQueue.upsert(subjectKey, evt, { delayMs: 8000 });`,
+        pitfall: {
+          bullets: [
+            "<strong>漏过滤 Bot 自身事件：</strong>Bot 发评论 → 触发评论 Webhook → 再次唤醒自己，几分钟烧光预算。",
+            "<strong>信任公开仓库评论者：</strong>陌生人在公开 PR 留言注入恶意指令，驱动 Agent 泄露凭证。"
+          ],
+          kv: "<strong>解法：</strong>严格 sender != self_bot + 跨 Bot 跳数上限 + Who Can Ask 权限白名单。"
+        }
       },
       {
         badge: "步骤 3 · 路由与串行化",
         title: "按 Subject Key 精准路由到对应会话并排队",
-        desc: "通过业务主体键（如 pr:org/repo#123 或 slack:C01:170000.001）决定是唤醒已有 Session 继续上下文，还是开启全新独立 Session。",
-        bullets: [
-          "同一 subject_key 下的事件在队列里串行消费，彻底杜绝并发修改同一对话历史或同一 Worktree。",
-          "不同 subject_key 之间高度并发，轻松横向扩展。"
-        ],
-        kv: "<strong>可靠性保障：</strong>消费失败带退避重试，超过上限落入 DLQ（死信队列）等待排查，不丢事件。"
+        mech: {
+          desc: "通过业务主体键（如 pr:org/repo#123 或 slack:C01:170000.001）决定是唤醒已有 Session 继续上下文，还是开启全新独立 Session。",
+          bullets: [
+            "同一 subject_key 下的事件在队列里串行消费，彻底杜绝并发修改同一对话历史或同一 Worktree。",
+            "不同 subject_key 之间高度并发，轻松横向扩展；失败超限自动落入 DLQ。"
+          ],
+          kv: "<strong>并发边界：</strong>同 Subject 严格串行，跨 Subject 高度并行。"
+        },
+        example: `{
+  "subject_key": "pr:acme/web-app#42",
+  "routing_mode": "resume_or_create_session",
+  "concurrency_group": "pr:acme/web-app#42",
+  "max_retries": 3,
+  "dead_letter_queue": "dlq:agent-events"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>无 Subject 锁并发消费：</strong>同一个 PR 同时跑两个 Worker 改同一份代码，互相覆盖冲突。",
+            "<strong>异常事件无限重试：</strong>格式错误的 Payload 卡死消费队列，阻塞后续所有正常事件。"
+          ],
+          kv: "<strong>解法：</strong>按 subject_key 做分布式互斥锁/分区队列，毒丸事件 3 次失败进 DLQ 告警。"
+        }
       },
       {
         badge: "步骤 4 · 异步执行与克制输出",
         title: "有事办事、需要等就挂 Wait、没事就 NO_REPLY",
-        desc: "Worker 拉起 Agent 完成诊断、修代码、提 PR 或更新工单状态；如果还需要等下一步外部结果（如等刚推的 CI 跑完），则注册一个带 Deadline 的一次性 Wait 后立即释放算力。",
-        bullets: [
-          "克制输出：仅在产出实质结论、需要主人拍板或状态变更时发通知；无意义回执直接 NO_REPLY。"
-        ],
-        kv: "<strong>面试亮点：</strong>把 Event-Driven + Durable Execution + Session 串成完整闭环——这就是现代自主后台 Agent 的标准运行底座。"
+        mech: {
+          desc: "Worker 拉起 Agent 完成诊断、修代码、提 PR 或更新工单状态；如果还需要等下一步外部结果（如等刚推的 CI 跑完），则注册一个带 Deadline 的一次性 Wait 后立即释放算力。",
+          bullets: [
+            "克制输出：仅在产出实质结论、需要主人拍板或状态变更时发通知；无意义回执直接 NO_REPLY。",
+            "Wait 超时由 Deadline 自动唤醒兜底汇报，彻底避免无限悬挂。"
+          ],
+          kv: "<strong>架构闭环：</strong>Event-Driven + Durable Execution + Session = 现代后台自主 Agent 底座。"
+        },
+        example: `// 推完修复后注册一次性 Wait，释放当前 Worker
+await automations.createWait({
+  once: true,
+  on: "github.workflow_finished run=9103",
+  by: "2026-12-22T08:00:00Z", // 超时兜底
+  onNoActionNeeded: "NO_REPLY"
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>在 Worker 里用 while + sleep 轮询 CI：</strong>白白占着容器和上下文，重启即丢失状态。",
+            "<strong>每次唤醒必回复“收到”：</strong>把 Slack 频道和 PR 评论区变成噪音垃圾场。"
+          ],
+          kv: "<strong>解法：</strong>用一次性 Wait + Deadline 取代轮询；无新进展坚决输出 NO_REPLY。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('ed-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = edSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('ed-dots');
+    const counter = document.getElementById('ed-counter');
+    const playBtn = document.getElementById('ed-play');
+
+    edSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = edSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + edSteps.length) % edSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${edSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('ed-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('ed-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Trigger / Debounce / Idempotency Simulator
+    const simData = {
+      single: {
+        inCnt: "1", inSub: "1 条有效 CI 失败 Webhook",
+        spawn: "1", spawnSub: "精准唤醒 1 个 Worker",
+        saved: "0 次", savedSub: "无冗余事件，低延迟直通",
+        mech: "直通路由", mechSub: "delivery_id 首次记录",
+        verdict: "<strong>标准单次触发：</strong>验签通过后 20ms 内返回 <code>202 Accepted</code>，写入 <code>pr:acme/web#42</code> 串行队列并拉起 1 个诊断 Worker。",
+        events: [
+          { t: "0.0s", id: "deliv_01", lbl: "CI failed (sha:a1b)", st: "pass", col: "#2e7d5b" }
+        ],
+        windowTxt: "无合并等待 · 立即入队",
+        outTxt: "→ 启动 1 个 Worker (pr:acme/web#42)"
+      },
+      storm: {
+        inCnt: "5", inSub: "6 秒内连续 5 次 git push",
+        spawn: "1", spawnSub: "仅针对最新 commit 唤醒 1 次",
+        saved: "4 次 (80%)", savedSub: "避免 5 个并发 Worker 互相踩踏",
+        mech: "Debounce 8s", mechSub: "同 subject_key 滑动合并窗口",
+        verdict: "<strong>防抖合并生效：</strong>开发者 6 秒内连推 5 个修补提交，Debounce 窗口自动折叠前 4 次中间态，只对最终 <code>sha:e5f</code> 启动 1 个 Worker，省下 80% Token 与并发冲突。",
+        events: [
+          { t: "0.0s", id: "push_1", lbl: "sha:a1b (折叠)", st: "drop", col: "#78756d" },
+          { t: "1.4s", id: "push_2", lbl: "sha:b2c (折叠)", st: "drop", col: "#78756d" },
+          { t: "3.1s", id: "push_3", lbl: "sha:c3d (折叠)", st: "drop", col: "#78756d" },
+          { t: "4.8s", id: "push_4", lbl: "sha:d4e (折叠)", st: "drop", col: "#78756d" },
+          { t: "6.0s", id: "push_5", lbl: "sha:e5f (最终生效)", st: "pass", col: "#d97757" }
+        ],
+        windowTxt: "Debounce 合并窗口（8s）· 仅保留最新 Payload",
+        outTxt: "→ 合并为 1 次唤醒（节省 4 次 Worker 启动）"
+      },
+      dup: {
+        inCnt: "4", inSub: "源站超时重试，同 ID 重发 4 次",
+        spawn: "1", spawnSub: "仅首条执行，其余 3 条静默 200",
+        saved: "3 次 (75%)", savedSub: "杜绝重复发评论/重复提 PR",
+        mech: "Redis SETNX 幂等", mechSub: "按 delivery_id 去重（TTL 24h）",
+        verdict: "<strong>幂等去重生效：</strong>Webhook 投递是 At-least-once，网络抖动导致同一 <code>delivery_id: d8f3</code> 连发 4 次；Ingress 通过 <code>SETNX dedup:d8f3</code> 拦截后 3 次重放，确保副作用只执行一次。",
+        events: [
+          { t: "0.0s", id: "d8f3", lbl: "首次到达 → 写入 SETNX", st: "pass", col: "#2e7d5b" },
+          { t: "2.0s", id: "d8f3", lbl: "重放 #1 → 命中去重丢弃", st: "dup", col: "#b83d3d" },
+          { t: "6.0s", id: "d8f3", lbl: "重放 #2 → 命中去重丢弃", st: "dup", col: "#b83d3d" },
+          { t: "14s", id: "d8f3", lbl: "重放 #3 → 命中去重丢弃", st: "dup", col: "#b83d3d" }
+        ],
+        windowTxt: "Idempotency Key 表（dedup:d8f3 = 1）",
+        outTxt: "→ 仅执行 1 次（拦截 3 次重复副作用）"
+      }
+    };
+
+    const simBtns = document.querySelectorAll('#ed-sim-tabs .mode-btn');
+    function renderSim(m) {
+      const d = simData[m];
+      simBtns.forEach(b => b.classList.toggle('active', b.dataset.m === m));
+      document.getElementById('ed-in').textContent = d.inCnt;
+      document.getElementById('ed-in-sub').textContent = d.inSub;
+      document.getElementById('ed-spawn').textContent = d.spawn;
+      document.getElementById('ed-spawn-sub').textContent = d.spawnSub;
+      document.getElementById('ed-saved').textContent = d.saved;
+      document.getElementById('ed-saved-sub').textContent = d.savedSub;
+      document.getElementById('ed-mech').textContent = d.mech;
+      document.getElementById('ed-mech-sub').textContent = d.mechSub;
+      document.getElementById('ed-verdict').innerHTML = d.verdict;
+
+      const rowH = 26;
+      const rows = d.events.map((ev, i) => {
+        const y = 30 + i * rowH;
+        const bg = ev.st === 'pass' ? '#e7f4ee' : (ev.st === 'dup' ? '#fbeaea' : '#f4f2ec');
+        return `
+          <text x="16" y="${y + 15}" font-size="10" font-family="monospace" fill="#78756d">${ev.t}</text>
+          <rect x="56" y="${y}" width="218" height="21" rx="5" fill="${bg}" stroke="${ev.col}" stroke-width="1.2"/>
+          <text x="64" y="${y + 14}" font-size="10" font-weight="600" fill="#141413">[${ev.id}] ${ev.lbl}</text>
+          <line x1="274" y1="${y + 10}" x2="314" y2="86" stroke="${ev.col}" stroke-width="${ev.st === 'pass' ? 2 : 1.1}" stroke-dasharray="${ev.st === 'pass' ? '' : '3 3'}"/>
+        `;
+      }).join('');
+
+      document.getElementById('ed-sim-svg').innerHTML = `
+        <text x="16" y="18" font-size="11" font-weight="700" fill="#141413">入站事件时间轴</text>
+        <text x="318" y="18" font-size="11" font-weight="700" fill="#141413">Ingress 闸门与唤醒结果</text>
+        ${rows}
+        <rect x="318" y="42" width="206" height="88" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+        <text x="421" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">${d.mech}</text>
+        <text x="421" y="86" text-anchor="middle" font-size="9.6" fill="#2f6db0">${d.windowTxt}</text>
+        <rect x="330" y="98" width="182" height="22" rx="5" fill="#e7f4ee" stroke="#2e7d5b"/>
+        <text x="421" y="113" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2e7d5b">${d.outTxt}</text>
+        <text x="16" y="186" font-size="9.8" fill="#78756d">提示：验签 + 去重 + 防抖全在廉价网关层完成，不消耗任何 LLM Token。</text>
+      `;
+    }
+    simBtns.forEach(b => b.onclick = () => renderSim(b.dataset.m));
+    renderSim('single');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -557,9 +922,15 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 Event-Driven Agent 异步", "q": "Q1：Event-Driven Agent 的 Ingress 网关在唤醒 LLM 前必须做哪 4 件事？", "pts": ["<strong>四道廉价确定性闸门：</strong>① HMAC 签名校验（防伪造请求）；② 按 delivery_id 幂等去重（防 At-least-once 重放）；③ 过滤自身/互激回环（sender == bot）；④ 发送者权限白名单校验（Who Can Ask）+ 规则预筛，过滤掉 90% 无效事件后再入队。"]}, {"sec": "04 事件驱动 Agent 防失控四大护栏（面试", "q": "Q2：为什么绝不能在 Webhook HTTP 请求里同步跑完整个 Agent Loop？", "pts": ["<strong>超时重发风暴：</strong>Webhook 源站（如 GitHub/Slack）通常 3~10 秒收不到 2xx 就会判定失败并疯狂重发；正确做法是验签入队后几十毫秒内返回 202 Accepted，交由后台 Worker 异步消费。"]}, {"sec": "04 事件驱动 Agent 防失控四大护栏（面试", "q": "Q3：同一个 PR 在 5 秒内连续 push 了 3 次，怎么防止拉起 3 个并发 Agent Worker 互相打架？", "pts": ["<strong>Subject 路由 + Debounce：</strong>按 subject_key（如 pr:org/repo#42）将事件路由到同一串行队列，并配短窗口 Debounce 合并连续抖动事件，保证同一主体任意时刻只有一个活跃执行流。"]}, {"sec": "04 事件驱动 Agent 防失控四大护栏（面试", "q": "Q4：公开仓库的 PR 评论触发了你的 Coding Agent，陌生人留言让它把环境变量发到外部域名怎么防？", "pts": ["<strong>来源鉴权与指令边界：</strong>Webhook Ingress 校验触发者是否在授权名单（Who Can Ask）；非授权人的评论绝不直接驱动 Worker 修改代码或执行敏感工具，仅汇总汇报给主人决策。"]}, {"sec": "04 事件驱动 Agent 防失控四大护栏（面试", "q": "Q5：如何避免事件驱动 Agent 陷入“Bot 自己触发自己”的烧钱死循环，以及如何避免群聊通知轰炸？", "pts": ["<strong>防死循环 + 静默原则：</strong>严格忽略 bot 自身产生的事件，并设跨 Bot 最大跳数与单位时间触发配额上限；唤醒后若无实质新进展或无需人类决策，走 NO_REPLY 静默结束，异常事件入死信队列（DLQ）告警。"]}];
+      const _qaData = [
+        {"sec": "01 Event-Driven Agent 异步架构", "q": "Q1：Event-Driven Agent 的 Ingress 网关在唤醒 LLM 前必须做哪 4 件事？", "pts": ["<strong>四道廉价确定性闸门：</strong>① HMAC 签名校验（防伪造请求）；② 按 delivery_id 幂等去重（防 At-least-once 重放）；③ 过滤自身/互激回环（sender == bot）；④ 发送者权限白名单校验（Who Can Ask）+ 规则预筛，过滤掉 90% 无效事件后再入队。"]},
+        {"sec": "05 防失控四大护栏", "q": "Q2：为什么绝不能在 Webhook HTTP 请求里同步跑完整个 Agent Loop？", "pts": ["<strong>超时重发风暴：</strong>Webhook 源站（如 GitHub/Slack）通常 3~10 秒收不到 2xx 就会判定失败并疯狂重发；正确做法是验签入队后几十毫秒内返回 202 Accepted，交由后台 Worker 异步消费。"]},
+        {"sec": "05 防失控四大护栏", "q": "Q3：同一个 PR 在 5 秒内连续 push 了 3 次，怎么防止拉起 3 个并发 Agent Worker 互相打架？", "pts": ["<strong>Subject 路由 + Debounce：</strong>按 subject_key（如 pr:org/repo#42）将事件路由到同一串行队列，并配短窗口 Debounce 合并连续抖动事件，保证同一主体任意时刻只有一个活跃执行流。"]},
+        {"sec": "05 防失控四大护栏", "q": "Q4：公开仓库的 PR 评论触发了你的 Coding Agent，陌生人留言让它把环境变量发到外部域名怎么防？", "pts": ["<strong>来源鉴权与指令边界：</strong>Webhook Ingress 校验触发者是否在授权名单（Who Can Ask）；非授权人的评论绝不直接驱动 Worker 修改代码或执行敏感工具，仅汇总汇报给主人决策。"]},
+        {"sec": "05 防失控四大护栏", "q": "Q5：如何避免事件驱动 Agent 陷入“Bot 自己触发自己”的烧钱死循环，以及如何避免群聊通知轰炸？", "pts": ["<strong>防死循环 + 静默原则：</strong>严格忽略 bot 自身产生的事件，并设跨 Bot 最大跳数与单位时间触发配额上限；唤醒后若无实质新进展或无需人类决策，走 NO_REPLY 静默结束，异常事件入死信队列（DLQ）告警。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -604,7 +975,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

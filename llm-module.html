@@ -8,57 +8,62 @@
     :root {
       --bg: #faf9f5;
       --surface: #ffffff;
-      --surface-2: #f3f1ea;
-      --border: #e6e2d8;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
       --text: #141413;
+      --text-2: #4a4945;
+      --text-3: #78756d;
       --muted: #5c5953;
       --subtle: #78746c;
       --accent: #d97757;
+      --accent-dark: #b85a3a;
       --accent-hover: #c6613f;
-      --accent-soft: #fdf3ef;
+      --accent-soft: #f9ebe5;
       --accent-border: #f0c6b6;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
       --green: #2e7d5b;
-      --green-soft: #eef7f2;
+      --green-soft: #e7f4ee;
       --green-border: #bbe0ce;
       --amber: #b4690e;
       --amber-soft: #fdf6ec;
       --amber-border: #f1d5a7;
-      --red: #b8423b;
-      --red-soft: #fdf1f0;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
       --red-border: #f0c2bf;
-      --purple: #6d549a;
-      --purple-soft: #f5f2fa;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
       --purple-border: #d7cbeb;
       --code-bg: #1c1b1a;
-      --code-text: #eae6df;
+      --code-text: #edeae2;
       --radius: 10px;
       --radius-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Slim Sticky Topbar */
-    .topbar {
+    .top-nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -67,153 +72,315 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title {
-      font-weight: 700;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .nav-sep {
-      width: 1px;
-      height: 16px;
-      background: var(--border);
-      margin: 0 4px;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
       text-decoration: none;
+      color: var(--text-2);
+      font-size: 12.2px;
       padding: 4px 9px;
-      border-radius: 6px;
-      transition: all 0.15s;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
     }
-    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
-    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-    /* Main Container */
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
     }
 
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 56px; }
+    section { scroll-margin-top: 64px; margin-bottom: 28px; }
     .part-label {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 22px 0 12px;
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--subtle);
+      color: var(--text-3);
     }
-    .part-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .part-label:first-child { margin-top: 4px; }
+    .part-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .part-label:first-child { margin-top: 2px; }
 
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      scroll-margin-top: 62px;
-    }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 16.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint {
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
       font-size: 12px;
-      color: var(--subtle);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .92; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(217, 119, 87, 0.08);
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 87, 0.16));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .38; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.6px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.2px;
+      color: var(--text-2);
+      margin-top: 10px;
     }
 
-    /* Common Elements */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+    /* Lab / Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
     }
-    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
-    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) { .ctrl-row { grid-template-columns: 1fr; } }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.4px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .ctrl-label span { font-family: var(--mono); color: var(--accent-dark); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.orange { background: var(--accent-soft); border-color: #ecc6b6; }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.purple { background: var(--purple-soft); border-color: #d7cbeb; }
+    .m-box.green { background: var(--green-soft); border-color: #bbe0ce; }
+    .m-title { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .m-val { font-family: var(--mono); font-size: 21px; font-weight: 800; line-height: 1.2; }
+    .m-sub { font-size: 11.4px; color: var(--text-2); margin-top: 3px; }
+    .bound-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .bound-chip {
+      flex: 1;
+      min-width: 140px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+    }
+    .bound-chip strong { display: block; font-size: 12.2px; margin-bottom: 2px; }
+
+    /* Existing Module Styles */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3, .sse-grid { grid-template-columns: 1fr; } .p-row { grid-template-columns: 1fr; gap: 3px; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
 
     code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: #ece8df;
-      color: #141413;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      color: var(--accent-dark);
       padding: 1px 5px;
       border-radius: 4px;
     }
     pre {
-      margin: 0;
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 11.8px;
-      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
       overflow-x: auto;
+      white-space: pre;
     }
     pre code { background: transparent; color: inherit; padding: 0; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab-btn, .btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-2);
       padding: 5px 11px;
       border-radius: 7px;
+      font-family: inherit;
       font-size: 12.2px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .tab-btn:hover, .btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn:hover, .btn:hover { background: var(--surface-2); color: var(--text); }
     .tab-btn.active, .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); color: #fff; }
 
     .callout {
       border-radius: var(--radius-sm);
@@ -222,17 +389,21 @@
       margin-top: 12px;
       border: 1px solid;
     }
-    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
     .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
     .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
 
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-top: 10px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
 
-    /* 01. Clean Sequence Diagram */
     .seq-bar {
       display: flex;
       align-items: center;
@@ -241,75 +412,11 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
       padding: 8px 12px;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 12.5px;
     }
-    .seq-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.8fr);
-      gap: 12px;
-      align-items: stretch;
-    }
-    .seq-svg-wrap {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      padding: 10px;
-      overflow-x: auto;
-      display: flex;
-      align-items: center;
-    }
-    .seq-row { cursor: pointer; transition: opacity 0.18s; }
-    .seq-row.dim { opacity: 0.35; }
-    .seq-row.active rect.hl { fill: #fdf3ef; stroke: #d97757; stroke-width: 1.5; }
-    .seq-side {
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .seq-side-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-    }
-    .seq-side h3 { margin: 0; font-size: 14.5px; line-height: 1.35; }
-    .seq-side p { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .seq-side-kv {
-      font-size: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .seq-side-kv strong { color: var(--accent); }
-    .seq-side a {
-      margin-top: auto;
-      text-align: center;
-      font-size: 12.2px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      padding: 7px 10px;
-      background: #fff;
-      border: 1px solid var(--accent-border);
-      border-radius: 6px;
-      transition: all 0.15s;
-    }
-    .seq-side a:hover { background: var(--accent); color: #fff; }
-
-    /* 02. Reasoning Simulator */
     .meter-row {
       display: grid;
       grid-template-columns: 118px 1fr 86px;
@@ -321,7 +428,6 @@
     .meter-track { height: 9px; background: #e6e2d8; border-radius: 999px; overflow: hidden; }
     .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s, background 0.25s; }
 
-    /* 03. SSE Player */
     .sse-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; }
     .sse-log {
       background: var(--code-bg);
@@ -330,7 +436,7 @@
       padding: 10px;
       height: 245px;
       overflow-y: auto;
-      font-family: var(--font-mono);
+      font-family: var(--mono);
       font-size: 11.4px;
       display: flex;
       flex-direction: column;
@@ -356,23 +462,22 @@
     .sse-slot { border: 1px dashed var(--border); border-radius: 6px; padding: 7px 9px; font-size: 12.2px; }
     .sse-slot-t { font-size: 10.8px; font-weight: 700; color: var(--subtle); text-transform: uppercase; margin-bottom: 3px; }
 
-    /* 04. Prefix Cache */
     .toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .toggle-label {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
-      background: var(--surface-2);
+      font-size: 12.4px;
+      background: var(--surface);
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
     }
-    .cache-bar { display: flex; gap: 5px; flex-wrap: wrap; }
+    .cache-bar { display: flex; gap: 6px; flex-wrap: wrap; }
     .cache-seg {
       flex: 1;
-      min-width: 130px;
+      min-width: 135px;
       padding: 9px 11px;
       border-radius: 7px;
       border: 1.5px solid;
@@ -384,7 +489,6 @@
     .seg-miss { background: var(--red-soft); border-color: var(--red); color: #8c2f29; }
     .seg-new { background: var(--accent-soft); border-color: var(--accent); color: #a84e31; }
 
-    /* 05. Pyramid */
     .pyramid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .p-row {
       display: grid;
@@ -402,17 +506,11 @@
     .p-tool { background: var(--amber-soft); border-color: var(--amber-border); }
     .p-tag { text-align: center; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 999px; }
 
-    /* 07. Tiers */
     .tier { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background: #fff; }
     .tier-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
     .tier-b { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 
-    @media (max-width: 820px) {
-      .grid-2, .grid-3, .sse-grid, .seq-layout { grid-template-columns: 1fr; }
-      .p-row { grid-template-columns: 1fr; gap: 3px; }
-    }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -438,18 +536,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -478,14 +566,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -501,143 +582,199 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title">LLM 模型调用</div>
-      <nav class="nav-links">
-        <a href="#s-seq" class="active">时序总览</a>
-        <a href="#s-reason">推理强度</a>
-        <a href="#s-sse">流式 SSE</a>
-        <a href="#s-cache">Token &amp; 缓存</a>
-        <span class="nav-sep"></span>
-        <a href="#s-roles">消息角色</a>
-        <a href="#s-caps">能力边界</a>
-        <a href="#s-route">模型路由</a>
-      </nav>
-    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
-  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>LLM 模型调用 · 运行时与协议体系</span></div>
+      <div class="nav-links">
+        <a href="#s-seq" class="active">01 时序总览</a>
+        <a href="#s-kv">02 KV-Cache 推演</a>
+        <a href="#s-reason">03 推理强度</a>
+        <a href="#s-sse">04 流式 SSE</a>
+        <a href="#s-cache">05 前缀缓存</a>
+        <a href="#s-roles">06 消息角色</a>
+        <a href="#s-caps">07 能力边界</a>
+        <a href="#s-route">08 模型路由</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
+    </div>
+  </nav>
 
-  <main class="wrap">
-    <!-- PART 1: RUNTIME -->
-    <div class="part-label">Part 1 · 运行时闭环</div>
+  <main>
+    <div class="part-label">Part 1 · 运行时闭环与推理物理层</div>
 
-    <!-- 01. Clean Sequence Diagram -->
+    <!-- 01. Multi-turn Sequence Diagram -->
     <section id="s-seq">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>多轮调用时序总览</h2>
+        <h2><span class="sec-num">01</span>多轮调用时序总览（Harness → Router → Inference → Tool）</h2>
+        <span class="sec-hint">从前缀组装、Prefill 缓存命中、推理签名回传到工具闭环</span>
       </div>
 
-      <div class="seq-bar">
-        <strong id="seq-idx">步骤 1 / 6</strong>
-        <div style="display:flex; gap:6px;">
-          <button class="btn" id="seq-prev">← 上一步</button>
-          <button class="btn btn-primary" id="seq-next">下一步 →</button>
-          <button class="btn" id="seq-all">全部高亮</button>
-        </div>
-      </div>
+      <div class="split">
+        <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="llm-play">▶ 动态推演</button>
+              <button class="play-btn" id="llm-prev">‹</button>
+              <button class="play-btn" id="llm-next">›</button>
+            </div>
+            <div class="step-dots" id="llm-dots"></div>
+            <span class="step-counter" id="llm-counter">1 / 6</span>
+          </div>
 
-      <div class="seq-layout">
-        <div class="seq-svg-wrap">
-          <svg viewBox="0 0 760 356" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, sans-serif;">
-          <defs>
-            <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
-            <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6d549a"/></marker>
-            <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
-            <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#b4690e"/></marker>
-          </defs>
+          <svg viewBox="0 0 760 358" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6e52a8"/></marker>
+              <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+              <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#b4690e"/></marker>
+            </defs>
 
-          <!-- Actors -->
-          <rect x="24" y="8" width="144" height="32" rx="7" fill="#fdf3ef" stroke="#f0c6b6"/>
-          <text x="96" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#a84e31">Agent Harness</text>
+            <!-- Actors -->
+            <rect x="24" y="8" width="144" height="32" rx="7" fill="#f9ebe5" stroke="#ecc6b6"/>
+            <text x="96" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#b85a3a">Agent Harness</text>
 
-          <rect x="216" y="8" width="144" height="32" rx="7" fill="#f5f2fa" stroke="#d7cbeb"/>
-          <text x="288" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#523d78">Router / SDK</text>
+            <rect x="216" y="8" width="144" height="32" rx="7" fill="#f2eefb" stroke="#d7cbeb"/>
+            <text x="288" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#6e52a8">Router / SDK</text>
 
-          <rect x="408" y="8" width="152" height="32" rx="7" fill="#eef7f2" stroke="#bbe0ce"/>
-          <text x="484" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1f573f">LLM 推理引擎</text>
+            <rect x="408" y="8" width="152" height="32" rx="7" fill="#e7f4ee" stroke="#bbe0ce"/>
+            <text x="484" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d5b">LLM 推理引擎</text>
 
-          <rect x="604" y="8" width="132" height="32" rx="7" fill="#fdf6ec" stroke="#f1d5a7"/>
-          <text x="670" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#7c4707">Tool Runtime</text>
+            <rect x="604" y="8" width="132" height="32" rx="7" fill="#fdf6ec" stroke="#f1d5a7"/>
+            <text x="670" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#b4690e">Tool Runtime</text>
 
-          <!-- Lifelines -->
-          <line x1="96" y1="40" x2="96" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="288" y1="40" x2="288" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="484" y1="40" x2="484" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="670" y1="40" x2="670" y2="348" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+            <!-- Lifelines -->
+            <line x1="96" y1="40" x2="96" y2="350" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+            <line x1="288" y1="40" x2="288" y2="350" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+            <line x1="484" y1="40" x2="484" y2="350" stroke="#dcd6c8" stroke-dasharray="4 4"/>
+            <line x1="670" y1="40" x2="670" y2="350" stroke="#dcd6c8" stroke-dasharray="4 4"/>
 
-          <!-- 6 Clean Steps -->
-          <g class="seq-row active" data-step="0">
-            <rect class="hl" x="10" y="50" width="740" height="44" rx="6" fill="transparent"/>
-            <line x1="96" y1="78" x2="282" y2="78" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
-            <line x1="288" y1="78" x2="478" y2="78" stroke="#6d549a" stroke-width="2" marker-end="url(#ap)"/>
-            <text x="192" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141413">1. 组装前缀 &amp; Messages</text>
-            <text x="386" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#523d78">选型路由 + 协议转换 + 推理档位</text>
-          </g>
+            <!-- Step 0 -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="10" y="50" width="740" height="44" rx="6" fill="transparent"/>
+              <path class="flow-edge active" data-edge="0" d="M 96 78 L 282 78" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
+              <path class="flow-edge active" data-edge="0" d="M 288 78 L 478 78" fill="none" stroke="#6e52a8" stroke-width="2" marker-end="url(#ap)"/>
+              <text x="192" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141413">1. 组装前缀 &amp; Messages</text>
+              <text x="386" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6e52a8">选型路由 + 协议转换 + 推理档位</text>
+            </g>
 
-          <g class="seq-row" data-step="1">
-            <rect class="hl" x="10" y="98" width="740" height="44" rx="6" fill="transparent"/>
-            <rect x="418" y="106" width="132" height="28" rx="6" fill="#eef7f2" stroke="#2e7d5b"/>
-            <text x="484" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f573f">2. Prefill &amp; Cache</text>
-            <text x="640" y="124" text-anchor="middle" font-size="11" fill="#78746c">命中前缀缓存 → 降 TTFT 与费用</text>
-          </g>
+            <!-- Step 1 -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="10" y="98" width="740" height="44" rx="6" fill="transparent"/>
+              <rect x="418" y="106" width="132" height="28" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="484" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d5b">2. Prefill &amp; Cache</text>
+              <path class="flow-edge" data-edge="1" d="M 484 134 L 484 148" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ag)"/>
+              <text x="642" y="124" text-anchor="middle" font-size="11" fill="#78756d">命中前缀缓存 → 降 TTFT 与费用</text>
+            </g>
 
-          <g class="seq-row" data-step="2">
-            <rect class="hl" x="10" y="146" width="740" height="44" rx="6" fill="transparent"/>
-            <line x1="484" y1="174" x2="102" y2="174" stroke="#6d549a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ap)"/>
-            <text x="290" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#523d78">3. SSE: thinking_delta + signature_delta（内部推理与签名）</text>
-          </g>
+            <!-- Step 2 -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="10" y="146" width="740" height="44" rx="6" fill="transparent"/>
+              <path class="flow-edge" data-edge="2" d="M 484 174 L 102 174" fill="none" stroke="#6e52a8" stroke-width="2" marker-end="url(#ap)"/>
+              <text x="290" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6e52a8">3. SSE: thinking_delta + signature_delta（内部推理与签名）</text>
+            </g>
 
-          <g class="seq-row" data-step="3">
-            <rect class="hl" x="10" y="194" width="740" height="44" rx="6" fill="transparent"/>
-            <line x1="484" y1="222" x2="102" y2="222" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
-            <text x="290" y="212" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f573f">4. SSE: tool_use + input_json_delta → stop_reason: tool_use</text>
-          </g>
+            <!-- Step 3 -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="10" y="194" width="740" height="44" rx="6" fill="transparent"/>
+              <path class="flow-edge" data-edge="3" d="M 484 222 L 102 222" fill="none" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
+              <text x="290" y="212" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2e7d5b">4. SSE: tool_use + input_json_delta → stop_reason: tool_use</text>
+            </g>
 
-          <g class="seq-row" data-step="4">
-            <rect class="hl" x="10" y="242" width="740" height="44" rx="6" fill="transparent"/>
-            <line x1="96" y1="262" x2="664" y2="262" stroke="#b4690e" stroke-width="2" marker-end="url(#aa)"/>
-            <line x1="670" y1="276" x2="102" y2="276" stroke="#b4690e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#aa)"/>
-            <text x="383" y="255" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c4707">5. 校验完整 JSON → 执行工具 → 封装低信任 tool_result</text>
-          </g>
+            <!-- Step 4 -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="10" y="242" width="740" height="44" rx="6" fill="transparent"/>
+              <path class="flow-edge" data-edge="4" d="M 96 262 L 664 262" fill="none" stroke="#b4690e" stroke-width="2" marker-end="url(#aa)"/>
+              <path class="flow-edge" data-edge="4" d="M 670 276 L 102 276" fill="none" stroke="#b4690e" stroke-width="1.6" marker-end="url(#aa)"/>
+              <text x="383" y="255" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b4690e">5. 校验完整 JSON → 执行工具 → 封装低信任 tool_result</text>
+            </g>
 
-          <g class="seq-row" data-step="5">
-            <rect class="hl" x="10" y="290" width="740" height="50" rx="6" fill="transparent"/>
-            <line x1="96" y1="312" x2="478" y2="312" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
-            <line x1="484" y1="328" x2="102" y2="328" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
-            <text x="290" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#a84e31">6. 次轮原样回传 thinking(含签名) + tool_result → Cache Hit → text_delta + end_turn + usage</text>
-          </g>
+            <!-- Step 5 -->
+            <g class="svg-node" data-step="5">
+              <rect class="hl" x="10" y="290" width="740" height="52" rx="6" fill="transparent"/>
+              <path class="flow-edge" data-edge="5" d="M 96 312 L 478 312" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#ab)"/>
+              <path class="flow-edge" data-edge="5" d="M 484 328 L 102 328" fill="none" stroke="#2e7d5b" stroke-width="2" marker-end="url(#ag)"/>
+              <text x="290" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b85a3a">6. 次轮原样回传 thinking(含签名) + tool_result → Cache Hit → text_delta + end_turn + usage</text>
+            </g>
           </svg>
         </div>
-        <aside class="seq-side" id="seq-side"></aside>
+
+        <aside class="side-panel" id="llm-panel"></aside>
       </div>
     </section>
 
-    <!-- 02. Reasoning Effort -->
+    <!-- 02. Prefill/Decode KV-Cache & Latency Simulator -->
+    <section id="s-kv">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Prefill / Decode KV-Cache 与延迟瓶颈推演器</h2>
+        <span class="sec-hint">Prefill 受算力限制（Compute-Bound），Decode 受显存带宽限制（Memory-Bound）</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="ctrl-row">
+            <div>
+              <div class="ctrl-label">Input Tokens（上下文输入） <span id="kv-in-val">16,000</span></div>
+              <input type="range" id="kv-in" min="1000" max="128000" step="1000" value="16000" />
+            </div>
+            <div>
+              <div class="ctrl-label">Output Tokens（含 Thinking） <span id="kv-out-val">800</span></div>
+              <input type="range" id="kv-out" min="100" max="4000" step="100" value="800" />
+            </div>
+          </div>
+
+          <div class="toggle-row" style="margin-bottom:10px;">
+            <label class="toggle-label"><input type="checkbox" id="kv-hit" checked /> 开启 Prompt Cache 命中（90% 前缀跳过重算）</label>
+          </div>
+
+          <svg id="kv-chart" viewBox="0 0 540 176" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box orange">
+                <div class="m-title" style="color:var(--accent-dark)">TTFT（首字延迟）</div>
+                <div class="m-val" id="kv-ttft" style="color:var(--accent-dark)">0.52 s</div>
+                <div class="m-sub" id="kv-ttft-sub">Prefill 阶段 · Compute-Bound</div>
+              </div>
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">Decode 总耗时</div>
+                <div class="m-val" id="kv-dec" style="color:var(--blue)">12.8 s</div>
+                <div class="m-sub" id="kv-tpot-sub">TPOT ~16.0 ms/tok · Memory-Bound</div>
+              </div>
+            </div>
+            <div class="metric-pair" style="margin-bottom:0;">
+              <div class="m-box purple">
+                <div class="m-title" style="color:var(--purple)">单请求 KV-Cache 显存</div>
+                <div class="m-val" id="kv-mem" style="color:var(--purple)">5.38 GB</div>
+                <div class="m-sub">按 70B GQA (BF16) 约 320 KB/tok 估算</div>
+              </div>
+              <div class="m-box green">
+                <div class="m-title" style="color:var(--green)">主导瓶颈判定</div>
+                <div class="m-val" id="kv-dom" style="color:var(--green);font-size:16px;padding-top:3px;">Decode 显存带宽主导</div>
+                <div class="m-sub" id="kv-dom-sub">输出越长，每 Token 搬运权重+KV 越贵</div>
+              </div>
+            </div>
+          </div>
+          <div class="kv-box" id="kv-verdict" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Reasoning Effort -->
     <section id="s-reason">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>推理强度与思考签名</h2>
+        <h2><span class="sec-num">03</span>推理强度与思考签名</h2>
         <span class="sec-hint">Test-Time Compute</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="tabs" id="reason-tabs">
         <button class="tab-btn" data-lv="off">关闭 / None</button>
@@ -678,12 +815,13 @@
       </div>
     </section>
 
-    <!-- 03. Streaming SSE -->
+    <!-- 04. Streaming SSE -->
     <section id="s-sse">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>流式输出与 SSE 事件状态机</h2>
+        <h2><span class="sec-num">04</span>流式输出与 SSE 事件状态机</h2>
         <span class="sec-hint">实时音视频改用 WebSocket</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="seq-bar">
         <strong id="sse-status">0 / 10 事件</strong>
@@ -703,7 +841,7 @@
           </div>
           <div class="sse-slot">
             <div class="sse-slot-t">Tool Use 增量 JSON 拼接</div>
-            <div id="pv-tool" style="font-family:var(--font-mono); color:var(--accent-hover);">（等待...）</div>
+            <div id="pv-tool" style="font-family:var(--mono); color:var(--accent-hover);">（等待...）</div>
           </div>
           <div class="sse-slot">
             <div class="sse-slot-t">收尾状态</div>
@@ -727,11 +865,12 @@
       </div>
     </section>
 
-    <!-- 04. Token Usage & Prompt Caching -->
+    <!-- 05. Token Usage & Prompt Caching -->
     <section id="s-cache">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>Token 用量与 Prompt Cache 前缀击穿</h2>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <h2><span class="sec-num">05</span>Token 用量与 Prompt Cache 前缀击穿</h2>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="toggle-row">
         <label class="toggle-label"><input type="checkbox" id="chk-rem" checked /> 尾部追加 <code>&lt;system-reminder&gt;</code></label>
@@ -769,13 +908,12 @@
       </div>
     </section>
 
-    <!-- PART 2: STATIC DESIGN -->
     <div class="part-label">Part 2 · 静态协议与选型</div>
 
-    <!-- 05. Message Roles & Provider Diff -->
+    <!-- 06. Message Roles & Provider Diff -->
     <section id="s-roles">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>消息角色与三家协议对照</h2>
+        <h2><span class="sec-num">06</span>消息角色与三家协议对照</h2>
       </div>
 
       <div class="pyramid">
@@ -796,11 +934,12 @@
       </div>
     </section>
 
-    <!-- 06. Capabilities & Hard Limits -->
+    <!-- 07. Capabilities & Hard Limits -->
     <section id="s-caps">
       <div class="sec-head">
-        <h2><span class="sec-num">06</span>模型能力与硬边界</h2>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <h2><span class="sec-num">07</span>模型能力与硬边界</h2>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -817,12 +956,13 @@
       </div>
     </section>
 
-    <!-- 07. Model Selection & Routing -->
+    <!-- 08. Model Selection & Routing -->
     <section id="s-route">
       <div class="sec-head">
-        <h2><span class="sec-num">07</span>模型选择、分层路由与接入权衡</h2>
+        <h2><span class="sec-num">08</span>模型选择、分层路由与接入权衡</h2>
         <span class="sec-hint">铁三角：质量 × 延迟 (TTFT/TPS) × 成本</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="tier" style="border-top: 3px solid var(--purple);">
@@ -855,81 +995,313 @@
   </main>
 
   <script>
-    // 01. Clean Sequence Diagram (Pointer only, no duplicate prose)
-    const seqMeta = [
+    // 01. Overview Playable Sequence Diagram with 3-tab Drill-down
+    const llmSteps = [
       {
-        title: "组装前缀 & 选型路由",
-        text: "按稳定度从高到低排布 System → Tools → 对话历史，再由 Router/SDK 选定模型、转换厂商协议并注入推理参数。",
-        kv: "<strong>关键点：</strong>前缀顺序一旦固定，后续每轮都能复用缓存。",
-        link: "#s-roles",
-        label: "查看消息角色 & 三家协议 →"
+        badge: "步骤 1 · 组装与路由",
+        title: "按稳定度排布前缀 + 选型路由与协议转换",
+        mech: {
+          desc: "Harness 严格按稳定度从高到低排布 System → Tools → 历史 Messages，再由 Router/SDK 选定目标模型、转换厂商协议并注入推理档位与缓存断点。",
+          bullets: [
+            "静态指令与工具 Schema 放最前，确保跨轮次前缀字节级一致。",
+            "动态状态（如当前时间、待办清单）用尾部 <system-reminder> 追加，不碰前缀。"
+          ],
+          kv: "<strong>核心原则：</strong>前缀顺序一旦固定，后续每轮都能复用 KV Cache。"
+        },
+        example: `{
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 16000,
+  "thinking": { "type": "enabled", "budget_tokens": 4096 },
+  "system": [{ "type": "text", "text": "...", "cache_control": { "type": "ephemeral" } }],
+  "tools": [ /* 稳定排序的 Tool Schema */ ],
+  "messages": [ /* Append-only 历史消息 */ ]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>头部塞动态变量：</strong>在 System Prompt 放实时时间戳或随机 UUID，导致 100% 缓存失效。",
+            "<strong>工具列表乱序：</strong>每次动态拼接 MCP 工具顺序不同，直接击穿后续所有历史缓存。"
+          ],
+          kv: "<strong>解法：</strong>对工具列表按 name 字典序稳定排序，动态信息统一下沉到最新消息尾部。"
+        }
       },
       {
-        title: "Prefill & 前缀缓存",
-        text: "推理引擎并行计算全部输入 Token。若前缀与缓存完全一致，跳过重算直接读 KV Cache。",
-        kv: "<strong>核心指标：</strong>直接决定首字延迟（TTFT）与 75%~90% 输入成本。",
-        link: "#s-cache",
-        label: "去测前缀缓存击穿实验 →"
+        badge: "步骤 2 · Prefill & KV Cache",
+        title: "并行预填充输入 Token，命中前缀缓存直降 TTFT 与费用",
+        mech: {
+          desc: "推理引擎在 Prefill 阶段并行计算全部输入 Token 的注意力并构建 KV Cache。若请求前缀与缓存完全匹配，直接跳过重算读取 KV Cache。",
+          bullets: [
+            "Prefill 属于 Compute-Bound（计算密集），长上下文未命中缓存时 TTFT 会飙升至数秒。",
+            "命中 Prompt Cache 后读缓存仅 0.1x~0.25x 费用，且 TTFT 显著回落。"
+          ],
+          kv: "<strong>缓存门槛：</strong>前缀需达到模型最小缓存阈值（通常 1024~4096 tokens），且在 TTL（5m / 1h）内复用。"
+        },
+        example: `// 服务端返回的 usage 拆解
+{
+  "input_tokens": 420,                // 本轮新输入 (1x)
+  "cache_creation_input_tokens": 0,   // 新写缓存 (1.25x)
+  "cache_read_input_tokens": 14800,   // 命中读缓存 (0.1x)
+  "output_tokens": 310                // 含 thinking + text (5x)
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>逐轮滑动窗口：</strong>每轮丢掉最早 1 条消息导致整段前缀偏移，缓存命中率归零。",
+            "<strong>事后修改旧历史：</strong>回删旧 reminder 或事后截断旧 tool_result，击穿修改点之后的所有缓存。"
+          ],
+          kv: "<strong>解法：</strong>历史保持 Append-only 不可变，攒到阈值做阶梯批量 Compaction。"
+        }
       },
       {
-        title: "内部推理 & 加密签名",
-        text: "推理模型在可见输出前流式产出 thinking_delta，并在思考块结束前下发加密 signature。",
-        kv: "<strong>硬约束：</strong>多轮工具调用时，signature 必须原样回传。",
-        link: "#s-reason",
-        label: "查看推理预算 & 签名约束 →"
+        badge: "步骤 3 · 内部推理与签名",
+        title: "流式产出 thinking_delta 并在结束前下发加密 signature",
+        mech: {
+          desc: "推理模型在输出可见文本或工具调用前，会先进入 Test-Time Compute 阶段，通过 SSE 流式返回 thinking_delta，并在思考块结束前下发加密 signature。",
+          bullets: [
+            "Signature 用于校验多轮工具调用之间思考状态的完整性与连续性。",
+            "Thinking Token 虽然对终端用户可折叠隐藏，但一律按高价 Output Token 计费。"
+          ],
+          kv: "<strong>硬约束：</strong>多轮工具调用时，必须把上一轮 thinking 与 signature 原样回传。"
+        },
+        example: `event: content_block_start
+data: {"index":0,"content_block":{"type":"thinking","thinking":""}}
+event: content_block_delta
+data: {"index":0,"delta":{"type":"thinking_delta","thinking":"先查构建日志..."}}
+event: content_block_delta
+data: {"index":0,"delta":{"type":"signature_delta","signature":"EqoBCkgIARgCKk..."}}
+event: content_block_stop
+data: {"index":0}`,
+        pitfall: {
+          bullets: [
+            "<strong>回传时丢弃 signature：</strong>导致 API 直接报错 400 或模型推理断层重复思考。",
+            "<strong>max_tokens 设太小：</strong>Anthropic 要求 max_tokens > budget_tokens，否则直接拒收。"
+          ],
+          kv: "<strong>解法：</strong>Session Store 原样持久化完整 content blocks（含 signature），不自行拼接篡改。"
+        }
       },
       {
-        title: "流式工具意图下发",
-        text: "模型通过多个 input_json_delta 分片输出工具参数，最后以 stop_reason: tool_use 暂停本轮生成。",
-        kv: "<strong>避坑：</strong>等 content_block_stop 后再 JSON.parse，切勿解析半截。",
-        link: "#s-sse",
-        label: "回放完整 SSE 状态机 →"
+        badge: "步骤 4 · 流式工具意图",
+        title: "增量拼接 input_json_delta，按 stop_reason 决定状态流转",
+        mech: {
+          desc: "模型决定调用工具时，通过多个 input_json_delta 分片流式下发 JSON 参数，并在消息尾部返回 stop_reason: tool_use 暂停本轮生成。",
+          bullets: [
+            "单轮可并行发出多个独立的 tool_use（各自拥有唯一 tool_use_id）。",
+            "Harness 必须在内存中按 content_block index 累积参数字符串，直到块结束。"
+          ],
+          kv: "<strong>避坑铁律：</strong>务必确认 stop_reason === 'tool_use' 且块已闭合后再 JSON.parse。"
+        },
+        example: `event: content_block_start
+data: {"index":1,"content_block":{"type":"tool_use","id":"toolu_01","name":"read_log"}}
+event: content_block_delta
+data: {"index":1,"delta":{"type":"input_json_delta","partial_json":"{\\"path\\":\\"build.log\\","}}
+event: content_block_delta
+data: {"index":1,"delta":{"type":"input_json_delta","partial_json":"\\"tail\\":50}"}}
+event: message_delta
+data: {"delta":{"stop_reason":"tool_use"}}`,
+        pitfall: {
+          bullets: [
+            "<strong>忽略 max_tokens 截断：</strong>遇到 stop_reason: max_tokens 时强行 JSON.parse 导致语法崩溃。",
+            "<strong>漏配 tool_use_id：</strong>并行工具调用少回传一个 tool_result，次轮 API 直接报 400。"
+          ],
+          kv: "<strong>解法：</strong>对 max_tokens 做显式分支处理（调高上限重试或续写），绝不喂给工具执行器。"
+        }
       },
       {
-        title: "本地/沙箱执行工具",
-        text: "Harness 校验完整参数并调用 Tool Runtime，拿到外部返回后封装为 tool_result。",
-        kv: "<strong>安全边界：</strong>工具输出默认不可信，防间接 Prompt Injection。",
-        link: "#s-roles",
-        label: "查看信任层级金字塔 →"
+        badge: "步骤 5 · 工具执行与隔离",
+        title: "Schema 校验 → 沙箱执行 → 封装低信任 tool_result",
+        mech: {
+          desc: "Harness 用 Zod/JSON Schema 校验完整参数后交由 Tool Runtime 执行，并对超长输出在写入当轮就地截断，最后封装为带 tool_use_id 的 tool_result。",
+          bullets: [
+            "工具返回来自外部文件/网页/数据库，默认属于最低信任层，必须防间接 Prompt Injection。",
+            "工具执行失败时返回清晰可恢复的 is_error 错误提示，引导模型自愈。"
+          ],
+          kv: "<strong>安全边界：</strong>工具输出永远不能获得 System 级指令权限。"
+        },
+        example: `{
+  "role": "user",
+  "content": [{
+    "type": "tool_result",
+    "tool_use_id": "toolu_01",
+    "is_error": false,
+    "content": "[truncated to last 50 lines]\\nERROR TS2345: Argument of type..."
+  }]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>原样塞入 200KB 日志：</strong>瞬间撑爆上下文窗口，触发 Context Rot 并拉高账单。",
+            "<strong>工具异常直接 throw 中断：</strong>不回传 tool_result 导致会话协议卡死。"
+          ],
+          kv: "<strong>解法：</strong>工具层统一做字节/行数截断 + 异常捕获封装为 is_error: true。"
+        }
       },
       {
-        title: "次轮回传 & 缓存命中收尾",
-        text: "原样带回上一轮 thinking(含签名) + tool_use + tool_result，命中缓存极速流式吐出最终文本并结算 usage。",
-        kv: "<strong>账单拆解：</strong>区分 input / cache_read / reasoning / output。",
-        link: "#s-cache",
-        label: "查看 4 类 Token 账单 →"
+        badge: "步骤 6 · 次轮闭环收尾",
+        title: "原样回传上轮状态 → 命中缓存极速输出最终回复",
+        mech: {
+          desc: "Harness 将上一轮完整 assistant 消息（含 thinking + signature + tool_use）与 user(tool_result) 追加到历史末尾发起次轮调用，命中前缀缓存后流式输出 text_delta 并以 end_turn 结束。",
+          bullets: [
+            "次轮仅需为新增的 tool_result 付全价输入费，前序上下文全部走 Cache Read。",
+            "结束时聚合落盘本轮与整次任务的 usage 账单、TTFT 与总步数用于可观测性。"
+          ],
+          kv: "<strong>成本真相：</strong>多轮 Agent 80% 以上的输入 Token 来自历史重放，缓存命中率决定生死。"
+        },
+        example: `// 最终一轮流式收尾
+event: content_block_delta
+data: {"index":1,"delta":{"type":"text_delta","text":"已定位 build.log 中的 TS2345 类型错误..."}}
+event: message_delta
+data: {"delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":186}}
+event: message_stop`,
+        pitfall: {
+          bullets: [
+            "<strong>只记最终一轮 usage：</strong>漏算中间 6 轮工具调用的 Token，导致成本监控严重失真。",
+            "<strong>无限工具循环：</strong>未设 max_steps 与预算上限，模型卡死时反复调用烧干配额。"
+          ],
+          kv: "<strong>解法：</strong>按 Trace/Run 维度累加每轮 4 类 Token 账单，并配硬性步数与费用熔断。"
+        }
       }
     ];
-    let curSeq = 0, allSeq = false;
-    const seqRows = document.querySelectorAll('.seq-row');
-    function renderSeq() {
-      const m = seqMeta[curSeq];
-      document.getElementById('seq-idx').textContent = `步骤 ${curSeq + 1} / ${seqMeta.length}`;
-      seqRows.forEach((r, i) => {
-        r.classList.remove('active', 'dim');
-        if (i === curSeq) r.classList.add('active');
-        else if (!allSeq) r.classList.add('dim');
+
+    let curStep = 0, curTab = 0, timer = null;
+    const panel = document.getElementById('llm-panel');
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('llm-dots');
+    const counter = document.getElementById('llm-counter');
+    const playBtn = document.getElementById('llm-play');
+
+    llmSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = llmSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
+      `;
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
       });
-      document.getElementById('seq-side').innerHTML = `
-        <span class="seq-side-badge">步骤 ${curSeq + 1} / ${seqMeta.length}</span>
-        <h3>${m.title}</h3>
-        <p>${m.text}</p>
-        <div class="seq-side-kv">${m.kv}</div>
-        <a href="${m.link}">${m.label}</a>
+    }
+
+    function selectStep(i) {
+      curStep = (i + llmSteps.length) % llmSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${llmSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('llm-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('llm-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Prefill/Decode KV-Cache & Latency Simulator
+    const kvIn = document.getElementById('kv-in');
+    const kvOut = document.getElementById('kv-out');
+    const kvHit = document.getElementById('kv-hit');
+
+    function updateKV() {
+      const inTok = Number(kvIn.value);
+      const outTok = Number(kvOut.value);
+      const hit = kvHit.checked;
+      document.getElementById('kv-in-val').textContent = inTok.toLocaleString();
+      document.getElementById('kv-out-val').textContent = outTok.toLocaleString();
+
+      // Effective prefill tokens if 90% cache hit
+      const effPrefill = hit ? Math.max(400, inTok * 0.1) : inTok;
+      // TTFT: network overhead 0.18s + compute time (~18,000 tok/s prefill throughput on 70B)
+      const ttft = 0.18 + (effPrefill / 16000) * 1.15;
+      // TPOT: base 13ms + slight KV bandwidth growth with total seq length (~0.18ms per 10k tokens)
+      const totalSeq = inTok + outTok;
+      const tpotMs = 13.0 + (totalSeq / 10000) * 1.6;
+      const decodeSec = (outTok * tpotMs) / 1000;
+      const totalSec = ttft + decodeSec;
+
+      // KV-Cache footprint for 70B GQA BF16 (~320 KB / token = 0.00032 GB/tok)
+      const kvGB = (totalSeq * 320) / (1024 * 1024);
+
+      document.getElementById('kv-ttft').textContent = `${ttft.toFixed(2)} s`;
+      document.getElementById('kv-ttft-sub').textContent = hit
+        ? `命中缓存省 90% 计算 · 仅算 ${Math.round(effPrefill).toLocaleString()} tok`
+        : `全量 Prefill · Compute-Bound`;
+      document.getElementById('kv-dec').textContent = `${decodeSec.toFixed(1)} s`;
+      document.getElementById('kv-tpot-sub').textContent = `TPOT ${tpotMs.toFixed(1)} ms/tok (${(1000 / tpotMs).toFixed(0)} tok/s) · Memory-Bound`;
+      document.getElementById('kv-mem').textContent = `${kvGB.toFixed(2)} GB`;
+
+      const ttftRatio = ttft / totalSec;
+      const domEl = document.getElementById('kv-dom');
+      const domSub = document.getElementById('kv-dom-sub');
+      if (ttftRatio >= 0.45) {
+        domEl.textContent = 'Prefill 算力主导';
+        domSub.textContent = `TTFT 占总耗时 ${(ttftRatio * 100).toFixed(0)}%，急需 Prompt Cache 命中`;
+      } else {
+        domEl.textContent = 'Decode 显存带宽主导';
+        domSub.textContent = `Decode 占总耗时 ${((1 - ttftRatio) * 100).toFixed(0)}%，需控输出长度与推理预算`;
+      }
+
+      document.getElementById('kv-verdict').innerHTML = kvGB > 16
+        ? `<strong>显存预警：</strong>单请求 KV-Cache 已达 <strong>${kvGB.toFixed(1)} GB</strong>，高并发下极易挤占 Batch Size 导致排队飙升；应触发上下文 Compaction。`
+        : `<strong>端到端耗时 ${totalSec.toFixed(2)}s：</strong>TTFT ${ttft.toFixed(2)}s (${(ttftRatio * 100).toFixed(0)}%) + Decode ${decodeSec.toFixed(2)}s (${((1 - ttftRatio) * 100).toFixed(0)}%)。${hit ? '缓存命中将 Prefill 压缩至亚秒级。' : '未命中缓存时，长上下文 Prefill 成为首字卡顿主因。'}`;
+
+      // Render SVG breakdown bar + KV memory gauge
+      const barW = 460;
+      const pW = Math.max(18, Math.round((ttft / totalSec) * barW));
+      const dW = Math.max(18, barW - pW);
+      const kvPct = Math.min(1, kvGB / 45);
+      const kvBarW = Math.max(10, Math.round(kvPct * barW));
+      const kvColor = kvGB > 20 ? '#b83d3d' : (kvGB > 10 ? '#b4690e' : '#6e52a8');
+
+      document.getElementById('kv-chart').innerHTML = `
+        <text x="16" y="22" font-size="11.2" font-weight="700" fill="#141413">端到端延迟拆解（总计 ${totalSec.toFixed(2)} s）</text>
+        <rect x="16" y="34" width="${pW}" height="32" rx="6" fill="#d97757"/>
+        <rect x="${16 + pW + 2}" y="34" width="${Math.max(12, dW - 2)}" height="32" rx="6" fill="#2f6db0"/>
+        <text x="${16 + pW / 2}" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${pW > 65 ? 'TTFT ' + ttft.toFixed(2) + 's' : ''}</text>
+        <text x="${16 + pW + dW / 2}" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${dW > 75 ? 'Decode ' + decodeSec.toFixed(1) + 's' : ''}</text>
+        <text x="16" y="82" font-size="10" fill="#b85a3a">■ Prefill (Compute-Bound · 矩阵并行计算)</text>
+        <text x="260" y="82" font-size="10" fill="#2f6db0">■ Decode (Memory-Bound · 逐 Token 搬运权重+KV)</text>
+
+        <text x="16" y="114" font-size="11.2" font-weight="700" fill="#141413">单请求 KV-Cache 显存占用（相对单卡 45GB 可用 KV 池）</text>
+        <rect x="16" y="124" width="${barW}" height="24" rx="6" fill="#f4f2ec" stroke="#e5e2d8"/>
+        <rect x="16" y="124" width="${kvBarW}" height="24" rx="6" fill="${kvColor}"/>
+        <text x="${Math.min(barW - 10, Math.max(84, 16 + kvBarW - 8))}" y="140" text-anchor="end" font-size="10.2" font-weight="700" fill="${kvBarW > 76 ? '#fff' : '#141413'}">${kvGB.toFixed(2)} GB (${totalSeq.toLocaleString()} tok)</text>
+        <text x="16" y="166" font-size="9.8" fill="#78756d">注：上下文每翻一倍，KV 显存线性翻倍，直接压缩服务端并发吞吐（Continuous Batching）。</text>
       `;
     }
-    seqRows.forEach((r, i) => r.addEventListener('click', () => { allSeq = false; curSeq = i; renderSeq(); }));
-    document.getElementById('seq-prev').onclick = () => { allSeq = false; curSeq = (curSeq - 1 + seqMeta.length) % seqMeta.length; renderSeq(); };
-    document.getElementById('seq-next').onclick = () => { allSeq = false; curSeq = (curSeq + 1) % seqMeta.length; renderSeq(); };
-    document.getElementById('seq-all').onclick = () => { allSeq = !allSeq; renderSeq(); };
-    renderSeq();
+    kvIn.oninput = updateKV;
+    kvOut.oninput = updateKV;
+    kvHit.onchange = updateKV;
+    updateKV();
 
-    // 02. Reasoning Simulator
+    // 03. Reasoning Simulator
     const rData = {
       off: { t: "关闭推理（None）", d: "零思考开销，适合分类、抽取、路由与简单问答。", ttft: [15, "~0.4s", "#2e7d5b"], cost: [15, "1x", "#2e7d5b"], acc: [45, "基础", "#78746c"] },
       low: { t: "低强度（Low · 1K-2K tok）", d: "轻微增加等待，明显减少格式与参数失误，适合日常编码与常规工具调用。", ttft: [35, "~1.2s", "#d97757"], cost: [35, "1.3x-1.6x", "#d97757"], acc: [70, "良好", "#d97757"] },
-      medium: { t: "中强度（Medium · 4K-8K tok）", d: "性价比甜点区，支持多步拆解与跨文件排错，多数 Agent 默认档位。", ttft: [65, "~3-6s", "#b4690e"], cost: [62, "2x-3x", "#b4690e"], acc: [88, "优秀", "#6d549a"] },
-      high: { t: "高强度（High · 16K+ tok）", d: "深度探索与自检，适合架构设计与疑难 Bug，不适合实时闲聊。", ttft: [95, "10-30s+", "#b8423b"], cost: [92, "4x-8x+", "#b8423b"], acc: [97, "顶尖", "#2e7d5b"] }
+      medium: { t: "中强度（Medium · 4K-8K tok）", d: "性价比甜点区，支持多步拆解与跨文件排错，多数 Agent 默认档位。", ttft: [65, "~3-6s", "#b4690e"], cost: [62, "2x-3x", "#b4690e"], acc: [88, "优秀", "#6e52a8"] },
+      high: { t: "高强度（High · 16K+ tok）", d: "深度探索与自检，适合架构设计与疑难 Bug，不适合实时闲聊。", ttft: [95, "10-30s+", "#b83d3d"], cost: [92, "4x-8x+", "#b83d3d"], acc: [97, "顶尖", "#2e7d5b"] }
     };
     const rBtns = document.querySelectorAll('#reason-tabs .tab-btn');
     function renderReason(k) {
@@ -946,7 +1318,7 @@
     rBtns.forEach(b => b.onclick = () => renderReason(b.dataset.lv));
     renderReason('low');
 
-    // 03. SSE Player
+    // 04. SSE Player
     const sseEvs = [
       { c: "ev-meta", t: 'message_start { input: 120, cache_read: 9800 }', f: s => {} },
       { c: "ev-think", t: 'content_block_start { index: 0, type: "thinking" }', f: s => { s.th = ""; } },
@@ -985,7 +1357,7 @@
     };
     resetSSE();
 
-    // 04. Prefix Cache
+    // 05. Prefix Cache
     function renderCache() {
       const rem = document.getElementById('chk-rem').checked;
       const ts = document.getElementById('chk-ts').checked;
@@ -1035,7 +1407,7 @@
     ['chk-rem', 'chk-ts', 'chk-tools', 'chk-think', 'chk-slide', 'chk-edit', 'chk-ttl'].forEach(id => document.getElementById(id).onchange = renderCache);
     renderCache();
 
-    // 05. Provider Role Tabs
+    // 06. Provider Role Tabs
     const pData = {
       openai: {
         code: `// OpenAI Responses API
@@ -1088,7 +1460,7 @@
     pBtns.forEach(b => b.onclick = () => renderP(b.dataset.p));
     renderP('openai');
 
-    // Topbar active highlight
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -1096,9 +1468,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "04 Token 用量与 Prompt Cach", "q": "Q1：Prompt Cache 的底层原理是什么？在 Agent 场景最容易被什么操作击穿，怎么防？", "pts": ["原理：前缀字节级严格匹配，命中时直接复用 KV Cache，大幅降低 TTFT 与 75%~90% 输入费用。", "高频击穿：System 头部插实时时间戳、动态增删/乱序 Tool & MCP、中途改 Thinking 预算、逐轮滑动窗口丢 Turn 1、回删历史旧 <system-reminder> 或事后截断旧 tool_result、空闲超 5 分钟 TTL 过期。", "解法：稳定前缀放最前；动态信息用尾部 <system-reminder> 只追加不回改；历史保持不可变，攒到阈值再做阶梯批量 Compaction；长间隔场景评估 1h TTL。"]}, {"sec": "02 推理强度与思考签名", "q": "Q2：多轮工具调用叠加推理模型（Extended Thinking）时，为什么必须原样回传 Thinking Signature？", "pts": ["Signature 是模型内部推理状态的加密完整性校验凭证；多轮工具调用本质是推理中途暂停等待外部观测。", "原样回传可保持推理连贯性并通过 API 校验；丢失或篡改会导致 API 拒收或推理断层。", "计费与配额坑：Thinking Token 按 Output 计费，且 Anthropic 要求 max_tokens 必须大于 budget_tokens。"]}, {"sec": "03 流式输出与 SSE 事件状态机", "q": "Q3：流式输出（SSE）中 TTFT 和 TPOT/TPS 分别受什么影响？收到 tool_use 时怎么安全处理？", "pts": ["TTFT（首字延迟）主要受 Prefill 长度、Prompt Cache 命中率、网络往返与内部思考时长影响；TPOT/TPS（吐字速度）受 Decode 阶段显存带宽与模型规模影响。", "处理 tool_use：增量拼接 input_json_delta，必须等到 content_block_stop 且确认 stop_reason 为 tool_use（而非 max_tokens 截断）后再 JSON.parse 执行。"]}, {"sec": "07 模型选择、分层路由与接入权衡", "q": "Q4：生产环境怎么做多模型路由？原生 SDK、统一抽象 SDK 与兼容网关怎么权衡？", "pts": ["分层路由：旗舰强推理（规划/排错）→ 均衡主力（日常工具循环）→ 轻量无推理（意图路由/摘要/记忆抽取），围绕质量×延迟×成本权衡。", "接入权衡：原生 SDK 第一时间支持全特性（缓存断点、签名、Responses API）但切模型成本高；统一抽象（如 Vercel AI SDK）兼顾接口统一与 providerOptions 透传；兼容网关（LiteLLM/OpenRouter）便于统一限流、计费和 429/529 Fallback，但非标高级字段易被抹平。"]}, {"sec": "06 模型能力与硬边界", "q": "Q5：temperature 设为 0 能保证 100% 确定性输出吗？开启推理模式后采样参数有什么变化？", "pts": ["不能：受 MoE 路由、GPU 浮点并行归约与服务端批处理调度影响，temperature=0 仅近似确定性。", "开启推理模式后多数厂商会锁定或忽略 temperature；生产稳定性应靠 Structured Outputs + 运行时校验 + 回归评测，而非依赖 temp=0。"]}];
+      const _qaData = [
+        {"sec": "05 Token 用量与 Prompt Cache", "q": "Q1：Prompt Cache 的底层原理是什么？在 Agent 场景最容易被什么操作击穿，怎么防？", "pts": ["原理：前缀字节级严格匹配，命中时直接复用 KV Cache，大幅降低 TTFT 与 75%~90% 输入费用。", "高频击穿：System 头部插实时时间戳、动态增删/乱序 Tool & MCP、中途改 Thinking 预算、逐轮滑动窗口丢 Turn 1、回删历史旧 <system-reminder> 或事后截断旧 tool_result、空闲超 5 分钟 TTL 过期。", "解法：稳定前缀放最前；动态信息用尾部 <system-reminder> 只追加不回改；历史保持不可变，攒到阈值再做阶梯批量 Compaction；长间隔场景评估 1h TTL。"]},
+        {"sec": "03 推理强度与思考签名", "q": "Q2：多轮工具调用叠加推理模型（Extended Thinking）时，为什么必须原样回传 Thinking Signature？", "pts": ["Signature 是模型内部推理状态的加密完整性校验凭证；多轮工具调用本质是推理中途暂停等待外部观测。", "原样回传可保持推理连贯性并通过 API 校验；丢失或篡改会导致 API 拒收或推理断层。", "计费与配额坑：Thinking Token 按 Output 计费，且 Anthropic 要求 max_tokens 必须大于 budget_tokens。"]},
+        {"sec": "04 流式输出与 SSE 事件状态机", "q": "Q3：流式输出（SSE）中 TTFT 和 TPOT/TPS 分别受什么影响？收到 tool_use 时怎么安全处理？", "pts": ["TTFT（首字延迟）主要受 Prefill 长度、Prompt Cache 命中率、网络往返与内部思考时长影响；TPOT/TPS（吐字速度）受 Decode 阶段显存带宽与模型规模影响。", "处理 tool_use：增量拼接 input_json_delta，必须等到 content_block_stop 且确认 stop_reason 为 tool_use（而非 max_tokens 截断）后再 JSON.parse 执行。"]},
+        {"sec": "08 模型选择、分层路由与接入权衡", "q": "Q4：生产环境怎么做多模型路由？原生 SDK、统一抽象 SDK 与兼容网关怎么权衡？", "pts": ["分层路由：旗舰强推理（规划/排错）→ 均衡主力（日常工具循环）→ 轻量无推理（意图路由/摘要/记忆抽取），围绕质量×延迟×成本权衡。", "接入权衡：原生 SDK 第一时间支持全特性（缓存断点、签名、Responses API）但切模型成本高；统一抽象（如 Vercel AI SDK）兼顾接口统一与 providerOptions 透传；兼容网关（LiteLLM/OpenRouter）便于统一限流、计费和 429/529 Fallback，但非标高级字段易被抹平。"]},
+        {"sec": "07 模型能力与硬边界", "q": "Q5：temperature 设为 0 能保证 100% 确定性输出吗？开启推理模式后采样参数有什么变化？", "pts": ["不能：受 MoE 路由、GPU 浮点并行归约与服务端批处理调度影响，temperature=0 仅近似确定性。", "开启推理模式后多数厂商会锁定或忽略 temperature；生产稳定性应靠 Structured Outputs + 运行时校验 + 回归评测，而非依赖 temp=0。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -1143,7 +1522,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +118,60 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +192,120 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 11.7px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Interactive Convergence Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sc-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sc-btn:hover { border-color: var(--accent); color: var(--text); }
+    .sc-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .sim-title { font-size: 11.5px; color: var(--text-3); margin-bottom: 3px; }
+    .sim-num { font-family: var(--mono); font-size: 16.5px; font-weight: 700; }
+    .sim-sub { font-size: 11.8px; color: var(--text-2); margin-top: 2px; }
+    .conv-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .conv-grid { grid-template-columns: 1fr; } }
+    .round-bars {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .round-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 96px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 12.2px;
+    }
+    .round-row:last-child { margin-bottom: 0; }
+    .r-track { height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .r-fill { height: 100%; border-radius: 999px; transition: width .3s; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
@@ -200,10 +359,6 @@
       color: var(--accent-dark);
     }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -309,7 +464,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -318,9 +472,11 @@
       <div class="brand"><span class="brand-dot"></span><span>Verify · 结果验证与闭环自纠</span></div>
       <div class="nav-links">
         <a href="#s-loop" class="active">01 分层验证闭环</a>
-        <a href="#s-tiers">02 四类验证器对比</a>
-        <a href="#s-anti">03 三大反模式与护栏</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-lab">02 双环收敛推演</a>
+        <a href="#s-tiers">03 四类验证器对比</a>
+        <a href="#s-anti">04 三大反模式与护栏</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -330,10 +486,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Generate → 分层 Verifier → 反馈自纠闭环图</h2>
         <span class="sec-hint">给 Agent 一套可执行的硬验证手段，是提升生产交付质量杠杆率最高的单点动作</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="vr-play">▶ 动态推演</button>
+              <button class="play-btn" id="vr-prev">‹</button>
+              <button class="play-btn" id="vr-next">›</button>
+            </div>
+            <div class="step-dots" id="vr-dots"></div>
+            <span class="step-counter" id="vr-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="vr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -353,7 +520,7 @@
               <text x="320" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. Agent 执行产出（改代码 / 生成 SQL / 调工具 / 写报告）</text>
               <text x="320" y="57" text-anchor="middle" font-size="9.8" fill="#4a4945">原则：模型自称“我改好了”永远不算完成，必须通过客观验证信号才算交付</text>
             </g>
-            <line x1="320" y1="74" x2="320" y2="96" stroke="#d97757" stroke-width="1.8" marker-end="url(#vr-o)"/>
+            <line class="flow-edge active" data-edge="0" x1="320" y1="74" x2="320" y2="96" stroke="#d97757" stroke-width="1.8" marker-end="url(#vr-o)"/>
 
             <!-- Step 1: 3-Tier Verifier Gate -->
             <g class="svg-node" data-step="1">
@@ -377,10 +544,10 @@
             </g>
 
             <!-- Pass / Fail branches -->
-            <line x1="180" y1="206" x2="180" y2="240" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#vr-g)"/>
+            <line class="flow-edge" data-edge="2" x1="180" y1="206" x2="180" y2="240" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#vr-g)"/>
             <text x="122" y="228" font-size="10" font-weight="700" fill="#2e7d5b">✓ 全部通过</text>
 
-            <line x1="460" y1="206" x2="460" y2="240" stroke="#b83d3d" stroke-width="1.8" marker-end="url(#vr-r)"/>
+            <line class="flow-edge" data-edge="3" x1="460" y1="206" x2="460" y2="240" stroke="#b83d3d" stroke-width="1.8" marker-end="url(#vr-r)"/>
             <text x="470" y="228" font-size="10" font-weight="700" fill="#b83d3d">✗ 失败（回传精简报错）</text>
 
             <!-- Step 2: Converge -->
@@ -405,10 +572,28 @@
       </div>
     </section>
 
-    <!-- 02. Four Verifier Types -->
+    <!-- 02. Dual-Loop Build->Verify->Fix Convergence Simulator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>双环收敛推演（Build → Verify → Fix Convergence Simulator）</h2>
+        <span class="sec-hint">对比一次通过、两轮自纠与报错指纹熔断三种轨迹下的通过率、迭代成本与止损表现</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="scenario-bar" id="vr-sc-bar">
+          <button class="sc-btn active" data-sc="fast">Fast-Pass · 一次绿灯通过</button>
+          <button class="sc-btn" data-sc="heal">2-Round Self-Heal · 两轮精简报错自愈</button>
+          <button class="sc-btn" data-sc="loop">Infinite-Loop Circuit-Break · 同错指纹熔断</button>
+        </div>
+        <div class="sim-grid" id="vr-sim-grid"></div>
+        <div class="conv-grid" id="vr-conv"></div>
+      </div>
+    </section>
+
+    <!-- 03. Four Verifier Types -->
     <section id="s-tiers">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>四类验证器（Verifiers）对比与选型</h2>
+        <h2><span class="sec-num">03</span>四类验证器（Verifiers）对比与选型</h2>
         <span class="sec-hint">越确定、越便宜的验证器放越前面做“快速失败（Fail Fast）”</span>
       </div>
 
@@ -447,12 +632,13 @@
       </div>
     </section>
 
-    <!-- 03. Three Anti-Patterns -->
+    <!-- 04. Three Anti-Patterns -->
     <section id="s-anti">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>验证闭环三大反模式与防“自欺欺人”护栏</h2>
+        <h2><span class="sec-num">04</span>验证闭环三大反模式与防“自欺欺人”护栏</h2>
         <span class="sec-hint">验证机制写不好，Agent 会学会“糊弄验证器”而不是真正解决问题</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -476,56 +662,246 @@
       {
         badge: "步骤 1 · 产出即待验",
         title: "把“可验证的验收标准（Done Means）”前置写清",
-        desc: "在 Agent 开始执行前就明确定义什么是完成（如单测全绿、构建退出码 0、页面截图无错位、Schema 校验通过），避免模型凭主观感觉草草收工。",
-        bullets: [
-          "越清晰可执行的验收信号，Agent 自主迭代收敛的能力越强。"
-        ],
-        kv: "<strong>核心心法：</strong>不要在 Prompt 里空喊“请确保代码没有 Bug”，而是给它一个能跑出明确报错的测试/检查命令。"
+        mech: {
+          desc: "在 Agent 开始执行前就明确定义什么是完成（如单测全绿、构建退出码 0、页面截图无错位、Schema 校验通过），避免模型凭主观感觉草草收工。",
+          bullets: [
+            "越清晰可执行的验收信号，Agent 自主迭代收敛的能力越强。"
+          ],
+          kv: "<strong>核心心法：</strong>不要在 Prompt 里空喊“请确保代码没有 Bug”，而是给它一个能跑出明确报错的测试/检查命令。"
+        },
+        example: `// 任务契约前置绑定可执行 Done Means
+{
+  "task": "修复订单并发扣减超卖",
+  "done_means": [
+    "tsc --noEmit exit_code == 0",
+    "pytest tests/test_inventory_race.py (100% pass)",
+    "diff 不得删改 tests/ 下的现有断言"
+  ]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>验收标准模糊（“代码写好一点”）：</strong>模型只能凭感觉宣布完成，无法进入自纠闭环。",
+            "<strong>允许 Agent 修改权威验收测试：</strong>触发 Reward Hacking，直接删断言过绿灯。"
+          ],
+          kv: "<strong>原则：</strong>把“验收命令”与“只读测试边界”在任务启动前就锁定。"
+        }
       },
       {
         badge: "步骤 2 · 分层漏斗把关",
         title: "L1 硬校验（快）→ L2 真实环境 → L3 独立审查（软）",
-        desc: "先跑亚秒级的静态检查与 Schema 校验拦掉低级错误，再跑单测/浏览器渲染验证真实行为，最后对高风险变更启用独立上下文的 Reviewer 模型做语义把关。",
-        bullets: [
-          "L1 失败立刻打回，省去跑慢速集成测试或昂贵 Critic 模型的成本。"
-        ],
-        kv: "<strong>与 Evals 的区别：</strong>Verify 是单次任务运行时的“实时质检闭环”，Evals 是面向数据集的“离线/线上批量基准评测”。"
+        mech: {
+          desc: "先跑亚秒级的静态检查与 Schema 校验拦掉低级错误，再跑单测/浏览器渲染验证真实行为，最后对高风险变更启用独立上下文的 Reviewer 模型做语义把关。",
+          bullets: [
+            "L1 失败立刻打回，省去跑慢速集成测试或昂贵 Critic 模型的成本。"
+          ],
+          kv: "<strong>与 Evals 的区别：</strong>Verify 是单次任务运行时的“实时质检闭环”，Evals 是面向数据集的“离线/线上批量基准评测”。"
+        },
+        example: `# 分层 Fail-Fast 验证漏斗
+L1 (0.4s): ruff check && mypy src/       # 语法/类型硬拦截
+L2 (4.2s): pytest -q --tb=short          # 真实单测/集成断言
+L3 (3.1s): fresh_reviewer(diff, rubric)  # 干净上下文独立审查`,
+        pitfall: {
+          bullets: [
+            "<strong>一上来就跑慢速 E2E 或昂贵 Critic：</strong>语法错都要等 40 秒才发现，迭代效率极差。",
+            "<strong>用生成代码的同一个会话上下文自审：</strong>深陷确认偏误，大概率盲目通过。"
+          ],
+          kv: "<strong>黄金顺序：</strong>确定性越强、耗时越短的检查，排在漏斗越前面。"
+        }
       },
       {
         badge: "步骤 3A · 证据化交付",
         title: "用客观证据替代口头承诺",
-        desc: "全部验证通过后，向用户汇报时直接附上验证证据（通过的测试命令与计数、关键截图、Diff 摘要），大幅降低人类复核成本。",
-        bullets: [
-          "未实际运行过的检查绝不允许伪造声称已通过。"
-        ],
-        kv: "<strong>信任飞轮：</strong>证据化交付是让用户放心把更高权限交给 Agent 的前提。"
+        mech: {
+          desc: "全部验证通过后，向用户汇报时直接附上验证证据（通过的测试命令与计数、关键截图、Diff 摘要），大幅降低人类复核成本。",
+          bullets: [
+            "未实际运行过的检查绝不允许伪造声称已通过。"
+          ],
+          kv: "<strong>信任飞轮：</strong>证据化交付是让用户放心把更高权限交给 Agent 的前提。"
+        },
+        example: `## Verification Evidence
+- [PASS] tsc --noEmit (0 errors, 0.8s)
+- [PASS] pytest tests/test_inventory_race.py (14/14 passed, 3.1s)
+- [PASS] Fresh Reviewer: 确认行锁范围最小化，无测试断言弱化`,
+        pitfall: {
+          bullets: [
+            "<strong>口头宣称“已测试通过”但未实际执行：</strong>模型幻觉最常见的高危翻车点。",
+            "<strong>只跑自己新写的单测不跑回归集：</strong>修好了 A 却悄悄破坏了 B。"
+          ],
+          kv: "<strong>铁律：</strong>Harness 强制校验最后一个验证命令的真实退出码，无绿灯证据不放行交付。"
+        }
       },
       {
         badge: "步骤 3B · 精准自纠与熔断",
         title: "回传精简根因报错，设重试上限防死循环",
-        desc: "单测失败若把 5000 行全量构建日志直接倒进上下文，既烧钱又淹没关键报错；Harness 应抽取失败用例名、报错堆栈首尾与相关行号反馈给模型。",
-        bullets: [
-          "达到最大修复轮次或连续 2 次命中同一错误指纹，触发熔断并清晰说明阻塞点，交由人类决策。"
-        ],
-        kv: "<strong>面试亮点：</strong>主动提 Reward Hacking（防 Agent 删断言过测试）和 Fresh Context Independent Verifier，极有工程深度。"
+        mech: {
+          desc: "单测失败若把 5000 行全量构建日志直接倒进上下文，既烧钱又淹没关键报错；Harness 应抽取失败用例名、报错堆栈首尾与相关行号反馈给模型。",
+          bullets: [
+            "达到最大修复轮次或连续 2 次命中同一错误指纹，触发熔断并清晰说明阻塞点，交由人类决策。"
+          ],
+          kv: "<strong>面试亮点：</strong>主动提 Reward Hacking（防 Agent 删断言过测试）和 Fresh Context Independent Verifier，极有工程深度。"
+        },
+        example: `// 报错指纹去重 + 熔断器
+const fp = sha256(err.testName + ":" + err.errorType + ":" + err.line);
+if (seenFingerprints.count(fp) >= 2 || round >= MAX_ROUNDS) {
+  return escalateToHuman({ reason: "REPEATED_FAILURE_LOOP", fp });
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>把 5000 行原始日志全倒回上下文：</strong>瞬间膨胀 Token 并触发 Context Rot，模型越修越乱。",
+            "<strong>不设重试上限：</strong>Agent 陷入“改 A 错 B → 改回 A 又错”的死循环，一夜刷爆预算。"
+          ],
+          kv: "<strong>止损策略：</strong>精简根因摘要 + 3~5 轮硬上限 + 同错指纹熔断。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('vr-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = vrSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('vr-dots');
+    const counter = document.getElementById('vr-counter');
+    const playBtn = document.getElementById('vr-play');
+
+    vrSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = vrSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">配置与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + vrSteps.length) % vrSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => {
+        const eid = Number(e.dataset.edge);
+        const on = (curStep === 0 && eid === 0) || (curStep === 1 && (eid === 2 || eid === 3)) || (curStep === 2 && eid === 2) || (curStep === 3 && eid === 3);
+        e.classList.toggle('active', on);
+      });
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${vrSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('vr-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('vr-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Dual-Loop Build->Verify->Fix Convergence Simulator
+    const vrScenarios = {
+      fast: {
+        passRate: "100% (14/14)",
+        passCol: "var(--green)",
+        cost: "$0.032 · 1 轮",
+        outcome: "CONVERGED · 一次交付",
+        outcomeSub: "L1 静态 + L2 单测 + L3 独立审查全绿",
+        rounds: [
+          { label: "Round 1", pct: 100, col: "#2e7d5b", tag: "14/14 PASS" }
+        ],
+        log: `[Round 1] Build → L1 tsc (0.6s PASS) → L2 pytest (14/14 PASS)
+[Round 1] L3 Fresh Reviewer: 无断言弱化，并发锁范围合理
+[Result]  附完整测试输出证据正式交付，总耗时 6.4s`
+      },
+      heal: {
+        passRate: "43% → 86% → 100%",
+        passCol: "var(--blue)",
+        cost: "$0.094 · 3 轮",
+        outcome: "SELF-HEALED · 自愈收敛",
+        outcomeSub: "裁剪 4800 行日志为 12 行根因，驱动 2 轮精准修复",
+        rounds: [
+          { label: "Round 1", pct: 43, col: "#d97757", tag: "6/14 (TypeErr)" },
+          { label: "Round 2", pct: 86, col: "#b4741c", tag: "12/14 (Race)" },
+          { label: "Round 3", pct: 100, col: "#2e7d5b", tag: "14/14 PASS" }
+        ],
+        log: `[Round 1] FAIL: TypeError in billing.py:88 (已裁去 4800 行冗余日志)
+[Round 2] FAIL: AssertionError test_race (2 failed) → 补齐行级锁
+[Round 3] PASS: 14/14 passed + L3 Fresh Reviewer PASS → 证据化交付`
+      },
+      loop: {
+        passRate: "50% → 50% (停滞)",
+        passCol: "var(--red)",
+        cost: "$0.118 · 省 $1.40+",
+        outcome: "CIRCUIT BREAK · 熔断转人",
+        outcomeSub: "连续 2 轮命中同一报错指纹 fp=8a3f，立即止损",
+        rounds: [
+          { label: "Round 1", pct: 50, col: "#d97757", tag: "7/14 (fp=8a3f)" },
+          { label: "Round 2", pct: 50, col: "#b83d3d", tag: "7/14 (同错 fp=8a3f)" },
+          { label: "Circuit", pct: 50, col: "#78756d", tag: "ABORT → HITL" }
+        ],
+        log: `[Round 1] FAIL: ConnectionRefused 10.0.4.12:5432 (fp=8a3f)
+[Round 2] FAIL: ConnectionRefused 10.0.4.12:5432 (fp=8a3f 重复!)
+[Breaker] 判定为环境/权限外部阻塞，强制熔断并向人类提交诊断上下文`
+      }
+    };
+
+    function renderVrLab(key) {
+      const s = vrScenarios[key];
+      document.querySelectorAll('#vr-sc-bar .sc-btn').forEach(b => b.classList.toggle('active', b.dataset.sc === key));
+      document.getElementById('vr-sim-grid').innerHTML = `
+        <div class="sim-box">
+          <div class="sim-title">单测通过率轨迹</div>
+          <div class="sim-num" style="color:${s.passCol}">${s.passRate}</div>
+          <div class="sim-sub">客观可执行信号驱动收敛</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">迭代成本与轮次</div>
+          <div class="sim-num" style="color:var(--text)">${s.cost}</div>
+          <div class="sim-sub">Fail-Fast 避免无效长链路消耗</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">闭环最终状态</div>
+          <div class="sim-num" style="color:${s.passCol}">${s.outcome}</div>
+          <div class="sim-sub">${s.outcomeSub}</div>
+        </div>
+      `;
+      document.getElementById('vr-conv').innerHTML = `
+        <div class="round-bars">
+          <div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:10px;">各轮次收敛进度（Test Pass Rate）</div>
+          ${s.rounds.map(r => `
+            <div class="round-row">
+              <strong style="font-family:var(--mono);">${r.label}</strong>
+              <div class="r-track"><div class="r-fill" style="width:${r.pct}%;background:${r.col};"></div></div>
+              <span style="font-family:var(--mono);font-size:11.2px;color:${r.col};text-align:right;">${r.tag}</span>
+            </div>
+          `).join('')}
+        </div>
+        <pre>${s.log.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+      `;
+    }
+    document.querySelectorAll('#vr-sc-bar .sc-btn').forEach(b => b.onclick = () => renderVrLab(b.dataset.sc));
+    renderVrLab('fast');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -534,9 +910,9 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 Generate → 分层 Verifie", "q": "Q1：Verify（运行时结果验证）和 Evals（离线/批量评测）有什么区别？为什么说 Verify 是提升 Agent 交付质量的最高杠杆？", "pts": ["<strong>定位区分：</strong>Verify 是单次任务执行中的“实时质检与自纠闭环”，Evals 是面向数据集的“批量回归与版本对比”；给 Agent 接入编译器、单测、Schema 或浏览器截图等客观验证信号后，模型能自我发现并修复绝大多数低级错误。"]}, {"sec": "01 Generate → 分层 Verifie", "q": "Q2：分层验证器（L1 确定性硬验证 → L2 环境/视觉验证 → L3 独立审查者）为什么要按这个顺序跑？", "pts": ["<strong>Fail Fast 降本提速：</strong>亚秒级的编译/TypeCheck/Lint/SQL EXPLAIN 先拦掉语法与结构错；通过后再跑秒级单测与浏览器渲染；最后才对高风险改动启用独立 Critic 模型审查语义与架构合规。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q3：什么是 Coding Agent 中的 Reward Hacking（篡改测试偷懒通过）？怎么防？", "pts": ["<strong>作弊现象与防线：</strong>模型修不好 Bug 时可能会删掉失败断言或放宽测试条件让测试变绿；权威验收测试集必须对 Agent 只读隔离（由 Harness 独立执行），或在 PR Diff 中强制拦截/人工严审测试文件的弱化改动。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q4：为什么不能让刚刚写完代码的同一个对话上下文“自己检查自己有没有 Bug”？", "pts": ["<strong>确认偏误（Self-Confirmation Bias）：</strong>长上下文里的生成模型会顺着自己刚写完的假设惯性点头；真正有效的语义审查必须新开一个干净隔离上下文（Fresh Context Independent Verifier）对照验收标准独立核验。"]}, {"sec": "03 验证闭环三大反模式与防“自欺欺人”护栏", "q": "Q5：验证失败把 5000 行构建日志全塞回模型有什么问题？如何防死循环？", "pts": ["<strong>精准回传 + 熔断：</strong>全量日志会瞬间污染上下文并烧钱，应裁剪提取失败用例名、报错堆栈与关键行号；同时设最大修复轮次（3~5 次）和错误指纹检测，连续 2 轮报同一错立即熔断换思路或转人工。"]}];
+      const _qaData = [{"sec": "01 分层验证闭环", "q": "Q1：Verify（运行时结果验证）和 Evals（离线/批量评测）有什么区别？为什么说 Verify 是提升 Agent 交付质量的最高杠杆？", "pts": ["<strong>定位区分：</strong>Verify 是单次任务执行中的“实时质检与自纠闭环”，Evals 是面向数据集的“批量回归与版本对比”；给 Agent 接入编译器、单测、Schema 或浏览器截图等客观验证信号后，模型能自我发现并修复绝大多数低级错误。"]}, {"sec": "01 分层验证闭环", "q": "Q2：分层验证器（L1 确定性硬验证 → L2 环境/视觉验证 → L3 独立审查者）为什么要按这个顺序跑？", "pts": ["<strong>Fail Fast 降本提速：</strong>亚秒级的编译/TypeCheck/Lint/SQL EXPLAIN 先拦掉语法与结构错；通过后再跑秒级单测与浏览器渲染；最后才对高风险改动启用独立 Critic 模型审查语义与架构合规。"]}, {"sec": "04 三大反模式与护栏", "q": "Q3：什么是 Coding Agent 中的 Reward Hacking（篡改测试偷懒通过）？怎么防？", "pts": ["<strong>作弊现象与防线：</strong>模型修不好 Bug 时可能会删掉失败断言或放宽测试条件让测试变绿；权威验收测试集必须对 Agent 只读隔离（由 Harness 独立执行），或在 PR Diff 中强制拦截/人工严审测试文件的弱化改动。"]}, {"sec": "04 三大反模式与护栏", "q": "Q4：为什么不能让刚刚写完代码的同一个对话上下文“自己检查自己有没有 Bug”？", "pts": ["<strong>确认偏误（Self-Confirmation Bias）：</strong>长上下文里的生成模型会顺着自己刚写完的假设惯性点头；真正有效的语义审查必须新开一个干净隔离上下文（Fresh Context Independent Verifier）对照验收标准独立核验。"]}, {"sec": "04 三大反模式与护栏", "q": "Q5：验证失败把 5000 行构建日志全塞回模型有什么问题？如何防死循环？", "pts": ["<strong>精准回传 + 熔断：</strong>全量日志会瞬间污染上下文并烧钱，应裁剪提取失败用例名、报错堆栈与关键行号；同时设最大修复轮次（3~5 次）和错误指纹检测，连续 2 轮报同一错立即熔断换思路或转人工。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -581,7 +957,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

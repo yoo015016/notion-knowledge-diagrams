@@ -25,6 +25,8 @@
       --purple-soft: #f2eefb;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,8 +78,8 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -97,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +191,113 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.6px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Section 02 Flywheel Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stage-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+    .stage-btn {
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .stage-btn:hover { color: var(--text); }
+    .stage-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.green { background: var(--green-soft); border-color: #bbe0ce; }
+    .m-box.orange { background: var(--accent-soft); border-color: #ecc6b6; }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.purple { background: var(--purple-soft); border-color: #d7cbeb; }
+    .m-title { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .m-val { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .m-sub { font-size: 11.4px; color: var(--text-2); margin-top: 3px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -191,20 +342,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -230,18 +368,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -270,14 +398,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -293,23 +414,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -318,9 +426,11 @@
       <div class="brand"><span class="brand-dot"></span><span>Improvement Loop · 持续改进与反思评估闭环</span></div>
       <div class="nav-links">
         <a href="#s-fly" class="active">01 反思评估五步飞轮</a>
-        <a href="#s-art">02 五类沉淀产物</a>
-        <a href="#s-gov">03 反思治理四大实战</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-sim">02 飞轮爬坡推演</a>
+        <a href="#s-art">03 五类沉淀产物</a>
+        <a href="#s-gov">04 反思治理四大实战</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -330,21 +440,27 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>持续改进飞轮：Trace / 评估 → 反思归因 → 资产沉淀 → 离线复测</h2>
         <span class="sec-hint">让 Agent 越用越强且越跑越省钱，绝不只是靠人肉往 Prompt 里不断叠补丁</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="il-play">▶ 动态推演</button>
+              <button class="play-btn" id="il-prev">‹</button>
+              <button class="play-btn" id="il-next">›</button>
+            </div>
+            <div class="step-dots" id="il-dots"></div>
+            <span class="step-counter" id="il-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="il-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
-              </marker>
-              <marker id="il-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
-              </marker>
-              <marker id="il-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
-              </marker>
+              <marker id="il-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/></marker>
+              <marker id="il-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/></marker>
+              <marker id="il-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/></marker>
+              <marker id="il-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/></marker>
             </defs>
 
             <!-- Step 0 -->
@@ -354,7 +470,7 @@
               <text x="161" y="57" text-anchor="middle" font-size="9.8" fill="#4a4945">用户主动触发 + AI 评估低分自动触发</text>
               <text x="161" y="73" text-anchor="middle" font-size="9.3" fill="#b85a3a">跨日窗口捕获慢性痛点 · 保留低频高价值纠错</text>
             </g>
-            <line x1="304" y1="52" x2="332" y2="52" stroke="#d97757" stroke-width="1.8" marker-end="url(#il-o)"/>
+            <path class="flow-edge active" data-edge="0" d="M 304 52 L 332 52" fill="none" stroke="#d97757" stroke-width="1.9" marker-end="url(#il-o)"/>
 
             <!-- Step 1 -->
             <g class="svg-node" data-step="1">
@@ -363,7 +479,7 @@
               <text x="479" y="57" text-anchor="middle" font-size="9.8" fill="#4a4945">跨会话探查根因：重复调用 / 理解偏差 / 环境缺失</text>
               <text x="479" y="73" text-anchor="middle" font-size="9.3" fill="#2f6db0">去工程黑话，转译为用户看得懂的产品语言</text>
             </g>
-            <line x1="479" y1="88" x2="479" y2="118" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#il-b)"/>
+            <path class="flow-edge" data-edge="1" d="M 479 88 L 479 118" fill="none" stroke="#2f6db0" stroke-width="1.9" marker-end="url(#il-b)"/>
 
             <!-- Step 2 -->
             <g class="svg-node" data-step="2">
@@ -373,7 +489,7 @@
               <text x="479" y="180" text-anchor="middle" font-size="9.8" fill="#4a4945">沉淀：Skill / 模板 / 脚本 / 工具 / 精简 Prompt</text>
               <text x="479" y="196" text-anchor="middle" font-size="9.3" fill="#6e52a8">同步修复环境持久化与高耗 Token 循环</text>
             </g>
-            <line x1="336" y1="163" x2="308" y2="163" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#il-g)"/>
+            <path class="flow-edge" data-edge="2" d="M 336 163 L 308 163" fill="none" stroke="#6e52a8" stroke-width="1.9" marker-end="url(#il-p)"/>
 
             <!-- Step 3 -->
             <g class="svg-node" data-step="3">
@@ -383,9 +499,9 @@
               <text x="161" y="180" text-anchor="middle" font-size="9.8" fill="#4a4945">量化对比“采纳前 vs 采纳后”指标 Diff</text>
               <text x="161" y="196" text-anchor="middle" font-size="9.3" fill="#2e7d5b">确认质量↑、成本↓且无回归才全量上线</text>
             </g>
-            <line x1="161" y1="204" x2="161" y2="238" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#il-g)"/>
+            <path class="flow-edge" data-edge="3" d="M 161 204 L 161 238" fill="none" stroke="#2e7d5b" stroke-width="1.9" marker-end="url(#il-g)"/>
 
-            <!-- Step 4: Continuous Evolution -->
+            <!-- Step 4 -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="18" y="242" width="604" height="74" rx="9" fill="#ffffff" stroke="#d97757" stroke-width="1.6"/>
               <text x="320" y="266" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">5. 灰度发布与新一轮线上观测（Flywheel 持续旋转）</text>
@@ -394,7 +510,7 @@
             </g>
 
             <!-- Loop back -->
-            <path d="M 622 279 L 634 279 L 634 8 L 161 8 L 161 14" fill="none" stroke="#d97757" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#il-o)"/>
+            <path class="flow-edge" data-edge="4" d="M 622 279 L 634 279 L 634 8 L 161 8 L 161 14" fill="none" stroke="#d97757" stroke-width="1.6" marker-end="url(#il-o)"/>
           </svg>
         </div>
 
@@ -402,12 +518,64 @@
       </div>
     </section>
 
-    <!-- 02. Five Artifact Outputs -->
+    <!-- 02. Trace -> Eval -> Prompt/Skill Flywheel Simulator -->
+    <section id="s-sim">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Trace → Eval → Skill/Prompt 飞轮爬坡推演器</h2>
+        <span class="sec-hint">逐阶段推演一次真实线上 Bad Case 如何经聚类、考题沉淀、Skill 固化与 CI 门禁推高通过率并压降成本</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="stage-tabs" id="fw-tabs">
+            <button class="stage-btn active" data-s="0">1. 线上 Bad Case</button>
+            <button class="stage-btn" data-s="1">2. 跨日聚类归因</button>
+            <button class="stage-btn" data-s="2">3. 沉淀 Golden Eval</button>
+            <button class="stage-btn" data-s="3">4. Skill/Prompt 补丁</button>
+            <button class="stage-btn" data-s="4">5. CI 门禁放量</button>
+          </div>
+          <svg id="fw-svg" viewBox="0 0 540 198" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box green">
+                <div class="m-title" style="color:var(--green)">Golden Set 通过率</div>
+                <div class="m-val" id="fw-pass" style="color:var(--green)">68.0%</div>
+                <div class="m-sub" id="fw-pass-sub">基线水位 · 发现慢性退化</div>
+              </div>
+              <div class="m-box orange">
+                <div class="m-title" style="color:var(--accent-dark)">单任务平均 Token</div>
+                <div class="m-val" id="fw-tok" style="color:var(--accent-dark)">62K</div>
+                <div class="m-sub" id="fw-tok-sub">存在反复读文件与无效重试</div>
+              </div>
+            </div>
+            <div class="metric-pair" style="margin-bottom:0;">
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">回归用例数</div>
+                <div class="m-val" id="fw-cases" style="color:var(--blue)">42 条</div>
+                <div class="m-sub" id="fw-cases-sub">尚未覆盖当前 Bad Case</div>
+              </div>
+              <div class="m-box purple">
+                <div class="m-title" style="color:var(--purple)">当前飞轮阶段</div>
+                <div class="m-val" id="fw-stage" style="color:var(--purple);font-size:15px;padding-top:4px;">异常捕获</div>
+                <div class="m-sub" id="fw-stage-sub">Trace + 评估低分告警</div>
+              </div>
+            </div>
+          </div>
+          <div class="kv-box" id="fw-verdict" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Five Artifact Outputs -->
     <section id="s-art">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>反思产物的五类工程沉淀形态（别只会往 Prompt 叠补丁）</h2>
+        <h2><span class="sec-num">03</span>反思产物的五类工程沉淀形态（别只会往 Prompt 叠补丁）</h2>
         <span class="sec-hint">按根因层把经验沉淀到最稳固的工程资产中</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -445,12 +613,13 @@
       </div>
     </section>
 
-    <!-- 03. Four Production Reflection Governance Insights -->
+    <!-- 04. Four Production Reflection Governance Insights -->
     <section id="s-gov">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>反思效果治理四大一线实战经验</h2>
+        <h2><span class="sec-num">04</span>反思效果治理四大一线实战经验</h2>
         <span class="sec-hint">让反思闭环真正好用、敢用、省钱的 4 个关键设计</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -478,67 +647,270 @@
       {
         badge: "步骤 1 · 触发与采样",
         title: "双触发机制 + 突破“单日/纯频次”采样盲区",
-        desc: "反思既支持用户主动触发，也由后台评估系统对低分、高耗 Token、用户显式纠错会话自动触发。",
-        bullets: [
-          "多日滑动窗口：捕捉“每天出现 1 次”的持续性慢性故障，补足单日窗口盲区。",
-          "低频高价值直通：用户明确纠错的模型理解偏差，即使只出现 1 次也直通反思池，不被聚合阈值滤掉。"
-        ],
-        kv: "<strong>核心理念：</strong>采样策略决定了你能看见什么问题；评估历史必须作为反思的核心输入物料。"
+        mech: {
+          desc: "反思既支持用户主动触发，也由后台评估系统对低分、高耗 Token、用户显式纠错会话自动触发。",
+          bullets: [
+            "多日滑动窗口：捕捉“每天出现 1 次”的持续性慢性故障，补足单日窗口盲区。",
+            "低频高价值直通：用户明确纠错的模型理解偏差，即使只出现 1 次也直通反思池，不被聚合阈值滤掉。"
+          ],
+          kv: "<strong>核心理念：</strong>采样策略决定了你能看见什么问题；评估历史必须作为反思的核心输入物料。"
+        },
+        example: `// 采样规则配置
+reflection_sampler:
+  window_days: 7                   # 跨日滑动窗口
+  auto_triggers:
+    - eval_score < 0.7             # AI 评估低分
+    - total_tokens > 50_000        # 高耗 Token 治理
+    - user_explicit_correction: true  # 低频高价值直通，免频次门槛`,
+        pitfall: {
+          bullets: [
+            "<strong>只看最近 24 小时：</strong>漏掉连续 7 天每天错 1 次的慢性顽疾。",
+            "<strong>纯按频次 Top-K 过滤：</strong>把用户只纠正过 1 次但极其关键的业务红线直接丢弃。"
+          ],
+          kv: "<strong>解法：</strong>跨日聚合 + 用户显式纠错直通通道双轨并行。"
+        }
       },
       {
         badge: "步骤 2 · 反思归因",
         title: "跨会话探查根因 + 产品语言转译",
-        desc: "反思 Agent 不应只盯着单条对话，而是能依据候选会话主动探查关联历史与 Trace 瀑布图，区分是反复调用浪费、环境未持久化、还是工具/规则缺失。",
-        bullets: [
-          "去工程黑话：结合产品上下文，把底层术语（如 permission、工程目录）转译成用户一眼能懂的业务表述。",
-          "反思 Prompt 本身也要持续做减法简化，防止越堆越重。"
-        ],
-        kv: "<strong>Token 治理：</strong>通过 Trace 揪出死循环、反复重读与无效纠错，是见效最快的降本切入点。"
+        mech: {
+          desc: "反思 Agent 不应只盯着单条对话，而是能依据候选会话主动探查关联历史与 Trace 瀑布图，区分是反复调用浪费、环境未持久化、还是工具/规则缺失。",
+          bullets: [
+            "去工程黑话：结合产品上下文，把底层术语（如 permission、工程目录）转译成用户一眼能懂的业务表述。",
+            "反思 Prompt 本身也要持续做减法简化，防止越堆越重。"
+          ],
+          kv: "<strong>Token 治理：</strong>通过 Trace 揪出死循环、反复重读与无效纠错，是见效最快的降本切入点。"
+        },
+        example: `// 根因归类报告（产品语言转译）
+{
+  "cluster": "重复拉取全量日志导致超时与高费用",
+  "affected_sessions": 9,
+  "avg_wasted_tokens": 38400,
+  "root_cause": "缺少按关键词分页检索脚本，Agent 每轮重写解析代码",
+  "user_facing_summary": "查询线上报错日志时缺少固定快捷工具，导致响应慢且费用偏高"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>满屏工程黑话：</strong>向业务用户展示 agent.md / permission 报错，导致用户不敢点确认。",
+            "<strong>只看单轮不看 Trace：</strong>看不到工具调用耗时与重复重试，把工具缺陷误判为 Prompt 问题。"
+          ],
+          kv: "<strong>解法：</strong>归因必须关联完整 Trace 瀑布图，输出面向场景的自然语言建议。"
+        }
       },
       {
         badge: "步骤 3 · 安全可控落地",
         title: "分项确认 + 沉淀为工程资产而非纯补丁",
-        desc: "直接批量修改多条规则会让用户缺乏安全感；应拆分为清晰的单项建议供预览确认，并优先沉淀为长期可复用资产（Skill / 模板 / 脚本 / 工具优化 / 环境持久化）。",
-        bullets: [
-          "高频操作 → 主动建议生成 Skill；高频 HTML/文档 → 固化模板；重复脚本代码 → 沉进 Skill scripts/。"
-        ],
-        kv: "<strong>安全感设计：</strong>让用户清楚看到“改哪里、为什么改、影响哪些场景、随时可回滚”。"
+        mech: {
+          desc: "直接批量修改多条规则会让用户缺乏安全感；应拆分为清晰的单项建议供预览确认，并优先沉淀为长期可复用资产（Skill / 模板 / 脚本 / 工具优化 / 环境持久化）。",
+          bullets: [
+            "高频操作 → 主动建议生成 Skill；高频 HTML/文档 → 固化模板；重复脚本代码 → 沉进 Skill scripts/。",
+            "每项变更附带清晰 Diff 与一键回滚点，给足掌控感。"
+          ],
+          kv: "<strong>安全感设计：</strong>让用户清楚看到“改哪里、为什么改、影响哪些场景、随时可回滚”。"
+        },
+        example: `// 分项建议卡片（非黑盒批量改写）
+[✓] 建议 1：新建 Skill「log-triage」+ scripts/filter_err.py（预计省 65% Token）
+[✓] 建议 2：优化 search_logs Schema，增加 limit 默认值 50
+[ ] 建议 3：清理 System Prompt 中已过时的 2 条旧补丁（待确认）`,
+        pitfall: {
+          bullets: [
+            "<strong>只会往 System Prompt 叠补丁：</strong>半年后 Prompt 膨胀到 2 万字，指令互相打架且每轮白烧 Token。",
+            "<strong>后台静默批量改写：</strong>用户不知道 Agent 自己改了什么，出事故无法溯源。"
+          ],
+          kv: "<strong>解法：</strong>能沉淀成 Skill / 模板 / Tool Schema 的绝不塞进 Prompt，且必须分项确认。"
+        }
       },
       {
         badge: "步骤 4 · 离线评估复测",
         title: "用数据验证建议采纳前后的真实净收益",
-        desc: "反思产物落地绝不是终点——必须把触发本次反思的失败案例沉淀为新考题，叠加既有回归集跑离线复测，量化对比采纳前后的通过率、步数与 Token 成本。",
-        bullets: [
-          "防止“修好了 A 场景，却让 B 场景准确率掉了 5%”的盲目改写。"
-        ],
-        kv: "<strong>闭环核心：</strong>评估结果 → 反思 → 产物实施 → 离线复测，缺了最后一步复测就不是真闭环。"
+        mech: {
+          desc: "反思产物落地绝不是终点——必须把触发本次反思的失败案例沉淀为新考题，叠加既有回归集跑离线复测，量化对比采纳前后的通过率、步数与 Token 成本。",
+          bullets: [
+            "防止“修好了 A 场景，却让 B 场景准确率掉了 5%”的盲目改写。",
+            "新考题同步并入 Golden Regression Set，永防同类问题复发。"
+          ],
+          kv: "<strong>闭环核心：</strong>评估结果 → 反思 → 产物实施 → 离线复测，缺了最后一步复测就不是真闭环。"
+        },
+        example: `Offline Re-Eval Diff (after applying Skill + Schema patch):
+  Golden Set (45 tasks): 68.0% -> 91.1% (+23.1%)
+  Avg Tokens / Task:     62.0K -> 21.4K (-65.5%)
+  Regression Broken:     0
+  Verdict:               PASS -> Ready for Canary`,
+        pitfall: {
+          bullets: [
+            "<strong>改完凭感觉直接全量：</strong>新 Skill 触发条件写太宽，误抢了其他高频场景导致线上大面积退化。"
+          ],
+          kv: "<strong>解法：</strong>全量回归集 + 成本 Diff 双过关才放行，否则自动打回修改。"
+        }
       },
       {
         badge: "步骤 5 · 持续飞轮",
         title: "把每一次线上试错变成系统的复利护城河",
-        desc: "通过灰度放量与持续观测，让 Agent 平台在真实业务流量中不断沉淀更精炼的 Skill、更低的 Token 消耗与更高的回归通过率。",
-        bullets: [
-          "面试高分收尾：完整串联 Trace → Evals → Verify → Budget → Improvement Loop，展现端到端工程闭环思维。"
-        ],
-        kv: "<strong>架构格局：</strong>模型能力大家都能买到，真正拉开护城河的是“从线上失败到资产沉淀”的持续改进速度。"
+        mech: {
+          desc: "通过灰度放量与持续观测，让 Agent 平台在真实业务流量中不断沉淀更精炼的 Skill、更低的 Token 消耗与更高的回归通过率。",
+          bullets: [
+            "完整串联 Trace → Evals → Verify → Budget → Improvement Loop，形成端到端工程复利。",
+            "定期对反思产物库做瘦身与合并，保持资产精干高效。"
+          ],
+          kv: "<strong>架构格局：</strong>模型能力大家都能买到，真正拉开护城河的是“从线上失败到资产沉淀”的持续改进速度。"
+        },
+        example: `Canary Rollout (10% -> 50% -> 100%):
+  Online Error Rate: -71%
+  Cost per Resolved Ticket: $0.42 -> $0.14 (压降 2/3)
+  Next Cycle: 自动监测新出现的长尾 Bad Case`,
+        pitfall: {
+          bullets: [
+            "<strong>只增不减：</strong>Skill 与规则库堆积成百上千条无人清理，检索与加载开销反超收益。"
+          ],
+          kv: "<strong>解法：</strong>按调用频次与命中收益定期归档淘汰低效资产。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('il-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = ilSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('il-dots');
+    const counter = document.getElementById('il-counter');
+    const playBtn = document.getElementById('il-play');
+
+    ilSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = ilSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + ilSteps.length) % ilSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${ilSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('il-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('il-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Trace -> Eval -> Prompt/Skill Flywheel Simulator
+    const fwStages = [
+      {
+        pass: 68.0, tok: "62K", cases: "42 条", stage: "1. 异常捕获",
+        passSub: "基线水位 · 线上出现慢性失败", tokSub: "存在反复读文件与无效纠错",
+        casesSub: "尚未覆盖当前坏例", stageSub: "低分评估 + 高耗 Token 触发",
+        verdict: "<strong>起点（Online Bad Case）：</strong>过去 7 天内，日志排查类会话每天稳定出现 1~2 次超时或高耗 Token（62K/次），用户显式纠错 3 次，被自动吸入反思池。"
+      },
+      {
+        pass: 68.0, tok: "62K", cases: "42 条", stage: "2. 聚类归因",
+        passSub: "定位根因：缺少确定性检索脚本", tokSub: "Trace 发现 65% Token 花在重读大日志",
+        casesSub: "提取 3 类典型失败模式", stageSub: "跨日窗口聚合 + 去黑话转译",
+        verdict: "<strong>归因（Clustering）：</strong>跨 7 天聚合发现这不是偶发幻觉，而是工具层缺分页过滤脚本，导致模型每轮重读整份 200KB 日志并反复试错。"
+      },
+      {
+        pass: 64.4, tok: "62K", cases: "45 条 (+3)", stage: "3. 考题沉淀",
+        passSub: "加入 3 条真实难例后通过率显影", tokSub: "建立可复现离线环境快照",
+        casesSub: "Golden Set 扩充至 45 条", stageSub: "先写复现用例，再动修复代码",
+        verdict: "<strong>考题先行（Golden Eval）：</strong>将 3 条脱敏后的线上 Bad Case 固化为离线 Golden Task。此时通过率暂时从 68% 显影为 64.4%——暴露出真实短板。"
+      },
+      {
+        pass: 88.9, tok: "24K (-61%)", cases: "45 条", stage: "4. 资产沉淀",
+        passSub: "固化 Skill + 优化 Tool Schema", tokSub: "脚本确定性过滤，Token 暴降 61%",
+        casesSub: "分项预览确认，精简旧 Prompt", stageSub: "离线复测验证净正向收益",
+        verdict: "<strong>工程落地（Prompt/Skill Patch）：</strong>不往 System Prompt 叠补丁，而是沉淀 <code>log-triage</code> Skill + 过滤脚本，并补全工具默认分页参数；通过率跃升至 <strong>88.9%</strong>，Token 压降至 24K。"
+      },
+      {
+        pass: 93.3, tok: "21K (-66%)", cases: "45 条", stage: "5. CI 门禁放量",
+        passSub: "全量回归零破损，灰度 100% 上线", tokSub: "运行成本压降约 2/3",
+        casesSub: "45 条全部锁入 CI 发布门禁", stageSub: "飞轮进入下一轮持续观测",
+        verdict: "<strong>闭环达成（CI Gate）：</strong>微调边界提示并清理过时补丁后，45 条回归集冲至 <strong>93.3%</strong>、单次消耗降至 <strong>21K（压降 2/3）</strong>，锁入 CI 门禁防未来退化。"
+      }
+    ];
+
+    const fwBtns = document.querySelectorAll('#fw-tabs .stage-btn');
+    function renderFW(idx) {
+      const d = fwStages[idx];
+      fwBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.s) === idx));
+      document.getElementById('fw-pass').textContent = `${d.pass.toFixed(1)}%`;
+      document.getElementById('fw-pass-sub').textContent = d.passSub;
+      document.getElementById('fw-tok').textContent = d.tok;
+      document.getElementById('fw-tok-sub').textContent = d.tokSub;
+      document.getElementById('fw-cases').textContent = d.cases;
+      document.getElementById('fw-cases-sub').textContent = d.casesSub;
+      document.getElementById('fw-stage').textContent = d.stage;
+      document.getElementById('fw-stage-sub').textContent = d.stageSub;
+      document.getElementById('fw-verdict').innerHTML = d.verdict;
+
+      const W = 540, H = 198, padL = 44, padR = 24, padT = 26, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xOf = i => padL + (i / 4) * plotW;
+      const yOf = v => padT + (1 - (v - 50) / 50) * plotH;
+      const labels = ['Bad Case', '聚类归因', 'Golden Eval', 'Skill Patch', 'CI Gate'];
+      const vals = fwStages.map(s => s.pass);
+
+      let grid = '';
+      [50, 65, 80, 95].forEach(g => {
+        const y = yOf(g);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e2d8" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#78756d">${g}%</text>`;
+      });
+
+      const activePts = vals.slice(0, idx + 1).map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+      const fullPts = vals.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+
+      let dots = '';
+      vals.forEach((v, i) => {
+        const x = xOf(i), y = yOf(v);
+        const reached = i <= idx;
+        dots += `<circle cx="${x}" cy="${y}" r="${i === idx ? 6 : 4}" fill="${reached ? '#2e7d5b' : '#d3cec0'}" stroke="#fff" stroke-width="1.5"/>`;
+        dots += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-size="9.8" font-weight="${i === idx ? '700' : '500'}" fill="${reached ? '#2e7d5b' : '#78756d'}">${v.toFixed(1)}%</text>`;
+        dots += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="9.6" font-weight="${i === idx ? '700' : '400'}" fill="${i === idx ? '#b85a3a' : '#78756d'}">${labels[i]}</text>`;
+      });
+
+      document.getElementById('fw-svg').innerHTML = `
+        <text x="${padL}" y="14" font-size="11" font-weight="700" fill="#141413">Golden Eval 通过率爬坡曲线（单轮飞轮迭代）</text>
+        ${grid}
+        <polyline points="${fullPts}" fill="none" stroke="#d3cec0" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="${activePts}" fill="none" stroke="#2e7d5b" stroke-width="2.8"/>
+        ${dots}
+      `;
+    }
+    fwBtns.forEach(b => b.onclick = () => renderFW(Number(b.dataset.s)));
+    renderFW(0);
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -547,9 +919,15 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 持续改进飞轮：Trace / 评估 → 反", "q": "Q1：如何把“线上评估 + 反思（Reflection）+ 离线复测”串成真正的持续改进闭环？", "pts": ["<strong>五步闭环：</strong>① 多源采集（低分评估会话 + 高耗 Token Trace + 用户纠错）；② 跨会话反思归因；③ 将反思产物分项可视化确认并沉淀为工程资产；④ 把坏例转成新考题跑离线全量回归复测，对比采纳前后效果；⑤ 确认净正向收益后灰度发布。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q2：反思系统做异常采样时，为什么“只看最近 1 天”和“纯按频次 Top-K 聚类”都会漏掉高价值问题？", "pts": ["<strong>两大采样盲区：</strong>① 单日窗口会漏掉“每天错 1 次、连续 7 天都在错”的慢性高频痛点（价值远高于某天偶发 3 次），需用跨多日滑动窗口；② 纯频次过滤会误杀“只出现 1 次但极其关键的用户显式纠错”，应对低频高价值纠错设直通通道。"]}, {"sec": "02 反思产物的五类工程沉淀形态（别只会往 Pr", "q": "Q3：反思发现问题后，为什么不能只会往 System Prompt 里不断叠补丁？有哪些更优的沉淀产物？", "pts": ["<strong>五类工程沉淀：</strong>① 高频重复操作或读文件脚本 → 固化为 Agent Skill + scripts/；② 高频固定格式产物（HTML/报告）→ 固化为复用模板；③ 参数常填错 → 优化 Tool Schema 与报错提示；④ 状态丢失 → 修 Harness 与环境持久化；⑤ 真正指令冲突才改 Prompt，且要持续做减法防臃肿。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q4：反思产物直接批量静默应用、且满屏输出工程黑话会带来什么问题？怎么改进？", "pts": ["<strong>用户友好化与安全感：</strong>批量黑盒改动会让用户缺乏掌控感与安全感；应拆分为单项预览确认，并把底层术语（permission、agent.md、工程目录）结合产品上下文转译为自然业务语言（如“当前会话发起者无编辑权限”）。"]}, {"sec": "03 反思效果治理四大一线实战经验", "q": "Q5：如何通过 Improvement Loop 治理 Agent 的高 Token 消耗？", "pts": ["<strong>Trace 驱动 Token 治理：</strong>将高耗 Token 会话重点纳入反思物料，通过 Trace 定位反复调用、无效纠错和冗长探索路径，针对性固化 Skill/模板或修剪冗余步骤（实战中可将运行成本压降 2/3），并用离线评估复测确保降本不降质。"]}];
+      const _qaData = [
+        {"sec": "01 持续改进飞轮", "q": "Q1：如何把“线上评估 + 反思（Reflection）+ 离线复测”串成真正的持续改进闭环？", "pts": ["<strong>五步闭环：</strong>① 多源采集（低分评估会话 + 高耗 Token Trace + 用户纠错）；② 跨会话反思归因；③ 将反思产物分项可视化确认并沉淀为工程资产；④ 把坏例转成新考题跑离线全量回归复测，对比采纳前后效果；⑤ 确认净正向收益后灰度发布。"]},
+        {"sec": "04 反思效果治理四大一线实战经验", "q": "Q2：反思系统做异常采样时，为什么“只看最近 1 天”和“纯按频次 Top-K 聚类”都会漏掉高价值问题？", "pts": ["<strong>两大采样盲区：</strong>① 单日窗口会漏掉“每天错 1 次、连续 7 天都在错”的慢性高频痛点（价值远高于某天偶发 3 次），需用跨多日滑动窗口；② 纯频次过滤会误杀“只出现 1 次但极其关键的用户显式纠错”，应对低频高价值纠错设直通通道。"]},
+        {"sec": "03 反思产物的五类工程沉淀形态", "q": "Q3：反思发现问题后，为什么不能只会往 System Prompt 里不断叠补丁？有哪些更优的沉淀产物？", "pts": ["<strong>五类工程沉淀：</strong>① 高频重复操作或读文件脚本 → 固化为 Agent Skill + scripts/；② 高频固定格式产物（HTML/报告）→ 固化为复用模板；③ 参数常填错 → 优化 Tool Schema 与报错提示；④ 状态丢失 → 修 Harness 与环境持久化；⑤ 真正指令冲突才改 Prompt，且要持续做减法防臃肿。"]},
+        {"sec": "04 反思效果治理四大一线实战经验", "q": "Q4：反思产物直接批量静默应用、且满屏输出工程黑话会带来什么问题？怎么改进？", "pts": ["<strong>用户友好化与安全感：</strong>批量黑盒改动会让用户缺乏掌控感与安全感；应拆分为单项预览确认，并把底层术语（permission、agent.md、工程目录）结合产品上下文转译为自然业务语言（如“当前会话发起者无编辑权限”）。"]},
+        {"sec": "04 反思效果治理四大一线实战经验", "q": "Q5：如何通过 Improvement Loop 治理 Agent 的高 Token 消耗？", "pts": ["<strong>Trace 驱动 Token 治理：</strong>将高耗 Token 会话重点纳入反思物料，通过 Trace 定位反复调用、无效纠错和冗长探索路径，针对性固化 Skill/模板或修剪冗余步骤（实战中可将运行成本压降 2/3），并用离线评估复测确保降本不降质。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -594,7 +972,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

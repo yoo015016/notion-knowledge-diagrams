@@ -3,61 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tool Design 工具设计（ACI） · 知识图解</title>
+  <title>Tool Design · 工具设计（ACI）</title>
   <style>
     :root {
       --bg: #faf9f5;
       --surface: #ffffff;
-      --surface-2: #f3f1ea;
-      --border: #e6e2d8;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
       --text: #141413;
-      --muted: #5c5953;
-      --subtle: #78746c;
+      --text-2: #4a4945;
+      --text-3: #78756d;
       --accent: #d97757;
-      --accent-hover: #c6613f;
-      --accent-soft: #fdf3ef;
-      --accent-border: #f0c6b6;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
       --green: #2e7d5b;
-      --green-soft: #eef7f2;
-      --green-border: #bbe0ce;
-      --amber: #b4690e;
-      --amber-soft: #fdf6ec;
-      --amber-border: #f1d5a7;
-      --red: #b8423b;
-      --red-soft: #fdf1f0;
-      --red-border: #f0c2bf;
-      --purple: #6d549a;
-      --purple-soft: #f5f2fa;
-      --purple-border: #d7cbeb;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
       --code-bg: #1c1b1a;
-      --code-text: #eae6df;
+      --code-text: #edeae2;
       --radius: 10px;
-      --radius-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .topbar {
+    .top-nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -66,172 +61,324 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
       text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      transition: all 0.15s;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
     }
-    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
-    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      scroll-margin-top: 62px;
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
     }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-family: var(--font-mono);
     }
-    .sec-hint { font-size: 12px; color: var(--subtle); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .split-layout {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.88fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
-      align-items: stretch;
+      align-items: start;
     }
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
-    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
-    code {
-      font-family: var(--font-mono);
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
       font-size: 12px;
-      background: #ece8df;
-      color: #141413;
-      padding: 1px 5px;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge {
+      transition: opacity .25s, stroke-width .25s;
+      opacity: .35;
+    }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -20; }
+    }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.2px;
+      color: var(--text-2);
+      margin-top: 10px;
     }
     pre {
-      margin: 0;
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 11.6px;
-      line-height: 1.5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
       overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
     }
     pre code { background: transparent; color: inherit; padding: 0; }
 
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) { .meter-grid { grid-template-columns: 1fr; } }
+    .meter-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .meter-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .meter-label { font-size: 12px; color: var(--text-2); font-weight: 600; }
+    .meter-val { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .4s cubic-bezier(.22, .61, .36, 1), background .3s;
+    }
+    .meter-sub { font-size: 11.4px; color: var(--text-3); }
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
+      margin-top: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 5px; }
+
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 7px;
-      font-size: 12.2px;
+      font-family: inherit;
+      font-size: 12.4px;
       font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all .15s;
     }
-    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
     .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .svg-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: auto;
-    }
-    .svg-node { cursor: pointer; transition: opacity 0.15s; }
-    .svg-node:hover { opacity: 0.88; }
-    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
-
-    .side-panel {
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .side-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-    }
-    .side-panel h3 { margin: 0; font-size: 14.5px; }
-    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .side-box {
-      font-size: 12.2px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .side-box strong { color: var(--accent-hover); }
-
     .cmp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .cmp-bad { background: var(--red-soft); border: 1px solid var(--red-border); border-radius: var(--radius-sm); padding: 12px 14px; }
-    .cmp-good { background: var(--green-soft); border: 1px solid var(--green-border); border-radius: var(--radius-sm); padding: 12px 14px; }
+    @media (max-width: 820px) { .cmp-pair { grid-template-columns: 1fr; } }
+    .cmp-bad { background: var(--red-soft); border: 1px solid #f0c2bf; border-radius: var(--radius); padding: 12px 14px; }
+    .cmp-good { background: var(--green-soft); border: 1px solid #bbe0ce; border-radius: var(--radius); padding: 12px 14px; }
     .cmp-bad h4 { margin: 0 0 6px; font-size: 13px; color: var(--red); }
     .cmp-good h4 { margin: 0 0 6px; font-size: 13px; color: var(--green); }
-    .cmp-bad p, .cmp-good p, .cmp-bad li, .cmp-good li { margin: 0; font-size: 12.5px; color: var(--text); }
-    .cmp-bad ul, .cmp-good ul { margin: 6px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 3px; }
+    .cmp-bad p, .cmp-good p, .cmp-bad li, .cmp-good li { margin: 0; font-size: 12.5px; color: var(--text-2); }
+    .cmp-bad ul, .cmp-good ul { margin: 6px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
 
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    @media (max-width: 820px) {
-      .grid-2, .grid-3, .split-layout, .cmp-pair { grid-template-columns: 1fr; }
-    }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -337,100 +484,133 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title">Tool Design 工具设计（ACI）</div>
-      <nav class="nav-links">
-        <a href="#s-aci" class="active">ACI 闭环</a>
-        <a href="#s-gran">粒度与命名</a>
-        <a href="#s-param">防呆参数与示例</a>
-        <a href="#s-resp">结果裁剪</a>
-        <a href="#s-err">可恢复错误</a>
-      </nav>
-    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
-  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Tool Design · 工具设计（ACI）</span></div>
+      <div class="nav-links">
+        <a href="#s-aci" class="active">01 ACI 闭环</a>
+        <a href="#s-lab">02 Schema 对照推演</a>
+        <a href="#s-gran">03 粒度与命名</a>
+        <a href="#s-param">04 防呆参数</a>
+        <a href="#s-resp">05 结果裁剪</a>
+        <a href="#s-err">06 可恢复错误</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
+    </div>
+  </nav>
 
-  <main class="wrap">
+  <main>
     <!-- 01. ACI Core Loop SVG -->
     <section id="s-aci">
       <div class="sec-head">
         <h2><span class="sec-num">01</span>ACI（Agent-Computer Interface）工具设计闭环</h2>
         <span class="sec-hint">工具是给 LLM 用的 UI，不是把 REST API 1:1 透传</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="split-layout">
-        <div class="svg-box">
-          <svg viewBox="0 0 560 248" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+      <div class="split">
+        <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="td-play">▶ 动态推演</button>
+              <button class="play-btn" id="td-prev">‹</button>
+              <button class="play-btn" id="td-next">›</button>
+            </div>
+            <div class="step-dots" id="td-dots"></div>
+            <span class="step-counter" id="td-counter">1 / 5</span>
+          </div>
+
+          <svg viewBox="0 0 580 264" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
             <defs>
-              <marker id="td-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
               <marker id="td-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
               <marker id="td-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+              <marker id="td-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b83d3d"/></marker>
             </defs>
 
             <!-- 1. Select Tool -->
-            <g class="svg-node active" data-t="0">
-              <rect class="node-bg" x="14" y="22" width="154" height="54" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
-              <text x="91" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 选对工具</text>
-              <text x="91" y="62" text-anchor="middle" font-size="10" fill="#5c5953">粒度合并 + 命名空间 + 边界</text>
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="14" y="20" width="160" height="58" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
+              <text x="94" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 选对工具</text>
+              <text x="94" y="62" text-anchor="middle" font-size="9.8" fill="#5c5953">粒度合并 + 命名空间 + 边界</text>
             </g>
-            <line x1="168" y1="49" x2="198" y2="49" stroke="#d97757" stroke-width="1.8" marker-end="url(#td-o)"/>
+            <path class="flow-edge active" data-edge="0" d="M 174 49 L 206 49" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#td-o)"/>
 
             <!-- 2. Fill Params -->
-            <g class="svg-node" data-t="1">
-              <rect class="node-bg" x="202" y="22" width="156" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="280" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 传对参数</text>
-              <text x="280" y="62" text-anchor="middle" font-size="10" fill="#5c5953">Poka-yoke 防呆 + 示例</text>
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="210" y="20" width="160" height="58" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.5"/>
+              <text x="290" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 传对参数</text>
+              <text x="290" y="62" text-anchor="middle" font-size="9.8" fill="#5c5953">Poka-yoke 防呆 + 示例</text>
             </g>
-            <line x1="358" y1="49" x2="388" y2="49" stroke="#d97757" stroke-width="1.8" marker-end="url(#td-o)"/>
+            <path class="flow-edge" data-edge="1" d="M 370 49 L 402 49" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#td-o)"/>
 
             <!-- 3. Execute -->
-            <g class="svg-node" data-t="2">
-              <rect class="node-bg" x="392" y="22" width="154" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="469" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 执行与校验</text>
-              <text x="469" y="62" text-anchor="middle" font-size="10" fill="#5c5953">Schema 校验 / 业务执行</text>
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="406" y="20" width="160" height="58" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.5"/>
+              <text x="486" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 执行与校验</text>
+              <text x="486" y="62" text-anchor="middle" font-size="9.8" fill="#5c5953">Schema 校验 / 权限门卫</text>
             </g>
 
             <!-- Success Branch -->
-            <line x1="430" y1="76" x2="430" y2="128" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#td-g)"/>
-            <text x="404" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d5b">成功</text>
+            <path class="flow-edge" data-edge="2" d="M 446 78 L 446 134" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#td-g)"/>
+            <text x="420" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d5b">成功</text>
 
-            <g class="svg-node" data-t="3">
-              <rect class="node-bg" x="310" y="132" width="236" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="428" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 高信噪比裁剪返回</text>
-              <text x="428" y="172" text-anchor="middle" font-size="10" fill="#5c5953">去冗余元数据 + concise/分页游标</text>
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="320" y="138" width="246" height="58" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="443" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 高信噪比裁剪返回</text>
+              <text x="443" y="180" text-anchor="middle" font-size="9.8" fill="#5c5953">去冗余元数据 + concise / 分页游标</text>
             </g>
 
             <!-- Error Branch -->
-            <path d="M 510 76 L 510 106 L 146 106 L 146 128" fill="none" stroke="#b8423b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#td-o)"/>
-            <text x="240" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#b8423b">失败 / 报错</text>
+            <path class="flow-edge" data-edge="3" d="M 524 78 L 524 110 L 152 110 L 152 134" fill="none" stroke="#b83d3d" stroke-width="1.7" marker-end="url(#td-r)"/>
+            <text x="256" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#b83d3d">失败 / 报错</text>
 
-            <g class="svg-node" data-t="4">
-              <rect class="node-bg" x="14" y="132" width="264" height="54" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="146" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">5. 可恢复错误引导（Actionable Error）</text>
-              <text x="146" y="172" text-anchor="middle" font-size="10" fill="#5c5953">错在哪 + 怎么改 + 标注禁止重试项</text>
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="14" y="138" width="276" height="58" rx="8" fill="#fbeaea" stroke="#b83d3d" stroke-width="1.5"/>
+              <text x="152" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">5. 可恢复错误引导（Actionable Error）</text>
+              <text x="152" y="180" text-anchor="middle" font-size="9.8" fill="#5c5953">错在哪 + 怎么改 + 标注禁止重试项</text>
             </g>
 
             <!-- Feedback back to Model -->
-            <path d="M 146 186 L 146 220 L 428 220 L 428 186" fill="none" stroke="#78746c" stroke-width="1.5"/>
-            <path d="M 280 220 L 280 234 L 91 234 L 91 80" fill="none" stroke="#d97757" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#td-o)"/>
-            <text x="280" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="#5c5953">回流上下文驱动下一轮自愈或推进</text>
+            <path class="flow-edge" data-edge="4" d="M 152 196 L 152 240 L 94 240 L 94 82" fill="none" stroke="#d97757" stroke-width="1.7" marker-end="url(#td-o)"/>
+            <path class="flow-edge" data-edge="5" d="M 443 196 L 443 240 L 94 240 L 94 82" fill="none" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#td-g)"/>
+            <text x="292" y="232" text-anchor="middle" font-size="10" font-weight="600" fill="#5c5953">回流上下文驱动下一轮自愈或推进</text>
           </svg>
         </div>
 
-        <aside class="side-panel" id="aci-panel"></aside>
+        <aside class="side-panel" id="td-panel"></aside>
       </div>
     </section>
 
-    <!-- 02. Granularity & Naming -->
+    <!-- 02. Interactive Lab: Bad vs Good Tool Schema Comparator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Tool Schema 反模式 vs ACI 最佳实践推演</h2>
+        <span class="sec-hint">对比三种设计对 Token 占用、首轮选型准确率与重试率的影响</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="td-presets">
+          <button class="preset-btn active" data-p="0">反模式：原子 CRUD 爆炸（4 碎接口）</button>
+          <button class="preset-btn" data-p="1">正模式：高内聚任务意图工具</button>
+          <button class="preset-btn" data-p="2">防呆增强：可恢复错误自愈设计</button>
+        </div>
+
+        <div class="meter-grid" id="td-meters"></div>
+        <div class="cmp-pair" id="td-diff"></div>
+        <div class="lab-verdict" id="td-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. Granularity & Naming -->
     <section id="s-gran">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>工具粒度、合并与命名空间</h2>
+        <h2><span class="sec-num">03</span>工具粒度、合并与命名空间</h2>
         <span class="sec-hint">按任务意图抽象，不按底层 CRUD 机械拆分</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="tabs" id="gr-tabs">
         <button class="tab-btn active" data-gr="gran">粒度对比（CRUD vs 任务型）</button>
@@ -440,10 +620,10 @@
       <div class="cmp-pair" id="gr-pair"></div>
     </section>
 
-    <!-- 03. Poka-yoke Parameters & Examples -->
+    <!-- 04. Poka-yoke Parameters & Examples -->
     <section id="s-param">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>防呆参数设计（Poka-yoke）与示例</h2>
+        <h2><span class="sec-num">04</span>防呆参数设计（Poka-yoke）与示例</h2>
         <span class="sec-hint">让模型“很难传错”，胜过事后校验报错</span>
       </div>
 
@@ -487,14 +667,15 @@
       </div>
     </section>
 
-    <!-- 04. Response Shaping & Token Efficiency -->
+    <!-- 05. Response Shaping & Token Efficiency -->
     <section id="s-resp">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>返回结果裁剪与高信噪比设计</h2>
+        <h2><span class="sec-num">05</span>返回结果裁剪与高信噪比设计</h2>
         <span class="sec-hint">工具返回是上下文膨胀的头号元凶</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>优化维度</th><th>反模式（烧 Token / 淹没注意力）</th><th>正模式（高信噪比）</th></tr>
@@ -520,12 +701,13 @@
       </div>
     </section>
 
-    <!-- 05. Actionable / Recoverable Errors -->
+    <!-- 06. Actionable / Recoverable Errors -->
     <section id="s-err">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>可恢复错误设计（Actionable Errors）</h2>
+        <h2><span class="sec-num">06</span>可恢复错误设计（Actionable Errors）</h2>
         <span class="sec-hint">把报错写成「下一步修复指南」，直接减少死循环</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="cmp-pair">
         <div class="cmp-bad">
@@ -555,52 +737,319 @@ Traceback (most recent call last):
   </main>
 
   <script>
-    const aciData = [
+    const aciSteps = [
       {
         badge: "步骤 1 · 选对工具",
         title: "任务型粒度 + 清晰命名空间",
-        desc: "工具数量一多，模型最容易在相近工具间选错。用一致的前缀命名空间（如 github_* / slack_*）并在描述里显式写明「不适用于什么」。",
-        b1: "<strong>黄金原则：</strong>合并高频串行步骤，砍掉模型永远不需要自己拼装的底层 CRUD 接口。"
+        mech: {
+          desc: "工具数量一多，模型最容易在相近工具间选错。用一致的前缀命名空间（如 github_* / slack_*）并在描述里显式写明「何时用 + 不适用于什么」。",
+          bullets: [
+            "按高层业务意图合并高频串行步骤，砍掉模型不需要自己拼装的底层 CRUD。",
+            "同时避免另一极端——塞满 30 个互斥参数的“万能瑞士军刀”。"
+          ],
+          kv: "<strong>黄金原则：</strong>把工具集当给模型设计的精简 CLI，而非数据库表映射。"
+        },
+        example: `// ✅ 明确边界与替代指向
+{
+  "name": "jira_search_issues",
+  "description": "按 JQL 或关键词搜索 Jira 工单列表。仅用于列表检索；查看单条工单完整评论请改用 jira_get_issue。"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>同名异义冲突：</strong>同时暴露 <code>search</code>、<code>find_docs</code>、<code>query_data</code>，模型只能靠猜。",
+            "<strong>描述只写 4 个字：</strong>“查询工单”既没写过滤语法，也没写与详情接口的边界。"
+          ],
+          kv: "<strong>解法：</strong>统一 <code>domain_action_object</code> 命名，每条 description 含“用途 + 排除边界 + 副作用”。"
+        }
       },
       {
         badge: "步骤 2 · 传对参数",
         title: "Poka-yoke 防呆设计与真实示例",
-        desc: "把隐性格式要求变成显式 Enum、语义化参数名（如 absolute_file_path）和示例值，从源头杜绝参数幻觉。",
-        b1: "<strong>实测规律：</strong>给复杂参数加 1–2 个贴近生产的示例，比在 System Prompt 里写一大段警告管用得多。"
+        mech: {
+          desc: "把隐性格式要求变成显式 Enum、语义化参数名（如 absolute_file_path）和真实示例值，从源头杜绝参数幻觉。",
+          bullets: [
+            "用人类可读标识（路径 / owner/repo / 邮箱）替代 32 位随机 UUID。",
+            "能默认分页、排序或过滤的就提供合理 default，减少每轮重复填写。"
+          ],
+          kv: "<strong>实测规律：</strong>给复杂参数加 1–2 个贴近生产的示例，比在 System Prompt 写一大段警告管用得多。"
+        },
+        example: `{
+  "absolute_path": {
+    "type": "string",
+    "description": "仓库内绝对路径，示例：/repo/src/auth.ts"
+  },
+  "date_range": {
+    "type": "string",
+    "description": "ISO 日期区间，示例：2026-01-01..2026-01-31"
+  }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>相对路径歧义：</strong>只写 <code>path</code> 不声明基准目录，模型在切目录后极易拼错路径。",
+            "<strong>自由字符串传枚举：</strong>不给 <code>enum</code>，模型一会儿传 <code>OPEN</code> 一会儿传 <code>in_progress</code>。"
+          ],
+          kv: "<strong>解法：</strong>封闭值一律 <code>enum</code>，复杂字符串必配格式正则与示例。"
+        }
       },
       {
         badge: "步骤 3 · 执行校验",
         title: "先过 Schema 与权限护栏，再执行",
-        desc: "在应用层先做严格参数校验与只读/写权限判定，避免把脏参数透传到真实后端或执行危险命令。",
-        b1: "<strong>原则：</strong>工具本身的只读/破坏性元数据应显式标注（如 MCP Tool Annotations）。"
+        mech: {
+          desc: "在应用层先做严格参数校验（Zod / Pydantic）与只读/写权限判定，避免把脏参数透传到真实后端或执行危险命令。",
+          bullets: [
+            "显式标注工具的只读/幂等/破坏性元数据（如 MCP Tool Annotations）。",
+            "高危写操作进入人工审批（HITL）或双层业务范围检查。"
+          ],
+          kv: "<strong>安全底线：</strong>Schema 校验保结构，Runtime 校验保业务语义与路径/权限边界。"
+        },
+        example: `// Harness 执行前校验
+const parsed = CreateIssueSchema.safeParse(args);
+if (!parsed.success) {
+  return toolError("invalid_args", formatZodHints(parsed.error), true);
+}
+if (tool.destructive && !policy.approved(callId)) {
+  return requestHumanApproval(tool, parsed.data);
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>校验失败直接抛 500 终止 Loop：</strong>剥夺了模型根据报错自纠的机会。",
+            "<strong>轻信模型传入的路径/SQL：</strong>未做白名单与防路径穿越校验直接执行。"
+          ],
+          kv: "<strong>解法：</strong>参数错转结构化 <code>is_error</code> 回传；权限越界硬拦截并标 <code>retryable: false</code>。"
+        }
       },
       {
         badge: "步骤 4 · 结果裁剪",
         title: "当轮裁剪 + 详略开关 + 分页游标",
-        desc: "只把模型做下一步决策真正需要的信息放回上下文，超长内容当轮截断并告知总数与翻页/过滤方式。",
-        b1: "<strong>护缓存：</strong>裁剪必须在写入历史当轮完成，切忌后续轮次回头删改旧 tool_result 击穿 Prompt Cache。"
+        mech: {
+          desc: "只把模型做下一步决策真正需要的信息放回上下文，超长内容当轮截断并告知总数与翻页/过滤方式。",
+          bullets: [
+            "砍掉 etag、avatar_url、内部 node_id 等 30+ 冗余 REST 字段。",
+            "默认 <code>response_format: concise</code>，仅在需要完整正文时显式切 <code>detailed</code>。"
+          ],
+          kv: "<strong>护缓存：</strong>裁剪必须在写入历史当轮完成，切忌后续轮次回头删改旧 tool_result 击穿 Prompt Cache。"
+        },
+        example: `{
+  "total_count": 148,
+  "returned": 10,
+  "has_more": true,
+  "next_cursor": "cur_01J9X",
+  "items": [{ "id": "PR-412", "title": "Fix OAuth refresh", "author": "lin" }],
+  "hint": "结果已按 concise 裁剪，可加 author/label 过滤缩小范围"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>静默截断不告知：</strong>只吐前 20 条却不给 <code>total_count</code>，模型误以为库里一共只有 20 条。",
+            "<strong>直接透传 50KB 原始 JSON：</strong>单次查询就淹没窗口注意力。"
+          ],
+          kv: "<strong>解法：</strong>结构化返回总数、游标与过滤建议，超大载荷落盘只返回路径与摘要。"
+        }
       },
       {
         badge: "步骤 5 · 可恢复错误",
         title: "把错误信息写成下一步行动指南",
-        desc: "返回结构化错误码、具体出错字段与可执行修复建议（如相近文件名、合法枚举值），并明确标注不可重试的权限错误。",
-        b1: "<strong>效果：</strong>高质量错误提示能让模型在下一轮一次自愈，显著降低 Agent Loop 失败率与重试 Token。"
+        mech: {
+          desc: "返回结构化错误码、具体出错字段与可执行修复建议（如相近文件名、合法枚举值），并明确标注不可重试的权限错误。",
+          bullets: [
+            "绝不甩裸 500 或 200 行内部堆栈给模型。",
+            "将可自纠错误（参数/路径）与不可重试错误（403/配额耗尽）清晰分层。"
+          ],
+          kv: "<strong>效果：</strong>高质量 Actionable Error 能让模型在下一轮一次自愈，显著压低重试 Token。"
+        },
+        example: `{
+  "is_error": true,
+  "code": "invalid_enum",
+  "field": "priority",
+  "received": "urgent",
+  "allowed": ["P0", "P1", "P2", "P3"],
+  "hint": "请将 priority 映射为 P0 后重新调用。",
+  "retryable": true
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>403 权限不足未标不可重试：</strong>模型换 5 种参数反复撞墙触发 Doom Loop。",
+            "<strong>只返回 Error 400：</strong>模型看不出哪个字段错，原地重复相同调用。"
+          ],
+          kv: "<strong>解法：</strong>错误响应固定包含 <code>code / field / hint / retryable</code> 四要素。"
+        }
       }
     ];
-    const aciNodes = document.querySelectorAll('#s-aci .svg-node');
-    function renderACI(i) {
-      const d = aciData[i];
-      aciNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
-      document.getElementById('aci-panel').innerHTML = `
-        <span class="side-badge">${d.badge}</span>
-        <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <div class="side-box">${d.b1}</div>
-      `;
-    }
-    aciNodes.forEach((n, idx) => n.onclick = () => renderACI(idx));
-    renderACI(0);
 
+    let curStep = 0;
+    let curTab = 0;
+    let timer = null;
+
+    const panel = document.getElementById('td-panel');
+    const nodes = document.querySelectorAll('#s-aci .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-aci .flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('td-dots');
+    const counter = document.getElementById('td-counter');
+    const playBtn = document.getElementById('td-play');
+
+    aciSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = aciSteps[curStep];
+      let bodyHtml = '';
+      if (curTab === 0) {
+        bodyHtml = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        bodyHtml = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        bodyHtml = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
+      panel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${bodyHtml}
+      `;
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
+    }
+
+    function selectStep(i) {
+      curStep = (i + aciSteps.length) % aciSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => {
+        const ei = Number(e.dataset.edge);
+        const on = (curStep === 0 && ei === 0) ||
+                   (curStep === 1 && ei === 1) ||
+                   (curStep === 2 && (ei === 2 || ei === 3)) ||
+                   (curStep === 3 && ei === 5) ||
+                   (curStep === 4 && ei === 4);
+        e.classList.toggle('active', on);
+      });
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${aciSteps.length}`;
+      renderPanel();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ 动态推演';
+    }
+    function togglePlay() {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    }
+
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    playBtn.onclick = togglePlay;
+    document.getElementById('td-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('td-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive Lab: Bad vs Good Tool Schema Comparator
+    const labPresets = [
+      {
+        meters: [
+          { l: '工具定义 + 中间态 Token', v: '4,850 tok', pct: 92, c: '#b83d3d', s: '4 个碎接口 + 5 轮传递 UUID' },
+          { l: '首轮选型与参数准确率', v: '61%', pct: 61, c: '#b4741c', s: '易漏步或填错 calendar_id' },
+          { l: '平均重试 / 失败率', v: '34%', pct: 34, c: '#b83d3d', s: '缺少枚举与格式提示' }
+        ],
+        leftTitle: '❌ 原子 CRUD 爆炸（4 轮手工拼装）',
+        leftCode: `1. get_user_by_name(name="Alice") -> { uid: "u_9f8a..." }
+2. list_calendars(uid="u_9f8a...") -> { cid: "cal_3b..." }
+3. get_freebusy(cids=["cal_3b..."], start=..., end=...)
+4. create_event(cid="cal_3b...", title=..., slot=...)
+// 问题：每步透传无意义内部 UUID，4 轮延迟 + 极易传错`,
+        rightTitle: '📊 执行轨迹瓶颈',
+        rightCode: `Round 1: 选错 get_user vs search_users
+Round 2: 复述 32 位 calendar_id 少抄 1 位 → 404
+Round 3: 时间没带时区偏移 → 400 Bad Request
+Round 4: 再次重试才成功（消耗 4.8K Token）`,
+        verdict: '<strong>诊断：</strong>1:1 透传底层 REST CRUD 会强迫模型承担无意义的 ID 胶水工作，显著抬高轮次延迟与幻觉出错率。'
+      },
+      {
+        meters: [
+          { l: '工具定义 + 中间态 Token', v: '920 tok', pct: 20, c: '#2e7d5b', s: '较 CRUD 方案直降 81%' },
+          { l: '首轮选型与参数准确率', v: '95%', pct: 95, c: '#2e7d5b', s: '可读邮箱 + 封闭 Enum + 默认值' },
+          { l: '平均重试 / 失败率', v: '4%', pct: 4, c: '#2e7d5b', s: '1 轮闭环完成预约' }
+        ],
+        leftTitle: '✅ 高内聚任务意图工具（1 轮闭环）',
+        leftCode: `{
+  "name": "calendar_schedule_meeting",
+  "description": "查找共同空闲时段并创建会议。仅用于新建会议；改期请用 calendar_reschedule。",
+  "input_schema": {
+    "required": ["attendee_emails", "duration_min", "date"],
+    "properties": {
+      "attendee_emails": { "type": "array", "items": { "type": "string" } },
+      "duration_min": { "type": "integer", "enum": [15, 30, 45, 60], "default": 30 },
+      "date": { "type": "string", "description": "YYYY-MM-DD，示例：2026-12-22" }
+    }
+  }
+}`,
+        rightTitle: '📊 精简响应（concise）',
+        rightCode: `{
+  "status": "scheduled",
+  "event_id": "evt_20261222_01",
+  "slot": "2026-12-22T15:00+08:00 / 30m",
+  "attendees": ["alice@corp.com", "bob@corp.com"]
+}
+// 后端内部完成查人 + 算忙闲 + 建日程，零中间 UUID 暴露`,
+        verdict: '<strong>最佳实践：</strong>按任务意图合并高频串行步骤，用人类可读字段与封闭 Enum 防呆，兼顾低 Token 与高一次通过率。'
+      },
+      {
+        meters: [
+          { l: '工具定义 + 中间态 Token', v: '1,180 tok', pct: 26, c: '#2f6db0', s: '出错当轮自愈，无长堆栈污染' },
+          { l: '首轮选型与参数准确率', v: '93%', pct: 93, c: '#2e7d5b', s: '含边界异常时的最终完成率 99%' },
+          { l: '死循环（Doom Loop）率', v: '< 1%', pct: 2, c: '#2e7d5b', s: 'retryable: false 立即阻断空转' }
+        ],
+        leftTitle: '❌ 裸报错诱发空转',
+        leftCode: `HTTP 409 Conflict
+{"err": "SLOT_BUSY", "trace": "stack... 120 lines"}
+// 模型不知道附近哪个时段空闲，盲猜重试 3 次全部撞墙`,
+        rightTitle: '✅ 防御性可恢复错误（Actionable Error）',
+        rightCode: `{
+  "is_error": true,
+  "code": "slot_conflict",
+  "message": "15:00-15:30 参会人 alice 已有日程",
+  "available_slots": ["16:00+08:00", "17:00+08:00"],
+  "hint": "请从 available_slots 选一个时段重试，或询问用户改日。",
+  "retryable": true
+}`,
+        verdict: '<strong>防死循环关键：</strong>把冲突原因与候选修正项直接放进报错载荷，模型下一轮 1 步自愈；权限不足类错误显式标 <code>retryable: false</code>。'
+      }
+    ];
+
+    function renderLab(idx) {
+      const d = labPresets[idx];
+      document.getElementById('td-meters').innerHTML = d.meters.map(m => `
+        <div class="meter-box">
+          <div class="meter-top">
+            <span class="meter-label">${m.l}</span>
+            <span class="meter-val" style="color:${m.c}">${m.v}</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" style="width:${m.pct}%;background:${m.c};"></div></div>
+          <div class="meter-sub">${m.s}</div>
+        </div>
+      `).join('');
+      const leftCls = idx === 1 ? 'cmp-good' : 'cmp-bad';
+      const rightCls = idx === 0 ? 'cmp-bad' : 'cmp-good';
+      document.getElementById('td-diff').innerHTML = `
+        <div class="${leftCls}"><h4>${d.leftTitle}</h4><pre style="margin-top:8px;"><code>${d.leftCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre></div>
+        <div class="${rightCls}"><h4>${d.rightTitle}</h4><pre style="margin-top:8px;"><code>${d.rightCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre></div>
+      `;
+      document.getElementById('td-verdict').innerHTML = d.verdict;
+      document.querySelectorAll('#td-presets .preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.p) === idx));
+    }
+    document.querySelectorAll('#td-presets .preset-btn').forEach(b => b.onclick = () => renderLab(Number(b.dataset.p)));
+    renderLab(0);
+
+    // 03 Granularity & Naming Tabs
     const grData = {
       gran: {
         bad: `<h4>❌ 1:1 透传底层 CRUD API</h4>
@@ -644,9 +1093,9 @@ Traceback (most recent call last):
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "02 工具粒度、合并与命名空间", "q": "Q1：为什么不能直接把后端的 REST CRUD API 1:1 封装成 Agent 工具？好的工具粒度应该怎么定？", "pts": ["1:1 透传细碎 CRUD 接口会逼模型跑 4–5 轮、反复倒腾无意义的内部 UUID，既浪费 Token 和延迟，又极易在中间步骤传错参数。", "正确做法是按任务意图合并成高内聚工具（如 schedule_meeting 内部完成查人+查忙闲+建日程），同时避免另一极端——塞满 30 个互斥参数的“万能瑞士军刀”。"]}, {"sec": "01 ACI（Agent-Computer In", "q": "Q2：工具数量变多时模型容易选错工具或传错参数，从工具设计（ACI）本身怎么优化？", "pts": ["命名空间与边界描述：统一 service_action 前缀（如 github_get_pr），在 description 里显式写清「何时该用 + 何时不该用（指向替代工具）+ 副作用」。", "参数防呆（Poka-yoke）：用封闭 enum 替代自由字符串、用人类可读标识（路径/owner/repo）替代 32 位随机 UUID，并对日期、路径、过滤语法提供真实 Input Examples。"]}, {"sec": "04 返回结果裁剪与高信噪比设计", "q": "Q3：工具返回结果动辄几万字把上下文撑爆怎么办？裁剪时有什么缓存坑？", "pts": ["三板斧：砍掉无关底层元数据（etag/avatar_url 等）、提供 response_format: concise | detailed 详略开关（默认 concise 可省 60%–80% Token）、超长按上限截断并返回 total_count / has_more / next_cursor 引导模型加过滤条件。", "缓存坑：裁剪必须在写入历史当轮完成，切忌后续轮次回头截断旧 tool_result 击穿 Prompt Cache。"]}, {"sec": "05 可恢复错误设计（Actionable Er", "q": "Q4：如何设计工具的报错信息，才能让模型一次自愈而不是陷入死循环？", "pts": ["绝不直接甩裸 500 或 200 行堆栈；返回结构化可行动错误（Actionable Error）：明确错在哪个字段、为什么错、可执行修复建议（如相近文件名或合法枚举值）。", "对 403 无权限、资源永久不存在等错误显式标 retryable: false，阻止模型徒劳重试触发 Doom Loop。"]}, {"sec": "01 ACI（Agent-Computer In", "q": "Q5：如何持续评估和迭代自己设计的工具好不好用？", "pts": ["看真实 Agent 执行 Trace（Anthropic 推荐“用 Agent 优化给 Agent 的工具”）：统计各工具的选错率、参数校验失败率、平均返回 Token 大小与重试次数。", "哪类参数频繁报错就在 Schema 里加防呆/示例，哪几个工具总是固定连续调用就考虑合并成高层工具。"]}];
+      const _qaData = [{"sec": "03 工具粒度、合并与命名空间", "q": "Q1：为什么不能直接把后端的 REST CRUD API 1:1 封装成 Agent 工具？好的工具粒度应该怎么定？", "pts": ["1:1 透传细碎 CRUD 接口会逼模型跑 4–5 轮、反复倒腾无意义的内部 UUID，既浪费 Token 和延迟，又极易在中间步骤传错参数。", "正确做法是按任务意图合并成高内聚工具（如 schedule_meeting 内部完成查人+查忙闲+建日程），同时避免另一极端——塞满 30 个互斥参数的“万能瑞士军刀”。"]}, {"sec": "01 ACI（Agent-Computer Interface）", "q": "Q2：工具数量变多时模型容易选错工具或传错参数，从工具设计（ACI）本身怎么优化？", "pts": ["命名空间与边界描述：统一 service_action 前缀（如 github_get_pr），在 description 里显式写清「何时该用 + 何时不该用（指向替代工具）+ 副作用」。", "参数防呆（Poka-yoke）：用封闭 enum 替代自由字符串、用人类可读标识（路径/owner/repo）替代 32 位随机 UUID，并对日期、路径、过滤语法提供真实 Input Examples。"]}, {"sec": "05 返回结果裁剪与高信噪比设计", "q": "Q3：工具返回结果动辄几万字把上下文撑爆怎么办？裁剪时有什么缓存坑？", "pts": ["三板斧：砍掉无关底层元数据（etag/avatar_url 等）、提供 response_format: concise | detailed 详略开关（默认 concise 可省 60%–80% Token）、超长按上限截断并返回 total_count / has_more / next_cursor 引导模型加过滤条件。", "缓存坑：裁剪必须在写入历史当轮完成，切忌后续轮次回头截断旧 tool_result 击穿 Prompt Cache。"]}, {"sec": "06 可恢复错误设计（Actionable Errors）", "q": "Q4：如何设计工具的报错信息，才能让模型一次自愈而不是陷入死循环？", "pts": ["绝不直接甩裸 500 或 200 行堆栈；返回结构化可行动错误（Actionable Error）：明确错在哪个字段、为什么错、可执行修复建议（如相近文件名或合法枚举值）。", "对 403 无权限、资源永久不存在等错误显式标 retryable: false，阻止模型徒劳重试触发 Doom Loop。"]}, {"sec": "01 ACI（Agent-Computer Interface）", "q": "Q5：如何持续评估和迭代自己设计的工具好不好用？", "pts": ["看真实 Agent 执行 Trace（Anthropic 推荐“用 Agent 优化给 Agent 的工具”）：统计各工具的选错率、参数校验失败率、平均返回 Token 大小与重试次数。", "哪类参数频繁报错就在 Schema 里加防呆/示例，哪几个工具总是固定连续调用就考虑合并成高层工具。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -691,7 +1140,6 @@ Traceback (most recent call last):
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

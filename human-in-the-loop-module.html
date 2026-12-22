@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +118,60 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +192,120 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 11.7px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Interactive Risk Tier Policy Simulator */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sc-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sc-btn:hover { border-color: var(--accent); color: var(--text); }
+    .sc-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 820px) { .route-grid { grid-template-columns: 1fr; } }
+    .route-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-2);
+      opacity: .52;
+      transition: all .2s;
+    }
+    .route-card.hit-allow { opacity: 1; border-color: #a9d5c0; background: var(--green-soft); box-shadow: 0 2px 8px rgba(46,125,91,.1); }
+    .route-card.hit-confirm { opacity: 1; border-color: #e4c795; background: var(--amber-soft); box-shadow: 0 2px 8px rgba(180,116,28,.12); }
+    .route-card.hit-block { opacity: 1; border-color: #e6b2b2; background: var(--red-soft); box-shadow: 0 2px 8px rgba(184,61,61,.12); }
+    .route-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .route-desc { font-size: 12.1px; color: var(--text-2); }
+    .fatigue-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .fatigue-wrap { grid-template-columns: 1fr; } }
+    .fatigue-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .meter-bar {
+      height: 12px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width .25s, background .25s; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -201,10 +360,6 @@
       color: var(--accent-dark);
     }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -310,7 +465,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -319,10 +473,12 @@
       <div class="brand"><span class="brand-dot"></span><span>Human-in-the-Loop · 人机协同与审批中断</span></div>
       <div class="nav-links">
         <a href="#s-seq" class="active">01 审批中断时序</a>
-        <a href="#s-modes">02 四种决策动作</a>
-        <a href="#s-fatigue">03 防审批疲劳</a>
-        <a href="#s-prod">04 工程安全细节</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-lab">02 风险分级路由</a>
+        <a href="#s-modes">03 四种决策动作</a>
+        <a href="#s-fatigue">04 防审批疲劳</a>
+        <a href="#s-prod">05 工程安全细节</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -332,10 +488,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>HITL 中断、零算力挂起与审批恢复时序图</h2>
         <span class="sec-hint">高危动作前精准刹车，人类拍板后再原地续跑</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="hl-play">▶ 动态推演</button>
+              <button class="play-btn" id="hl-prev">‹</button>
+              <button class="play-btn" id="hl-next">›</button>
+            </div>
+            <div class="step-dots" id="hl-dots"></div>
+            <span class="step-counter" id="hl-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="hl-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -374,15 +541,15 @@
             <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="6" y="74" width="628" height="44" rx="6" fill="transparent"/>
-              <line x1="78" y1="98" x2="232" y2="98" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
+              <line class="flow-edge active" data-edge="0" x1="78" y1="98" x2="232" y2="98" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
               <text x="155" y="90" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b85a3a">1. tool_use(refund_order / prod_sql)</text>
             </g>
 
             <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="6" y="124" width="628" height="52" rx="6" fill="transparent"/>
-              <line x1="238" y1="146" x2="395" y2="146" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
-              <line x1="238" y1="164" x2="556" y2="164" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
+              <line class="flow-edge" data-edge="1" x1="238" y1="146" x2="395" y2="146" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
+              <line class="flow-edge" data-edge="1" x1="238" y1="164" x2="556" y2="164" stroke="#d97757" stroke-width="1.8" marker-end="url(#hl-o)"/>
               <text x="319" y="140" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">2. Interrupt 落盘挂起（释放 Worker）</text>
               <text x="399" y="159" text-anchor="middle" font-size="9.8" fill="#b85a3a">推送可视化审批卡片（含精确参数与 Diff 预览）</text>
             </g>
@@ -390,7 +557,7 @@
             <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="6" y="184" width="628" height="48" rx="6" fill="transparent"/>
-              <line x1="562" y1="208" x2="244" y2="208" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#hl-g)"/>
+              <line class="flow-edge" data-edge="2" x1="562" y1="208" x2="244" y2="208" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#hl-g)"/>
               <text x="403" y="201" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2e7d5b">3. 人类决策：Approve / Edit 参数 / Reject+理由 / Takeover</text>
               <text x="403" y="221" text-anchor="middle" font-size="9.4" fill="#78756d">超时未批按 Fail-Closed 自动取消，绝不默认放行</text>
             </g>
@@ -398,7 +565,7 @@
             <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="6" y="240" width="628" height="52" rx="6" fill="transparent"/>
-              <line x1="238" y1="262" x2="84" y2="262" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
+              <line class="flow-edge" data-edge="3" x1="238" y1="262" x2="84" y2="262" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#hl-b)"/>
               <text x="161" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#2f6db0">4. 校验参数哈希 + 幂等唤醒</text>
               <text x="340" y="279" text-anchor="middle" font-size="9.8" fill="#4a4945">批准 → 执行真实工具；拒绝 → 将人类理由作为 tool_result 喂回模型改方案</text>
             </g>
@@ -416,12 +583,32 @@
       </div>
     </section>
 
-    <!-- 02. Four Human Decision Actions -->
+    <!-- 02. Risk Tier Policy Simulator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>风险分级路由与审批疲劳沙盘（Risk Tier Policy Simulator）</h2>
+        <span class="sec-hint">不同风险等级动作对应的自动放行 / 审批卡片 / 硬拒绝路由与审批疲劳度变化</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="scenario-bar" id="hl-sc-bar">
+          <button class="sc-btn active" data-sc="readonly">Read-only · 只读查询</button>
+          <button class="sc-btn" data-sc="edit">Reversible Edit · 沙箱可逆修改</button>
+          <button class="sc-btn" data-sc="external">External Side-Effect · 外部副作用</button>
+          <button class="sc-btn" data-sc="delete">Destructive Delete · 不可逆毁灭操作</button>
+        </div>
+        <div class="route-grid" id="hl-routes"></div>
+        <div class="fatigue-wrap" id="hl-fatigue"></div>
+      </div>
+    </section>
+
+    <!-- 03. Four Human Decision Actions -->
     <section id="s-modes">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>人类审批的四种标准动作</h2>
+        <h2><span class="sec-num">03</span>人类审批的四种标准动作</h2>
         <span class="sec-hint">好的 HITL 不只是冷冰冰的“同意/拒绝”，更支持纠偏和微调</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="table-wrap" style="margin-top:0;">
         <table>
@@ -454,12 +641,13 @@
       </div>
     </section>
 
-    <!-- 03. Preventing Approval Fatigue -->
+    <!-- 04. Preventing Approval Fatigue -->
     <section id="s-fatigue">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>设计难题：如何防止“审批疲劳（Approval Fatigue）”？</h2>
+        <h2><span class="sec-num">04</span>设计难题：如何防止“审批疲劳（Approval Fatigue）”？</h2>
         <span class="sec-hint">弹窗太频繁 → 用户闭眼狂点同意 → HITL 安全形同虚设</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -479,12 +667,13 @@
       </div>
     </section>
 
-    <!-- 04. Engineering Details -->
+    <!-- 05. Engineering Details -->
     <section id="s-prod">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>生产落地三大安全工程细节</h2>
+        <h2><span class="sec-num">05</span>生产落地三大安全工程细节</h2>
         <span class="sec-hint">防篡改、防双点、防永不超时</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -508,65 +697,268 @@
       {
         badge: "步骤 1 · 触发拦截",
         title: "命中高影响策略，执行前精准刹车",
-        desc: "当模型发出涉及资金、外部发送、权限变更或生产库修改的 tool_use 时，Approval Gate 在真正调用执行器前拦截下来。",
-        bullets: [
-          "审批触发规则必须在 Harness 代码层硬编码/策略引擎判定，绝不能靠模型自己“自觉问一下用户”。"
-        ],
-        kv: "<strong>关键区分：</strong>模型主动在文本里向用户提问是“澄清需求”，而策略层强拦工具调用是“硬安全审批（HITL Gate）”。"
+        mech: {
+          desc: "当模型发出涉及资金、外部发送、权限变更或生产库修改的 tool_use 时，Approval Gate 在真正调用执行器前拦截下来。",
+          bullets: [
+            "审批触发规则必须在 Harness 代码层硬编码/策略引擎判定，绝不能靠模型自己“自觉问一下用户”。"
+          ],
+          kv: "<strong>关键区分：</strong>模型主动在文本里向用户提问是“澄清需求”，而策略层强拦工具调用是“硬安全审批（HITL Gate）”。"
+        },
+        example: `// Approval Gate 在工具执行前同步拦截
+if (policy.requiresApproval(call.name, call.args)) {
+  const argsHash = sha256(canonicalJSON(call.args));
+  throw new InterruptSignal({
+    approval_id: uuid(), tool: call.name, argsHash, ttlSec: 86400
+  });
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>在 Prompt 里嘱咐模型“退款前请先问我”：</strong>间接注入或长上下文遗忘会让模型跳过询问直接调用。",
+            "<strong>未规范化 JSON 就算哈希：</strong>键顺序不同导致合法恢复时校验失败。"
+          ],
+          kv: "<strong>原则：</strong>HITL 触发点必须在工具执行器入口处强制拦截。"
+        }
       },
       {
         badge: "步骤 2 · 零算力挂起",
         title: "状态快照落盘 + 异步多渠道通知",
-        desc: "系统将当前 Session Checkpoint、待审工具参数哈希与风险摘要存入 Durable Store，释放执行线程，并通过前端卡片、Slack 或飞书推送审批请求。",
-        bullets: [
-          "人类可能 3 分钟后批，也可能隔天早上才批，系统必须支持跨重启无缝恢复。"
-        ],
-        kv: "<strong>用户体验：</strong>审批卡片必须一目了然展示“目标对象 + 关键参数 + 变更 Diff”，让审批人 5 秒内能做判断。"
+        mech: {
+          desc: "系统将当前 Session Checkpoint、待审工具参数哈希与风险摘要存入 Durable Store，释放执行线程，并通过前端卡片、Slack 或飞书推送审批请求。",
+          bullets: [
+            "人类可能 3 分钟后批，也可能隔天早上才批，系统必须支持跨重启无缝恢复。"
+          ],
+          kv: "<strong>用户体验：</strong>审批卡片必须一目了然展示“目标对象 + 关键参数 + 变更 Diff”，让审批人 5 秒内能做判断。"
+        },
+        example: `{
+  "checkpoint_id": "cp_92a1",
+  "status": "WAITING_APPROVAL",
+  "pending_call": { "id": "call_7", "name": "refund_order", "args_sha256": "9f4e..." },
+  "expires_at": "2026-12-23T06:00:00Z",
+  "worker_released": true
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>在内存里 await 用户审批：</strong>容器重启、发版或超时断开后整个长任务状态彻底丢失。",
+            "<strong>把挂起等人的 12 小时算进 Agent Wall Time 超时：</strong>任务被误杀。"
+          ],
+          kv: "<strong>架构解耦：</strong>持久化状态机 + 独立审批 TTL 定时器，释放一切计算资源。"
+        }
       },
       {
         badge: "步骤 3 · 人类拍板",
         title: "支持批准、改参、带理由拒绝与接管",
-        desc: "审批人不仅能点同意/拒绝，还能直接修正某个参数（Edit）或输入具体否定原因（Reject + Feedback），把人类领域知识实时注入 Agent 循环。",
-        bullets: [
-          "校验审批人身份与权限（RBAC），防止无权限人员越权替他人点批准。"
-        ],
-        kv: "<strong>超时策略：</strong>超过 TTL 未处理一律 Fail-Closed 自动取消。"
+        mech: {
+          desc: "审批人不仅能点同意/拒绝，还能直接修正某个参数（Edit）或输入具体否定原因（Reject + Feedback），把人类领域知识实时注入 Agent 循环。",
+          bullets: [
+            "校验审批人身份与权限（RBAC），防止无权限人员越权替他人点批准。"
+          ],
+          kv: "<strong>超时策略：</strong>超过 TTL 未处理一律 Fail-Closed 自动取消。"
+        },
+        example: `// 审批回调信号（支持 Edit 修改参数）
+{
+  "approval_id": "apr_5521",
+  "approver": "lin.keyi",
+  "decision": "EDIT_AND_APPROVE",
+  "edited_args": { "order_id": "ORD-881", "amount": 50.00 },
+  "comment": "原金额 500 有误，按 50 元部分退款"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>审批回调不鉴权：</strong>群聊卡片里任何围观路人都能替主管点“同意”。",
+            "<strong>超时自动放行（Fail-Open）：</strong>半夜触发的高危审批没人看，天亮直接自动执行酿成事故。"
+          ],
+          kv: "<strong>铁律：</strong>校验审批人角色 + 超时默认 Fail-Closed 取消。"
+        }
       },
       {
         badge: "步骤 4 · 验签唤醒",
         title: "二次比对参数哈希并幂等续跑",
-        desc: "收到审批 Signal 后，检查该 approval_id 尚未消费、且待执行载荷哈希与审批时一致，然后真正执行工具或把拒绝理由作为 tool_result 喂回模型。",
-        bullets: [
-          "注意协议闭合：即便人类拒绝执行，也必须给模型回传一条对应的 tool_result，绝不能留下悬空 tool_use 导致下一轮 API 报 400！"
-        ],
-        kv: "<strong>细节加分：</strong>拒绝后给模型明确原因，模型往往能立刻调整方案给出安全合规的替代做法。"
+        mech: {
+          desc: "收到审批 Signal 后，检查该 approval_id 尚未消费、且待执行载荷哈希与审批时一致，然后真正执行工具或把拒绝理由作为 tool_result 喂回模型。",
+          bullets: [
+            "注意协议闭合：即便人类拒绝执行，也必须给模型回传一条对应的 tool_result，绝不能留下悬空 tool_use 导致下一轮 API 报 400！"
+          ],
+          kv: "<strong>细节加分：</strong>拒绝后给模型明确原因，模型往往能立刻调整方案给出安全合规的替代做法。"
+        },
+        example: `// 拒绝时必须闭合 tool_use 协议
+{
+  "role": "tool",
+  "tool_call_id": "call_7",
+  "is_error": true,
+  "content": "APPROVAL_REJECTED by lin.keyi: 金额超出单笔授权，请先拆分或改走工单"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>忘记防连点/Webhook 重推：</strong>用户连点两次“同意”，退款工具被重复执行两次。",
+            "<strong>拒绝后直接丢弃 tool_use：</strong>破坏模型消息配对，下一轮 API 直接报 400。"
+          ],
+          kv: "<strong>核心：</strong>一次性状态机 CAS 更新（PENDING → CONSUMED）+ 强制闭合 tool_result。"
+        }
       },
       {
         badge: "步骤 5 · 审计闭环",
         title: "完整留痕，满足企业合规与责任追溯",
-        desc: "将审批人、审批时间、原始参数与修改后参数写入审计日志，形成“AI 提议 + 人类授权 + 系统执行”的完整责任链。",
-        bullets: [
-          "高频被人类拒绝的模式，可沉淀回 Evals 与 Prompt 规范，持续降低 Agent 的越界提议率。"
-        ],
-        kv: "<strong>飞轮效应：</strong>HITL 审批数据本身就是极高质量的偏好对齐与评测标注来源。"
+        mech: {
+          desc: "将审批人、审批时间、原始参数与修改后参数写入审计日志，形成“AI 提议 + 人类授权 + 系统执行”的完整责任链。",
+          bullets: [
+            "高频被人类拒绝的模式，可沉淀回 Evals 与 Prompt 规范，持续降低 Agent 的越界提议率。"
+          ],
+          kv: "<strong>飞轮效应：</strong>HITL 审批数据本身就是极高质量的偏好对齐与评测标注来源。"
+        },
+        example: `{
+  "audit_id": "aud_902",
+  "proposed_by": "agent:finance-v3",
+  "approved_by": "lin.keyi",
+  "decision": "EDIT_AND_APPROVE",
+  "diff": { "amount": [500, 50] },
+  "executed_at": "2026-12-22T06:22:11Z"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只记“已批准”不记 Edit 后的真实参数：</strong>事后追责说不清到底是谁改了金额。",
+            "<strong>审批拒绝数据沉睡在日志里：</strong>错失优化 Agent 策略的最佳信号。"
+          ],
+          kv: "<strong>最佳实践：</strong>每周抽检 Top 10 被拒调用，反哺系统指令与工具 Schema。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('hl-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = hlSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('hl-dots');
+    const counter = document.getElementById('hl-counter');
+    const playBtn = document.getElementById('hl-play');
+
+    hlSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = hlSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + hlSteps.length) % hlSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${hlSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('hl-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('hl-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Risk Tier Policy Simulator
+    const hlScenarios = {
+      readonly: {
+        hit: "allow",
+        fatiguePct: 5,
+        fatigueLabel: "极低 (5%) · 零打扰",
+        fatigueCol: "#2e7d5b",
+        action: `read_file("src/billing.ts") / select_metrics(range="7d")`,
+        note: "只读且在授权资源范围内，直接 Auto-Allow 执行；若对只读也弹窗，审批疲劳会瞬间飙升至 90%+。",
+        card: `// 路由决策：AUTO_ALLOW (L0)
+{ "decision": "ALLOW", "interrupt": false, "audit": "async_light" }`
+      },
+      edit: {
+        hit: "allow",
+        fatiguePct: 18,
+        fatigueLabel: "低 (18%) · 首次确认 / 会话允许",
+        fatigueCol: "#2f6db0",
+        action: `edit_file("worktree/fix-auth/jwt.ts") + run_tests("pytest")`,
+        note: "限定在隔离 Worktree / 草稿态内可逆改动，保留 Git Diff；重复命令支持“Allow for Session”避免连环弹窗。",
+        card: `// 路由决策：SCOPED_AUTO_ALLOW (L1)
+{ "decision": "ALLOW_IN_SANDBOX", "reversible": true, "session_allowlist": true }`
+      },
+      external: {
+        hit: "confirm",
+        fatiguePct: 42,
+        fatigueLabel: "健康可控 (42%) · 高信噪比审批",
+        fatigueCol: "#b4741c",
+        action: `send_customer_email(to="vip@client.com") / refund_order(amount=500)`,
+        note: "触发零算力挂起，推送含精确参数 + 影响面 + Diff 的审批卡片；支持 Approve / Edit / Reject+Feedback。",
+        card: `// 路由决策：HITL_CONFIRM_CARD (L2)
+{ "decision": "INTERRUPT", "args_sha256": "9f4e2a...", "ttl": "24h", "timeout_policy": "FAIL_CLOSED" }`
+      },
+      delete: {
+        hit: "block",
+        fatiguePct: 10,
+        fatigueLabel: "无审批消耗 · 代码层直接拒绝",
+        fatigueCol: "#b83d3d",
+        action: `bash("rm -rf /") / sql("DROP TABLE prod_users")`,
+        note: "不可逆毁灭性操作甚至不应弹窗问人类（防止误点同意酿大祸），必须由代码策略直接 Hard-Block。",
+        card: `// 路由决策：HARD_BLOCK (L3)
+{ "decision": "DENY", "override_by_approval": false, "alert": "SECURITY_P1" }`
+      }
+    };
+
+    function renderHlLab(key) {
+      const s = hlScenarios[key];
+      document.querySelectorAll('#hl-sc-bar .sc-btn').forEach(b => b.classList.toggle('active', b.dataset.sc === key));
+      document.getElementById('hl-routes').innerHTML = `
+        <div class="route-card ${s.hit === 'allow' ? 'hit-allow' : ''}">
+          <div class="route-title" style="color:var(--green)">✓ Auto-Allow（自动放行）</div>
+          <div class="route-desc">L0 只读与 L1 隔离沙箱可逆修改直接执行，保持高自主效率。</div>
+        </div>
+        <div class="route-card ${s.hit === 'confirm' ? 'hit-confirm' : ''}">
+          <div class="route-title" style="color:var(--amber)">⏸ Confirm-Card（挂起审批）</div>
+          <div class="route-desc">L2 对外发送、资金/生产写操作落盘挂起，推送可视卡片待人拍板。</div>
+        </div>
+        <div class="route-card ${s.hit === 'block' ? 'hit-block' : ''}">
+          <div class="route-title" style="color:var(--red)">✕ Hard-Block（硬拒绝）</div>
+          <div class="route-desc">L3 不可逆删库/越权读密钥直接拒绝，禁止通过弹窗审批绕过。</div>
+        </div>
+      `;
+      document.getElementById('hl-fatigue').innerHTML = `
+        <div class="fatigue-box">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:4px;">当前模拟调用：<code>${s.action}</code></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
+            <span>审批疲劳度（Approval Fatigue Meter）</span>
+            <span style="color:${s.fatigueCol};font-family:var(--mono);">${s.fatigueLabel}</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" style="width:${s.fatiguePct}%;background:${s.fatigueCol};"></div></div>
+          <p style="font-size:12.3px;color:var(--text-2);margin-top:6px;">${s.note}</p>
+        </div>
+        <pre>${s.card.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+      `;
+    }
+    document.querySelectorAll('#hl-sc-bar .sc-btn').forEach(b => b.onclick = () => renderHlLab(b.dataset.sc));
+    renderHlLab('readonly');
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -575,9 +967,9 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 HITL 中断、零算力挂起与审批恢复时序图", "q": "Q1：HITL 审批挂起可能持续几小时甚至几天，底层架构怎么保证不占死计算资源且支持重启恢复？", "pts": ["<strong>零算力挂起：</strong>Approval Gate 触发 Interrupt 后，将 Session Checkpoint 与待审载荷落盘至 Durable Store，立即释放 Worker 线程；人类在前端/Slack/飞书点击决策后发送 Signal 唤醒新 Worker 原地续跑。"]}, {"sec": "02 人类审批的四种标准动作", "q": "Q2：人类审批除了简单的 Approve / Reject，还有哪两种高价值交互动作？拒绝后怎么回传给模型？", "pts": ["<strong>四种动作：</strong>Approve（批准执行）、Edit（人工微调参数后放行）、Reject + Feedback（拒绝并给具体修改意见）、Takeover（人工接管）。", "<strong>协议闭合：</strong>即便人类拒绝执行，也必须回传一条带拒绝理由的 tool_result(is_error: true) 闭合 tool_use，既防 API 报 400，又让模型依据反馈改出合规方案。"]}, {"sec": "03 设计难题：如何防止“审批疲劳（Approv", "q": "Q3：什么是“审批疲劳（Approval Fatigue）”？如何避免用户闭眼狂点同意？", "pts": ["<strong>治理手段：</strong>只读与沙箱内可逆操作默认放行；中低危重复操作支持“本会话允许（Session Allowlist）”；批量操作合并为单张 Plan 审批卡；卡片必须展示清晰可读的参数与 Diff 预览而非原始大段 JSON。"]}, {"sec": "04 生产落地三大安全工程细节", "q": "Q4：HITL 恢复执行阶段如何防止 TOCTOU（审批时是命令 A，执行时变成命令 B）和连点双执行？", "pts": ["<strong>哈希绑定 + 幂等状态机：</strong>审批单签名绑定精确的 (tool_name, args_sha256)，恢复执行前二次校验哈希一致；按 approval_id 维护一次性状态机（PENDING → APPROVED/REJECTED）防重复点击或回调重推。"]}, {"sec": "04 生产落地三大安全工程细节", "q": "Q5：审批一直没人点超时了怎么处理？", "pts": ["<strong>Fail-Closed 铁律：</strong>所有挂起审批必须带明确 TTL（如 24h），超时自动转为取消并通知发起人，严禁超时默认自动放行高危操作。"]}];
+      const _qaData = [{"sec": "01 审批中断时序", "q": "Q1：HITL 审批挂起可能持续几小时甚至几天，底层架构怎么保证不占死计算资源且支持重启恢复？", "pts": ["<strong>零算力挂起：</strong>Approval Gate 触发 Interrupt 后，将 Session Checkpoint 与待审载荷落盘至 Durable Store，立即释放 Worker 线程；人类在前端/Slack/飞书点击决策后发送 Signal 唤醒新 Worker 原地续跑。"]}, {"sec": "03 四种决策动作", "q": "Q2：人类审批除了简单的 Approve / Reject，还有哪两种高价值交互动作？拒绝后怎么回传给模型？", "pts": ["<strong>四种动作：</strong>Approve（批准执行）、Edit（人工微调参数后放行）、Reject + Feedback（拒绝并给具体修改意见）、Takeover（人工接管）。", "<strong>协议闭合：</strong>即便人类拒绝执行，也必须回传一条带拒绝理由的 tool_result(is_error: true) 闭合 tool_use，既防 API 报 400，又让模型依据反馈改出合规方案。"]}, {"sec": "04 防审批疲劳", "q": "Q3：什么是“审批疲劳（Approval Fatigue）”？如何避免用户闭眼狂点同意？", "pts": ["<strong>治理手段：</strong>只读与沙箱内可逆操作默认放行；中低危重复操作支持“本会话允许（Session Allowlist）”；批量操作合并为单张 Plan 审批卡；卡片必须展示清晰可读的参数与 Diff 预览而非原始大段 JSON。"]}, {"sec": "05 工程安全细节", "q": "Q4：HITL 恢复执行阶段如何防止 TOCTOU（审批时是命令 A，执行时变成命令 B）和连点双执行？", "pts": ["<strong>哈希绑定 + 幂等状态机：</strong>审批单签名绑定精确的 (tool_name, args_sha256)，恢复执行前二次校验哈希一致；按 approval_id 维护一次性状态机（PENDING → APPROVED/REJECTED）防重复点击或回调重推。"]}, {"sec": "05 工程安全细节", "q": "Q5：审批一直没人点超时了怎么处理？", "pts": ["<strong>Fail-Closed 铁律：</strong>所有挂起审批必须带明确 TTL（如 24h），超时自动转为取消并通知发起人，严禁超时默认自动放行高危操作。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -622,7 +1014,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

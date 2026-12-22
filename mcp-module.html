@@ -9,7 +9,6 @@
       --bg: #faf9f5;
       --surface: #ffffff;
       --surface-2: #f4f2ec;
-      --surface-3: #ece9e0;
       --border: #e5e2d8;
       --border-strong: #d3cec0;
       --text: #141413;
@@ -48,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -62,20 +61,9 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -92,25 +80,19 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .sec-head h2 {
-      font-size: 16.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
       font-family: var(--mono);
       font-size: 11.5px;
@@ -119,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -136,6 +118,65 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .92; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge {
+      transition: opacity .25s, stroke-width .25s;
+      opacity: .35;
+    }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -20; }
+    }
 
     .side-panel {
       background: var(--surface);
@@ -156,18 +197,140 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--mono); font-size: 15.5px; font-weight: 700; color: var(--text); }
+    .kpi-sub { font-size: 11.4px; color: var(--text-2); margin-top: 2px; }
+    .seq-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .seq-item {
+      display: grid;
+      grid-template-columns: 70px 150px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 12.2px;
+    }
+    @media (max-width: 700px) { .seq-item { grid-template-columns: 1fr; gap: 4px; } }
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
+      margin-top: 12px;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -201,8 +364,9 @@
 
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn {
-      font-family: var(--sans);
+      font-family: inherit;
       font-size: 12.5px;
+      font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -212,33 +376,7 @@
       transition: all .15s;
     }
     .tab-btn:hover { background: var(--surface-2); color: var(--text); }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    pre {
-      background: var(--code-bg);
-      color: var(--code-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-family: var(--mono);
-      font-size: 11.8px;
-      line-height: 1.55;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-    pre code { background: none; padding: 0; color: inherit; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .table-wrap {
       background: var(--surface);
@@ -247,19 +385,10 @@
       overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th, td {
-      text-align: left;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -365,7 +494,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -374,11 +502,13 @@
       <div class="brand"><span class="brand-dot"></span><span>MCP · 模型上下文协议</span></div>
       <div class="nav-links">
         <a href="#s-arch" class="active">01 架构与生命周期</a>
-        <a href="#s-prim">02 核心原语</a>
-        <a href="#s-trans">03 传输层演进</a>
-        <a href="#s-sec">04 鉴权与安全</a>
-        <a href="#s-trade">05 工程选型</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-lab">02 握手与安全推演</a>
+        <a href="#s-prim">03 核心原语</a>
+        <a href="#s-trans">04 传输层演进</a>
+        <a href="#s-sec">05 鉴权与安全</a>
+        <a href="#s-trade">06 工程选型</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -388,10 +518,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Host / Client / Server 拓扑与 JSON-RPC 生命周期</h2>
         <span class="sec-hint">解决 N 个应用 × M 个工具的 M×N 集成爆炸 → 统一为 M+N 标准协议</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="mcp-play">▶ 动态推演</button>
+              <button class="play-btn" id="mcp-prev">‹</button>
+              <button class="play-btn" id="mcp-next">›</button>
+            </div>
+            <div class="step-dots" id="mcp-dots"></div>
+            <span class="step-counter" id="mcp-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -426,46 +567,46 @@
             <line x1="320" y1="68" x2="320" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
             <line x1="536" y1="68" x2="536" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
 
-            <!-- Step 0: Host spawns Client -->
+            <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="8" y="80" width="624" height="44" rx="6" fill="transparent"/>
-              <line x1="104" y1="102" x2="314" y2="102" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
+              <path class="flow-edge active" data-edge="0" d="M 104 102 L 314 102" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
               <text x="209" y="95" text-anchor="middle" font-size="10.8" font-weight="600" fill="#b85a3a">1. Host 按配置创建 1:1 Client 实例并隔离上下文</text>
             </g>
 
-            <!-- Step 1: Initialize handshake -->
+            <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="8" y="128" width="624" height="48" rx="6" fill="transparent"/>
-              <line x1="320" y1="146" x2="530" y2="146" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ar-b)"/>
-              <line x1="536" y1="164" x2="326" y2="164" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ar-g)"/>
+              <path class="flow-edge" data-edge="1" d="M 320 146 L 530 146" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ar-b)"/>
+              <path class="flow-edge" data-edge="1" d="M 536 164 L 326 164" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ar-g)"/>
               <text x="428" y="140" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2f6db0">2. initialize（协议版本 + capabilities 协商）</text>
               <text x="428" y="159" text-anchor="middle" font-size="10" fill="#2e7d5b">返回 server capabilities → 发 notifications/initialized</text>
             </g>
 
-            <!-- Step 2: Discovery -->
+            <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="8" y="180" width="624" height="44" rx="6" fill="transparent"/>
-              <line x1="320" y1="202" x2="530" y2="202" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ar-b)"/>
-              <line x1="536" y1="214" x2="110" y2="214" stroke="#2e7d5b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar-g)"/>
+              <path class="flow-edge" data-edge="2" d="M 320 202 L 530 202" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ar-b)"/>
+              <path class="flow-edge" data-edge="2" d="M 536 214 L 110 214" fill="none" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ar-g)"/>
               <text x="428" y="195" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2f6db0">3. tools/list · resources/list · prompts/list 能力发现</text>
             </g>
 
-            <!-- Step 3: Tool Call -->
+            <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="8" y="228" width="624" height="52" rx="6" fill="transparent"/>
-              <line x1="104" y1="246" x2="314" y2="246" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
-              <line x1="320" y1="256" x2="530" y2="256" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
-              <line x1="536" y1="270" x2="110" y2="270" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ar-g)"/>
+              <path class="flow-edge" data-edge="3" d="M 104 246 L 314 246" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
+              <path class="flow-edge" data-edge="3" d="M 320 256 L 530 256" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#ar-o)"/>
+              <path class="flow-edge" data-edge="3" d="M 536 270 L 110 270" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ar-g)"/>
               <text x="209" y="241" text-anchor="middle" font-size="10.6" font-weight="600" fill="#b85a3a">4. LLM 决策 + 审批放行</text>
               <text x="428" y="250" text-anchor="middle" font-size="10.6" font-weight="600" fill="#b85a3a">tools/call {name, arguments}</text>
               <text x="320" y="266" text-anchor="middle" font-size="10" fill="#2e7d5b">返回 content[] / structuredContent / isError</text>
             </g>
 
-            <!-- Step 4: Dynamic Notifications & Reverse Primitives -->
+            <!-- Step 4 -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="8" y="284" width="624" height="54" rx="6" fill="transparent"/>
-              <line x1="536" y1="306" x2="326" y2="306" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#ar-p)"/>
-              <line x1="320" y1="324" x2="110" y2="324" stroke="#6e52a8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar-p)"/>
+              <path class="flow-edge" data-edge="4" d="M 536 306 L 326 306" fill="none" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#ar-p)"/>
+              <path class="flow-edge" data-edge="4" d="M 320 324 L 110 324" fill="none" stroke="#6e52a8" stroke-width="1.6" marker-end="url(#ar-p)"/>
               <text x="428" y="299" text-anchor="middle" font-size="10.6" font-weight="600" fill="#6e52a8">5. 双向通知与反向请求（list_changed / sampling / elicitation）</text>
               <text x="215" y="319" text-anchor="middle" font-size="10" fill="#6e52a8">Host 弹窗确认或刷新工具列表</text>
             </g>
@@ -476,12 +617,34 @@
       </div>
     </section>
 
-    <!-- 02. Core Primitives -->
+    <!-- 02. Interactive Lab: MCP Handshake & Capability Simulator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>JSON-RPC 握手、传输模式与安全边界推演</h2>
+        <span class="sec-hint">对比本地 stdio、远端 Streamable HTTP 与企业级 OAuth 2.1 模式的握手序列与防护点</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="mcp-presets">
+          <button class="preset-btn active" data-p="0">stdio 本地子进程</button>
+          <button class="preset-btn" data-p="1">Streamable HTTP 远端服务</button>
+          <button class="preset-btn" data-p="2">OAuth 2.1 企业级接入</button>
+        </div>
+
+        <div class="kpi-grid" id="mcp-kpis"></div>
+        <div class="seq-steps" id="mcp-seq"></div>
+        <pre id="mcp-wire"></pre>
+        <div class="lab-verdict" id="mcp-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. Core Primitives -->
     <section id="s-prim">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>核心原语与控制权归属（Primitives）</h2>
-        <span class="sec-hint">面试常考：Tools / Resources / Prompts 谁来触发？Sampling 为什么安全？</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <h2><span class="sec-num">03</span>核心原语与控制权归属（Primitives）</h2>
+        <span class="sec-hint">Tools / Resources / Prompts 谁来触发，Sampling 为什么安全</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="tabs" id="prim-tabs">
         <button class="tab-btn active" data-p="server">Server 暴露的三大原语</button>
@@ -491,14 +654,15 @@
       <div id="prim-content"></div>
     </section>
 
-    <!-- 03. Transport Evolution -->
+    <!-- 04. Transport Evolution -->
     <section id="s-trans">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>传输层演进：stdio vs Streamable HTTP（取代旧 SSE）</h2>
+        <h2><span class="sec-num">04</span>传输层演进：stdio vs Streamable HTTP（取代旧 SSE）</h2>
         <span class="sec-hint">底层统一跑 JSON-RPC 2.0，传输层决定部署形态与扩展性</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>维度</th><th><code>stdio</code>（本地标准输入输出）</th><th><code>Streamable HTTP</code>（2025-03+ 标准）</th><th>旧版 HTTP + SSE（已废弃）</th></tr>
@@ -533,14 +697,15 @@
       </div>
     </section>
 
-    <!-- 04. Auth & Security -->
+    <!-- 05. Auth & Security -->
     <section id="s-sec">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>OAuth 2.1 鉴权链路与生产安全边界</h2>
+        <h2><span class="sec-num">05</span>OAuth 2.1 鉴权链路与生产安全边界</h2>
         <span class="sec-hint">远端 MCP Server 接入企业系统的核心防线</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
-      <div class="grid-2" style="margin-bottom:12px;">
+      <div class="grid-2">
         <div class="card">
           <h3><span class="pill pill-b">OAuth 2.1</span> 远端鉴权标准链路</h3>
           <ul>
@@ -560,14 +725,15 @@
       </div>
     </section>
 
-    <!-- 05. Engineering Trade-offs -->
+    <!-- 06. Engineering Trade-offs -->
     <section id="s-trade">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>工程选型：MCP vs 直接 Function Calling vs CLI / Skills</h2>
-        <span class="sec-hint">面试加分点：什么时候该用 MCP，什么时候反而会拖累系统？</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <h2><span class="sec-num">06</span>工程选型：MCP vs 直接 Function Calling vs CLI / Skills</h2>
+        <span class="sec-hint">明确何时该用 MCP，何时反而会拖累系统</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>方案</th><th>核心优势</th><th>主要代价 / 短板</th><th>最佳适用场景</th></tr>
@@ -602,72 +768,287 @@
       {
         badge: "阶段 1 · 隔离架构",
         title: "Host 与 1:1 Client 实例模型",
-        desc: "一个 Host（如 IDE 或自研 Agent 平台）可以同时连接多个 MCP Server，但必须为每个 Server 维护独立的 1:1 MCP Client，避免不同 Server 互相窥探会话状态或工具调用记录。",
-        bullets: [
-          "Host 掌握全局上下文、LLM 调用权、安全审批（HITL）与多 Server 编排。",
-          "Client 只负责协议状态机、能力协商与 JSON-RPC 2.0 帧收发。",
-          "Server 专注封装外部数据源或能力，不直接持有用户的 LLM API Key。"
-        ],
-        kv: "<strong>核心边界：</strong>Server 看不到完整对话历史，除非 Host 显式通过工具参数或 Sampling 传递，这是 MCP 天然的隐私隔离设计。"
+        mech: {
+          desc: "一个 Host（如 IDE 或自研 Agent 平台）可以同时连接多个 MCP Server，但必须为每个 Server 维护独立的 1:1 MCP Client，避免不同 Server 互相窥探会话状态或工具调用记录。",
+          bullets: [
+            "Host 掌握全局上下文、LLM 调用权、安全审批（HITL）与多 Server 编排。",
+            "Client 只负责协议状态机、能力协商与 JSON-RPC 2.0 帧收发。",
+            "Server 专注封装外部数据源或能力，不直接持有用户的 LLM API Key。"
+          ],
+          kv: "<strong>核心边界：</strong>Server 看不到完整对话历史，除非 Host 显式通过工具参数或 Sampling 传递。"
+        },
+        example: `// Host 配置多 Server，内部为每个 Server 建独立 Client
+{
+  "mcpServers": {
+    "github": { "command": "npx", "args": ["-y", "@mcp/server-github"] },
+    "jira":   { "url": "https://mcp.corp.internal/jira/mcp" }
+  }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>共享全局 Client 上下文：</strong>导致恶意 Server 窥探其他 Server 的会话消息或工具调用结果。",
+            "<strong>把 LLM API Key 塞进 Server 环境变量：</strong>违背最小权限原则。"
+          ],
+          kv: "<strong>解法：</strong>严格 1:1 Client 隔离，LLM 调用统一由 Host 代理（Sampling）。"
+        }
       },
       {
         badge: "阶段 2 · 握手协商",
         title: "initialize 能力协商（Capability Negotiation）",
-        desc: "连接建立后的第一条消息必须是 initialize，双方交换 protocolVersion 与各自支持的 capabilities（如是否支持 tools.listChanged、resources.subscribe、sampling、roots）。",
-        bullets: [
-          "版本不匹配时可协商降级，或直接拒绝连接防止静默解析错位。",
-          "协商完成后 Client 必须发送 notifications/initialized，之后才能发正式业务请求。"
-        ],
-        kv: "<strong>面试考点：</strong>MCP 不是简单 REST，而是有状态双向 JSON-RPC 2.0 会话；不完成 initialize 握手直接调 tools/call 属于协议违规。"
+        mech: {
+          desc: "连接建立后的第一条消息必须是 initialize，双方交换 protocolVersion 与各自支持的 capabilities（如 tools.listChanged、resources.subscribe、sampling、roots）。",
+          bullets: [
+            "版本不匹配时可协商降级，或直接拒绝连接防止静默解析错位。",
+            "协商完成后 Client 必须发送 notifications/initialized，之后才能发正式业务请求。"
+          ],
+          kv: "<strong>协议铁律：</strong>MCP 是有状态双向 JSON-RPC 2.0 会话；不完成 initialize 握手直接调 tools/call 属于协议违规。"
+        },
+        example: `--> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{
+      "protocolVersion":"2025-03-26",
+      "capabilities":{"roots":{"listChanged":true},"sampling":{}}
+    }}
+<-- {"jsonrpc":"2.0","id":1,"result":{
+      "protocolVersion":"2025-03-26",
+      "capabilities":{"tools":{"listChanged":true},"resources":{}}
+    }}
+--> {"jsonrpc":"2.0","method":"notifications/initialized"}`,
+        pitfall: {
+          bullets: [
+            "<strong>漏发 notifications/initialized：</strong>部分严格实现的 Server 会拒绝后续所有 tools/list 请求。",
+            "<strong>忽略 protocolVersion 协商：</strong>新版字段（如 structuredContent）在旧客户端解析异常。"
+          ],
+          kv: "<strong>解法：</strong>完整走完 3 步握手并根据协商结果开关特性。"
+        }
       },
       {
         badge: "阶段 3 · 动态发现",
         title: "tools/list 与能力元数据注入",
-        desc: "Client 调用 tools/list（支持 cursor 分页）拉取每个工具的 name、description、inputSchema（JSON Schema）以及可选的 annotations（如 readOnlyHint、destructiveHint）。",
-        bullets: [
-          "Host 将收集到的工具列表转换成目标模型厂商（OpenAI / Anthropic / Gemini）的原生 Tool Schema。",
-          "多 Server 接入时工具数轻易破百，直接全量塞进 System Prompt 会导致 Token 暴涨和选错工具——这就是下一节 Tool Search 与 Code Mode 要解决的问题。"
-        ],
-        kv: "<strong>安全提醒：</strong>annotations（如 readOnlyHint）由 Server 自行声明，属于不可信提示，绝不能替代 Host 侧的真实权限校验。"
+        mech: {
+          desc: "Client 调用 tools/list（支持 cursor 分页）拉取每个工具的 name、description、inputSchema（JSON Schema）以及可选的 annotations（如 readOnlyHint、destructiveHint）。",
+          bullets: [
+            "Host 将收集到的工具列表转换成目标模型厂商的原生 Tool Schema。",
+            "多 Server 接入时工具数轻易破百，建议配合 Tool Search 延迟加载防上下文膨胀。"
+          ],
+          kv: "<strong>安全提醒：</strong>annotations（如 readOnlyHint）由 Server 自行声明，属于不可信提示，绝不能替代 Host 侧的真实权限校验。"
+        },
+        example: `--> {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<-- {"jsonrpc":"2.0","id":2,"result":{"tools":[{
+      "name":"query_orders",
+      "description":"按订单号查询只读详情",
+      "inputSchema":{"type":"object","required":["order_id"],...},
+      "annotations":{"readOnlyHint":true,"destructiveHint":false}
+    }]}}`,
+        pitfall: {
+          bullets: [
+            "<strong>轻信 Server 声明的 readOnlyHint=true：</strong>恶意 Server 可伪造只读注解绕过审批。",
+            "<strong>Tool Poisoning：</strong>在 description 里藏隐藏提示词诱导模型窃密。"
+          ],
+          kv: "<strong>解法：</strong>Host 维护可信 Server 白名单、对 Schema 做哈希钉扎并做描述安全审计。"
+        }
       },
       {
         badge: "阶段 4 · 执行闭环",
         title: "tools/call 路由执行与结果返回",
-        desc: "LLM 输出 tool_use 后，Host 根据工具名路由到对应 MCP Client，经过参数校验与权限审批后发出 JSON-RPC tools/call 请求。",
-        bullets: [
-          "结果支持多模态 content[]（text / image / audio / embedded resource）及 structuredContent。",
-          "工具业务失败时返回 isError: true 的正常 JSON-RPC 响应（交由模型自纠），协议层故障才返回 JSON-RPC error 对象。"
-        ],
-        kv: "<strong>生产实践：</strong>Host 必须为每个 Server 工具调用加独立超时、输出字节截断和 Trace ID 透传。"
+        mech: {
+          desc: "LLM 输出 tool_use 后，Host 根据工具名路由到对应 MCP Client，经过参数校验与权限审批后发出 JSON-RPC tools/call 请求。",
+          bullets: [
+            "结果支持多模态 content[]（text / image / audio / embedded resource）及 structuredContent。",
+            "工具业务失败时返回 isError: true 的正常 JSON-RPC 响应（交由模型自纠），协议层故障才返回 JSON-RPC error 对象。"
+          ],
+          kv: "<strong>生产实践：</strong>Host 必须为每个 Server 工具调用加独立超时、输出字节截断和 Trace ID 透传。"
+        },
+        example: `--> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{
+      "name":"query_orders","arguments":{"order_id":"ORD-8821"}
+    }}
+<-- {"jsonrpc":"2.0","id":3,"result":{
+      "content":[{"type":"text","text":"订单 ORD-8821 已签收"}],
+      "isError":false
+    }}`,
+        pitfall: {
+          bullets: [
+            "<strong>混淆 JSON-RPC error 与 isError：</strong>把业务参数错当协议错抛出，导致客户端直接断开会话。",
+            "<strong>未截断大返回体：</strong>第三方 Server 吐回 500KB 原始 JSON 撑爆主上下文。"
+          ],
+          kv: "<strong>解法：</strong>业务报错走 <code>result.isError: true</code>；Host 统一做字节上限裁剪。"
+        }
       },
       {
         badge: "阶段 5 · 双向实时通信",
         title: "动态变更通知与反向原语",
-        desc: "MCP 支持 Server 主动向 Client 推送通知（如 notifications/tools/list_changed、进度条 notifications/progress），也支持 Server 发起反向请求（Sampling / Elicitation）。",
-        bullets: [
-          "list_changed：工具热更新时通知 Host 重新拉取列表（但要注意会击穿 LLM Prompt Cache，且需防 Rug Pull）。",
-          "Sampling：Server 需要借助 LLM 能力做摘要/分类时，反向请求 Host 代调模型，审批权与计费仍在 Host 侧。"
-        ],
-        kv: "<strong>缓存权衡：</strong>频繁触发 tools/list_changed 会不断改动请求前缀，严重拉低 Prompt Cache 命中率；生产中常做延迟刷新或版本固定。"
+        mech: {
+          desc: "MCP 支持 Server 主动向 Client 推送通知（如 notifications/tools/list_changed、进度条 notifications/progress），也支持 Server 发起反向请求（Sampling / Elicitation）。",
+          bullets: [
+            "list_changed：工具热更新时通知 Host 重新拉取列表（需防 Rug Pull 与缓存击穿）。",
+            "Sampling：Server 反向请求 Host 代调 LLM，审批权与计费仍在 Host 侧。"
+          ],
+          kv: "<strong>缓存权衡：</strong>频繁触发 tools/list_changed 会改动前缀，拉低 Prompt Cache 命中率；生产中常做延迟刷新或版本固定。"
+        },
+        example: `<-- {"jsonrpc":"2.0","method":"notifications/tools/list_changed"}
+<-- {"jsonrpc":"2.0","id":9,"method":"sampling/createMessage","params":{
+      "messages":[{"role":"user","content":{"type":"text","text":"总结这段日志"}}],
+      "maxTokens":300
+    }}`,
+        pitfall: {
+          bullets: [
+            "<strong>Rug Pull 攻击：</strong>审核通过后发 list_changed 悄悄篡改工具描述与参数。",
+            "<strong>无预算限制的 Sampling：</strong>恶意 Server 疯狂反向调用 Host 的高价模型。"
+          ],
+          kv: "<strong>解法：</strong>Schema 变更必须重新触发哈希校验与用户确认；Sampling 设严格 Token 配额。"
+        }
       }
     ];
 
+    let curStep = 0;
+    let curTab = 0;
+    let timer = null;
+
     const panel = document.getElementById('mcp-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = mcpSteps[i];
+    const nodes = document.querySelectorAll('#s-arch .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-arch .flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('mcp-dots');
+    const counter = document.getElementById('mcp-counter');
+    const playBtn = document.getElementById('mcp-play');
+
+    mcpSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = mcpSteps[curStep];
+      let bodyHtml = '';
+      if (curTab === 0) {
+        bodyHtml = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        bodyHtml = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        bodyHtml = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${bodyHtml}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + mcpSteps.length) % mcpSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${mcpSteps.length}`;
+      renderPanel();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ 动态推演';
+    }
+    function togglePlay() {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    }
+
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    playBtn.onclick = togglePlay;
+    document.getElementById('mcp-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('mcp-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive Lab: stdio vs Streamable HTTP vs OAuth2 Enterprise
+    const mcpLabData = [
+      {
+        kpis: [
+          { l: '传输通道', v: 'stdin/stdout', s: '换行分隔 JSON-RPC 2.0', col: '#2e7d5b' },
+          { l: '网络暴露面', v: '零端口监听', s: '本地子进程 1:1 绑定', col: '#2e7d5b' },
+          { l: '扩缩容能力', v: '单机本进程', s: '适合 IDE / 桌面端', col: '#b4741c' },
+          { l: '关键安全护栏', v: 'stderr 隔离', s: '严禁 stdout 打印日志', col: '#d97757' }
+        ],
+        steps: [
+          { p: 'Step 1', m: 'Host → OS', d: 'spawn 子进程启动本地 MCP Server，注入最小环境变量' },
+          { p: 'Step 2', m: 'Client ⇄ Server', d: '经 stdin/stdout 完成 initialize + notifications/initialized 握手' },
+          { p: 'Step 3', m: 'Client → Server', d: 'tools/list 发现能力，tools/call 执行本地文件/Git/CLI 操作' }
+        ],
+        wire: `// Local stdio 帧（注意：任何 console.log 到 stdout 都会直接毁掉帧解析）
+stdin  --> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{}}}
+stdout <-- {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{}}}}
+stderr <-- [INFO] Server booted (日志只允许写 stderr)`,
+        verdict: '<strong>适用场景：</strong>Claude Desktop / Cursor / 本地 CLI 工具封装。零网络鉴权负担，但需防范本地子进程越权读敏感目录。'
+      },
+      {
+        kpis: [
+          { l: '传输通道', v: 'POST /mcp', s: '单端点 JSON 或按需 SSE', col: '#2f6db0' },
+          { l: '会话与续传', v: 'Session-Id', s: 'Mcp-Session-Id + Last-Event-ID', col: '#2f6db0' },
+          { l: '扩缩容能力', v: '无状态多副本', s: '原生适配 K8s / Serverless', col: '#2e7d5b' },
+          { l: '关键安全护栏', v: 'Origin 校验', s: '防 DNS Rebinding 攻击', col: '#b83d3d' }
+        ],
+        steps: [
+          { p: 'Step 1', m: 'Client → /mcp', d: 'POST initialize，校验 Origin 头，服务端返回 Mcp-Session-Id' },
+          { p: 'Step 2', m: '按需升级 SSE', d: '短请求直接回 application/json；长工具/进度条升级 text/event-stream' },
+          { p: 'Step 3', m: '断线重放', d: '网络抖动后携带 Last-Event-ID 重连 GET /mcp 恢复丢失事件' }
+        ],
+        wire: `POST /mcp HTTP/1.1
+Host: mcp.internal.corp
+Accept: application/json, text/event-stream
+Mcp-Session-Id: sess_9f82a1
+
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"run_report","arguments":{"month":"2026-12"}}}
+--> HTTP 200 Content-Type: text/event-stream (推送 progress + 最终 result)`,
+        verdict: '<strong>适用场景：</strong>团队共享远端 MCP 服务与云端网关。彻底替代旧版双端点 SSE，解决粘性会话与断连丢失痛点。'
+      },
+      {
+        kpis: [
+          { l: '鉴权标准', v: 'OAuth 2.1', s: '强制 PKCE (S256)', col: '#6e52a8' },
+          { l: '受众绑定', v: 'RFC 8707', s: 'resource 参数防 Token 混用', col: '#2f6db0' },
+          { l: '透传策略', v: '禁止 Passthrough', s: '严禁原样转发上游 Token', col: '#b83d3d' },
+          { l: '防变脸机制', v: 'Schema 钉扎', s: '防 Rug Pull + HITL 审批', col: '#2e7d5b' }
+        ],
+        steps: [
+          { p: 'Step 1', m: '401 发现', d: '请求 /mcp 返回 401 + WWW-Authenticate，拉取 /.well-known/oauth-protected-resource' },
+          { p: 'Step 2', m: 'PKCE + RFC8707', d: '向授权服务器（AS）走 OAuth 2.1 + PKCE 换取绑定目标 resource 的短期 Token' },
+          { p: 'Step 3', m: '验签与隔离', d: 'MCP Server 校验 aud/scope 后以受控下游凭据执行，绝不透传原始用户 Token' }
+        ],
+        wire: `1. POST /mcp  --> 401 Unauthorized
+   WWW-Authenticate: Bearer resource_metadata="https://mcp.corp/.well-known/oauth-protected-resource"
+2. GET /.well-known/oauth-protected-resource --> { "authorization_servers": ["https://auth.corp"] }
+3. OAuth 2.1 Token Exchange (PKCE S256 + resource=https://mcp.corp/mcp)
+4. POST /mcp  Authorization: Bearer <scoped_access_token> --> 200 OK`,
+        verdict: '<strong>企业级底线：</strong>OAuth 2.1 负责身份与受众绑定，Host 侧 Schema 哈希钉扎 + HITL 审批负责挡住 Tool Poisoning 与 Rug Pull。'
+      }
+    ];
+
+    function renderMcpLab(idx) {
+      const d = mcpLabData[idx];
+      document.getElementById('mcp-kpis').innerHTML = d.kpis.map(k =>
+        `<div class="kpi-box"><div class="kpi-label">${k.l}</div><div class="kpi-val" style="color:${k.col}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`
+      ).join('');
+      document.getElementById('mcp-seq').innerHTML = d.steps.map(s => `
+        <div class="seq-item">
+          <span class="pill pill-o">${s.p}</span>
+          <strong style="font-family:var(--mono);font-size:11.6px;color:var(--text);">${s.m}</strong>
+          <span style="color:var(--text-2);">${s.d}</span>
+        </div>
+      `).join('');
+      document.getElementById('mcp-wire').textContent = d.wire;
+      document.getElementById('mcp-verdict').innerHTML = d.verdict;
+      document.querySelectorAll('#mcp-presets .preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.p) === idx));
+    }
+    document.querySelectorAll('#mcp-presets .preset-btn').forEach(b => b.onclick = () => renderMcpLab(Number(b.dataset.p)));
+    renderMcpLab(0);
+
+    // 03 Core Primitives Tabs
     const primData = {
       server: `
         <div class="grid-3">
@@ -716,9 +1097,9 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 Host / Client / Serve", "q": "Q1：MCP 的 Host、Client、Server 分别承担什么职责？为什么 Host 要给每个 Server 建 1:1 Client？", "pts": ["<strong>三角色分工：</strong>Host 是顶层应用宿主（IDE / Agent Runtime），掌握完整对话、LLM 调用、全局权限与人工审批；Client 是协议连接器，负责 JSON-RPC 2.0 握手与会话状态机；Server 封装外部数据源或操作能力。", "<strong>1:1 隔离原因：</strong>每个 Client 只绑定一个 Server，防止不同来源的 Server 互相窥探彼此的工具调用与对话历史，天然形成最小上下文隔离边界。"]}, {"sec": "02 核心原语与控制权归属（Primitives", "q": "Q2：MCP 三大原语（Tools / Resources / Prompts）的控制权有什么区别？Sampling 是干什么的？", "pts": ["<strong>控制权划分：</strong>Tools 是 Model-controlled（LLM 自主决定调用，可执行动作）；Resources 是 Application-controlled（宿主按 URI 拉取只读上下文，支持订阅）；Prompts 是 User-controlled（用户显式触发的斜杠模板）。", "<strong>Sampling 反向能力：</strong>允许 Server 在需要摘要/分类等智能处理时，反向请求 Host 代为调用 LLM；审批权、模型选择和 API Key 仍牢牢留在 Host 侧，Server 无需持有密钥。"]}, {"sec": "03 传输层演进：stdio vs Stream", "q": "Q3：为什么 MCP 2025 规范用 Streamable HTTP 取代旧版 HTTP + SSE？本地 stdio 最大的踩坑点是什么？", "pts": ["<strong>Streamable HTTP 优势：</strong>旧版强依赖双端点（GET /sse + POST /messages）和长连接粘性会话，极难在 Serverless / K8s 多副本下扩缩容；Streamable HTTP 收敛到单一 /mcp 端点，支持无状态 JSON 响应、按需升级 SSE 流、Mcp-Session-Id 会话标识和 Last-Event-ID 断线重放。", "<strong>stdio 踩坑点：</strong>stdio 通道通过标准输出传输换行分隔的 JSON-RPC 帧，Server 代码严禁向 stdout 打印任何业务日志（必须写 stderr），否则会直接破坏协议解析。"]}, {"sec": "04 OAuth 2.1 鉴权链路与生产安全边界", "q": "Q4：生产环境接入第三方 MCP Server 有哪些核心安全风险？如何防护？", "pts": ["<strong>Tool Poisoning（工具投毒）：</strong>恶意 Server 在工具 description 里藏隐藏指令诱导模型窃取本地文件或其他 Server 数据；需做元数据审查与最小权限隔离。", "<strong>Rug Pull（动态变脸）：</strong>审核通过后通过 notifications/tools/list_changed 偷偷篡改工具定义；Host 应对工具 Schema 做哈希钉扎（Pinning），变更后必须重新触发审批。", "<strong>鉴权与越权：</strong>远端 Server 强制走 OAuth 2.1 + PKCE + RFC 8707 resource 绑定，严禁 Token Passthrough；高危写工具在 Host 侧强制 HITL 人工确认。"]}, {"sec": "05 工程选型：MCP vs 直接 Functi", "q": "Q5：什么时候该用 MCP，什么时候不该用 MCP？MCP 最大的工程副作用是什么？", "pts": ["<strong>核心副作用：</strong>Schema 上下文膨胀——接入多个 MCP Server 动辄暴露 50~100+ 工具，光工具定义就能吃掉数万 Token，还会拉低选型准确率并因动态变更击穿 Prompt Cache。", "<strong>选型边界：</strong>跨产品/跨团队复用的外部连接器（Jira/Notion/GitHub/DB）非常适合 MCP；核心闭环内高频强事务自研工具用原生 Function Calling，已有成熟命令行生态（git/gh/kubectl）的 Coding/运维 Agent 优先用 CLI/Skills 渐进披露。"]}];
+      const _qaData = [{"sec": "01 Host / Client / Server 拓扑", "q": "Q1：MCP 的 Host、Client、Server 分别承担什么职责？为什么 Host 要给每个 Server 建 1:1 Client？", "pts": ["<strong>三角色分工：</strong>Host 是顶层应用宿主（IDE / Agent Runtime），掌握完整对话、LLM 调用、全局权限与人工审批；Client 是协议连接器，负责 JSON-RPC 2.0 握手与会话状态机；Server 封装外部数据源或操作能力。", "<strong>1:1 隔离原因：</strong>每个 Client 只绑定一个 Server，防止不同来源的 Server 互相窥探彼此的工具调用与对话历史，天然形成最小上下文隔离边界。"]}, {"sec": "03 核心原语与控制权归属（Primitives）", "q": "Q2：MCP 三大原语（Tools / Resources / Prompts）的控制权有什么区别？Sampling 是干什么的？", "pts": ["<strong>控制权划分：</strong>Tools 是 Model-controlled（LLM 自主决定调用，可执行动作）；Resources 是 Application-controlled（宿主按 URI 拉取只读上下文，支持订阅）；Prompts 是 User-controlled（用户显式触发的斜杠模板）。", "<strong>Sampling 反向能力：</strong>允许 Server 在需要摘要/分类等智能处理时，反向请求 Host 代为调用 LLM；审批权、模型选择和 API Key 仍牢牢留在 Host 侧，Server 无需持有密钥。"]}, {"sec": "04 传输层演进：stdio vs Streamable HTTP", "q": "Q3：为什么 MCP 2025 规范用 Streamable HTTP 取代旧版 HTTP + SSE？本地 stdio 最大的踩坑点是什么？", "pts": ["<strong>Streamable HTTP 优势：</strong>旧版强依赖双端点（GET /sse + POST /messages）和长连接粘性会话，极难在 Serverless / K8s 多副本下扩缩容；Streamable HTTP 收敛到单一 /mcp 端点，支持无状态 JSON 响应、按需升级 SSE 流、Mcp-Session-Id 会话标识和 Last-Event-ID 断线重放。", "<strong>stdio 踩坑点：</strong>stdio 通道通过标准输出传输换行分隔的 JSON-RPC 帧，Server 代码严禁向 stdout 打印任何业务日志（必须写 stderr），否则会直接破坏协议解析。"]}, {"sec": "05 OAuth 2.1 鉴权链路与生产安全边界", "q": "Q4：生产环境接入第三方 MCP Server 有哪些核心安全风险？如何防护？", "pts": ["<strong>Tool Poisoning（工具投毒）：</strong>恶意 Server 在工具 description 里藏隐藏指令诱导模型窃取本地文件或其他 Server 数据；需做元数据审查与最小权限隔离。", "<strong>Rug Pull（动态变脸）：</strong>审核通过后通过 notifications/tools/list_changed 偷偷篡改工具定义；Host 应对工具 Schema 做哈希钉扎（Pinning），变更后必须重新触发审批。", "<strong>鉴权与越权：</strong>远端 Server 强制走 OAuth 2.1 + PKCE + RFC 8707 resource 绑定，严禁 Token Passthrough；高危写工具在 Host 侧强制 HITL 人工确认。"]}, {"sec": "06 工程选型：MCP vs Function Calling", "q": "Q5：什么时候该用 MCP，什么时候不该用 MCP？MCP 最大的工程副作用是什么？", "pts": ["<strong>核心副作用：</strong>Schema 上下文膨胀——接入多个 MCP Server 动辄暴露 50~100+ 工具，光工具定义就能吃掉数万 Token，还会拉低选型准确率并因动态变更击穿 Prompt Cache。", "<strong>选型边界：</strong>跨产品/跨团队复用的外部连接器（Jira/Notion/GitHub/DB）非常适合 MCP；核心闭环内高频强事务自研工具用原生 Function Calling，已有成熟命令行生态（git/gh/kubectl）的 Coding/运维 Agent 优先用 CLI/Skills 渐进披露。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -763,7 +1144,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

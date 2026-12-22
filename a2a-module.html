@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +118,65 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .92; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: rgba(217, 119, 87, 0.08);
+    }
+    .flow-edge {
+      transition: opacity .25s, stroke-width .25s;
+      opacity: .35;
+    }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -20; }
+    }
 
     .side-panel {
       background: var(--surface);
@@ -134,22 +197,128 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
 
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .state-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .state-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .state-btn:hover { border-color: var(--accent); color: var(--text); }
+    .state-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .state-arrow { color: var(--text-3); font-size: 13px; font-weight: 700; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--text); }
+    .kpi-sub { font-size: 11.4px; color: var(--text-2); margin-top: 2px; }
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
+      margin-top: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--surface);
@@ -179,28 +348,10 @@
       overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th, td {
-      text-align: left;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -306,7 +457,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -315,10 +465,12 @@
       <div class="brand"><span class="brand-dot"></span><span>A2A · Agent-to-Agent 互操作协议</span></div>
       <div class="nav-links">
         <a href="#s-seq" class="active">01 发现与协同时序</a>
-        <a href="#s-tri">02 A2A vs MCP vs AG-UI</a>
-        <a href="#s-sub">03 vs 内部 Subagent</a>
-        <a href="#s-sec">04 企业安全边界</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-lab">02 任务状态机推演</a>
+        <a href="#s-tri">03 A2A vs MCP vs AG-UI</a>
+        <a href="#s-sub">04 vs 内部 Subagent</a>
+        <a href="#s-sec">05 企业安全边界</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -328,10 +480,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>A2A 能力发现、黑盒任务协同与产物交付时序图</h2>
         <span class="sec-hint">让跨团队、跨厂商、不同框架的异构 Agent 像微服务一样标准协作，而不暴露各自内部实现</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="a2-play">▶ 动态推演</button>
+              <button class="play-btn" id="a2-prev">‹</button>
+              <button class="play-btn" id="a2-next">›</button>
+            </div>
+            <div class="step-dots" id="a2-dots"></div>
+            <span class="step-counter" id="a2-counter">1 / 5</span>
+          </div>
+
           <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="a2-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -362,40 +525,40 @@
             <line x1="320" y1="60" x2="320" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
             <line x1="534" y1="60" x2="534" y2="352" stroke="#d3cec0" stroke-dasharray="4 4"/>
 
-            <!-- Step 0: Agent Card Discovery -->
+            <!-- Step 0 -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="10" y="74" width="620" height="48" rx="6" fill="transparent"/>
-              <line x1="106" y1="94" x2="314" y2="94" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#a2-b)"/>
-              <line x1="320" y1="112" x2="112" y2="112" stroke="#d97757" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#a2-o)"/>
+              <path class="flow-edge active" data-edge="0" d="M 106 94 L 314 94" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#a2-b)"/>
+              <path class="flow-edge active" data-edge="0" d="M 320 112 L 112 112" fill="none" stroke="#d97757" stroke-width="1.6" marker-end="url(#a2-o)"/>
               <text x="213" y="88" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">1. GET /.well-known/agent.json 发现能力</text>
               <text x="213" y="107" text-anchor="middle" font-size="9.5" fill="#b85a3a">返回 skills、鉴权方案、流式/Push 能力</text>
             </g>
 
-            <!-- Step 1: Task Creation -->
+            <!-- Step 1 -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="10" y="128" width="620" height="46" rx="6" fill="transparent"/>
-              <line x1="106" y1="152" x2="528" y2="152" stroke="#d97757" stroke-width="1.8" marker-end="url(#a2-o)"/>
+              <path class="flow-edge" data-edge="1" d="M 106 152 L 528 152" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#a2-o)"/>
               <text x="317" y="144" text-anchor="middle" font-size="10.4" font-weight="600" fill="#b85a3a">2. JSON-RPC message/send 或 message/stream（创建 task_id）</text>
             </g>
 
-            <!-- Step 2: Stateful Lifecycle -->
+            <!-- Step 2 -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="10" y="180" width="620" height="58" rx="6" fill="transparent"/>
               <rect x="444" y="188" width="180" height="42" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
               <text x="534" y="205" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2e7d5b">3. 状态机推进</text>
               <text x="534" y="220" text-anchor="middle" font-size="8.8" fill="#4a4945">submitted→working→input-req</text>
-              <line x1="444" y1="209" x2="112" y2="209" stroke="#2e7d5b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#a2-g)"/>
+              <path class="flow-edge" data-edge="2" d="M 444 209 L 112 209" fill="none" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#a2-g)"/>
               <text x="278" y="202" text-anchor="middle" font-size="9.8" fill="#2e7d5b">SSE 实时推进度 / 超长任务走 Webhook Push</text>
             </g>
 
-            <!-- Step 3: Artifacts Delivery -->
+            <!-- Step 3 -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="10" y="246" width="620" height="46" rx="6" fill="transparent"/>
-              <line x1="534" y1="270" x2="112" y2="270" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#a2-g)"/>
+              <path class="flow-edge" data-edge="3" d="M 534 270 L 112 270" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#a2-g)"/>
               <text x="323" y="262" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2e7d5b">4. 状态 completed → 返回多模态 Artifacts（文本 / 文件 / JSON）</text>
             </g>
 
-            <!-- Step 4: Opaque Principle -->
+            <!-- Step 4 -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="10" y="300" width="620" height="44" rx="6" fill="transparent"/>
               <rect x="24" y="308" width="592" height="28" rx="6" fill="#f4f2ec" stroke="#d3cec0"/>
@@ -408,14 +571,50 @@
       </div>
     </section>
 
-    <!-- 02. A2A vs MCP vs AG-UI -->
+    <!-- 02. Interactive Lab: A2A Agent Card & Task State Machine Simulator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Agent Card 发现与 Task 状态机实时推演</h2>
+        <span class="sec-hint">切换任务状态节点，观测 JSON-RPC 请求载荷与 SSE 增量事件流</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="state-rail" id="a2-states">
+          <button class="state-btn active" data-s="0">submitted</button>
+          <span class="state-arrow">→</span>
+          <button class="state-btn" data-s="1">working</button>
+          <span class="state-arrow">→</span>
+          <button class="state-btn" data-s="2">input-required</button>
+          <span class="state-arrow">→</span>
+          <button class="state-btn" data-s="3">completed</button>
+          <span class="state-arrow">/</span>
+          <button class="state-btn" data-s="4">failed</button>
+        </div>
+
+        <div class="kpi-grid" id="a2-kpis"></div>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">JSON-RPC 2.0 交互载荷</div>
+            <pre id="a2-rpc"></pre>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">SSE 流式推送 / Push 帧预览</div>
+            <pre id="a2-sse"></pre>
+          </div>
+        </div>
+        <div class="lab-verdict" id="a2-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. A2A vs MCP vs AG-UI -->
     <section id="s-tri">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>三大 Agent 开放协议全景对比：MCP × A2A × AG-UI</h2>
-        <span class="sec-hint">面试高分总览：三者各管一个连接面，完全互补而非竞争</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <h2><span class="sec-num">03</span>三大 Agent 开放协议全景对比：MCP × A2A × AG-UI</h2>
+        <span class="sec-hint">三者各管一个连接面，完全互补而非竞争</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>协议</th><th>连接方向</th><th>核心抽象</th><th>典型场景</th></tr>
@@ -444,14 +643,15 @@
       </div>
     </section>
 
-    <!-- 03. A2A vs Internal Subagents -->
+    <!-- 04. A2A vs Internal Subagents -->
     <section id="s-sub">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>A2A vs 内部 Subagents：什么时候需要上 A2A？</h2>
+        <h2><span class="sec-num">04</span>A2A vs 内部 Subagents：什么时候需要上 A2A？</h2>
         <span class="sec-hint">同仓库同团队别硬上重协议，跨信任边界才是 A2A 主场</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>维度</th><th>内部 Subagents</th><th>A2A 远端 Agent</th></tr>
@@ -477,12 +677,13 @@
       </div>
     </section>
 
-    <!-- 04. Enterprise Security -->
+    <!-- 05. Enterprise Security -->
     <section id="s-sec">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>A2A 企业落地三大关注点</h2>
+        <h2><span class="sec-num">05</span>A2A 企业落地三大关注点</h2>
         <span class="sec-hint">跨组织委派比单 Agent 更考验身份与超时治理</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -506,65 +707,310 @@
       {
         badge: "步骤 1 · 能力发现",
         title: "通过标准 Agent Card 声明“我是谁、我能做什么”",
-        desc: "每个 A2A 服务端在 /.well-known/agent.json 暴露一份机器可读的 JSON 名片，包含名称、版本、技能（skills）、输入输出模态（文本/文件/表单）以及鉴权要求。",
-        bullets: [
-          "类似 OpenAPI / MCP tools/list，但抽象粒度更高：暴露的是“端到端自治专家能力”，而非底层原子函数。"
-        ],
-        kv: "<strong>企业目录：</strong>内部可建私有 Agent Registry 聚合各部门 Agent Card，供主控 Agent 按需检索委派。"
+        mech: {
+          desc: "每个 A2A 服务端在 /.well-known/agent.json 暴露一份机器可读的 JSON 名片，包含名称、版本、技能（skills）、输入输出模态（文本/文件/表单）以及鉴权要求。",
+          bullets: [
+            "抽象粒度高于 MCP tools/list：暴露的是端到端自治专家能力，而非底层原子函数。",
+            "企业内部可建私有 Agent Registry 聚合各部门 Agent Card，供主控 Agent 按需检索委派。"
+          ],
+          kv: "<strong>发现契约：</strong>Agent Card 同时声明 streaming 与 pushNotifications 支持情况，发起方据此选通信模式。"
+        },
+        example: `GET /.well-known/agent.json
+{
+  "name": "PayrollAuditAgent",
+  "url": "https://payroll-agent.corp/a2a",
+  "capabilities": { "streaming": true, "pushNotifications": true },
+  "authentication": { "schemes": ["OAuth2"] },
+  "skills": [{ "id": "tax_audit", "name": "跨区薪资税务核验" }]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>公开敏感内部能力细节：</strong>Agent Card 可被未鉴权探针读取，不应暴露内部表名或私有路径。",
+            "<strong>把简单 CRUD 包装成 A2A Agent：</strong>过度设计，这类能力应直接走 MCP。"
+          ],
+          kv: "<strong>解法：</strong>敏感技能支持认证后拉取 Extended Agent Card。"
+        }
       },
       {
         badge: "步骤 2 · 任务发起",
         title: "JSON-RPC 2.0 统一支持同步、SSE 流式与异步长任务",
-        desc: "发起方携带用户指令与多模态 Parts 调用 message/send（短任务）或 message/stream（流式实时看进展），远端生成唯一 task_id 管理全生命周期。",
-        bullets: [
-          "支持多轮协作：同一 contextId 下可连续发补充消息。"
-        ],
-        kv: "<strong>协议选型：</strong>基于成熟的 HTTP + JSON-RPC 2.0 + SSE，极易穿过企业防火墙与现有 API 网关。"
+        mech: {
+          desc: "发起方携带用户指令与多模态 Parts 调用 message/send（短任务）或 message/stream（流式实时看进展），远端生成唯一 task_id 管理全生命周期。",
+          bullets: [
+            "支持多轮协作：同一 contextId 下可连续发补充消息。",
+            "基于成熟的 HTTP + JSON-RPC 2.0 + SSE，极易穿过企业防火墙与现有 API 网关。"
+          ],
+          kv: "<strong>数据最小化：</strong>只传子任务必需的参数与附件，严禁转发整段私有聊天历史。"
+        },
+        example: `POST /a2a
+{
+  "jsonrpc": "2.0", "id": "req-1", "method": "message/stream",
+  "params": {
+    "message": {
+      "role": "user",
+      "parts": [{ "type": "text", "text": "核验 2026-Q4 华东区薪资税务差异" }]
+    }
+  }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>长任务误用同步 message/send：</strong>网关 60 秒超时断连，任务状态失联。",
+            "<strong>未传幂等 contextId/taskId：</strong>重发请求导致远端重复跑昂贵任务。"
+          ],
+          kv: "<strong>解法：</strong>秒级用 send，分钟级用 stream，小时级注册 Webhook Push。"
+        }
       },
       {
         badge: "步骤 3 · 状态机与多轮追问",
         title: "内置 input-required 状态支持跨 Agent 澄清",
-        desc: "远端 Agent 执行中若发现缺少关键字段，可将任务置为 input-required 状态并向发起方提问，拿到补充输入后再切回 working 继续跑。",
-        bullets: [
-          "超长任务支持 Push Notification Webhook，发起方无需保持长连接。"
-        ],
-        kv: "<strong>对比 MCP：</strong>MCP 工具调用偏向短平快 RPC；A2A 原生面向分钟级到天级的有状态异步协作任务。"
+        mech: {
+          desc: "远端 Agent 执行中若发现缺少关键字段，可将任务置为 input-required 状态并向发起方提问，拿到补充输入后再切回 working 继续跑。",
+          bullets: [
+            "超长任务支持 Push Notification Webhook，发起方无需保持长连接。",
+            "发起方可随时调用 tasks/cancel 主动中止失控或过期的远端任务。"
+          ],
+          kv: "<strong>对比 MCP：</strong>MCP 工具调用偏向短平快 RPC；A2A 原生面向分钟级到天级的有状态异步协作任务。"
+        },
+        example: `data: {"jsonrpc":"2.0","id":"req-1","result":{
+  "taskId":"tsk_889","status":{
+    "state":"input-required",
+    "message":{"parts":[{"type":"text","text":"缺少税率版本：请确认按 2025 还是 2026 新规？"}]}
+  }
+}}`,
+        pitfall: {
+          bullets: [
+            "<strong>Webhook 回调不验签：</strong>攻击者伪造 completed 事件注入虚假结果。",
+            "<strong>两个 Agent 互相 input-required 死锁：</strong>缺少轮次与超时上限。"
+          ],
+          kv: "<strong>解法：</strong>Push Webhook 强制 HMAC/JWT 验签；跨 Agent 澄清设最大往返次数。"
+        }
       },
       {
         badge: "步骤 4 · 产物交付",
         title: "标准化 Artifacts 输出（支持增量流式分块）",
-        desc: "任务完成后，远端 Agent 将交付物封装为带类型标识的 Artifacts（报告、代码补丁、表格文件、结构化 JSON），清晰与过程聊天文本区分开。",
-        bullets: [
-          "发起方可直接将 Artifact 透传给前端展示或供下一步编排消费。"
-        ],
-        kv: "<strong>清晰契约：</strong>Artifact 是正式交付物，Status Message 是过程进度，二者分离让下游解析极其干净。"
+        mech: {
+          desc: "任务完成后，远端 Agent 将交付物封装为带类型标识的 Artifacts（报告、代码补丁、表格文件、结构化 JSON），清晰与过程聊天文本区分开。",
+          bullets: [
+            "发起方可直接将 Artifact 透传给前端展示或供下一步编排消费。"
+          ],
+          kv: "<strong>清晰契约：</strong>Artifact 是正式交付物，Status Message 是过程进度，二者分离让下游解析极其干净。"
+        },
+        example: `{
+  "taskId": "tsk_889",
+  "status": { "state": "completed" },
+  "artifacts": [{
+    "name": "tax_diff_report.json",
+    "parts": [{ "type": "data", "data": { "anomalyCount": 2, "deltaRMB": 1480.5 } }]
+  }]
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>把最终数据混在自由文本里：</strong>下游编排不得不再调一次 LLM 去正则抠字段。",
+            "<strong>直接返回 50MB 内联 Base64：</strong>打爆 JSON 解析内存。"
+          ],
+          kv: "<strong>解法：</strong>结构化交付走 <code>type: data</code>，大文件通过签名 URI 交付。"
+        }
       },
       {
         badge: "核心原则 · 黑盒自治",
         title: "不暴露内部 Prompt、私有工具与中间思维链",
-        desc: "企业外部 SaaS Agent（如财务、法务、供应链 Agent）不可能把自己的 Prompt 和数据库工具暴露给调用方；A2A 的不透明设计保护了各方商业机密与安全边界。",
-        bullets: [
-          "内部仍各自使用 MCP 连接自己的私有工具，对外统一通过 A2A 协作。"
-        ],
-        kv: "<strong>经典组合：</strong>“对外 A2A 协作，对内 MCP 调工具，对前端 AG-UI 渲染。”"
+        mech: {
+          desc: "企业外部 SaaS Agent（如财务、法务、供应链 Agent）不可能把自己的 Prompt 和数据库工具暴露给调用方；A2A 的不透明设计保护了各方商业机密与安全边界。",
+          bullets: [
+            "内部仍各自使用 MCP 连接自己的私有工具，对外统一通过 A2A 协作。"
+          ],
+          kv: "<strong>经典组合：</strong>“对外 A2A 协作，对内 MCP 调工具，对前端 AG-UI 渲染。”"
+        },
+        example: `[Frontend] <-- AG-UI --> [Orchestrator Agent]
+                              |-- MCP --> Internal DB / GitHub
+                              |-- A2A --> Partner Legal Agent (黑盒)`,
+        pitfall: {
+          bullets: [
+            "<strong>同团队内部强上 A2A：</strong>增加序列化、鉴权和跨网跳数，反而失去共享工作区与统一 Trace 优势。"
+          ],
+          kv: "<strong>解法：</strong>同信任域用内部 Subagent，跨组织/异构框架才用 A2A。"
+        }
       }
     ];
 
+    let curStep = 0;
+    let curTab = 0;
+    let timer = null;
+
     const panel = document.getElementById('a2-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = a2Steps[i];
+    const nodes = document.querySelectorAll('#s-seq .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-seq .flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('a2-dots');
+    const counter = document.getElementById('a2-counter');
+    const playBtn = document.getElementById('a2-play');
+
+    a2Steps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = a2Steps[curStep];
+      let bodyHtml = '';
+      if (curTab === 0) {
+        bodyHtml = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        bodyHtml = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        bodyHtml = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">协议与样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${bodyHtml}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + a2Steps.length) % a2Steps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${a2Steps.length}`;
+      renderPanel();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ 动态推演';
+    }
+    function togglePlay() {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    }
+
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    playBtn.onclick = togglePlay;
+    document.getElementById('a2-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('a2-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive Lab: Task State Machine Simulator
+    const a2States = [
+      {
+        kpis: [
+          { l: '当前 Task 状态', v: 'submitted', s: '已受理入队，分配 task_id', col: '#2f6db0' },
+          { l: '通信模式', v: 'message/stream', s: 'SSE 建立中', col: '#d97757' },
+          { l: '可取消性', v: 'tasks/cancel', s: '随时可中止', col: '#2e7d5b' },
+          { l: 'Artifacts', v: '0 份', s: '尚未产出交付物', col: '#78756d' }
+        ],
+        rpc: `// Client Agent -> Remote Agent
+{
+  "jsonrpc": "2.0", "id": "101",
+  "method": "message/stream",
+  "params": {
+    "id": "tsk_9042",
+    "message": { "role": "user", "parts": [{ "type": "text", "text": "生成 Q4 合规审计报告" }] }
+  }
+}`,
+        sse: `event: status
+data: {"taskId":"tsk_9042","status":{"state":"submitted","timestamp":"2026-12-22T06:00:01Z"},"final":false}`,
+        verdict: '<strong>submitted：</strong>远端已校验 OAuth 身份并接收任务，返回唯一 <code>taskId</code> 供后续订阅、追问或取消。'
+      },
+      {
+        kpis: [
+          { l: '当前 Task 状态', v: 'working', s: '远端黑盒执行中', col: '#d97757' },
+          { l: '内部工具可见性', v: 'Opaque', s: '不暴露内部 MCP/Prompt', col: '#6e52a8' },
+          { l: '进度同步', v: 'SSE / Push', s: '实时推送阶段状态', col: '#2f6db0' },
+          { l: 'Artifacts', v: '分块流式', s: '支持增量 append', col: '#2e7d5b' }
+        ],
+        rpc: `// Remote Agent 内部自治（调用方不可见）：
+// 1. 通过内部 MCP 拉取财务总账与凭证
+// 2. 运行合规规则引擎核对 1,240 条记录
+// 3. 仅对外推送结构化进度摘要`,
+        sse: `event: status
+data: {"taskId":"tsk_9042","status":{"state":"working","message":{"parts":[{"type":"text","text":"已完成 65% 凭证交叉核验..."}]}},"final":false}`,
+        verdict: '<strong>working：</strong>远端在黑盒内自由调用自身 MCP 工具与模型，只向发起方流式上报进度与中间块。'
+      },
+      {
+        kpis: [
+          { l: '当前 Task 状态', v: 'input-required', s: '暂停等待发起方补充输入', col: '#b4741c' },
+          { l: '上下文绑定', v: 'contextId', s: '同会话续跑不丢状态', col: '#2f6db0' },
+          { l: '防死锁护栏', v: 'Max 3 轮', s: '超时自动转人工/取消', col: '#b83d3d' },
+          { l: 'Artifacts', v: '待补充', s: '拿到答案后切回 working', col: '#78756d' }
+        ],
+        rpc: `// Client Agent 补充信息后继续同一 taskId
+{
+  "jsonrpc": "2.0", "id": "102",
+  "method": "message/stream",
+  "params": {
+    "id": "tsk_9042",
+    "message": { "role": "user", "parts": [{ "type": "text", "text": "包含境外子公司，按 IFRS 口径" }] }
+  }
+}`,
+        sse: `event: status
+data: {"taskId":"tsk_9042","status":{"state":"input-required","message":{"parts":[{"type":"text","text":"请确认是否包含境外子公司及会计准则？"}]}},"final":true}`,
+        verdict: '<strong>input-required：</strong>A2A 的核心差异化能力——支持跨组织多轮澄清与人工介入，而非一次性黑盒盲跑。'
+      },
+      {
+        kpis: [
+          { l: '当前 Task 状态', v: 'completed', s: '终态，SSE 流正常闭合', col: '#2e7d5b' },
+          { l: '交付契约', v: 'Artifacts', s: '与过程文本彻底分离', col: '#2e7d5b' },
+          { l: '支持模态', v: 'Text/Data/File', s: '机器可直接消费 JSON', col: '#2f6db0' },
+          { l: '后续动作', v: '归档/渲染', s: '可经 AG-UI 呈现给用户', col: '#6e52a8' }
+        ],
+        rpc: `// Client Agent 读取最终 Task 与 Artifacts
+{
+  "taskId": "tsk_9042",
+  "status": { "state": "completed" },
+  "artifacts": [
+    { "name": "q4_audit.json", "parts": [{ "type": "data", "data": { "passed": true, "findings": 2 } }] }
+  ]
+}`,
+        sse: `event: artifact
+data: {"taskId":"tsk_9042","artifact":{"name":"q4_audit.json","parts":[{"type":"data","data":{"passed":true}}]}}
+event: status
+data: {"taskId":"tsk_9042","status":{"state":"completed"},"final":true}`,
+        verdict: '<strong>completed：</strong>正式交付物通过 <code>artifacts</code> 字段结构化返回，发起方可直接下游编排或透传给前端渲染。'
+      },
+      {
+        kpis: [
+          { l: '当前 Task 状态', v: 'failed', s: '终态，附带明确错误原因', col: '#b83d3d' },
+          { l: '清理动作', v: '释放连接', s: '关闭 SSE / 停止轮询', col: '#b4741c' },
+          { l: '重试策略', v: '按错误码判定', s: '鉴权/数据缺失禁止盲试', col: '#b83d3d' },
+          { l: '审计追踪', v: 'taskId 留痕', s: '跨组织排障唯一凭证', col: '#2f6db0' }
+        ],
+        rpc: `// 远端返回结构化失败原因（或超时触发 tasks/cancel）
+{
+  "jsonrpc": "2.0", "id": "103",
+  "method": "tasks/cancel",
+  "params": { "id": "tsk_9042" }
+}`,
+        sse: `event: status
+data: {"taskId":"tsk_9042","status":{"state":"failed","message":{"parts":[{"type":"text","text":"ERR_UPSTREAM_TIMEOUT: 税务网关响应超时"}]}},"final":true}`,
+        verdict: '<strong>failed / canceled：</strong>清晰终止状态机并释放资源，发起方据此向用户解释或切换备用 Agent，避免无限挂起。'
+      }
+    ];
+
+    function renderA2Lab(idx) {
+      const d = a2States[idx];
+      document.getElementById('a2-kpis').innerHTML = d.kpis.map(k =>
+        `<div class="kpi-box"><div class="kpi-label">${k.l}</div><div class="kpi-val" style="color:${k.col}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`
+      ).join('');
+      document.getElementById('a2-rpc').textContent = d.rpc;
+      document.getElementById('a2-sse').textContent = d.sse;
+      document.getElementById('a2-verdict').innerHTML = d.verdict;
+      document.querySelectorAll('#a2-states .state-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.s) === idx));
+    }
+    document.querySelectorAll('#a2-states .state-btn').forEach(b => b.onclick = () => renderA2Lab(Number(b.dataset.s)));
+    renderA2Lab(0);
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -573,9 +1019,9 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "02 三大 Agent 开放协议全景对比：MCP", "q": "Q1：MCP、A2A、AG-UI 三大开放协议各自解决什么连接面？它们是竞争还是互补？", "pts": ["<strong>完全互补：</strong>MCP 管垂直方向（Agent ↔ 外部工具/数据源）；A2A 管水平方向（跨团队/跨厂商异构 Agent ↔ Agent 黑盒任务协同）；AG-UI 管交互面（Agent 后端 ↔ 前端 UI 事件流与共享状态）。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时", "q": "Q2：A2A 的 Agent Card 是什么？为什么强调“黑盒不透明（Opaque Execution）”原则？", "pts": ["<strong>能力名片与隐私边界：</strong>远端在 /.well-known/agent.json 暴露机器可读的能力清单、模态与鉴权方式；黑盒原则确保远端 Agent 只通过 Task 状态和 Artifacts 交付结果，不向外暴露私有 Prompt、内部工具和商业逻辑。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时", "q": "Q3：A2A 任务状态机里 input-required 和 Webhook Push 分别解决什么场景？", "pts": ["<strong>异步与澄清：</strong>input-required 支持远端 Agent 在缺少关键参数时暂停并向发起方追问；Push Notification Webhook 让耗时数小时的长任务无需死撑 SSE 长连接，完成后异步回调通知。"]}, {"sec": "03 A2A vs 内部 Subagents：什", "q": "Q4：同一个代码库/团队内的多 Agent 协作，该用内部 Subagents 还是上 A2A？", "pts": ["<strong>选型边界：</strong>同团队同 Harness 内部直接用 Subagent（进程内/轻量 IPC，毫秒级且易共享 Trace 与工作区）；跨部门、跨公司、异构框架集成时才上 A2A。"]}, {"sec": "04 A2A 企业落地三大关注点", "q": "Q5：向外部 A2A Agent 委派任务时，有哪些核心安全注意事项？", "pts": ["<strong>三大要点：</strong>① 严格按 Agent Card 走企业 OAuth/OIDC 鉴权；② 数据最小化，只传完成子任务所需最小上下文，绝不转发全量私有对话；③ Webhook 回调验签并支持 tasks/cancel 超时取消。"]}];
+      const _qaData = [{"sec": "03 三大 Agent 开放协议全景对比：MCP × A2A × AG-UI", "q": "Q1：MCP、A2A、AG-UI 三大开放协议各自解决什么连接面？它们是竞争还是互补？", "pts": ["<strong>完全互补：</strong>MCP 管垂直方向（Agent ↔ 外部工具/数据源）；A2A 管水平方向（跨团队/跨厂商异构 Agent ↔ Agent 黑盒任务协同）；AG-UI 管交互面（Agent 后端 ↔ 前端 UI 事件流与共享状态）。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时序图", "q": "Q2：A2A 的 Agent Card 是什么？为什么强调“黑盒不透明（Opaque Execution）”原则？", "pts": ["<strong>能力名片与隐私边界：</strong>远端在 /.well-known/agent.json 暴露机器可读的能力清单、模态与鉴权方式；黑盒原则确保远端 Agent 只通过 Task 状态和 Artifacts 交付结果，不向外暴露私有 Prompt、内部工具和商业逻辑。"]}, {"sec": "01 A2A 能力发现、黑盒任务协同与产物交付时序图", "q": "Q3：A2A 任务状态机里 input-required 和 Webhook Push 分别解决什么场景？", "pts": ["<strong>异步与澄清：</strong>input-required 支持远端 Agent 在缺少关键参数时暂停并向发起方追问；Push Notification Webhook 让耗时数小时的长任务无需死撑 SSE 长连接，完成后异步回调通知。"]}, {"sec": "04 A2A vs 内部 Subagents", "q": "Q4：同一个代码库/团队内的多 Agent 协作，该用内部 Subagents 还是上 A2A？", "pts": ["<strong>选型边界：</strong>同团队同 Harness 内部直接用 Subagent（进程内/轻量 IPC，毫秒级且易共享 Trace 与工作区）；跨部门、跨公司、异构框架集成时才上 A2A。"]}, {"sec": "05 A2A 企业落地三大关注点", "q": "Q5：向外部 A2A Agent 委派任务时，有哪些核心安全注意事项？", "pts": ["<strong>三大要点：</strong>① 严格按 Agent Card 走企业 OAuth/OIDC 鉴权；② 数据最小化，只传完成子任务所需最小上下文，绝不转发全量私有对话；③ Webhook 回调验签并支持 tasks/cancel 超时取消。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -620,7 +1066,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>
