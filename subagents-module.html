@@ -3,61 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subagents 子智能体 · 知识图解</title>
+  <title>Subagents · 子智能体</title>
   <style>
     :root {
       --bg: #faf9f5;
       --surface: #ffffff;
-      --surface-2: #f3f1ea;
-      --border: #e6e2d8;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
       --text: #141413;
-      --muted: #5c5953;
-      --subtle: #78746c;
+      --text-2: #4a4945;
+      --text-3: #78756d;
       --accent: #d97757;
-      --accent-hover: #c6613f;
-      --accent-soft: #fdf3ef;
-      --accent-border: #f0c6b6;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
       --green: #2e7d5b;
-      --green-soft: #eef7f2;
-      --green-border: #bbe0ce;
-      --amber: #b4690e;
-      --amber-soft: #fdf6ec;
-      --amber-border: #f1d5a7;
-      --red: #b8423b;
-      --red-soft: #fdf1f0;
-      --red-border: #f0c2bf;
-      --purple: #6d549a;
-      --purple-soft: #f5f2fa;
-      --purple-border: #d7cbeb;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
       --code-bg: #1c1b1a;
-      --code-text: #eae6df;
+      --code-text: #edeae2;
       --radius: 10px;
-      --radius-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .topbar {
+    .top-nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -66,158 +61,320 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
       text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      transition: all 0.15s;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
     }
-    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
-    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      scroll-margin-top: 62px;
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
     }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 54px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-family: var(--font-mono);
     }
-    .sec-hint { font-size: 12px; color: var(--subtle); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .split-layout {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.88fr);
+      grid-template-columns: minmax(0, 1.42fr) minmax(320px, 1fr);
       gap: 14px;
-      align-items: stretch;
+      align-items: start;
     }
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
-    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
-    code {
-      font-family: var(--font-mono);
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Dynamic playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
       font-size: 12px;
-      background: #ece8df;
-      color: #141413;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    /* Animated SVG flow */
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
+
+    /* Right-side 3-tab drill-down panel */
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.2px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
       padding: 1px 5px;
       border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
+
+    .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 5px; }
+    .stack-bar {
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      transition: width .4s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); }
+    .kpi-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
     }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
+      font-family: inherit;
+      border: 1px solid var(--border-strong);
       background: var(--surface-2);
-      color: var(--muted);
+      color: var(--text-2);
       padding: 5px 11px;
       border-radius: 7px;
       font-size: 12.2px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all .15s;
     }
-    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
     .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-
-    .svg-box {
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow-x: auto;
     }
-
-    .side-panel {
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .side-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-    }
-    .side-panel h3 { margin: 0; font-size: 14.5px; }
-    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .side-box {
-      font-size: 12.2px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .side-box strong { color: var(--accent-hover); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
 
     .callout {
-      border-radius: var(--radius-sm);
-      padding: 10px 13px;
-      font-size: 12.8px;
-      margin-top: 12px;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.7px;
       border: 1px solid;
     }
-    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
-    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
-    .callout-danger { background: var(--red-soft); border-color: var(--red-border); color: #8c2f29; }
+    .callout-good { background: var(--green-soft); border-color: #b7decb; color: #1f573f; }
+    .callout-danger { background: var(--red-soft); border-color: #eab8b8; color: #8c2f29; }
 
-    @media (max-width: 820px) {
-      .grid-2, .grid-3, .split-layout { grid-template-columns: 1fr; }
-    }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -244,18 +401,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -307,133 +454,169 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title">Subagents 子智能体</div>
-      <nav class="nav-links">
-        <a href="#s-modes" class="active">两种协作模式</a>
-        <a href="#s-ctx">上下文分与合</a>
-        <a href="#s-perm">权限与并发写</a>
-        <a href="#s-sync">同步与异步容错</a>
-        <a href="#s-trade">成本与选型</a>
-      </nav>
-    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
-  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Subagents · 子智能体</span></div>
+      <div class="nav-links">
+        <a href="#s-ctx" class="active">01 隔离分合总览</a>
+        <a href="#s-lab">02 扇出隔离推演</a>
+        <a href="#s-modes">03 两种协作模式</a>
+        <a href="#s-perm">04 权限与并发写</a>
+        <a href="#s-sync">05 同步异步容错</a>
+        <a href="#s-trade">06 成本与选型</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
+    </div>
+  </nav>
 
-  <main class="wrap">
-    <!-- 01. Agents as Tools vs Handoffs (Interactive Sequence SVG) -->
+  <main>
+    <!-- 01. Context Isolation & Delegation Lifecycle (Overview SVG) -->
+    <section id="s-ctx">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>子智能体上下文隔离与「分与合」全链路</h2>
+        <span class="sec-hint">50K 中间噪音留在子沙箱消化，主窗口只收浓缩结论 + 原始引用</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
+
+      <div class="split">
+        <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="sb-play">▶ 动态推演</button>
+              <button class="play-btn" id="sb-prev">‹</button>
+              <button class="play-btn" id="sb-next">›</button>
+            </div>
+            <div class="step-dots" id="sb-dots"></div>
+            <span class="step-counter" id="sb-counter">1 / 4</span>
+          </div>
+
+          <svg viewBox="0 0 620 264" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="sa-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="sa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+              <marker id="sa-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#6e52a8"/></marker>
+            </defs>
+
+            <!-- Node 0: Main Agent -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="14" y="36" width="160" height="176" rx="10" fill="#f9ebe5" stroke="#d97757" stroke-width="1.7"/>
+              <text x="94" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b85a3a">1. Main Agent</text>
+              <text x="94" y="84" text-anchor="middle" font-size="10" fill="#4a4945">清爽主上下文 (~10K)</text>
+              <rect x="26" y="102" width="136" height="44" rx="6" fill="#ffffff" stroke="#ecc6b6"/>
+              <text x="94" y="121" text-anchor="middle" font-size="9.8" font-weight="600" fill="#141413">编写最小必要 Brief</text>
+              <text x="94" y="136" text-anchor="middle" font-size="9.2" fill="#78756d">目标 + 禁区 + 回传格式</text>
+              <rect x="26" y="156" width="136" height="42" rx="6" fill="#e7f4ee" stroke="#b7decb"/>
+              <text x="94" y="174" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">保 Prompt Cache</text>
+              <text x="94" y="189" text-anchor="middle" font-size="9.2" fill="#4a4945">不塞 20 份原始大文件</text>
+            </g>
+
+            <!-- Edge 0: Brief dispatch -->
+            <path class="flow-edge active" data-edge="0" d="M 174 84 L 246 84" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#sa-o)"/>
+            <text x="210" y="74" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b85a3a">委派 Brief</text>
+
+            <!-- Node 1: Isolated Subagent -->
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="250" y="24" width="194" height="196" rx="10" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.6"/>
+              <text x="347" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#6e52a8">2. Subagent 隔离沙箱</text>
+              <rect x="264" y="62" width="166" height="40" rx="6" fill="#ffffff" stroke="#d7cbeb"/>
+              <text x="347" y="79" text-anchor="middle" font-size="9.8" font-weight="600" fill="#141413">多轮 Grep / 读大文件</text>
+              <text x="347" y="94" text-anchor="middle" font-size="9.2" fill="#78756d">只读工具 + 便宜快模型</text>
+              <rect x="264" y="112" width="166" height="42" rx="6" fill="#fbf3e4" stroke="#edd09f"/>
+              <text x="347" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b4741c">消化 ~50K 中间噪音</text>
+              <text x="347" y="145" text-anchor="middle" font-size="9.2" fill="#7c4707">独立 max_steps · 用完即弃</text>
+              <text x="347" y="182" text-anchor="middle" font-size="9.6" font-weight="600" fill="#6e52a8">max_depth = 1 (防 Fork Bomb)</text>
+              <text x="347" y="200" text-anchor="middle" font-size="9.2" fill="#78756d">独立超时与容错隔离</text>
+            </g>
+
+            <!-- Edge 1: Write artifact -->
+            <path class="flow-edge" data-edge="1" d="M 444 114 L 486 114" fill="none" stroke="#6e52a8" stroke-width="2" marker-end="url(#sa-p)"/>
+
+            <!-- Node 2: Shared Artifact / Workspace -->
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="490" y="46" width="118" height="144" rx="10" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.6"/>
+              <text x="549" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d5b">3. 共享产物</text>
+              <text x="549" y="96" text-anchor="middle" font-size="9.6" fill="#4a4945">Workspace 文件</text>
+              <text x="549" y="114" text-anchor="middle" font-size="9.6" fill="#4a4945">Git Worktree</text>
+              <text x="549" y="132" text-anchor="middle" font-size="9.6" fill="#4a4945">Artifact Ref</text>
+              <text x="549" y="160" text-anchor="middle" font-size="9" fill="#2e7d5b">按路径回查原文</text>
+              <text x="549" y="174" text-anchor="middle" font-size="9" fill="#2e7d5b">防传话失真</text>
+            </g>
+
+            <!-- Edge 2 -> 3: Synthesis Return -->
+            <path class="flow-edge" data-edge="2" d="M 549 190 L 549 240 L 214 240" fill="none" stroke="#2e7d5b" stroke-width="2" marker-end="url(#sa-g)"/>
+            <path class="flow-edge" data-edge="3" d="M 250 176 L 178 176" fill="none" stroke="#2e7d5b" stroke-width="2" marker-end="url(#sa-g)"/>
+
+            <!-- Node 3: Synthesis Pill -->
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="14" y="224" width="196" height="32" rx="7" fill="#ffffff" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="112" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d5b">4. 回传 500 tok 结论 + 引用</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="sb-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Interactive Simulator: Main-only vs Subagent Fan-out -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Main-only vs Subagent 扇出隔离推演器</h2>
+        <span class="sec-hint">以“调研 5 个代码模块（每模块 30K 原始日志/文件）”为例，对比主窗口污染与并发提速</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="fan-presets">
+          <button class="preset-btn active" data-f="0">单主 Agent 串行（0 子智能体）</button>
+          <button class="preset-btn" data-f="1">1 个子智能体顺序消化</button>
+          <button class="preset-btn" data-f="3">3 路 Subagent 并发扇出</button>
+          <button class="preset-btn" data-f="5">5 路 Subagent 全并行扇出</button>
+        </div>
+
+        <div class="bar-label">
+          <span><strong>主 Agent 上下文窗口占用</strong>（安全线 200K）</span>
+          <span id="fan-bar-txt" style="font-family:var(--mono);font-weight:700;"></span>
+        </div>
+        <div class="stack-bar" id="fan-bar"></div>
+
+        <div class="kpi-grid" id="fan-kpis"></div>
+        <div class="lab-verdict" id="fan-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. Agents as Tools vs Handoffs -->
     <section id="s-modes">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>两大协作模式：Agents as Tools vs Handoffs</h2>
+        <h2><span class="sec-num">03</span>两大协作模式：Agents as Tools vs Handoffs</h2>
         <span class="sec-hint">核心差异：谁握着与用户的对话控制权</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="tabs" id="mode-tabs">
         <button class="tab-btn active" data-md="tool">模式 A：Agents as Tools（主控留权）</button>
         <button class="tab-btn" data-md="handoff">模式 B：Handoffs（交接控制权）</button>
       </div>
 
-      <div class="split-layout">
-        <div class="svg-box" id="mode-svg"></div>
-        <aside class="side-panel" id="mode-panel"></aside>
+      <div class="split">
+        <div class="diagram-box" id="mode-svg"></div>
+        <aside class="side-panel" id="mode-panel" style="position:static;"></aside>
       </div>
     </section>
 
-    <!-- 02. Context Isolation: Briefing & Synthesis -->
-    <section id="s-ctx">
-      <div class="sec-head">
-        <h2><span class="sec-num">02</span>上下文隔离与「分与合」工程</h2>
-        <span class="sec-hint">把 50K 中间噪音留在子上下文消化，主上下文只收浓缩结论</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
-
-      <div class="svg-box" style="margin-bottom: 12px;">
-        <svg viewBox="0 0 760 176" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
-          <defs>
-            <marker id="ca-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
-            <marker id="ca-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
-          </defs>
-
-          <!-- Main Context -->
-          <rect x="14" y="28" width="176" height="118" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="1.8"/>
-          <text x="102" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#a84e31">主 Agent 上下文</text>
-          <text x="102" y="76" text-anchor="middle" font-size="10.8" fill="#5c5953">保持清爽 (~10K tok)</text>
-          <rect x="28" y="92" width="148" height="40" rx="6" fill="#fff" stroke="#f0c6b6"/>
-          <text x="102" y="110" text-anchor="middle" font-size="10.2" font-weight="600" fill="#141413">不直接塞进 20 份大文件</text>
-          <text x="102" y="124" text-anchor="middle" font-size="10" fill="#78746c">保 Prompt Cache 与注意力</text>
-
-          <!-- Brief arrow -->
-          <line x1="190" y1="56" x2="292" y2="56" stroke="#d97757" stroke-width="1.8" marker-end="url(#ca-o)"/>
-          <text x="241" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c6613f">① 委派 Brief (最小上下文)</text>
-
-          <!-- Subagent Isolated Box -->
-          <rect x="298" y="18" width="236" height="140" rx="8" fill="#f5f2fa" stroke="#6d549a" stroke-width="1.6" stroke-dasharray="5 3"/>
-          <text x="416" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#523d78">子 Agent 独立沙箱上下文</text>
-          <rect x="314" y="52" width="204" height="32" rx="6" fill="#fff" stroke="#d7cbeb"/>
-          <text x="416" y="72" text-anchor="middle" font-size="10.5" fill="#141413">多轮 grep / 读 20 个文件 / 试错</text>
-          <rect x="314" y="92" width="204" height="28" rx="6" fill="#fdf6ec" stroke="#f1d5a7"/>
-          <text x="416" y="110" text-anchor="middle" font-size="10.3" font-weight="600" fill="#7c4707">消化 ~50K 中间噪音（用完即弃）</text>
-          <text x="416" y="142" text-anchor="middle" font-size="10.2" fill="#5c5953">大产物写入共享 Workspace 文件</text>
-
-          <!-- Return arrow -->
-          <line x1="298" y1="126" x2="196" y2="126" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ca-g)"/>
-          <text x="247" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f573f">② 回传 500 tok 结论 + 引用</text>
-
-          <!-- Shared Workspace -->
-          <line x1="534" y1="88" x2="584" y2="88" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ca-g)"/>
-          <rect x="590" y="38" width="154" height="100" rx="8" fill="#eef7f2" stroke="#2e7d5b"/>
-          <text x="667" y="64" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1f573f">共享产物 / 文件</text>
-          <text x="667" y="86" text-anchor="middle" font-size="10.2" fill="#5c5953">传路径 Artifact Ref</text>
-          <text x="667" y="104" text-anchor="middle" font-size="10.2" fill="#5c5953">不把万字原文塞进</text>
-          <text x="667" y="120" text-anchor="middle" font-size="10.2" fill="#5c5953">tool_result 返回值</text>
-        </svg>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>「分」：高质量委派 Brief 4 要素</h3>
-          <ul>
-            <li><strong>明确目标与验收标准</strong>：告诉子 Agent 做到什么程度算完成。</li>
-            <li><strong>最小必要上下文</strong>：只传相关文件路径/约束，不无脑透传整段主对话。</li>
-            <li><strong>边界与禁区</strong>：明确哪些目录不能改、是否只读。</li>
-            <li><strong>结构化回传格式</strong>：规定返回「结论 + 证据（文件:行号）+ 未解问题」。</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>「合」：防「传话失真（Telephone Game）」</h3>
-          <ul>
-            <li>子 Agent 摘要过度压缩容易丢失关键细节，导致主 Agent 误判。</li>
-            <li><strong>解法</strong>：强制要求结论附带原始证据引用（文件路径、行号、日志片段或 Artifact 路径），主 Agent 存疑时可精准回查原文。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Permissions, Fork Bomb & Concurrent Writes -->
+    <!-- 04. Permissions, Fork Bomb & Concurrent Writes -->
     <section id="s-perm">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>权限异构、防递归爆炸与并发写冲突</h2>
+        <h2><span class="sec-num">04</span>权限异构、防递归爆炸与并发写冲突</h2>
         <span class="sec-hint">不同角色配不同模型与工具集，并行写代码必须做隔离</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
@@ -455,14 +638,14 @@
       </div>
     </section>
 
-    <!-- 04. Sync vs Async Delegation & Fault Isolation -->
+    <!-- 05. Sync vs Async Delegation & Fault Isolation -->
     <section id="s-sync">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>同步 vs 异步委派与局部容错</h2>
+        <h2><span class="sec-num">05</span>同步 vs 异步委派与局部容错</h2>
         <span class="sec-hint">单点子 Agent 失败不得拖垮主循环</span>
       </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>维度</th><th>同步委派（Sync）</th><th>异步后台委派（Async）</th></tr>
@@ -487,15 +670,16 @@
       </div>
     </section>
 
-    <!-- 05. Cost & Coordination Tax -->
+    <!-- 06. Cost & Coordination Tax -->
     <section id="s-trade">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>成本与协调税：何时该用，何时绝不该用？</h2>
+        <h2><span class="sec-num">06</span>成本与协调税：何时该用，何时绝不该用？</h2>
         <span class="sec-hint">多 Agent Token 消耗通常是单 Agent 的 4x–15x</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-2">
-        <div class="callout callout-good" style="margin-top:0;">
+        <div class="callout callout-good">
           <strong>✅ 值得用 Subagent 的 3 类场景</strong>
           <ul style="margin:6px 0 0; padding-left:18px;">
             <li><strong>广度并行探索</strong>：同时调研多个独立模块、API 或竞品资料。</li>
@@ -503,7 +687,7 @@
             <li><strong>硬权限/角色隔离</strong>：独立只读审查者（防“自己写自己审”盲区）或不同安全域。</li>
           </ul>
         </div>
-        <div class="callout callout-danger" style="margin-top:0;">
+        <div class="callout callout-danger">
           <strong>❌ 不该用 Subagent 的 3 类场景</strong>
           <ul style="margin:6px 0 0; padding-left:18px;">
             <li><strong>简单单步任务</strong>：写 Brief 与同步上下文的协调税比主 Agent 直接做还慢还贵。</li>
@@ -516,35 +700,280 @@
   </main>
 
   <script>
+    // 01. Context Isolation Overview (3-tab drill-down + playback)
+    const sbSteps = [
+      {
+        badge: "步骤 1 · 分（Briefing）",
+        title: "主 Agent 编写最小必要委派 Brief",
+        mech: {
+          desc: "主 Agent 不无脑透传整段历史，而是提炼「明确目标 + 最小上下文 + 禁区边界 + 结构化回传格式」下发子 Agent。",
+          bullets: [
+            "保住主上下文清爽（~10K tok），避免 Prompt Cache 被大量临时搜索噪音污染。",
+            "明确验收标准，防止子 Agent 偏航或过度探索。"
+          ],
+          kv: "<strong>Brief 四要素：</strong>目标与验收、最小输入路径、只读/目录禁区、结构化回传模板。"
+        },
+        code: `invoke_subagent({
+  role: "Auth Module Researcher",
+  model: "fast_reader",
+  tools: ["read_file", "grep"], // 最小只读权限
+  brief: \`检查 src/auth/ 下的 JWT 刷新逻辑。
+    边界：仅只读分析，不修改代码。
+    返回：{ findings, file_lines, open_questions }\`
+})`,
+        pitfall: {
+          bullets: [
+            "<strong>无脑透传完整主对话：</strong>既浪费子 Agent 输入费用，又把无关闲聊带进子沙箱。",
+            "<strong>Brief 含糊不清：</strong>只说“去看看鉴权代码”，子 Agent 往往读完半个仓库跑满 max_steps。"
+          ],
+          kv: "<strong>原则：</strong>Brief 越像给新同事的一张精准工单，子 Agent 产出越稳。"
+        }
+      },
+      {
+        badge: "步骤 2 · 隔离执行",
+        title: "子 Agent 独立沙箱消化 50K 噪音",
+        mech: {
+          desc: "子 Agent 在全新空白窗口内执行多轮 grep、读 20 份大文件与试错，所有过程噪音用完即弃。",
+          bullets: [
+            "按角色异构配模型：调研用便宜快模型，编码用强推理模型。",
+            "硬设 max_depth = 1（禁止孙子 Agent 递归派生）与独立 timeout / token_budget。"
+          ],
+          kv: "<strong>容错边界：</strong>单个子 Agent 超时或陷入死循环只返回局部失败，绝不击穿主循环。"
+        },
+        code: `// 子 Agent 独立运行配额
+const subPolicy = {
+  maxDepth: 1,         // 防 Fork Bomb
+  maxSteps: 12,
+  timeoutMs: 90_000,
+  tokenBudget: 80_000,
+  workspaceMode: "worktree" // 写任务独立分支
+};`,
+        pitfall: {
+          bullets: [
+            "<strong>允许无限嵌套派生（Fork Bomb）：</strong>子 Agent 再派 5 个孙子 Agent，费用呈指数失控。",
+            "<strong>多写作者共用同一目录：</strong>并发编辑同一文件导致相互覆盖。"
+          ],
+          kv: "<strong>解法：</strong>只读并行、写任务配独立 Git Worktree 或模块文件锁。"
+        }
+      },
+      {
+        badge: "步骤 3 · 共享产物",
+        title: "大产物落盘 Workspace，传引用不传全文",
+        mech: {
+          desc: "当子 Agent 产出长报告、大 Patch 或测试日志时，写入共享文件系统或 Git Worktree，只把路径指针交给主 Agent。",
+          bullets: [
+            "避免把万字长文直接塞进 tool_result 撑爆主上下文。",
+            "主 Agent 对某条结论存疑时，可按文件:行号精准回查原始证据。"
+          ],
+          kv: "<strong>核心模式：</strong>Pass-by-Reference（传路径）替代 Pass-by-Value（传万字正文）。"
+        },
+        code: `// 落盘产物 + 轻量指针返回
+fs.writeFileSync("artifacts/auth-audit.md", fullReport);
+return {
+  summary: "发现 2 处 Token 续期竞态漏洞",
+  evidence: ["src/auth/jwt.ts:112-138", "src/auth/store.ts:45"],
+  artifactPath: "artifacts/auth-audit.md"
+};`,
+        pitfall: {
+          bullets: [
+            "<strong>未保留行号与证据路径：</strong>主 Agent 无法核验子 Agent 结论，放大二级幻觉。",
+            "<strong>临时目录未清理或未合入：</strong>销毁子 Worktree 前忘记 merge 改动导致成果丢失。"
+          ],
+          kv: "<strong>铁律：</strong>所有关键结论必须绑定可核验的 file:line 或 artifact 路径。"
+        }
+      },
+      {
+        badge: "步骤 4 · 合（Synthesis）",
+        title: "主 Agent 汇总浓缩结论并防传话失真",
+        mech: {
+          desc: "主 Agent 仅接收 ~500 tok 的结构化结论，将多路结果去重、仲裁冲突后统一对外回复用户。",
+          bullets: [
+            "防「传话失真（Telephone Game）」：过度压缩会丢失边界条件，关键分支必须附原始证据。",
+            "主上下文全程保持低水位与高信噪比，后续多轮依然稳健。"
+          ],
+          kv: "<strong>价值闭环：</strong>把 50K 原始探索压缩为 500 tok 信号（100:1 信噪比提升）。"
+        },
+        code: `// 主 Agent 汇合多路子 Agent 结论
+const merged = synthesize(subResults, {
+  requireCitations: true,
+  onConflict: "keep_both_and_verify_source"
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>盲目信任子 Agent 摘要：</strong>两路子 Agent 结论打架时直接二选一拍脑袋。",
+            "<strong>过度拆分简单任务：</strong>写 Brief + 汇合的协调税反超主 Agent 直接做的成本。"
+          ],
+          kv: "<strong>冲突处理：</strong>保留双边证据，主 Agent 精准回读冲突文件行段再拍板。"
+        }
+      }
+    ];
+
+    let sbCur = 0, sbTab = 0, sbTimer = null;
+    const sbPanel = document.getElementById('sb-panel');
+    const sbNodes = document.querySelectorAll('#s-ctx .svg-node[data-step]');
+    const sbEdges = document.querySelectorAll('#s-ctx .flow-edge[data-edge]');
+    const sbDots = document.getElementById('sb-dots');
+    const sbCounter = document.getElementById('sb-counter');
+    const sbPlay = document.getElementById('sb-play');
+
+    sbSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopSbPlay(); selectSb(i); };
+      sbDots.appendChild(dot);
+    });
+
+    function renderSbPanel() {
+      const d = sbSteps[sbCur];
+      let body = '';
+      if (sbTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (sbTab === 1) {
+        body = `<pre>${d.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
+      sbPanel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <div class="drill-tabs">
+          <button class="drill-tab ${sbTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${sbTab === 1 ? 'active' : ''}" data-t="1">代码与载荷</button>
+          <button class="drill-tab ${sbTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
+      `;
+      sbPanel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { sbTab = Number(btn.dataset.t); renderSbPanel(); };
+      });
+    }
+
+    function selectSb(i) {
+      sbCur = (i + sbSteps.length) % sbSteps.length;
+      sbNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === sbCur));
+      sbEdges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === sbCur));
+      sbDots.querySelectorAll('.step-dot').forEach((d, idx) => d.classList.toggle('active', idx === sbCur));
+      sbCounter.textContent = `${sbCur + 1} / ${sbSteps.length}`;
+      renderSbPanel();
+    }
+    function stopSbPlay() {
+      if (sbTimer) { clearInterval(sbTimer); sbTimer = null; }
+      sbPlay.textContent = '▶ 动态推演';
+    }
+    sbPlay.onclick = () => {
+      if (sbTimer) { stopSbPlay(); return; }
+      sbPlay.textContent = '⏸ 暂停推演';
+      selectSb(sbCur + 1);
+      sbTimer = setInterval(() => selectSb(sbCur + 1), 2600);
+    };
+    sbNodes.forEach(n => n.onclick = () => { stopSbPlay(); selectSb(Number(n.dataset.step)); });
+    document.getElementById('sb-prev').onclick = () => { stopSbPlay(); selectSb(sbCur - 1); };
+    document.getElementById('sb-next').onclick = () => { stopSbPlay(); selectSb(sbCur + 1); };
+    selectSb(0);
+
+    // 02. Fan-out Token & Context Isolation Simulator
+    const fanConfigs = {
+      0: {
+        barTxt: "162K / 200K（严重污染 81%）",
+        segs: [
+          { w: 6, c: "#d97757", t: "12K" },
+          { w: 75, c: "#b83d3d", t: "150K 原始日志/代码噪音涌入主窗口" },
+          { w: 19, c: "#e5e2d8", t: "19%" }
+        ],
+        kpis: [
+          { l: "主上下文占用", v: "162K", s: "注意力严重稀释", col: "#b83d3d" },
+          { l: "总 Token 消耗", v: "1.0x", s: "基准（单窗口）", col: "#2e7d5b" },
+          { l: "墙钟总耗时", v: "45s", s: "5 模块完全串行", col: "#b83d3d" },
+          { l: "主窗口噪音隔离", v: "0%", s: "易触发 Context Rot", col: "#b83d3d" }
+        ],
+        verdict: "<strong>单主 Agent 痛点：</strong>5 个模块共 150K 原始输出全部堆进主窗口，导致后续写代码时遗忘早期指令且串行耗时最长。"
+      },
+      1: {
+        barTxt: "15K / 200K（极度清爽 7.5%）",
+        segs: [
+          { w: 6, c: "#d97757", t: "12K" },
+          { w: 4, c: "#2e7d5b", t: "3K" },
+          { w: 90, c: "#e5e2d8", t: "90% 充裕主窗口" }
+        ],
+        kpis: [
+          { l: "主上下文占用", v: "15K", s: "直降 91%", col: "#2e7d5b" },
+          { l: "总 Token 消耗", v: "1.3x", s: "含少量 Brief 税", col: "#2f6db0" },
+          { l: "墙钟总耗时", v: "48s", s: "单子 Agent 仍串行", col: "#b4741c" },
+          { l: "主窗口噪音隔离", v: "98%", s: "150K 噪音全留子沙箱", col: "#2e7d5b" }
+        ],
+        verdict: "<strong>单 Subagent 隔离：</strong>成功保护了主上下文，但 5 个模块仍由单个子 Agent 顺序处理，没有拿到并发加速收益。"
+      },
+      3: {
+        barTxt: "15K / 200K（清爽 7.5% · 均衡并发）",
+        segs: [
+          { w: 6, c: "#d97757", t: "12K" },
+          { w: 4, c: "#2e7d5b", t: "3K" },
+          { w: 90, c: "#e5e2d8", t: "90% 充裕主窗口" }
+        ],
+        kpis: [
+          { l: "主上下文占用", v: "15K", s: "仅收 3 份精炼结论", col: "#2e7d5b" },
+          { l: "总 Token 消耗", v: "2.4x", s: "重复 System + Brief", col: "#b4741c" },
+          { l: "墙钟总耗时", v: "19s", s: "提速 2.4x", col: "#2e7d5b" },
+          { l: "主窗口噪音隔离", v: "98%", s: "兼顾限流与速度", col: "#2e7d5b" }
+        ],
+        verdict: "<strong>生产甜点区（3 路并发）：</strong>用 2.4x Token 成本换来 2.4x 墙钟提速与 98% 噪音隔离，且不易触发下游 API RPM 限流。"
+      },
+      5: {
+        barTxt: "16K / 200K（清爽 8% · 极限并行）",
+        segs: [
+          { w: 6, c: "#d97757", t: "12K" },
+          { w: 5, c: "#2e7d5b", t: "4K" },
+          { w: 89, c: "#e5e2d8", t: "89% 充裕主窗口" }
+        ],
+        kpis: [
+          { l: "主上下文占用", v: "16K", s: "仅收 5 份精炼结论", col: "#2e7d5b" },
+          { l: "总 Token 消耗", v: "4.2x", s: "5 份独立前缀协调税", col: "#b83d3d" },
+          { l: "墙钟总耗时", v: "11s", s: "极限提速 4.1x", col: "#2e7d5b" },
+          { l: "主窗口噪音隔离", v: "99%", s: "每路上下文极小极准", col: "#2e7d5b" }
+        ],
+        verdict: "<strong>极限广度并行（5 路）：</strong>墙钟耗时压到单模块耗时 max(Tᵢ)，但总 Token 放大至 4.2x；适合高价值、延迟敏感的深度调研或并发代码审查。"
+      }
+    };
+
+    function renderFan(n) {
+      const d = fanConfigs[n];
+      document.getElementById('fan-bar-txt').textContent = d.barTxt;
+      document.getElementById('fan-bar').innerHTML = d.segs.map(s =>
+        `<div class="seg" style="width:${s.w}%;background:${s.c};${s.c === '#e5e2d8' ? 'color:#4a4945;' : ''}">${s.t}</div>`
+      ).join('');
+      document.getElementById('fan-kpis').innerHTML = d.kpis.map(k =>
+        `<div class="kpi-box"><div class="kpi-label">${k.l}</div><div class="kpi-val" style="color:${k.col}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`
+      ).join('');
+      document.getElementById('fan-verdict').innerHTML = d.verdict;
+      document.querySelectorAll('#fan-presets .preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.f) === n));
+    }
+    document.querySelectorAll('#fan-presets .preset-btn').forEach(b => b.onclick = () => renderFan(Number(b.dataset.f)));
+    renderFan(0);
+
+    // 03. Agents as Tools vs Handoffs
     const modeData = {
       tool: {
-        svg: `<svg viewBox="0 0 540 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+        svg: `<svg viewBox="0 0 540 245" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="m1o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
             <marker id="m1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
           </defs>
-          <rect x="20" y="10" width="96" height="32" rx="7" fill="#f3f1ea" stroke="#e6e2d8"/><text x="68" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">User</text>
-          <rect x="196" y="10" width="136" height="32" rx="7" fill="#fdf3ef" stroke="#d97757"/><text x="264" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a84e31">Main Agent (控权)</text>
-          <rect x="404" y="10" width="116" height="32" rx="7" fill="#f5f2fa" stroke="#6d549a"/><text x="462" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#523d78">Subagent</text>
-
-          <line x1="68" y1="42" x2="68" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="264" y1="42" x2="264" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="462" y1="42" x2="462" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-
+          <rect x="20" y="10" width="96" height="32" rx="7" fill="#f4f2ec" stroke="#d3cec0"/><text x="68" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">User</text>
+          <rect x="196" y="10" width="136" height="32" rx="7" fill="#f9ebe5" stroke="#d97757"/><text x="264" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85a3a">Main Agent (控权)</text>
+          <rect x="404" y="10" width="116" height="32" rx="7" fill="#f2eefb" stroke="#6e52a8"/><text x="462" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e52a8">Subagent</text>
+          <line x1="68" y1="42" x2="68" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
+          <line x1="264" y1="42" x2="264" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
+          <line x1="462" y1="42" x2="462" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
           <line x1="68" y1="70" x2="258" y2="70" stroke="#d97757" stroke-width="1.8" marker-end="url(#m1o)"/>
           <text x="163" y="62" text-anchor="middle" font-size="10.8" font-weight="600" fill="#141413">1. 复杂任务请求</text>
-
           <line x1="264" y1="106" x2="456" y2="106" stroke="#d97757" stroke-width="1.8" marker-end="url(#m1o)"/>
-          <text x="360" y="98" text-anchor="middle" font-size="10.8" font-weight="600" fill="#c6613f">2. 当工具调用 (Brief)</text>
-
-          <rect x="408" y="120" width="108" height="30" rx="6" fill="#f5f2fa" stroke="#6d549a"/>
-          <text x="462" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="#523d78">独立 Loop 执行</text>
-
+          <text x="360" y="98" text-anchor="middle" font-size="10.8" font-weight="600" fill="#b85a3a">2. 当工具调用 (Brief)</text>
+          <rect x="408" y="120" width="108" height="30" rx="6" fill="#f2eefb" stroke="#6e52a8"/>
+          <text x="462" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6e52a8">独立 Loop 执行</text>
           <line x1="462" y1="172" x2="270" y2="172" stroke="#2e7d5b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#m1g)"/>
-          <text x="366" y="164" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1f573f">3. 返回浓缩结论 + 证据</text>
-
+          <text x="366" y="164" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2e7d5b">3. 返回浓缩结论 + 证据</text>
           <line x1="264" y1="212" x2="74" y2="212" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#m1g)"/>
-          <text x="169" y="204" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1f573f">4. 主 Agent 汇总后统一回复</text>
+          <text x="169" y="204" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2e7d5b">4. 主 Agent 汇总后统一回复</text>
         </svg>`,
         badge: "Agents as Tools",
         title: "主 Agent 始终保留对话控制权",
@@ -553,34 +982,28 @@
         b2: "<strong>适用场景：</strong>代码库调研、多源事实核查、独立代码审查、文档摘要。"
       },
       handoff: {
-        svg: `<svg viewBox="0 0 540 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+        svg: `<svg viewBox="0 0 540 245" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="m2o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
             <marker id="m2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
-            <marker id="m2p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#6d549a"/></marker>
+            <marker id="m2p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#6e52a8"/></marker>
           </defs>
-          <rect x="20" y="10" width="96" height="32" rx="7" fill="#f3f1ea" stroke="#e6e2d8"/><text x="68" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">User</text>
-          <rect x="196" y="10" width="136" height="32" rx="7" fill="#fdf6ec" stroke="#b4690e"/><text x="264" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c4707">Triage 分诊 Agent</text>
-          <rect x="400" y="10" width="124" height="32" rx="7" fill="#eef7f2" stroke="#2e7d5b"/><text x="462" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f573f">Expert (接管)</text>
-
-          <line x1="68" y1="42" x2="68" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="264" y1="42" x2="264" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-          <line x1="462" y1="42" x2="462" y2="236" stroke="#dcd6c8" stroke-dasharray="4 4"/>
-
+          <rect x="20" y="10" width="96" height="32" rx="7" fill="#f4f2ec" stroke="#d3cec0"/><text x="68" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">User</text>
+          <rect x="196" y="10" width="136" height="32" rx="7" fill="#fbf3e4" stroke="#b4741c"/><text x="264" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b4741c">Triage 分诊 Agent</text>
+          <rect x="400" y="10" width="124" height="32" rx="7" fill="#e7f4ee" stroke="#2e7d5b"/><text x="462" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d5b">Expert (接管)</text>
+          <line x1="68" y1="42" x2="68" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
+          <line x1="264" y1="42" x2="264" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
+          <line x1="462" y1="42" x2="462" y2="236" stroke="#d3cec0" stroke-dasharray="4 4"/>
           <line x1="68" y1="70" x2="258" y2="70" stroke="#d97757" stroke-width="1.8" marker-end="url(#m2o)"/>
           <text x="163" y="62" text-anchor="middle" font-size="10.8" font-weight="600" fill="#141413">1. 用户发起退款/排错</text>
-
-          <line x1="264" y1="108" x2="456" y2="108" stroke="#6d549a" stroke-width="1.8" marker-end="url(#m2p)"/>
-          <text x="360" y="100" text-anchor="middle" font-size="10.8" font-weight="700" fill="#523d78">2. Handoff 移交控制权 + 状态</text>
-
+          <line x1="264" y1="108" x2="456" y2="108" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#m2p)"/>
+          <text x="360" y="100" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6e52a8">2. Handoff 移交控制权 + 状态</text>
           <line x1="462" y1="152" x2="74" y2="152" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#m2g)"/>
-          <text x="268" y="144" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1f573f">3. 专家直接向用户追问订单号</text>
-
+          <text x="268" y="144" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2e7d5b">3. 专家直接向用户追问订单号</text>
           <line x1="68" y1="186" x2="456" y2="186" stroke="#d97757" stroke-width="1.8" marker-end="url(#m2o)"/>
           <text x="262" y="178" text-anchor="middle" font-size="10.8" font-weight="600" fill="#141413">4. 用户直接回复专家（绕过分诊）</text>
-
           <line x1="462" y1="220" x2="74" y2="220" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#m2g)"/>
-          <text x="268" y="212" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1f573f">5. 专家完成处理并结束（或交回）</text>
+          <text x="268" y="212" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2e7d5b">5. 专家完成处理并结束（或交回）</text>
         </svg>`,
         badge: "Handoffs",
         title: "将对话控制权移交给领域专家",
@@ -594,17 +1017,18 @@
       const d = modeData[k];
       document.getElementById('mode-svg').innerHTML = d.svg;
       document.getElementById('mode-panel').innerHTML = `
-        <span class="side-badge">${d.badge}</span>
+        <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
         <p>${d.desc}</p>
-        <div class="side-box">${d.b1}</div>
-        <div class="side-box">${d.b2}</div>
+        <div class="kv-box">${d.b1}</div>
+        <div class="kv-box">${d.b2}</div>
       `;
       mdBtns.forEach(b => b.classList.toggle('active', b.dataset.md === k));
     }
     mdBtns.forEach(b => b.onclick = () => renderMode(b.dataset.md));
     renderMode('tool');
 
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -612,9 +1036,10 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments (批注旁枝)
     (() => {
-      const _qaData = [{"sec": "01 两大协作模式：Agents as Tool", "q": "Q1：Agents as Tools 和 Handoffs 两种多 Agent 协作模式有什么本质区别？各自适合什么场景？", "pts": ["核心区别在「谁掌握与用户的对话控制权」：Agents as Tools 由主 Agent 始终控权，子 Agent 当工具跑完只回传结论，适合并行调研、代码检索与专项审查。", "Handoffs 由前置分诊 Agent 将会话控制权与状态移交给领域专家，后续多轮由专家直接与用户交互，减少传话损耗，适合企业客服分流与多阶段专家接力。"]}, {"sec": "02 上下文隔离与「分与合」工程", "q": "Q2：为什么要给子 Agent 独立上下文？主 Agent 委派和汇总时最容易踩什么坑？", "pts": ["核心价值是隔离中间噪音：子 Agent 读 20 个文件产生 50K 过程记录在独立上下文消化并丢弃，只回传 500 tok 浓缩结论，保住主 Agent 的注意力和 Prompt Cache。", "两大坑：「分」时无脑透传整段主历史（浪费且污染），应写清最小必要 Brief；「合」时发生传话失真（Telephone Game），应要求附带文件:行号或共享 Artifact 路径供精准回查。"]}, {"sec": "03 权限异构、防递归爆炸与并发写冲突", "q": "Q3：多个编码子 Agent 并行修改代码时，怎么避免互相覆盖和递归派发失控（Fork Bomb）？", "pts": ["并发写冲突三种解法：① 为每个写作者分配独立 Git Worktree / 分支，最后由主 Agent 统一 Review & Merge（最稳）；② 模块级目录/文件锁；③ 只读调研并行、写盘操作串行化。", "防 Fork Bomb：严格限制派生深度（通常 max_depth = 1，子 Agent 无权再派生孙子 Agent），并给每个子 Agent 配独立 max_steps / timeout / token_budget。"]}, {"sec": "03 权限异构、防递归爆炸与并发写冲突", "q": "Q4：子 Agent 委派时，如何做模型和权限的异构配置？", "pts": ["按角色最小权限与性价比分层：调研/搜索子 Agent 只授只读工具（Read/Grep）并配便宜快模型（Haiku/Flash）；编码/排错子 Agent 授读写与测试工具并配强推理模型。", "独立审查子 Agent 用只读权限与干净上下文，还能打破“自己写自己审”的认知盲区。"]}, {"sec": "05 成本与协调税：何时该用，何时绝不该用？", "q": "Q5：多 Agent 系统一定比单 Agent 好吗？什么时候绝不该拆成子 Agent？", "pts": ["不一定：Anthropic 实战表明多 Agent 的 Token 消耗常是单 Agent 的 4x–15x，且存在写 Brief、同步状态和汇总失真的协调税。", "简单单步任务、强串行紧耦合推理、或高频共享同一文件细改的场景，单 Agent 直接做更快更准；只有广度并行探索、重噪音隔离或硬权限隔离时才值得上 Subagents。"]}];
+      const _qaData = [{"sec": "03 两大协作模式：Agents as Tools", "q": "Q1：Agents as Tools 和 Handoffs 两种多 Agent 协作模式有什么本质区别？各自适合什么场景？", "pts": ["核心区别在「谁掌握与用户的对话控制权」：Agents as Tools 由主 Agent 始终控权，子 Agent 当工具跑完只回传结论，适合并行调研、代码检索与专项审查。", "Handoffs 由前置分诊 Agent 将会话控制权与状态移交给领域专家，后续多轮由专家直接与用户交互，减少传话损耗，适合企业客服分流与多阶段专家接力。"]}, {"sec": "01 上下文隔离与「分与合」工程", "q": "Q2：为什么要给子 Agent 独立上下文？主 Agent 委派和汇总时最容易踩什么坑？", "pts": ["核心价值是隔离中间噪音：子 Agent 读 20 个文件产生 50K 过程记录在独立上下文消化并丢弃，只回传 500 tok 浓缩结论，保住主 Agent 的注意力和 Prompt Cache。", "两大坑：「分」时无脑透传整段主历史（浪费且污染），应写清最小必要 Brief；「合」时发生传话失真（Telephone Game），应要求附带文件:行号或共享 Artifact 路径供精准回查。"]}, {"sec": "04 权限异构、防递归爆炸与并发写冲突", "q": "Q3：多个编码子 Agent 并行修改代码时，怎么避免互相覆盖和递归派发失控（Fork Bomb）？", "pts": ["并发写冲突三种解法：① 为每个写作者分配独立 Git Worktree / 分支，最后由主 Agent 统一 Review & Merge（最稳）；② 模块级目录/文件锁；③ 只读调研并行、写盘操作串行化。", "防 Fork Bomb：严格限制派生深度（通常 max_depth = 1，子 Agent 无权再派生孙子 Agent），并给每个子 Agent 配独立 max_steps / timeout / token_budget。"]}, {"sec": "04 权限异构、防递归爆炸与并发写冲突", "q": "Q4：子 Agent 委派时，如何做模型和权限的异构配置？", "pts": ["按角色最小权限与性价比分层：调研/搜索子 Agent 只授只读工具（Read/Grep）并配便宜快模型（Haiku/Flash）；编码/排错子 Agent 授读写与测试工具并配强推理模型。", "独立审查子 Agent 用只读权限与干净上下文，还能打破“自己写自己审”的认知盲区。"]}, {"sec": "06 成本与协调税：何时该用，何时绝不该用？", "q": "Q5：多 Agent 系统一定比单 Agent 好吗？什么时候绝不该拆成子 Agent？", "pts": ["不一定：Anthropic 实战表明多 Agent 的 Token 消耗常是单 Agent 的 4x–15x，且存在写 Brief、同步状态和汇总失真的协调税。", "简单单步任务、强串行紧耦合推理、或高频共享同一文件细改的场景，单 Agent 直接做更快更准；只有广度并行探索、重噪音隔离或硬权限隔离时才值得上 Subagents。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -659,7 +1084,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

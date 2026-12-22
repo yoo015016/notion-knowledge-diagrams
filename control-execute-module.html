@@ -3,61 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control &amp; Execute 控制面与执行面 · 知识图解</title>
+  <title>Control &amp; Execute · 控制面与执行面</title>
   <style>
     :root {
       --bg: #faf9f5;
       --surface: #ffffff;
-      --surface-2: #f3f1ea;
-      --border: #e6e2d8;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
       --text: #141413;
-      --muted: #5c5953;
-      --subtle: #78746c;
+      --text-2: #4a4945;
+      --text-3: #78756d;
       --accent: #d97757;
-      --accent-hover: #c6613f;
-      --accent-soft: #fdf3ef;
-      --accent-border: #f0c6b6;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
       --green: #2e7d5b;
-      --green-soft: #eef7f2;
-      --green-border: #bbe0ce;
-      --amber: #b4690e;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --amber: #b4741c;
       --amber-soft: #fdf6ec;
-      --amber-border: #f1d5a7;
-      --red: #b8423b;
-      --red-soft: #fdf1f0;
-      --red-border: #f0c2bf;
-      --purple: #6d549a;
-      --purple-soft: #f5f2fa;
-      --purple-border: #d7cbeb;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
       --code-bg: #1c1b1a;
-      --code-text: #eae6df;
+      --code-text: #edeae2;
       --radius: 10px;
-      --radius-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .topbar {
+    .top-nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -66,152 +61,320 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
       text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      transition: all 0.15s;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
     }
-    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
-    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      scroll-margin-top: 62px;
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
     }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 48px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-family: var(--font-mono);
     }
-    .sec-hint { font-size: 12px; color: var(--subtle); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .split-layout {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.88fr);
+      grid-template-columns: minmax(0, 1.42fr) minmax(320px, 1fr);
       gap: 14px;
-      align-items: stretch;
+      align-items: start;
     }
-    .card {
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      fill: #fdf3ef;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
+
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.2px;
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Split-Brain Topology Simulator */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .sim-layout { grid-template-columns: 1fr; } }
+
+    .meter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .meter-grid { grid-template-columns: 1fr; } }
+    .meter-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 10px 12px;
     }
-    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
-    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+    .meter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .meter-title { font-size: 12px; font-weight: 700; color: var(--text); }
+    .meter-val { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+    .meter-bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 5px; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width .3s ease, background .25s; }
+    .meter-sub { font-size: 11.4px; color: var(--text-3); }
+
+    .topo-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topo-summary h3 { font-size: 14.5px; margin: 0; }
+    .topo-summary p { font-size: 12.6px; color: var(--text-2); margin: 0; }
+    .topo-summary ul { padding-left: 16px; font-size: 12.5px; color: var(--text-2); }
+    .topo-summary li { margin-bottom: 4px; }
+    .hop-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+    }
+    .hop-chip { padding: 2px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+    .hop-arr { color: var(--text-3); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
 
     code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: #ece8df;
-      color: #141413;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
       padding: 1px 5px;
       border-radius: 4px;
+      color: var(--accent-dark);
     }
 
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
 
-    .svg-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: auto;
-    }
-    .svg-node { cursor: pointer; transition: opacity 0.15s; }
-    .svg-node:hover { opacity: 0.88; }
-    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
-
-    .side-panel {
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .side-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-    }
-    .side-panel h3 { margin: 0; font-size: 14.5px; }
-    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .side-box {
-      font-size: 12.2px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .side-box strong { color: var(--accent-hover); }
-
     .callout {
-      border-radius: var(--radius-sm);
-      padding: 10px 13px;
+      border-radius: var(--radius);
+      padding: 11px 14px;
       font-size: 12.8px;
       margin-top: 12px;
       border: 1px solid;
     }
-    .callout-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #7c4707; }
-    .callout-good { background: var(--green-soft); border-color: var(--green-border); color: #1f573f; }
+    .callout-warn { background: var(--amber-soft); border-color: #f1d5a7; color: #7c4707; }
 
-    @media (max-width: 820px) {
-      .grid-2, .split-layout { grid-template-columns: 1fr; }
-    }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
-      color: #b85a3a;
+      color: var(--accent-dark);
       text-decoration: none;
       font-weight: 600;
       border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
       transition: all 0.15s;
     }
-    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    a.ext-link:hover { color: var(--accent); border-bottom-style: solid; }
+
+    /* Deep-Sea Blue Interview Margin Comments */
     .qa-pin {
       display: inline-flex;
       align-items: center;
@@ -229,18 +392,7 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -252,7 +404,7 @@
       background: #fbfdff;
       border: 1px solid #c6ddf5;
       border-left: 4px solid #1d5b96;
-      border-radius: 10px;
+      border-radius: var(--radius);
       box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
       padding: 15px 16px;
       z-index: 99;
@@ -269,14 +421,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -292,48 +437,136 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: var(--text-2); line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title">Control &amp; Execute 手脑分离</div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Control &amp; Execute · 手脑分离</span></div>
       <nav class="nav-links">
-        <a href="#s-why" class="active">Pet vs Cattle</a>
-        <a href="#s-arch">双路径架构图</a>
-        <a href="#s-pool">HandPool 与 FS 挂载</a>
-        <a href="#s-iso">共享 vs 强隔离</a>
-        <a href="#s-fail">故障无损换手</a>
+        <a href="#s-arch" class="active">01 双路径架构</a>
+        <a href="#s-sim">02 拓扑推演器</a>
+        <a href="#s-pool">03 HandPool 挂载</a>
+        <a href="#s-iso">04 共享 vs 强隔离</a>
+        <a href="#s-fail">05 无损换手</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
       </nav>
-    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+    </div>
   </header>
 
-  <main class="wrap">
-    <!-- 01. Pet vs Cattle -->
-    <section id="s-why">
+  <main>
+    <!-- 01. Dual-Path Architecture SVG -->
+    <section id="s-arch">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>为什么必须手脑分离？（单体 Pet → 三元解耦 Cattle）</h2>
-        <span class="sec-hint">控制面无状态扩缩 + 执行面按需租用替换 + 状态外置</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <h2><span class="sec-num">01</span>手脑分离双路径架构图（Brain / HandPool / VFS）</h2>
+        <span class="sec-hint">不为纯文件操作创建沙箱，仅在需要进程执行时租用 Hand</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="split">
+        <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="ce-play">▶ 动态推演</button>
+              <button class="play-btn" id="ce-prev">‹</button>
+              <button class="play-btn" id="ce-next">›</button>
+            </div>
+            <div class="step-dots" id="ce-dots"></div>
+            <span class="step-counter" id="ce-counter">1 / 6</span>
+          </div>
+
+          <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78756d"/></marker>
+              <marker id="ce-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
+              <marker id="ce-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
+            </defs>
+
+            <!-- Step 0: Brain Control Plane -->
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="150" y="14" width="394" height="68" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="1.6"/>
+              <text x="347" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. Brain 控制面（无状态 · 会话独立）</text>
+              <text x="347" y="56" text-anchor="middle" font-size="10.2" fill="#4a4945">Session A / B：推理编排、审批、VfsWorkspace 清单</text>
+              <text x="347" y="71" text-anchor="middle" font-size="10" fill="#b85a3a">Runtime：文件访问路由与 Brain ↔ Hand 写者交接协调</text>
+            </g>
+
+            <!-- Step 4: External Session Store -->
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="14" y="14" width="112" height="68" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.5"/>
+              <text x="70" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">外部会话存储</text>
+              <text x="70" y="55" text-anchor="middle" font-size="9.6" fill="#4a4945">追加式事件日志</text>
+              <text x="70" y="70" text-anchor="middle" font-size="9.6" fill="#4a4945">审批等待状态</text>
+            </g>
+            <line class="flow-edge" data-edge="4" x1="150" y1="48" x2="130" y2="48" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ce-g)"/>
+
+            <!-- Path Left: Pure File (No Hand) -->
+            <path class="flow-edge" data-edge="1" d="M 215 82 L 215 112" stroke="#2e7d5b" stroke-width="1.8" fill="none" marker-end="url(#ce-g)"/>
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="128" y="116" width="174" height="58" rx="8" fill="#fff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="215" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f573f">2A. Brain FS 适配器</text>
+              <text x="215" y="156" text-anchor="middle" font-size="9.8" fill="#4a4945">纯文件读写 · 不启沙箱</text>
+            </g>
+            <path class="flow-edge" data-edge="1" d="M 215 174 L 215 282" stroke="#2e7d5b" stroke-width="1.8" fill="none" marker-end="url(#ce-g)"/>
+            <text x="155" y="232" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">无 Hand 直连 VFS</text>
+
+            <!-- Path Right: Needs Process -->
+            <path class="flow-edge" data-edge="2" d="M 432 82 L 432 112" stroke="#d97757" stroke-width="1.8" fill="none" marker-end="url(#ce-o)"/>
+            <text x="478" y="102" text-anchor="middle" font-size="9.8" font-weight="600" fill="#b85a3a">需进程执行</text>
+
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="328" y="116" width="216" height="56" rx="8" fill="#fff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="436" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">2B. HandPool 租约调度</text>
+              <text x="436" y="156" text-anchor="middle" font-size="9.8" fill="#4a4945">兼容性检查 / 按需创建 / 租约释放</text>
+            </g>
+            <line class="flow-edge" data-edge="3" x1="436" y1="172" x2="436" y2="196" stroke="#d97757" stroke-width="1.8" marker-end="url(#ce-o)"/>
+
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="328" y="200" width="216" height="62" rx="8" fill="#fff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="436" y="222" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">3. Sandbox + FUSE 挂载层</text>
+              <text x="436" y="239" text-anchor="middle" font-size="9.6" fill="#4a4945">mount namespace 视图隔离</text>
+              <text x="436" y="253" text-anchor="middle" font-size="9.4" fill="#b4741c">同实例共享内核 / 进程 / 网络</text>
+            </g>
+            <line class="flow-edge" data-edge="5" x1="436" y1="262" x2="436" y2="282" stroke="#78756d" stroke-width="1.8" marker-end="url(#ce-a)"/>
+
+            <!-- Bottom: External VFS -->
+            <g class="svg-node" data-step="5">
+              <rect class="hl" x="128" y="286" width="416" height="60" rx="8" fill="#fff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="336" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 外部 VFS（服务端权限校验 + 独立逻辑盘）</text>
+              <text x="336" y="327" text-anchor="middle" font-size="9.8" fill="#4a4945">会话私有盘（A/B 隔离、.uploads 只读） | 共享盘（project 草稿/发布盘）</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="side-panel" id="ce-panel"></aside>
+      </div>
+    </section>
+
+    <!-- 02. Split-Brain Topology Simulator + Pet vs Cattle -->
+    <section id="s-sim">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>手脑分离拓扑推演器（Pet 单体 → Cattle 三元解耦）</h2>
+        <span class="sec-hint">切换部署拓扑，实时对比安全边界、冷启动延迟、凭据暴露面与网络跳数</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="topo-presets">
+          <button class="preset-btn active" data-topo="local">Co-located Local（单体本机 / Pet）</button>
+          <button class="preset-btn" data-topo="remote">Remote Sandbox（独立执行沙箱）</button>
+          <button class="preset-btn" data-topo="multitenant">Multi-Tenant Control Plane（云端三元解耦）</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="meter-grid" id="topo-meters"></div>
+          <div class="topo-summary" id="topo-summary"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>维度</th><th>传统单体容器（Pet 模式）</th><th>手脑分离三元解耦（Cattle 模式）</th></tr>
@@ -348,114 +581,40 @@
       </div>
     </section>
 
-    <!-- 02. Dual-Path Architecture SVG -->
-    <section id="s-arch">
-      <div class="sec-head">
-        <h2><span class="sec-num">02</span>手脑分离双路径架构图（Brain / HandPool / VFS）</h2>
-        <span class="sec-hint">不为纯文件操作创建沙箱，仅在需要进程执行时租用 Hand</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
-
-      <div class="split-layout">
-        <div class="svg-box">
-          <svg viewBox="0 0 560 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
-            <defs>
-              <marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
-              <marker id="ce-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
-              <marker id="ce-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
-            </defs>
-
-            <!-- Layer 1: Brain Control Plane -->
-            <g class="svg-node active" data-c="0">
-              <rect class="node-bg" x="150" y="14" width="394" height="68" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
-              <text x="347" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. Brain 控制面（无状态 · 会话独立）</text>
-              <text x="347" y="56" text-anchor="middle" font-size="10.2" fill="#5c5953">Session A / B：推理编排、审批、VfsWorkspace 清单</text>
-              <text x="347" y="71" text-anchor="middle" font-size="10" fill="#a84e31">Runtime：文件访问路由与 Brain ↔ Hand 写者交接协调</text>
-            </g>
-
-            <!-- External Session Store -->
-            <g class="svg-node" data-c="4">
-              <rect class="node-bg" x="14" y="14" width="112" height="68" rx="8" fill="#eef7f2" stroke="#2e7d5b" stroke-width="1.5"/>
-              <text x="70" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">外部会话存储</text>
-              <text x="70" y="55" text-anchor="middle" font-size="9.6" fill="#5c5953">追加式事件日志</text>
-              <text x="70" y="70" text-anchor="middle" font-size="9.6" fill="#5c5953">审批等待状态</text>
-            </g>
-            <line x1="150" y1="48" x2="130" y2="48" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ce-g)"/>
-
-            <!-- Path Left: Pure File (No Hand) -->
-            <path d="M 215 82 L 215 112" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ce-g)"/>
-            <g class="svg-node" data-c="1">
-              <rect class="node-bg" x="128" y="116" width="174" height="58" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="215" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f573f">2A. Brain FS 适配器</text>
-              <text x="215" y="156" text-anchor="middle" font-size="9.8" fill="#5c5953">纯文件读写 · 不启沙箱</text>
-            </g>
-            <path d="M 215 174 L 215 282" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ce-g)"/>
-            <text x="155" y="232" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2e7d5b">无 Hand 直连 VFS</text>
-
-            <!-- Path Right: Needs Process (HandPool + Sandbox) -->
-            <path d="M 432 82 L 432 112" stroke="#d97757" stroke-width="1.8" marker-end="url(#ce-o)"/>
-            <text x="478" y="102" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c6613f">需进程执行</text>
-
-            <g class="svg-node" data-c="2">
-              <rect class="node-bg" x="328" y="116" width="216" height="56" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="436" y="139" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">2B. HandPool 租约调度</text>
-              <text x="436" y="156" text-anchor="middle" font-size="9.8" fill="#5c5953">兼容性检查 / 按需创建 / 租约释放</text>
-            </g>
-            <line x1="436" y1="172" x2="436" y2="196" stroke="#d97757" stroke-width="1.8" marker-end="url(#ce-o)"/>
-
-            <g class="svg-node" data-c="3">
-              <rect class="node-bg" x="328" y="200" width="216" height="62" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="436" y="222" text-anchor="middle" font-size="11.2" font-weight="700" fill="#141413">3. Sandbox + FUSE 挂载层</text>
-              <text x="436" y="239" text-anchor="middle" font-size="9.6" fill="#5c5953">mount namespace 视图隔离</text>
-              <text x="436" y="253" text-anchor="middle" font-size="9.4" fill="#b4690e">同实例共享内核 / 进程 / 网络</text>
-            </g>
-            <line x1="436" y1="262" x2="436" y2="282" stroke="#78746c" stroke-width="1.8" marker-end="url(#ce-a)"/>
-
-            <!-- Bottom: External VFS -->
-            <g class="svg-node" data-c="5">
-              <rect class="node-bg" x="128" y="286" width="416" height="60" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="336" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 外部 VFS（服务端权限校验 + 独立逻辑盘）</text>
-              <text x="336" y="327" text-anchor="middle" font-size="9.8" fill="#5c5953">会话私有盘（A/B 隔离、.uploads 只读） | 共享盘（project 草稿/发布盘）</text>
-            </g>
-          </svg>
-        </div>
-
-        <aside class="side-panel" id="ce-panel"></aside>
-      </div>
-    </section>
-
     <!-- 03. HandPool Lifecycle, FS Mount & Writer Handoff -->
     <section id="s-pool">
       <div class="sec-head">
         <h2><span class="sec-num">03</span>HandPool 生命周期、FS 挂载与写者交接</h2>
         <span class="sec-hint">外置 VFS 挂载是「随时换手不丢文件」的物理桥梁</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
-      <div class="svg-box" style="margin-bottom: 12px;">
-        <svg viewBox="0 0 760 116" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+      <div class="diagram-box" style="margin-bottom: 12px;">
+        <svg viewBox="0 0 760 116" xmlns="http://www.w3.org/2000/svg">
           <defs><marker id="hp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker></defs>
-          <rect x="8" y="26" width="114" height="54" rx="7" fill="#f3f1ea" stroke="#e6e2d8"/>
+          <rect x="8" y="26" width="114" height="54" rx="7" fill="#f4f2ec" stroke="#d3cec0"/>
           <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">1. Idle 暖池</text>
-          <text x="65" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">预热容器降低冷启</text>
+          <text x="65" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">预热容器降低冷启</text>
           <line x1="122" y1="53" x2="144" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
 
-          <rect x="148" y="26" width="136" height="54" rx="7" fill="#fdf3ef" stroke="#d97757"/>
-          <text x="216" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#a84e31">2. 兼容性检查</text>
-          <text x="216" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">Workspace/权限/镜像</text>
+          <rect x="148" y="26" width="136" height="54" rx="7" fill="#f9ebe5" stroke="#d97757"/>
+          <text x="216" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#b85a3a">2. 兼容性检查</text>
+          <text x="216" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">Workspace/权限/镜像</text>
           <line x1="284" y1="53" x2="306" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
 
-          <rect x="310" y="26" width="138" height="54" rx="7" fill="#fdf6ec" stroke="#b4690e"/>
+          <rect x="310" y="26" width="138" height="54" rx="7" fill="#fdf6ec" stroke="#b4741c"/>
           <text x="379" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7c4707">3. 租约 &amp; FUSE 挂载</text>
-          <text x="379" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">按授权清单绑定逻辑盘</text>
+          <text x="379" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">按授权清单绑定逻辑盘</text>
           <line x1="448" y1="53" x2="470" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
 
-          <rect x="474" y="26" width="138" height="54" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+          <rect x="474" y="26" width="138" height="54" rx="7" fill="#e7f4ee" stroke="#2e7d5b"/>
           <text x="543" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">4. 写者交接 &amp; 执行</text>
-          <text x="543" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">检查点同步 Brain↔Hand</text>
+          <text x="543" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">检查点同步 Brain↔Hand</text>
           <line x1="612" y1="53" x2="634" y2="53" stroke="#d97757" stroke-width="1.6" marker-end="url(#hp)"/>
 
-          <rect x="638" y="26" width="114" height="54" rx="7" fill="#f5f2fa" stroke="#6d549a"/>
+          <rect x="638" y="26" width="114" height="54" rx="7" fill="#f2eefb" stroke="#6e52a8"/>
           <text x="695" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#523d78">5. 释放 / 摘除</text>
-          <text x="695" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">空载回收或故障销毁</text>
+          <text x="695" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">空载回收或故障销毁</text>
         </svg>
       </div>
 
@@ -482,9 +641,10 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>共享 Sandbox（mount namespace）vs 强隔离权衡</h2>
         <span class="sec-hint">清醒认识隔离边界与故障爆炸半径</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>隔离方案</th><th>隔离了什么</th><th>仍然共享什么（风险点）</th><th>适用边界</th></tr>
@@ -522,90 +682,332 @@
       <div class="sec-head">
         <h2><span class="sec-num">05</span>执行面故障无损换手（Cattle 容灾闭环）</h2>
         <span class="sec-hint">Hand 挂了只丢临时进程，不丢会话也不丢文件</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="svg-box">
-        <svg viewBox="0 0 760 112" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 112" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="fa-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b8423b"/></marker>
+            <marker id="fa-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b83d3d"/></marker>
             <marker id="fa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
           </defs>
-          <rect x="10" y="26" width="146" height="54" rx="7" fill="#fdf1f0" stroke="#b8423b"/>
+          <rect x="10" y="26" width="146" height="54" rx="7" fill="#fbeaea" stroke="#b83d3d"/>
           <text x="83" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#8c2f29">1. Hand #1 异常</text>
-          <text x="83" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">OOM / 死锁 / 超时</text>
-          <line x1="156" y1="53" x2="188" y2="53" stroke="#b8423b" stroke-width="1.6" marker-end="url(#fa-r)"/>
+          <text x="83" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">OOM / 死锁 / 超时</text>
+          <line x1="156" y1="53" x2="188" y2="53" stroke="#b83d3d" stroke-width="1.6" marker-end="url(#fa-r)"/>
 
-          <rect x="192" y="26" width="154" height="54" rx="7" fill="#fdf6ec" stroke="#b4690e"/>
+          <rect x="192" y="26" width="154" height="54" rx="7" fill="#fdf6ec" stroke="#b4741c"/>
           <text x="269" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7c4707">2. 摘除销毁 &amp; 解绑</text>
-          <text x="269" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">回收租约，事件日志无损</text>
+          <text x="269" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">回收租约，事件日志无损</text>
           <line x1="346" y1="53" x2="378" y2="53" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#fa-g)"/>
 
-          <rect x="382" y="26" width="170" height="54" rx="7" fill="#fdf3ef" stroke="#d97757"/>
-          <text x="467" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#a84e31">3. 租用 Hand #2 重挂</text>
-          <text x="467" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">FUSE 挂回同一套外部 VFS</text>
+          <rect x="382" y="26" width="170" height="54" rx="7" fill="#f9ebe5" stroke="#d97757"/>
+          <text x="467" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#b85a3a">3. 租用 Hand #2 重挂</text>
+          <text x="467" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">FUSE 挂回同一套外部 VFS</text>
           <line x1="552" y1="53" x2="584" y2="53" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#fa-g)"/>
 
-          <rect x="588" y="26" width="162" height="54" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
+          <rect x="588" y="26" width="162" height="54" rx="7" fill="#e7f4ee" stroke="#2e7d5b"/>
           <text x="669" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">4. 检查点无损续跑</text>
-          <text x="669" y="66" text-anchor="middle" font-size="9.6" fill="#5c5953">回放事件日志继续执行</text>
+          <text x="669" y="66" text-anchor="middle" font-size="9.6" fill="#4a4945">回放事件日志继续执行</text>
         </svg>
       </div>
     </section>
   </main>
 
   <script>
+    // 01. Dual-Path Architecture 3-tab drill-down + play-bar
     const ceData = [
       {
         badge: "控制面 · Brain",
         title: "无状态 Brain 服务与 Runtime 协调",
-        desc: "维护各 Session 独立的推理循环、工具编排、审批状态与 VfsWorkspace 授权清单；通过检查点协调 Brain 与 Hand 的文件访问权。",
-        b1: "<strong>水平扩缩：</strong>因状态外置，任意 Brain 实例挂掉可秒级切换节点继续处理。"
+        mech: {
+          desc: "维护各 Session 独立的推理循环、工具编排、审批状态与 VfsWorkspace 授权清单；通过检查点协调 Brain 与 Hand 的文件访问权。",
+          bullets: [
+            "因会话事件与文件状态全部外置，Brain 进程完全无状态，可随时水平扩缩与灰度发版。",
+            "根据工具类型智能分流：纯文件读写走适配器直连 VFS，需起进程才向 HandPool 申请租约。"
+          ],
+          kv: "<strong>水平扩缩：</strong>任意 Brain 实例挂掉，新节点秒级加载 Session Store 即可接管。"
+        },
+        code: `// Runtime 路由决策：按工具语义决定是否租用 Hand
+if (tool.isPureFileOp()) {
+  await writerLock.handoffTo("brain", session.vfsId);
+  return brainFsAdapter.exec(tool.args);
+} else {
+  const hand = await handPool.acquireLease(session.workspaceSpec);
+  await writerLock.handoffTo(hand.id, session.vfsId);
+  return hand.rpcExec(tool.args);
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>把长连接/审批态锁死在单台 Brain 内存：</strong>发版重启导致正在等审批的任务全部失联。",
+            "<strong>忽略 Writer Handoff：</strong>Brain 刚改完文件，Hand 内 FUSE 元数据缓存未刷新导致读到旧内容。"
+          ],
+          kv: "<strong>解法：</strong>写者切换前执行 flush + 版本号（epoch）递增，强制另一侧失效缓存。"
+        }
       },
       {
         badge: "路径 A · 无 Hand 直连",
         title: "Brain 文件系统适配器（零沙箱开销）",
-        desc: "当 Agent 只需读文档、查配置、写草稿等纯文件操作时，直接通过适配器访问外部 VFS，完全不为纯文件操作启动容器。",
-        b1: "<strong>收益：</strong>大幅降低 TTFT 与沙箱池成本，是大规模并发 SaaS 降本的关键设计。"
+        mech: {
+          desc: "当 Agent 只需读文档、查配置、写草稿等纯文件操作时，直接通过适配器访问外部 VFS，完全不为纯文件操作启动容器。",
+          bullets: [
+            "跳过容器拉起、镜像校验与 FUSE 挂载链路，将首轮文件读取延迟压到毫秒级。",
+            "大幅节省空闲与轻交互会话的沙箱池计算成本。"
+          ],
+          kv: "<strong>成本收益：</strong>大规模并发 SaaS 中 60%+ 轮次不含进程执行，直连路径是降本关键。"
+        },
+        code: `// Brain 直连外部 VFS（无需沙箱）
+const content = await vfsClient.readFile({
+  volumeId: session.privateVolumeId,
+  path: "/docs/design.md",
+  callerToken: session.scopedVfsToken
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>跳过路径规范化校验：</strong>必须由 VFS 服务端做 <code>realpath</code> 校验，防 <code>../</code> 越权读其他 Session 盘。",
+            "<strong>超大文件直接全量读入 Brain 内存：</strong>需强制按行分页或字节上限截断。"
+          ],
+          kv: "<strong>红线：</strong>所有权限校验必须收口在外部 VFS 服务端，而非仅靠客户端拼路径。"
+        }
       },
       {
         badge: "路径 B · HandPool",
         title: "按需租用、兼容性检查与租约管理",
-        desc: "仅当需要运行 bash / python / 编译 / 浏览器进程时，向 HandPool 申请独立租约，校验同 Workspace、权限范围、镜像模板版本与存储配置。",
-        b1: "<strong>弹性回收：</strong>空闲超时自动释放回池或销毁，避免长对话空占计算资源。"
+        mech: {
+          desc: "仅当需要运行 bash / python / 编译 / 浏览器进程时，向 HandPool 申请独立租约，校验同 Workspace、权限范围、镜像模板版本与存储配置。",
+          bullets: [
+            "优先命中 Idle 暖池（Warm Pool）消除冷启动；无兼容实例时按需创建。",
+            "空闲超时自动释放回池或销毁，避免长对话或等审批期间空占算力。"
+          ],
+          kv: "<strong>弹性租约：</strong>Lease + Heartbeat 机制彻底杜绝孤儿容器泄漏。"
+        },
+        code: `const lease = await handPool.acquire({
+  workspaceId: "ws_42",
+  imageDigest: "sha256:9f8a...",
+  mounts: [
+    { vol: "sess_A_priv", target: "/workspace", mode: "rw" },
+    { vol: "uploads", target: "/workspace/.uploads", mode: "ro" }
+  ],
+  ttlSeconds: 300
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>未校验镜像 Digest 盲目复用：</strong>旧容器缺新依赖或跑在已下线安全补丁版本上。",
+            "<strong>释放前未确认 FUSE 脏页落盘：</strong>容器销毁导致最后几秒写出的产物丢失。"
+          ],
+          kv: "<strong>释放前检查：</strong>先 <code>fsync</code> + VFS checkpoint 确认，再摘除租约。"
+        }
       },
       {
         badge: "执行面 · Sandbox & FUSE",
         title: "mount namespace 视图隔离 + FUSE 挂载",
-        desc: "每个逻辑盘在 Sandbox 内挂载一份 FUSE，再通过 Linux mount namespace 绑定到各 Session 的授权路径（如 .uploads 只读、project 按配置挂载）。",
-        b1: "<strong>清醒边界：</strong>同 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，仅限同信任域共享。"
+        mech: {
+          desc: "每个逻辑盘在 Sandbox 内挂载一份 FUSE，再通过 Linux mount namespace 绑定到各 Session 的授权路径（如 .uploads 只读、project 按配置挂载）。",
+          bullets: [
+            "同一信任域内多 Session 可安全共享底层容器实例，各自仅能看到授权挂载点。",
+            "所有文件改动经 FUSE 实时同步至外部 VFS，容器本身无持久本地状态。"
+          ],
+          kv: "<strong>清醒边界：</strong>同 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，仅限同信任域共享。"
+        },
+        code: `# 为 Session A 创建隔离 mount namespace
+unshare --mount --propagation private /bin/sh -c '
+  mount --bind /fuse/sess_A_priv /mnt/view/workspace
+  mount --bind -o ro /fuse/uploads /mnt/view/workspace/.uploads
+  exec chroot /mnt/view /bin/bash
+'`,
+        pitfall: {
+          bullets: [
+            "<strong>把 mount namespace 误当成跨租户硬隔离：</strong>同实例内恶意代码仍可通过共享进程/网络或 OOM 拖垮邻居。",
+            "<strong>跨租户或不可信第三方代码：</strong>必须升级为独立容器（gVisor）或 Firecracker MicroVM。"
+          ],
+          kv: "<strong>安全铁律：</strong>执行面零明文凭据（Zero-Secret Sandbox），密钥永远留在控制面代理。"
+        }
       },
       {
         badge: "持久化 · Session Store",
         title: "外部追加式会话事件日志",
-        desc: "将每轮消息、工具调用、审批等待态与检查点以 Append-only 事件流持久化在外部存储，彻底解耦计算节点。",
-        b1: "<strong>价值：</strong>网络断开、等待人工审批数小时或 Hand 崩溃，都能从精确断点恢复。"
+        mech: {
+          desc: "将每轮消息、工具调用、审批等待态与检查点以 Append-only 事件流持久化在外部存储，彻底解耦计算节点。",
+          bullets: [
+            "网络断开、等待人工审批数小时或 Hand 崩溃，都能从精确 event_seq 断点恢复。",
+            "支持多端断线补齐、审计追踪与离线 Eval 回放。"
+          ],
+          kv: "<strong>价值：</strong>Session 生命周期远长于任何单次 Brain 请求或 Hand 容器。"
+        },
+        code: `{"seq": 41, "type": "tool_call", "id": "tc_9", "name": "bash", "args": {"cmd": "pytest"}}
+{"seq": 42, "type": "hand_lease", "hand_id": "h_882", "vfs_epoch": 7}
+{"seq": 43, "type": "tool_result", "id": "tc_9", "exit": 0, "summary": "24 passed"}`,
+        pitfall: {
+          bullets: [
+            "<strong>工具执行中断未闭合悬空 tool_use：</strong>崩溃恢复直接拼进历史会触发 LLM API 400 报错。",
+            "<strong>并发请求无版本锁：</strong>同一 Session 同时被两个 Brain 节点写入导致事件序列错乱。"
+          ],
+          kv: "<strong>标配防护：</strong>单会话乐观锁 + 恢复前自动跑 Transcript Repair。"
+        }
       },
       {
         badge: "持久化 · External VFS",
         title: "外部虚拟文件系统与独立逻辑盘",
-        desc: "服务端统一做权限校验与版本提交，按权限切分为会话私有盘（A/B 互不可见）与共享盘（如 project 编辑态草稿盘 / 使用态发布盘）。",
-        b1: "<strong>解耦价值：</strong>文件共享边界独立于业务 Workspace，支持随时换 Hand 重挂。"
+        mech: {
+          desc: "服务端统一做权限校验与版本提交，按权限切分为会话私有盘（A/B 互不可见）与共享盘（如 project 编辑态草稿盘 / 使用态发布盘）。",
+          bullets: [
+            "文件共享边界独立于业务 Workspace，支持随时换 Hand 重挂而零文件丢失。",
+            "配合逻辑盘快照与只读挂载，保护用户原始上传材料不被误改。"
+          ],
+          kv: "<strong>解耦价值：</strong>External VFS 是让执行面成为 Cattle（随时可杀可换）的物理基石。"
+        },
+        code: `vfs_volumes:
+  - id: sess_A_private   # 仅 Session A 可读写
+  - id: sess_A_uploads   # 仅 Session A 只读（保护原始附件）
+  - id: proj_draft       # 同项目编辑态共享草稿盘
+  - id: proj_published   # 使用态只读发布盘`,
+        pitfall: {
+          bullets: [
+            "<strong>小文件高频随机 IO 性能瓶颈：</strong><code>node_modules</code> 直接走远程 FUSE 会慢到不可用，需结合本地只读缓存或 CoW 层。",
+            "<strong>双写无 epoch 校验：</strong>Brain 与 Hand 同时写同一路径导致静默覆盖。"
+          ],
+          kv: "<strong>工程优化：</strong>构建依赖走容器只读缓存层，仅业务代码与产物经 VFS 持久化。"
+        }
       }
     ];
-    const ceNodes = document.querySelectorAll('#s-arch .svg-node');
-    function renderCE(i) {
-      const d = ceData[i];
-      ceNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.c) === i));
-      document.getElementById('ce-panel').innerHTML = `
-        <span class="side-badge">${d.badge}</span>
+
+    let curStep = 0, curTab = 0, ceTimer = null;
+    const ceNodes = document.querySelectorAll('#s-arch .svg-node[data-step]');
+    const ceEdges = document.querySelectorAll('#s-arch .flow-edge[data-edge]');
+    const cePanel = document.getElementById('ce-panel');
+    const ceDots = document.getElementById('ce-dots');
+    const ceCounter = document.getElementById('ce-counter');
+    const cePlay = document.getElementById('ce-play');
+
+    ceData.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopCePlay(); selectCE(i); };
+      ceDots.appendChild(dot);
+    });
+
+    function renderCEPanel() {
+      const d = ceData[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
+      cePanel.innerHTML = `
+        <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">架构与代码</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
+      `;
+      cePanel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderCEPanel(); };
+      });
+    }
+
+    function selectCE(i) {
+      curStep = (i + ceData.length) % ceData.length;
+      ceNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      ceEdges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      ceDots.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      ceCounter.textContent = `${curStep + 1} / ${ceData.length}`;
+      renderCEPanel();
+    }
+    function stopCePlay() { if (ceTimer) { clearInterval(ceTimer); ceTimer = null; } cePlay.textContent = '▶ 动态推演'; }
+    cePlay.onclick = () => {
+      if (ceTimer) { stopCePlay(); return; }
+      cePlay.textContent = '⏸ 暂停推演';
+      selectCE(curStep + 1);
+      ceTimer = setInterval(() => selectCE(curStep + 1), 2800);
+    };
+    ceNodes.forEach(n => n.onclick = () => { stopCePlay(); selectCE(Number(n.dataset.step)); });
+    document.getElementById('ce-prev').onclick = () => { stopCePlay(); selectCE(curStep - 1); };
+    document.getElementById('ce-next').onclick = () => { stopCePlay(); selectCE(curStep + 1); };
+    selectCE(0);
+
+    // 02. Split-Brain Topology Simulator
+    const topoData = {
+      local: {
+        title: "Co-located Local（控制面与执行面同机 / Pet）",
+        badge: "低延迟 · 高暴露风险",
+        desc: "Brain 循环、本地文件系统、环境变量凭据和命令行进程全部跑在同一个宿主机或单体容器里。",
+        hops: ["User", "Local Brain + Shell", "Host FS & Secrets"],
+        meters: [
+          { title: "安全隔离强度", val: "25%", pct: 25, color: "#b83d3d", sub: "仅靠 OS 权限或轻沙箱，失陷即危及宿主机" },
+          { title: "执行冷启动延迟", val: "~5 ms", pct: 8, color: "#2e7d5b", sub: "本地直接 fork 进程，零容器拉起开销" },
+          { title: "凭据暴露面（越低越好）", val: "极高 (90%)", pct: 90, color: "#b83d3d", sub: "API Key / ~/.ssh 与执行代码共处同环境" },
+          { title: "网络跳数与协议开销", val: "0 跳", pct: 10, color: "#2e7d5b", sub: "进程内直调，无 RPC 与 FUSE 序列化损耗" }
+        ],
+        bullets: [
+          "<strong>适用场景：</strong>开发者个人本机 CLI（配合本地 OS 沙箱与人工审批）。",
+          "<strong>致命短板：</strong>容器/进程 OOM 即丢状态，绝对不能直接照搬到多租户云端 SaaS。"
+        ]
+      },
+      remote: {
+        title: "Remote Sandbox（控制面 + 独立远程执行沙箱）",
+        badge: "隔离清晰 · 需暖池降冷启",
+        desc: "Brain 跑在受信任服务区，高危命令通过 RPC 转发给远程独立容器/MicroVM；凭据留在 Brain 侧代理。",
+        hops: ["User", "Brain Service", "RPC / Proxy", "Remote Sandbox"],
+        meters: [
+          { title: "安全隔离强度", val: "82%", pct: 82, color: "#2f6db0", sub: "执行面与控制面网络隔离，进程/文件受限于沙箱" },
+          { title: "执行冷启动延迟", val: "~250 ms", pct: 48, color: "#b4741c", sub: "热池命中亚秒级；冷拉镜像可达 1–3s" },
+          { title: "凭据暴露面（越低越好）", val: "低 (18%)", pct: 18, color: "#2e7d5b", sub: "Zero-Secret Sandbox，凭据经宿主机代理注入" },
+          { title: "网络跳数与协议开销", val: "2 跳", pct: 45, color: "#2f6db0", sub: "Brain ↔ Sandbox RPC + 外部代理转发" }
+        ],
+        bullets: [
+          "<strong>适用场景：</strong>单租户后台 Coding Agent、CI 自动化修复与中等并发平台。",
+          "<strong>仍存痛点：</strong>若文件仍绑在沙箱本地盘，沙箱崩溃或超时回收时需额外同步文件。"
+        ]
+      },
+      multitenant: {
+        title: "Multi-Tenant Control Plane（Brain + HandPool + External VFS）",
+        badge: "云端生产标配 · Cattle 无损换手",
+        desc: "无状态 Brain 按工具语义双路径分流（纯文件直连 VFS，进程执行租用 HandPool + FUSE），Session 与 VFS 全外置。",
+        hops: ["User", "Stateless Brain", "HandPool Lease", "FUSE Sandbox", "External VFS / Session DB"],
+        meters: [
+          { title: "安全隔离强度", val: "96%", pct: 96, color: "#2e7d5b", sub: "租户级策略 + 服务端 VFS 鉴权 + MicroVM/强沙箱" },
+          { title: "执行冷启动延迟", val: "~80 ms", pct: 24, color: "#2e7d5b", sub: "纯文件 0 沙箱开销；进程执行命中 Warm Pool" },
+          { title: "凭据暴露面（越低越好）", val: "极低 (5%)", pct: 5, color: "#2e7d5b", sub: "控制面 Credential Proxy + 短期最小权限 Token" },
+          { title: "网络跳数与协议开销", val: "3 跳", pct: 68, color: "#b4741c", sub: "需治理 Writer Handoff 锁与 FUSE 小文件缓存" }
+        ],
+        bullets: [
+          "<strong>核心收益：</strong>Hand 挂了秒级销毁换新重挂 VFS，等待审批 2 天零沙箱计费。",
+          "<strong>工程投入：</strong>需要建设 HandPool 租约调度、FUSE 写者交接与外部事件存储。"
+        ]
+      }
+    };
+
+    const topoBtns = document.querySelectorAll('#topo-presets .preset-btn');
+    function renderTopo(k) {
+      const d = topoData[k];
+      topoBtns.forEach(b => b.classList.toggle('active', b.dataset.topo === k));
+      document.getElementById('topo-meters').innerHTML = d.meters.map(m => `
+        <div class="meter-card">
+          <div class="meter-head">
+            <span class="meter-title">${m.title}</span>
+            <span class="meter-val" style="color:${m.color}">${m.val}</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" style="width:${m.pct}%;background:${m.color};"></div></div>
+          <div class="meter-sub">${m.sub}</div>
+        </div>
+      `).join('');
+      document.getElementById('topo-summary').innerHTML = `
+        <div><span class="badge" style="margin-bottom:5px;">${d.badge}</span><h3>${d.title}</h3></div>
         <p>${d.desc}</p>
-        <div class="side-box">${d.b1}</div>
+        <div class="hop-strip">${d.hops.map((h, idx) => `<span class="hop-chip">${h}</span>${idx < d.hops.length - 1 ? '<span class="hop-arr">→</span>' : ''}`).join('')}</div>
+        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       `;
     }
-    ceNodes.forEach(n => n.onclick = () => renderCE(Number(n.dataset.c)));
-    renderCE(0);
+    topoBtns.forEach(b => b.onclick = () => renderTopo(b.dataset.topo));
+    renderTopo('multitenant');
 
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -613,9 +1015,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "01 为什么必须手脑分离？（单体 Pet → 三", "q": "Q1：为什么生产级 Agent 要做「手脑分离」（控制面与执行面解耦）？解决了单体容器的什么痛点？", "pts": ["单体容器（Pet 模式）把循环、会话状态、文件和沙箱进程绑死：容器 OOM 重启会丢全部状态，纯问答或等审批时白白占死重型沙箱，且凭据与不可信代码混在一起。", "三元解耦（Cattle 模式）拆为无状态 Brain + 可随时替换的 Hands + 外部追加式 Session 日志与外部 VFS：独立扩缩、按需租用、执行面零明文凭据、挂了无损换手。"]}, {"sec": "02 手脑分离双路径架构图（Brain / Ha", "q": "Q2：双路径文件访问（Brain 直连 VFS vs 租用 Hand 经 FUSE 访问）有什么好处？怎么防止双写冲突？", "pts": ["纯文件读写（读文档、查配置、写草稿）直接走 Brain 适配器访问外部 VFS，不为纯文件操作启动沙箱，显著降低 TTFT 和容器成本。", "防双写冲突：由 Runtime 通过检查点与版本锁做「写者交接（Writer Handoff）」，在 Brain 直写和 Hand 经 FUSE 写入切换前同步状态，避免脏写或缓存不一致。"]}, {"sec": "04 共享 Sandbox（mount name", "q": "Q3：同一 Workspace 下多个 Session 共享一个 Sandbox（用 mount namespace + FUSE 隔离），有哪些收益与风险边界？", "pts": ["收益：省计算资源、低冷启动、通过 mount namespace 让各 Session 看到隔离的逻辑盘视图（私有盘不互通、.uploads 只读）。", "风险边界：同一 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，存在噪声邻居与单点 OOM 故障连带；因此只适用于同信任域（同 Workspace/租户），跨租户或不可信代码必须上独立容器或 Firecracker MicroVM。"]}, {"sec": "03 HandPool 生命周期、FS 挂载与写", "q": "Q4：HandPool 调度分配执行环境时，需要做哪些检查与生命周期管理？", "pts": ["分配前做兼容性检查：同一 Workspace、权限范围、镜像模板版本、存储与执行配置；优先从 Idle 暖池复用以消除冷启动。", "运行期通过独立租约（Lease）管理占用与保存协调；空闲超时自动释放回池，异常或超时直接摘除销毁。"]}, {"sec": "05 执行面故障无损换手（Cattle 容灾闭环", "q": "Q5：执行面 Hand 突然 OOM 或崩溃了，系统怎么做到无损恢复？", "pts": ["因为会话事件日志在外部 Session Store、文件在外部 VFS，Hand 本身无持久状态：直接销毁坏 Hand 并解绑租约。", "从 HandPool 租一只新 Hand，按 VfsWorkspace 授权清单用 FUSE 挂回同一套外部逻辑盘，Brain 回放最近检查点继续执行即可。"]}];
+      const _qaData = [
+        {"sec": "02 拓扑推演器（Pet → Cattle）", "q": "Q1：为什么生产级 Agent 要做「手脑分离」（控制面与执行面解耦）？解决了单体容器的什么痛点？", "pts": ["单体容器（Pet 模式）把循环、会话状态、文件和沙箱进程绑死：容器 OOM 重启会丢全部状态，纯问答或等审批时白白占死重型沙箱，且凭据与不可信代码混在一起。", "三元解耦（Cattle 模式）拆为无状态 Brain + 可随时替换的 Hands + 外部追加式 Session 日志与外部 VFS：独立扩缩、按需租用、执行面零明文凭据、挂了无损换手。"]},
+        {"sec": "01 双路径架构图（Brain / HandPool / VFS）", "q": "Q2：双路径文件访问（Brain 直连 VFS vs 租用 Hand 经 FUSE 访问）有什么好处？怎么防止双写冲突？", "pts": ["纯文件读写（读文档、查配置、写草稿）直接走 Brain 适配器访问外部 VFS，不为纯文件操作启动沙箱，显著降低 TTFT 和容器成本。", "防双写冲突：由 Runtime 通过检查点与版本锁做「写者交接（Writer Handoff）」，在 Brain 直写和 Hand 经 FUSE 写入切换前同步状态，避免脏写或缓存不一致。"]},
+        {"sec": "04 共享 Sandbox vs 强隔离", "q": "Q3：同一 Workspace 下多个 Session 共享一个 Sandbox（用 mount namespace + FUSE 隔离），有哪些收益与风险边界？", "pts": ["收益：省计算资源、低冷启动、通过 mount namespace 让各 Session 看到隔离的逻辑盘视图（私有盘不互通、.uploads 只读）。", "风险边界：同一 Sandbox 内仍共享内核、UID、进程空间、网络与 CPU/内存，存在噪声邻居与单点 OOM 故障连带；因此只适用于同信任域（同 Workspace/租户），跨租户或不可信代码必须上独立容器或 Firecracker MicroVM。"]},
+        {"sec": "03 HandPool 生命周期与挂载", "q": "Q4：HandPool 调度分配执行环境时，需要做哪些检查与生命周期管理？", "pts": ["分配前做兼容性检查：同一 Workspace、权限范围、镜像模板版本、存储与执行配置；优先从 Idle 暖池复用以消除冷启动。", "运行期通过独立租约（Lease）管理占用与保存协调；空闲超时自动释放回池，异常或超时直接摘除销毁。"]},
+        {"sec": "05 执行面故障无损换手", "q": "Q5：执行面 Hand 突然 OOM 或崩溃了，系统怎么做到无损恢复？", "pts": ["因为会话事件日志在外部 Session Store、文件在外部 VFS，Hand 本身无持久状态：直接销毁坏 Hand 并解绑租约。", "从 HandPool 租一只新 Hand，按 VfsWorkspace 授权清单用 FUSE 挂回同一套外部逻辑盘，Brain 回放最近检查点继续执行即可。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -660,7 +1069,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

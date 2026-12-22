@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fdf6ec;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 48px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,16 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.44fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +119,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,18 +194,138 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Dual-View Inspector */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .dual-grid { grid-template-columns: 1fr; } }
+    .view-pane {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 13px;
+    }
+    .view-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+    .view-head h3 { font-size: 13.5px; margin: 0; }
+    .view-stat { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--accent-dark); }
+    .ev-list { display: flex; flex-direction: column; gap: 6px; }
+    .ev-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: var(--mono);
+      font-size: 11.3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ev-row.ev-summary { border-left: 3px solid var(--accent); background: var(--accent-soft); }
+    .ev-row.ev-fork { border-left: 3px solid var(--purple); background: var(--purple-soft); }
+    .ev-row.ev-repair { border-left: 3px solid var(--red); background: var(--red-soft); }
+    .ev-row.ev-muted { opacity: 0.52; text-decoration: line-through; }
+    .ev-tag {
+      font-size: 10.2px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .dual-note {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--blue);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.5px;
+      color: var(--text-2);
     }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -200,19 +380,16 @@
       color: var(--accent-dark);
     }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
-      color: #b85a3a;
+      color: var(--accent-dark);
       text-decoration: none;
       font-weight: 600;
       border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
       transition: all 0.15s;
     }
-    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    a.ext-link:hover { color: var(--accent); border-bottom-style: solid; }
+
+    /* Deep-Sea Blue Interview Margin Comments */
     .qa-pin {
       display: inline-flex;
       align-items: center;
@@ -230,18 +407,7 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -253,7 +419,7 @@
       background: #fbfdff;
       border: 1px solid #c6ddf5;
       border-left: 4px solid #1d5b96;
-      border-radius: 10px;
+      border-radius: var(--radius);
       box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
       padding: 15px 16px;
       z-index: 99;
@@ -270,14 +436,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -293,23 +452,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: var(--text-2); line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -317,11 +463,13 @@
     <div class="nav-inner">
       <div class="brand"><span class="brand-dot"></span><span>Session · 智能体会话与状态管理</span></div>
       <div class="nav-links">
-        <a href="#s-three" class="active">01 三大状态面解耦</a>
-        <a href="#s-fsm">02 会话状态机</a>
-        <a href="#s-persist">03 持久化模式对比</a>
-        <a href="#s-prod">04 并发与恢复工程坑</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-three" class="active">01 三大状态面</a>
+        <a href="#s-dual">02 双视图推演</a>
+        <a href="#s-fsm">03 会话状态机</a>
+        <a href="#s-persist">04 持久化对比</a>
+        <a href="#s-prod">05 并发与恢复</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -331,10 +479,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>核心架构铁律：三大状态面严格解耦</h2>
         <span class="sec-hint">把“会话历史、入模上下文、沙箱文件”混成一团，是长程 Agent 架构崩盘的根源</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="ss-play">▶ 动态推演</button>
+              <button class="play-btn" id="ss-prev">‹</button>
+              <button class="play-btn" id="ss-next">›</button>
+            </div>
+            <div class="step-dots" id="ss-dots"></div>
+            <span class="step-counter" id="ss-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="ss-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -357,10 +516,10 @@
             </g>
 
             <!-- Projections down -->
-            <line x1="170" y1="100" x2="170" y2="132" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ss-b)"/>
+            <line class="flow-edge" data-edge="1" x1="170" y1="100" x2="170" y2="132" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ss-b)"/>
             <text x="180" y="120" font-size="9.5" fill="#2f6db0">编译/裁剪/压缩投影</text>
 
-            <line x1="470" y1="100" x2="470" y2="132" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ss-g)"/>
+            <line class="flow-edge" data-edge="2" x1="470" y1="100" x2="470" y2="132" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ss-g)"/>
             <text x="480" y="120" font-size="9.5" fill="#2e7d5b">工具副作用产生</text>
 
             <!-- Plane 2: Active LLM Context -->
@@ -381,6 +540,10 @@
               <text x="476" y="218" text-anchor="middle" font-size="9.4" fill="#b83d3d">回滚对话 ≠ 自动回滚磁盘或外部写操作</text>
             </g>
 
+            <!-- Recovery lines -->
+            <line class="flow-edge" data-edge="3" x1="164" y1="242" x2="260" y2="258" stroke="#d97757" stroke-width="1.8" marker-end="url(#ss-o)"/>
+            <line class="flow-edge" data-edge="3" x1="476" y1="242" x2="380" y2="258" stroke="#d97757" stroke-width="1.8" marker-end="url(#ss-o)"/>
+
             <!-- Bottom: Recovery & Fork Bar -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="18" y="260" width="604" height="82" rx="9" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
@@ -395,14 +558,52 @@
       </div>
     </section>
 
-    <!-- 02. Session Lifecycle State Machine -->
+    <!-- 02. Dual-View Inspector -->
+    <section id="s-dual">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>双视图推演器：Append-Only Transcript Log vs Active LLM Context</h2>
+        <span class="sec-hint">切换不同运行事件，直观观察“不可变原始日志”与“入模投影视图”如何分离演化</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="dv-presets">
+          <button class="preset-btn active" data-dv="normal">正常运行（Turns 1–6）</button>
+          <button class="preset-btn" data-dv="compact">触发 Compaction 压缩</button>
+          <button class="preset-btn" data-dv="fork">从 Turn 3 分支 Fork</button>
+          <button class="preset-btn" data-dv="crash">Worker 崩溃恢复（Repair）</button>
+        </div>
+
+        <div class="dual-grid">
+          <div class="view-pane">
+            <div class="view-head">
+              <h3>📜 Append-Only Transcript Log（持久权威源）</h3>
+              <span class="view-stat" id="dv-log-stat"></span>
+            </div>
+            <div class="ev-list" id="dv-log-list"></div>
+          </div>
+
+          <div class="view-pane">
+            <div class="view-head">
+              <h3>🧠 Active LLM Context View（入模投影视图）</h3>
+              <span class="view-stat" id="dv-ctx-stat"></span>
+            </div>
+            <div class="ev-list" id="dv-ctx-list"></div>
+          </div>
+        </div>
+
+        <div class="dual-note" id="dv-note"></div>
+      </div>
+    </section>
+
+    <!-- 03. Session Lifecycle State Machine -->
     <section id="s-fsm">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>Session 生命周期状态流转</h2>
+        <h2><span class="sec-num">03</span>Session 生命周期状态流转</h2>
         <span class="sec-hint">支撑长任务异步挂起、审批等待与优雅取消的核心状态机</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>状态</th><th>含义</th><th>关键工程动作</th></tr>
@@ -438,14 +639,15 @@
       </div>
     </section>
 
-    <!-- 03. Persistence Patterns -->
+    <!-- 04. Persistence Patterns -->
     <section id="s-persist">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>三种会话持久化方案对比</h2>
+        <h2><span class="sec-num">04</span>三种会话持久化方案对比</h2>
         <span class="sec-hint">自研 Agent 平台通常选“自持 Event Store”，避免被单一厂商状态黑盒锁定</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>方案</th><th>典型代表</th><th>优势</th><th>短板 / 适用边界</th></tr>
@@ -467,19 +669,20 @@
               <td><strong>Graph Checkpointer</strong></td>
               <td><a class="ext-link" href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph ↗</a> PostgresSaver</td>
               <td>按 Superstep 自动存盘，原生支持 Time-travel、中断恢复与分支 Fork</td>
-              <td>依赖框架图状态模型，与非图式自由循环耦合时不够灵活</td>
+              <td>依赖框架图模型，与非图式自由循环耦合时不够灵活</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 04. Concurrency & Recovery Pitfalls -->
+    <!-- 05. Concurrency & Recovery Pitfalls -->
     <section id="s-prod">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>生产级会话并发与恢复三大坑</h2>
+        <h2><span class="sec-num">05</span>生产级会话并发与恢复三大坑</h2>
         <span class="sec-hint">线上多端同时打开同一会话、或运行中突然插话，最容易把状态写烂</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -499,65 +702,257 @@
   </main>
 
   <script>
+    // 01. Three State Planes 3-tab drill-down + play-bar
     const ssSteps = [
       {
         badge: "状态面 ① · 权威事件源",
         title: "Session Event Log 是唯一的 Source of Truth",
-        desc: "所有对话消息、工具调用、审批操作、错误和压缩节点，都以不可变事件（Append-Only）写入持久化存储。",
-        bullets: [
-          "即使上下文压缩把早期 100 轮压成了 1 段摘要，原始 100 轮事件依然完整保留在 Event Log 里，绝不物理删除。",
-          "前端渲染历史、Trace 复盘、Evals 抽样全部消费这套权威事件流。"
-        ],
-        kv: "<strong>工程价值：</strong>Append-Only 日志天然防数据丢失，还能通过 event_seq 轻松实现断线续传与多端同步。"
+        mech: {
+          desc: "所有对话消息、工具调用、审批操作、错误和压缩节点，都以不可变事件（Append-Only）写入持久化存储。",
+          bullets: [
+            "即使上下文压缩把早期 100 轮压成了 1 段摘要，原始 100 轮事件依然完整保留在 Event Log 里，绝不物理删除。",
+            "前端渲染历史、Trace 复盘、Evals 抽样全部消费这套权威事件流。"
+          ],
+          kv: "<strong>工程价值：</strong>Append-Only 日志天然防数据丢失，还能通过 <code>event_seq</code> 轻松实现断线续传与多端同步。"
+        },
+        code: `{"seq": 101, "parent": 100, "type": "user_msg", "text": "修复登录超时"}
+{"seq": 102, "parent": 101, "type": "tool_use", "call_id": "c_7", "name": "read_file"}
+{"seq": 103, "parent": 102, "type": "tool_result", "call_id": "c_7", "ok": true}
+{"seq": 104, "parent": 103, "type": "compaction_checkpoint", "covers_upto": 103}`,
+        pitfall: {
+          bullets: [
+            "<strong>压缩时直接 DELETE 或 UPDATE 旧消息行：</strong>彻底丢失审计记录与回放/Fork 能力。",
+            "<strong>没有单调递增 <code>event_seq</code>：</strong>移动端断网重连后无法增量补齐，只能全量重刷或丢消息。"
+          ],
+          kv: "<strong>设计铁律：</strong>所有状态变化都是新追加的一条 Event，永不原地覆盖历史。"
+        }
       },
       {
         badge: "状态面 ② · 入模上下文投影",
         title: "Active LLM Context 只是可随时重建的“视图”",
-        desc: "每次调 LLM 前，Harness 根据最新 Compaction Checkpoint + 近期热区事件 + 外部检索，动态拼出当前这一轮的 messages[]。",
-        bullets: [
-          "解耦之后，你可以自由切换不同模型厂商的协议格式（OpenAI / Anthropic / Gemini），而不用改底层存储。",
-          "也可以随时实验不同的压缩策略或裁剪水位，不破坏历史数据。"
-        ],
-        kv: "<strong>面试金句：</strong>“Session Log 是数据库表，Active Context 是面向 LLM 窗口的物化视图（Materialized View）。”"
+        mech: {
+          desc: "每次调 LLM 前，Harness 根据最新 Compaction Checkpoint + 近期热区事件 + 外部检索，动态拼出当前这一轮的 messages[]。",
+          bullets: [
+            "解耦之后，你可以自由切换不同模型厂商的协议格式（OpenAI / Anthropic / Gemini），而不用改底层存储。",
+            "也可以随时实验不同的压缩策略或裁剪水位，不破坏历史数据。"
+          ],
+          kv: "<strong>面试金句：</strong>“Session Log 是数据库表，Active Context 是面向 LLM 窗口的物化视图（Materialized View）。”"
+        },
+        code: `function buildActiveContext(events, latestCheckpoint) {
+  const hotEvents = events.filter(e => e.seq > latestCheckpoint.covers_upto);
+  return [
+    STATIC_SYSTEM_AND_TOOLS,
+    { role: "user", content: latestCheckpoint.anchoredSummary },
+    ...toProviderMessages(repairDanglingToolCalls(hotEvents))
+  ];
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>直接把厂商私有 response 对象写死在 DB：</strong>切换模型路由时历史会话全部无法反序列化。",
+            "<strong>未做 Transcript Repair 直接拼装：</strong>崩溃残留的孤立 <code>tool_use</code> 导致续聊立刻 400 报错。"
+          ],
+          kv: "<strong>存储规范：</strong>底层存厂商中立的 Canonical Event，发请求前再投影为目标模型协议。"
+        }
       },
       {
         badge: "状态面 ③ · 外部执行面状态",
         title: "文件、Git 与外部系统副作用独立演化",
-        desc: "Agent 在沙箱里改了代码、建了数据库表或发了 PR，这些变更真实存在于外部世界，不会随着你清空对话历史而自动消失。",
-        bullets: [
-          "如果产品提供“回退到第 3 轮（Rewind）”功能，必须明确区分：只回退对话，还是连同 Workspace Git 快照一起回滚？",
-          "对于不可逆外部副作用（发邮件/扣款），必须在 Session 事件里留下外部幂等 ID 与审计记录。"
-        ],
-        kv: "<strong>常见架构事故：</strong>重启容器丢了磁盘文件，但恢复了旧 Session 对话，导致模型以为某文件还在、连环报错。"
+        mech: {
+          desc: "Agent 在沙箱里改了代码、建了数据库表或发了 PR，这些变更真实存在于外部世界，不会随着你清空对话历史而自动消失。",
+          bullets: [
+            "如果产品提供“回退到第 3 轮（Rewind）”功能，必须明确区分：只回退对话，还是连同 Workspace Git 快照一起回滚？",
+            "对于不可逆外部副作用（发邮件/扣款），必须在 Session 事件里留下外部幂等 ID 与审计记录。"
+          ],
+          kv: "<strong>常见架构事故：</strong>重启容器丢了磁盘文件，但恢复了旧 Session 对话，导致模型以为某文件还在、连环报错。"
+        },
+        code: `// Rewind 时显式声明是否联动回滚代码工作区
+await session.rewind({
+  targetSeq: 48,
+  workspaceAction: "reset_to_git_checkpoint", // 或 "keep_current_files"
+  externalSideEffectsWarning: true
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>隐式假定回滚对话=回滚世界：</strong>模型以为 PR 还没发，结果重跑又发了第二个重复 PR。",
+            "<strong>沙箱销毁丢文件但保留 Session：</strong>下次续聊上下文与真实磁盘严重分裂。"
+          ],
+          kv: "<strong>解法：</strong>关键工具步骤记录 <code>workspace_git_sha</code> 与外部 <code>idempotency_key</code>。"
+        }
       },
       {
         badge: "核心能力 · 恢复与分支",
         title: "跨进程、跨天恢复与多分支试错",
-        desc: "当三大状态面彻底解耦后，无状态 Worker 随时可以挂掉或被调度到另一台机器：只要拉取 Session Event Log + 挂载对应 Workspace，任务就能零损耗续跑。",
-        bullets: [
-          "配合 Durable Execution，审批等待数天不占任何计算资源。",
-          "配合 Transcript Repair，崩溃留下的悬空 tool_use 在恢复瞬间自动闭合。"
-        ],
-        kv: "<strong>架构闭环：</strong>Session（记录）+ Workspace（文件）+ Sandbox（算力）三者解耦，是生产级云端 Agent 的标配。"
+        mech: {
+          desc: "当三大状态面彻底解耦后，无状态 Worker 随时可以挂掉或被调度到另一台机器：只要拉取 Session Event Log + 挂载对应 Workspace，任务就能零损耗续跑。",
+          bullets: [
+            "配合 Durable Execution，审批等待数天不占任何计算资源。",
+            "基于父指针（<code>parent_event_id</code>）可从任意节点 Fork 新分支试不同方案，同时复用前序 Prompt Cache。"
+          ],
+          kv: "<strong>架构闭环：</strong>Session（记录）+ Workspace（文件）+ Sandbox（算力）三者解耦，是生产级云端 Agent 的标配。"
+        },
+        code: `// 按会话加乐观锁，防多端并发写烂事件流
+await db.appendEvent({
+  sessionId: "sess_88",
+  expectedVersion: 104, // CAS 乐观锁，冲突则排队或走 Steer 队列
+  event: { seq: 105, type: "user_steer", text: "改用 Redis 缓存" }
+});`,
+        pitfall: {
+          bullets: [
+            "<strong>运行中用户连发 2 条追问触发 2 个并行 Worker：</strong>同时写同一会话导致消息交错与工具重复执行。",
+            "<strong>Fork 分支时深拷贝全量历史：</strong>存储膨胀，应采用指针引用父分支前缀（结构共享）。"
+          ],
+          kv: "<strong>并发底线：</strong>单会话严格串行队列（Per-Session Actor）+ CAS 版本乐观锁。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, ssTimer = null;
     const panel = document.getElementById('ss-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = ssSteps[i];
+    const nodes = document.querySelectorAll('#s-three .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-three .flow-edge[data-edge]');
+    const ssDots = document.getElementById('ss-dots');
+    const ssCounter = document.getElementById('ss-counter');
+    const ssPlay = document.getElementById('ss-play');
+
+    ssSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopSsPlay(); selectStep(i); };
+      ssDots.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = ssSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">架构与代码</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + ssSteps.length) % ssSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      ssDots.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      ssCounter.textContent = `${curStep + 1} / ${ssSteps.length}`;
+      renderPanel();
+    }
+    function stopSsPlay() { if (ssTimer) { clearInterval(ssTimer); ssTimer = null; } ssPlay.textContent = '▶ 动态推演'; }
+    ssPlay.onclick = () => {
+      if (ssTimer) { stopSsPlay(); return; }
+      ssPlay.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      ssTimer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopSsPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('ss-prev').onclick = () => { stopSsPlay(); selectStep(curStep - 1); };
+    document.getElementById('ss-next').onclick = () => { stopSsPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Dual-View Inspector
+    const dvData = {
+      normal: {
+        logStat: "6 条不可变事件 · 全部保留",
+        ctxStat: "6 条消息 · ~28K Tokens",
+        log: [
+          { txt: "#1 user: 重构支付回调并补单测", tag: "user_msg" },
+          { txt: "#2 tool_use: read_file(src/pay.ts)", tag: "tool_use" },
+          { txt: "#3 tool_result: 420 行源码 (14K tok)", tag: "tool_result" },
+          { txt: "#4 tool_use: edit_file(src/pay.ts)", tag: "tool_use" },
+          { txt: "#5 tool_result: diff applied ok", tag: "tool_result" },
+          { txt: "#6 tool_use + result: pytest 12 passed", tag: "verified" }
+        ],
+        ctx: [
+          { txt: "[0] System + Tools (Pinned Cache)", tag: "pinned" },
+          { txt: "[1] #1 user: 重构支付回调并补单测", tag: "active" },
+          { txt: "[2..5] #2–#5 read/edit 工具对", tag: "active" },
+          { txt: "[6] #6 pytest 12 passed", tag: "hot" }
+        ],
+        note: "<strong>正常态：</strong>未触发压缩前，Active LLM Context 与 Transcript Log 1:1 映射，前缀保持完全稳定以最大化 Prompt Cache 命中率。"
+      },
+      compact: {
+        logStat: "7 条事件（#1~#5 永不物理删除）",
+        ctxStat: "3 条消息 · 28K → 6.5K Tokens",
+        log: [
+          { txt: "#1 user: 重构支付回调并补单测", tag: "archived", cls: "ev-muted" },
+          { txt: "#2–#3 read_file(src/pay.ts) 14K tok", tag: "archived", cls: "ev-muted" },
+          { txt: "#4–#5 edit_file(src/pay.ts)", tag: "archived", cls: "ev-muted" },
+          { txt: "#6 pytest 12 passed", tag: "hot" },
+          { txt: "#7 checkpoint: Anchored Summary (covers #1~#5)", tag: "checkpoint", cls: "ev-summary" }
+        ],
+        ctx: [
+          { txt: "[0] System + Tools (Pinned Cache)", tag: "pinned" },
+          { txt: "[1] <compaction_summary> 5段锚点摘要 (covers #1~#5)", tag: "summary", cls: "ev-summary" },
+          { txt: "[2] #6 pytest 12 passed（热区原文保留）", tag: "hot" }
+        ],
+        note: "<strong>压缩态：</strong>压缩只在 Event Log 尾部追加一条 <code>checkpoint</code> 事件；原始 #1~#5 完整留存供审计与回溯，但 Active Context 视图被安全重建为轻量摘要 + 热区。"
+      },
+      fork: {
+        logStat: "主干 #1~#3 共享 · 分支 B 新增 #4b~#5b",
+        ctxStat: "分支 B 独立视图 · 复用 #1~#3 缓存",
+        log: [
+          { txt: "#1–#3 共享公共前缀（parent 链不变）", tag: "shared" },
+          { txt: "#4a (Main) edit_file → 方案 A: 同步锁", tag: "branch-A", cls: "ev-muted" },
+          { txt: "#4b (Fork, parent=#3) edit_file → 方案 B: 幂等队列", tag: "branch-B", cls: "ev-fork" },
+          { txt: "#5b (Fork) pytest 并发压测通过", tag: "branch-B", cls: "ev-fork" }
+        ],
+        ctx: [
+          { txt: "[0] System + Tools (Cache Hit!)", tag: "pinned" },
+          { txt: "[1..3] #1–#3 公共前缀（Cache Hit!）", tag: "shared" },
+          { txt: "[4] #4b 方案 B: 幂等队列实现", tag: "branch-B", cls: "ev-fork" },
+          { txt: "[5] #5b pytest 并发压测通过", tag: "branch-B", cls: "ev-fork" }
+        ],
+        note: "<strong>分支 Fork：</strong>基于 <code>parent_event_id</code> 指针创建分支 B，既不污染主干 A 的记录，又能在入模时直接命中 #1~#3 的 Prompt Cache 前缀。"
+      },
+      crash: {
+        logStat: "#6 tool_use 悬空无结果 → 追加修复事件",
+        ctxStat: "Transcript Repair 自动闭合 · 续聊不报 400",
+        log: [
+          { txt: "#1–#5 历史已完成轮次", tag: "persisted" },
+          { txt: "#6 tool_use: bash('npm run build') [Worker OOM!]", tag: "dangling", cls: "ev-repair" },
+          { txt: "#7 synthetic_tool_result: is_error=true (Process Crashed)", tag: "repaired", cls: "ev-repair" }
+        ],
+        ctx: [
+          { txt: "[0] System + Tools", tag: "pinned" },
+          { txt: "[1..5] #1–#5 正常历史", tag: "active" },
+          { txt: "[6] #6 tool_use (call_id=c_9)", tag: "paired" },
+          { txt: "[7] #7 tool_result (call_id=c_9, is_error=true)", tag: "repaired", cls: "ev-repair" }
+        ],
+        note: "<strong>崩溃恢复：</strong>Worker 在执行 #6 时 OOM，导致日志里出现孤立 <code>tool_use</code>。恢复构建 Active Context 前，Transcript Repair 自动补齐成对的 <code>tool_result(is_error=true)</code>，让模型感知异常并安全重跑。"
+      }
+    };
+
+    const dvBtns = document.querySelectorAll('#dv-presets .preset-btn');
+    function renderDV(k) {
+      const d = dvData[k];
+      dvBtns.forEach(b => b.classList.toggle('active', b.dataset.dv === k));
+      document.getElementById('dv-log-stat').textContent = d.logStat;
+      document.getElementById('dv-ctx-stat').textContent = d.ctxStat;
+      document.getElementById('dv-log-list').innerHTML = d.log.map(e => `<div class="ev-row ${e.cls || ''}"><span>${e.txt}</span><span class="ev-tag">${e.tag}</span></div>`).join('');
+      document.getElementById('dv-ctx-list').innerHTML = d.ctx.map(e => `<div class="ev-row ${e.cls || ''}"><span>${e.txt}</span><span class="ev-tag">${e.tag}</span></div>`).join('');
+      document.getElementById('dv-note').innerHTML = d.note;
+    }
+    dvBtns.forEach(b => b.onclick = () => renderDV(b.dataset.dv));
+    renderDV('normal');
+
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -565,9 +960,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "01 核心架构铁律：三大状态面严格解耦", "q": "Q1：为什么生产级 Agent 必须把 Session Event Log、Active LLM Context、Workspace State 三者解耦？", "pts": ["<strong>三态职责：</strong>Session Event Log 是不可变权威事件源（Append-Only，用于审计、重放、Fork）；Active Context 只是经压缩/裁剪编译出的入模视图（可随时重建）；Workspace/外部状态承载真实文件与副作用。", "<strong>解耦收益：</strong>压缩上下文不丢原始历史，切换模型厂商不改底层存储，且明确边界——回退对话上下文并不会自动撤销已发生的磁盘或外部写操作。"]}, {"sec": "04 生产级会话并发与恢复三大坑", "q": "Q2：用户在 Agent 执行到一半连续发两条新消息，或者多端同时打开同一会话，怎么防止状态写烂？", "pts": ["<strong>并发控制：</strong>按 session_id 做串行任务队列 + 版本乐观锁（expected_version），保证同一时刻只有一个执行流修改会话；支持 Steer 插队时也必须通过受控的 Turn 边界安全注入。"]}, {"sec": "04 生产级会话并发与恢复三大坑", "q": "Q3：前端页面刷新或移动端断网重连后，怎么无缝补齐正在运行的工具进度与流式输出？", "pts": ["<strong>游标重放机制：</strong>Session Event Log 里每个事件带单调递增序号（event_seq）；前端重连时携带 last_seen_seq，服务端从持久化存储补发缺失事件流，再切回实时订阅。"]}, {"sec": "03 三种会话持久化方案对比", "q": "Q4：自研 Event Store 和使用厂商托管 Session（如 OpenAI previous_response_id）怎么选型？", "pts": ["<strong>权衡：</strong>厂商托管省带宽、免自建压缩，但强绑定单一模型商且难以深度定制裁剪；多模型路由或企业级自研 Agent 平台应自持 Event Store（Postgres/SQLite），掌握完整数据主权。"]}, {"sec": "02 Session 生命周期状态流转", "q": "Q5：Session 处于 WAITING_APPROVAL（等审批）或崩溃中断后恢复，有哪些关键细节？", "pts": ["<strong>挂起与恢复：</strong>等待审批时释放计算线程/Worker 内存，仅持久化状态；崩溃恢复加载历史前必须先跑 Transcript Repair 自动补全悬空 tool_use（is_error: true），防止续聊直接报 400。"]}];
+      const _qaData = [
+        {"sec": "01 三大状态面严格解耦", "q": "Q1：为什么生产级 Agent 必须把 Session Event Log、Active LLM Context、Workspace State 三者解耦？", "pts": ["<strong>三态职责：</strong>Session Event Log 是不可变权威事件源（Append-Only，用于审计、重放、Fork）；Active Context 只是经压缩/裁剪编译出的入模视图（可随时重建）；Workspace/外部状态承载真实文件与副作用。", "<strong>解耦收益：</strong>压缩上下文不丢原始历史，切换模型厂商不改底层存储，且明确边界——回退对话上下文并不会自动撤销已发生的磁盘或外部写操作。"]},
+        {"sec": "05 生产级会话并发与恢复三大坑", "q": "Q2：用户在 Agent 执行到一半连续发两条新消息，或者多端同时打开同一会话，怎么防止状态写烂？", "pts": ["<strong>并发控制：</strong>按 session_id 做串行任务队列 + 版本乐观锁（expected_version），保证同一时刻只有一个执行流修改会话；支持 Steer 插队时也必须通过受控的 Turn 边界安全注入。"]},
+        {"sec": "05 生产级会话并发与恢复三大坑", "q": "Q3：前端页面刷新或移动端断网重连后，怎么无缝补齐正在运行的工具进度与流式输出？", "pts": ["<strong>游标重放机制：</strong>Session Event Log 里每个事件带单调递增序号（event_seq）；前端重连时携带 last_seen_seq，服务端从持久化存储补发缺失事件流，再切回实时订阅。"]},
+        {"sec": "04 三种会话持久化方案对比", "q": "Q4：自研 Event Store 和使用厂商托管 Session（如 OpenAI previous_response_id）怎么选型？", "pts": ["<strong>权衡：</strong>厂商托管省带宽、免自建压缩，但强绑定单一模型商且难以深度定制裁剪；多模型路由或企业级自研 Agent 平台应自持 Event Store（Postgres/SQLite），掌握完整数据主权。"]},
+        {"sec": "03 Session 生命周期状态流转", "q": "Q5：Session 处于 WAITING_APPROVAL（等审批）或崩溃中断后恢复，有哪些关键细节？", "pts": ["<strong>挂起与恢复：</strong>等待审批时释放计算线程/Worker 内存，仅持久化状态；崩溃恢复加载历史前必须先跑 Transcript Repair 自动补全悬空 tool_use（is_error: true），防止续聊直接报 400。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -612,7 +1014,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

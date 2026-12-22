@@ -23,8 +23,12 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fdf6ec;
       --red: #b83d3d;
       --red-soft: #fbeaea;
+      --code-bg: #1c1b1a;
+      --code-text: #edeae2;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -43,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -59,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -76,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 48px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -97,15 +101,16 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.44fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -114,6 +119,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -134,19 +194,131 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Multi-Agent Workspace Isolation Simulator */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .sim-layout { grid-template-columns: 1fr; } }
+
+    .meter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .meter-grid { grid-template-columns: 1fr; } }
+    .meter-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .meter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .meter-title { font-size: 12px; font-weight: 700; color: var(--text); }
+    .meter-val { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+    .meter-bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 5px; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width .3s ease, background .25s; }
+    .meter-sub { font-size: 11.4px; color: var(--text-3); }
+
+    .ws-sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ws-sim-box h3 { font-size: 14.5px; margin: 0; }
+    .ws-sim-box p { font-size: 12.6px; color: var(--text-2); margin: 0; }
+    .agent-lanes { display: flex; flex-direction: column; gap: 6px; }
+    .agent-lane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 11.3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lane-ok { border-left: 3px solid var(--green); }
+    .lane-warn { border-left: 3px solid var(--red); background: var(--red-soft); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
@@ -200,19 +372,16 @@
       color: var(--accent-dark);
     }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
-      color: #b85a3a;
+      color: var(--accent-dark);
       text-decoration: none;
       font-weight: 600;
       border-bottom: 1px dashed rgba(184, 90, 58, 0.45);
       transition: all 0.15s;
     }
-    a.ext-link:hover { color: #d97757; border-bottom-style: solid; }
+    a.ext-link:hover { color: var(--accent); border-bottom-style: solid; }
+
+    /* Deep-Sea Blue Interview Margin Comments */
     .qa-pin {
       display: inline-flex;
       align-items: center;
@@ -230,18 +399,7 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -253,7 +411,7 @@
       background: #fbfdff;
       border: 1px solid #c6ddf5;
       border-left: 4px solid #1d5b96;
-      border-radius: 10px;
+      border-radius: var(--radius);
       box-shadow: 0 12px 32px rgba(20, 48, 84, 0.12);
       padding: 15px 16px;
       z-index: 99;
@@ -270,14 +428,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -293,23 +444,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: var(--text-2); line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -318,10 +456,11 @@
       <div class="brand"><span class="brand-dot"></span><span>Workspace · 工作区隔离与文件状态管理</span></div>
       <div class="nav-links">
         <a href="#s-topo" class="active">01 隔离与生命周期</a>
-        <a href="#s-iso">02 四种隔离方案</a>
+        <a href="#s-iso">02 并发隔离推演</a>
         <a href="#s-tri">03 三者概念辨析</a>
         <a href="#s-prod">04 缓存安全与回收</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -331,10 +470,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>多 Agent 并发工作区隔离与生命周期拓扑</h2>
         <span class="sec-hint">没有工作区隔离，两个并发 Agent 同时改代码会立刻互相覆盖、把构建搞炸</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="ws-play">▶ 动态推演</button>
+              <button class="play-btn" id="ws-prev">‹</button>
+              <button class="play-btn" id="ws-next">›</button>
+            </div>
+            <div class="step-dots" id="ws-dots"></div>
+            <span class="step-counter" id="ws-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="ws-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -348,7 +498,7 @@
               </marker>
             </defs>
 
-            <!-- Base Repo / Snapshot -->
+            <!-- Step 0: Base Repo / Snapshot -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="150" y="14" width="340" height="58" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.5"/>
               <text x="320" y="36" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 基础代码库 / 只读快照（Base Repo / CoW Image）</text>
@@ -356,11 +506,11 @@
             </g>
 
             <!-- Fan out arrows -->
-            <line x1="230" y1="72" x2="115" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
-            <line x1="320" y1="72" x2="320" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
-            <line x1="410" y1="72" x2="525" y2="108" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#ws-b)"/>
+            <line class="flow-edge active" data-edge="1" x1="230" y1="72" x2="115" y2="108" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ws-b)"/>
+            <line class="flow-edge active" data-edge="1" x1="320" y1="72" x2="320" y2="108" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ws-b)"/>
+            <line class="flow-edge active" data-edge="1" x1="410" y1="72" x2="525" y2="108" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ws-b)"/>
 
-            <!-- 3 Isolated Workspaces -->
+            <!-- Step 1: 3 Isolated Workspaces -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="16" y="112" width="194" height="92" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
               <text x="113" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">Worktree / WS #1</text>
@@ -382,8 +532,8 @@
             </g>
 
             <!-- Merge / Checkpoint -->
-            <line x1="113" y1="204" x2="260" y2="238" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ws-g)"/>
-            <line x1="320" y1="204" x2="320" y2="238" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#ws-g)"/>
+            <line class="flow-edge" data-edge="2" x1="113" y1="204" x2="260" y2="238" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ws-g)"/>
+            <line class="flow-edge" data-edge="2" x1="320" y1="204" x2="320" y2="238" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ws-g)"/>
 
             <g class="svg-node" data-step="2">
               <rect class="hl" x="16" y="242" width="608" height="48" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
@@ -391,7 +541,7 @@
               <text x="320" y="280" text-anchor="middle" font-size="9.8" fill="#2e7d5b">变更通过独立分支提交 PR 或生成 Patch 合并，避免直接脏改主分支</text>
             </g>
 
-            <line x1="320" y1="290" x2="320" y2="306" stroke="#d97757" stroke-width="1.6" marker-end="url(#ws-o)"/>
+            <line class="flow-edge" data-edge="3" x1="320" y1="290" x2="320" y2="306" stroke="#d97757" stroke-width="1.8" marker-end="url(#ws-o)"/>
 
             <g class="svg-node" data-step="3">
               <rect class="hl" x="16" y="308" width="608" height="38" rx="8" fill="#ffffff" stroke="#d3cec0"/>
@@ -404,14 +554,29 @@
       </div>
     </section>
 
-    <!-- 02. Four Isolation Approaches -->
+    <!-- 02. Multi-Agent Workspace Isolation Simulator + Table -->
     <section id="s-iso">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>四种工作区隔离方案对比</h2>
-        <span class="sec-hint">按并发度、仓库大小与云端/本地形态选型</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <h2><span class="sec-num">02</span>多 Agent 并发工作区隔离推演器 &amp; 四种方案对比</h2>
+        <span class="sec-hint">切换隔离方案，实时对比并发冲突风险、磁盘开销、快照速度与合入成本</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="lab-card">
+        <div class="preset-row" id="ws-presets">
+          <button class="preset-btn" data-ws="shared">Shared Dir（共享目录）</button>
+          <button class="preset-btn active" data-ws="worktree">Git Worktree（共享对象库）</button>
+          <button class="preset-btn" data-ws="cow">LayerFS / APFS CoW</button>
+          <button class="preset-btn" data-ws="container">Ephemeral Container Volume</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="meter-grid" id="ws-meters"></div>
+          <div class="ws-sim-box" id="ws-sim-box"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>隔离方案</th><th>创建速度 &amp; 磁盘开销</th><th>并发安全度</th><th>适用场景</th></tr>
@@ -451,9 +616,10 @@
       <div class="sec-head">
         <h2><span class="sec-num">03</span>面试必清：Session vs Workspace vs Sandbox 三者边界</h2>
         <span class="sec-hint">三者解耦后，算力容器可随时销毁重建而任务状态不丢</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>概念</th><th>管什么</th><th>生命周期</th><th>核心职责</th></tr>
@@ -487,7 +653,8 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>生产落地三大工程细节</h2>
         <span class="sec-hint">提速、防越界、防磁盘打爆</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -507,63 +674,268 @@
   </main>
 
   <script>
+    // 01. Workspace Topology 3-tab drill-down + play-bar
     const wsSteps = [
       {
         badge: "阶段 1 · 基础资产复用",
         title: "共享 .git 对象库与 CoW 基础镜像",
-        desc: "在多 Agent 并发写代码的平台中，每个任务都重新 git clone + 装依赖既慢又浪费带宽。标准做法是维护一份共享对象库或预装好依赖的只读基础快照。",
-        bullets: [
-          "本地多任务：同一仓库共享 .git 对象，通过 git worktree add 瞬时拉出独立目录。",
-          "云端多租户：用 OverlayFS / ZFS / Firecracker 快照实现毫秒级写时复制（Copy-on-Write）。"
-        ],
-        kv: "<strong>性能关键：</strong>环境准备时间（Cold Start）往往占 Coding Agent 首轮延迟的大头，必须通过快照池/缓存挂载压到秒级。"
+        mech: {
+          desc: "在多 Agent 并发写代码的平台中，每个任务都重新 git clone + 装依赖既慢又浪费带宽。标准做法是维护一份共享对象库或预装好依赖的只读基础快照。",
+          bullets: [
+            "本地多任务：同一仓库共享 .git 对象，通过 git worktree add 瞬时拉出独立目录。",
+            "云端多租户：用 OverlayFS / ZFS / Firecracker 快照实现毫秒级写时复制（Copy-on-Write）。"
+          ],
+          kv: "<strong>性能关键：</strong>环境准备时间（Cold Start）往往占 Coding Agent 首轮延迟的大头，必须压到秒级。"
+        },
+        code: `# 1. 本地秒级拉出隔离分支工作区（共享 .git 对象库）
+git worktree add ../wt-feat-auth -b feat/auth origin/main
+
+# 2. 云端 OverlayFS 写时复制（连 node_modules 一起零拷贝）
+mount -t overlay overlay \\
+  -o lowerdir=/snapshots/repo-with-deps,upperdir=/ws/task42/upper,workdir=/ws/task42/work \\
+  /ws/task42/merged`,
+        pitfall: {
+          bullets: [
+            "<strong>每个 Worktree 重跑全量 <code>npm install</code>：</strong>既拖慢 3 分钟冷启，又让 10 个并发任务吃掉 15GB 磁盘。",
+            "<strong>直接复制含 <code>.git</code> 的整个目录：</strong>破坏硬链接且无法共享对象缓存。"
+          ],
+          kv: "<strong>提速标配：</strong>pnpm 全局 store 硬链接 / uv 共享缓存 / 预烘焙 CoW 快照。"
+        }
       },
       {
         badge: "阶段 2 · 并发隔离分配",
         title: "作者（Writer）独占工作区，读者（Reader）可共享",
-        desc: "多个并发修改代码或跑单测的 Agent 必须各自拥有独立 Worktree/Workspace；而只做代码检索、文档阅读或 PR Review 的只读 Agent 可以安全共享同一只读工作区。",
-        bullets: [
-          "独立分支防止 git index.lock 冲突、未提交改动互相覆盖以及端口/临时文件踩踏。",
-          "配合独立端口段或容器网络命名空间，避免两个并发测试服务同时抢占 3000 端口。"
-        ],
-        kv: "<strong>真实工程坑：</strong>即便文件目录隔离了，如果在宿主机直接跑集成测试，仍可能因共享 localhost 端口或共享测试库互相打架。"
+        mech: {
+          desc: "多个并发修改代码或跑单测的 Agent 必须各自拥有独立 Worktree/Workspace；而只做代码检索、文档阅读或 PR Review 的只读 Agent 可以安全共享同一只读工作区。",
+          bullets: [
+            "独立分支防止 <code>.git/index.lock</code> 冲突、未提交改动互相覆盖以及临时构建目录踩踏。",
+            "配合独立端口段或容器网络命名空间，避免两个并发测试服务同时抢占 3000 端口。"
+          ],
+          kv: "<strong>读写分离：</strong>Writer 独占可写目录，Reader 零成本共享只读视图。"
+        },
+        code: `// 路径防逃逸校验（所有文件工具必过）
+function safeResolve(workspaceRoot, userPath) {
+  const realRoot = fs.realpathSync(workspaceRoot);
+  const resolved = fs.realpathSync(path.resolve(realRoot, userPath));
+  if (!resolved.startsWith(realRoot + path.sep) && resolved !== realRoot) {
+    throw new Error("Path traversal blocked: " + userPath);
+  }
+  return resolved;
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>目录隔离了但端口/测试库没隔离：</strong>两个本地 Worktree 同时起 dev server 抢 3000 端口或共用同一测试 SQLite 文件导致测试互踩。",
+            "<strong>软链逃逸：</strong>工作区内创建指向 <code>/etc/passwd</code> 或 <code>~/.ssh</code> 的 symlink 绕过简单字符串前缀校验。"
+          ],
+          kv: "<strong>铁律：</strong>务必使用 <code>realpath</code> 解析真实路径，而非仅检查 <code>includes('..')</code>。"
+        }
       },
       {
         badge: "阶段 3 · 产物回收与合入",
         title: "一切改动通过标准 Diff / PR / Artifact 出口交付",
-        desc: "工作区内的过程文件允许脏乱，但向外交付必须清晰受控：通过独立分支推送 PR、导出标准化 Patch，或将报告/截图上传至对象存储。",
-        bullets: [
-          "多 Worker 并行产出多个分支时，由主控协调者或人工按顺序 rebase / merge，避免无序合入引入隐蔽冲突。"
-        ],
-        kv: "<strong>解耦设计：</strong>Workspace 挂在可持久化 Volume 上，即使执行容器 OOM 重启，已写的代码和中间产物依然完整。"
+        mech: {
+          desc: "工作区内的过程文件允许脏乱，但向外交付必须清晰受控：通过独立分支推送 PR、导出标准化 Patch，或将报告/截图上传至对象存储。",
+          bullets: [
+            "多 Worker 并行产出多个分支时，由主控协调者或人工按顺序 rebase / merge，避免无序合入引入隐蔽冲突。",
+            "Workspace 挂在可持久化 Volume 上，即使执行容器 OOM 重启，已写的代码和中间产物依然完整。"
+          ],
+          kv: "<strong>交付边界：</strong>工作区是临时草稿场，Git PR 与持久化 Artifact 才是受控交付物。"
+        },
+        code: `# 标准化交付出口检查
+git -C /ws/task42 status --porcelain
+git -C /ws/task42 diff --stat origin/main...HEAD
+git -C /ws/task42 push -u origin feat/auth`,
+        pitfall: {
+          bullets: [
+            "<strong>让并发 Agent 直接 <code>commit</code> 到 <code>main</code> 分支：</strong>极易产生冲突与未验证脏提交。",
+            "<strong>大二进制日志/截图直接提交进 Git：</strong>撑爆仓库历史，应通过 Artifact 对象存储外链回传。"
+          ],
+          kv: "<strong>最佳实践：</strong>一任务一分支（branch-per-task），合入前跑 CI 门禁。"
+        }
       },
       {
         badge: "阶段 4 · 生命周期回收",
         title: "先确认已交付，再安全销毁释放磁盘",
-        desc: "大量并发任务会迅速堆满宿主机或云盘配额。销毁工作区前必须做前置检查（有无未提交改动、有无未合并分支），防止误删数小时的劳动成果。",
-        bullets: [
-          "采用分级回收：任务结束先标记休眠/快照归档，过期 TTL 后再彻底清理。"
-        ],
-        kv: "<strong>面试加分点：</strong>讲清楚 Session + Workspace + Sandbox 三层解耦，以及 git worktree / CoW 在多 Agent 并发中的真实作用。"
+        mech: {
+          desc: "大量并发任务会迅速堆满宿主机或云盘配额。销毁工作区前必须做前置检查（有无未提交改动、有无未合并分支），防止误删数小时的劳动成果。",
+          bullets: [
+            "采用分级回收：任务结束先标记休眠/快照归档，过期 TTL 后再物理清理目录与 Worktree。",
+            "定期执行 <code>git worktree prune</code> 清理已失效的残留元数据指针。"
+          ],
+          kv: "<strong>面试加分点：</strong>讲清楚 Session + Workspace + Sandbox 三层解耦与分级 TTL 回收闭环。"
+        },
+        code: `// 安全回收工作区（先验交付，再删盘）
+async function cleanupWorkspace(ws) {
+  if (await hasUnpushedCommits(ws) && !ws.archivedPatchUrl) {
+    throw new Error("Refusing to destroy: unpushed changes detected");
+  }
+  await exec("git worktree remove --force " + ws.path);
+  await exec("git worktree prune");
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>Worker 结束立刻 <code>rm -rf</code>：</strong>PR 还没被人工 review 或二次追问就删掉了现场，追问时得重头再跑。",
+            "<strong>只删目录不 prune：</strong>残留 <code>.git/worktrees/*</code> 锁文件导致同名分支后续无法重建。"
+          ],
+          kv: "<strong>稳妥策略：</strong>热保留 24h → 冷归档快照 7d → 过期物理释放。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, wsTimer = null;
     const panel = document.getElementById('ws-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = wsSteps[i];
+    const nodes = document.querySelectorAll('#s-topo .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-topo .flow-edge[data-edge]');
+    const wsDots = document.getElementById('ws-dots');
+    const wsCounter = document.getElementById('ws-counter');
+    const wsPlay = document.getElementById('ws-play');
+
+    wsSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopWsPlay(); selectStep(i); };
+      wsDots.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = wsSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">架构与代码</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + wsSteps.length) % wsSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      wsDots.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      wsCounter.textContent = `${curStep + 1} / ${wsSteps.length}`;
+      renderPanel();
+    }
+    function stopWsPlay() { if (wsTimer) { clearInterval(wsTimer); wsTimer = null; } wsPlay.textContent = '▶ 动态推演'; }
+    wsPlay.onclick = () => {
+      if (wsTimer) { stopWsPlay(); return; }
+      wsPlay.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      wsTimer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopWsPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('ws-prev').onclick = () => { stopWsPlay(); selectStep(curStep - 1); };
+    document.getElementById('ws-next').onclick = () => { stopWsPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02. Multi-Agent Workspace Isolation Simulator
+    const wsSimData = {
+      shared: {
+        title: "Shared Dir（共享同一本地目录 · 无隔离）",
+        badge: "仅限单 Agent 或纯只读",
+        desc: "多个 Agent 直接读写同一个仓库目录，一旦同时改文件、切分支或跑测试，立刻互相覆盖。",
+        meters: [
+          { title: "并发冲突风险（越低越好）", val: "极高 (96%)", pct: 96, color: "#b83d3d", sub: "git index.lock 冲突、文件覆盖与构建产物踩踏" },
+          { title: "额外磁盘开销（越低越好）", val: "0 MB", pct: 4, color: "#2e7d5b", sub: "完全复用现有目录，零额外空间" },
+          { title: "环境就绪 / 快照速度", val: "即时 (0 ms)", pct: 100, color: "#2e7d5b", sub: "无需创建新工作区" },
+          { title: "合入与排障成本", val: "极高 (90%)", pct: 90, color: "#b83d3d", sub: "多个任务的脏改动混在一起无法拆分 PR" }
+        ],
+        lanes: [
+          { name: "Agent #1 (feat/auth)", state: "正在写入 src/app.ts → 被 Agent #2 覆盖!", warn: true },
+          { name: "Agent #2 (fix/timeout)", state: "git checkout 失败: index.lock 被占用", warn: true },
+          { name: "Agent #3 (Reader)", state: "读到半截未保存文件，分析结论失真", warn: true }
+        ]
+      },
+      worktree: {
+        title: "Git Worktree（共享 .git 对象库 + 独立分支目录）",
+        badge: "本地多 Agent 并发首选",
+        desc: "基于同一个 .git 仓库瞬时拉出多个独立工作树与分支，零网络克隆开销且彻底消除文件覆盖。",
+        meters: [
+          { title: "并发冲突风险（越低越好）", val: "低 (15%)", pct: 15, color: "#2e7d5b", sub: "文件与分支完全隔离；仅需注意本机测试端口隔离" },
+          { title: "额外磁盘开销（越低越好）", val: "低 (~15%)", pct: 18, color: "#2e7d5b", sub: "共享 .git 对象库；配合 pnpm/uv 硬链接依赖极省盘" },
+          { title: "环境就绪 / 快照速度", val: "秒级 (~1.2 s)", pct: 82, color: "#2f6db0", sub: "git worktree add 秒级检出工作树" },
+          { title: "合入与排障成本", val: "低 (22%)", pct: 22, color: "#2e7d5b", sub: "每任务独立分支，标准 PR 评审后按序合入" }
+        ],
+        lanes: [
+          { name: "Agent #1 → ../wt-auth", state: "分支 feat/auth 独立构建，测试全绿 ✓", warn: false },
+          { name: "Agent #2 → ../wt-timeout", state: "分支 fix/timeout 独立提交 PR ✓", warn: false },
+          { name: "Agent #3 (Reader)", state: "共享只读主仓视图，零磁盘占用 ✓", warn: false }
+        ]
+      },
+      cow: {
+        title: "OverlayFS / APFS CoW 克隆（写时复制）",
+        badge: "大型 Monorepo / 云端高频标配",
+        desc: "利用文件系统写时复制特性，毫秒级克隆整个代码库连同预装好的 node_modules / venv，只有写入块占空间。",
+        meters: [
+          { title: "并发冲突风险（越低越好）", val: "极低 (5%)", pct: 5, color: "#2e7d5b", sub: "文件系统级完全隔离，连构建缓存互不干扰" },
+          { title: "额外磁盘开销（越低越好）", val: "极低 (~6%)", pct: 10, color: "#2e7d5b", sub: "仅增量写入的修改块占用真实磁盘" },
+          { title: "环境就绪 / 快照速度", val: "毫秒级 (~40 ms)", pct: 96, color: "#2e7d5b", sub: "免装依赖，连 GB 级依赖树瞬时可用" },
+          { title: "合入与排障成本", val: "低 (20%)", pct: 20, color: "#2e7d5b", sub: "upperdir 天然记录完整文件变更集，易导出 Patch" }
+        ],
+        lanes: [
+          { name: "Agent #1 (Overlay #1)", state: "40ms 就绪（含预装依赖），独立写入 upperdir ✓", warn: false },
+          { name: "Agent #2 (Overlay #2)", state: "同基镜像并行跑全量单测，零互踩 ✓", warn: false },
+          { name: "Agent #3 (RO Lower)", state: "直接只读挂载 lowerdir 基础镜像 ✓", warn: false }
+        ]
+      },
+      container: {
+        title: "Ephemeral Container + 独立云端 Volume",
+        badge: "多租户云端 SaaS 强隔离",
+        desc: "每个任务分配独立云端持久化 Volume 并挂载到专属容器/MicroVM，支持跨节点暂停迁移与租户级强安全。",
+        meters: [
+          { title: "并发冲突风险（越低越好）", val: "零 (0%)", pct: 2, color: "#2e7d5b", sub: "进程、端口、网络与磁盘全维度硬隔离" },
+          { title: "额外磁盘开销（越低越好）", val: "中 (45%)", pct: 45, color: "#b4741c", sub: "需按卷配额计费（配 CoW 快照池可显著压低）" },
+          { title: "环境就绪 / 快照速度", val: "亚秒–数秒", pct: 70, color: "#2f6db0", sub: "预热快照池 ~300ms；冷拉镜像 2–5s" },
+          { title: "合入与排障成本", val: "极低 (15%)", pct: 15, color: "#2e7d5b", sub: "完整 Volume 快照可一键回溯或移交人工调试" }
+        ],
+        lanes: [
+          { name: "Tenant A · MicroVM #1", state: "独立 Volume + 独立 localhost:3000 隔离 ✓", warn: false },
+          { name: "Tenant B · MicroVM #2", state: "故障销毁后新 VM 挂回原 Volume 无损续跑 ✓", warn: false },
+          { name: "Artifact Export", state: "自动推 PR + 上传截图产物至对象存储 ✓", warn: false }
+        ]
+      }
+    };
+
+    const wsBtns = document.querySelectorAll('#ws-presets .preset-btn');
+    function renderWsSim(k) {
+      const d = wsSimData[k];
+      wsBtns.forEach(b => b.classList.toggle('active', b.dataset.ws === k));
+      document.getElementById('ws-meters').innerHTML = d.meters.map(m => `
+        <div class="meter-card">
+          <div class="meter-head">
+            <span class="meter-title">${m.title}</span>
+            <span class="meter-val" style="color:${m.color}">${m.val}</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" style="width:${m.pct}%;background:${m.color};"></div></div>
+          <div class="meter-sub">${m.sub}</div>
+        </div>
+      `).join('');
+      document.getElementById('ws-sim-box').innerHTML = `
+        <div><span class="badge" style="margin-bottom:5px;">${d.badge}</span><h3>${d.title}</h3></div>
+        <p>${d.desc}</p>
+        <div class="agent-lanes">
+          ${d.lanes.map(l => `<div class="agent-lane ${l.warn ? 'lane-warn' : 'lane-ok'}"><strong>${l.name}</strong><span>${l.state}</span></div>`).join('')}
+        </div>
+      `;
+    }
+    wsBtns.forEach(b => b.onclick = () => renderWsSim(b.dataset.ws));
+    renderWsSim('worktree');
+
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -571,9 +943,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "03 面试必清：Session vs Works", "q": "Q1：Session、Workspace、Sandbox 三者的边界是什么？为什么要把它们解耦？", "pts": ["<strong>三层解耦：</strong>Session 管对话与事件流（控制面记录）；Workspace 管代码、文件与产物（持久数据面）；Sandbox 管进程、CPU/内存与网络隔离（无状态计算面）。", "<strong>核心价值：</strong>Sandbox 可以空闲休眠、OOM 重启或跨节点迁移，只要新 Sandbox 挂回原 Workspace Volume 并读取 Session Log，任务就能原地续跑。"]}, {"sec": "02 四种工作区隔离方案对比", "q": "Q2：多个 Coding Agent 并发改同一个代码库，有哪些工作区隔离方案？怎么选？", "pts": ["<strong>方案对比：</strong>本地多 Agent 首选 Git Worktree（共享 .git 对象秒级拉出独立目录与分支）；云端高频/大型 Monorepo 用 OverlayFS / APFS CoW（连 node_modules 一起毫秒级写时复制）；多租户 SaaS 用独立云端 Volume + 容器快照池。", "<strong>读写分离：</strong>Writer 独占工作区，纯只读 Reviewer/Researcher 可安全共享只读视图。"]}, {"sec": "04 生产落地三大工程细节", "q": "Q3：每个新 Worktree 重装依赖太慢、占盘太大，生产怎么优化？", "pts": ["<strong>缓存复用：</strong>使用 pnpm 全局硬链接 Store、uv/pip 共享只读缓存、或基于预装依赖的 CoW 基础镜像快照，把冷启动时间从几分钟压到秒级。"]}, {"sec": "04 生产落地三大工程细节", "q": "Q4：工作区文件工具最容易出什么安全漏洞？怎么防？", "pts": ["<strong>路径穿越与软链逃逸：</strong>所有读写工具必须先执行 realpath 解析符号链接，再校验目标路径严格位于 workspace_root 之下，拦截 ../../.ssh 或指向宿主机敏感文件的软链。"]}, {"sec": "01 多 Agent 并发工作区隔离与生命周期拓", "q": "Q5：工作区回收销毁前必须做哪些检查？", "pts": ["<strong>防误删与防爆盘：</strong>销毁前检查是否存在未提交改动或未推送分支（确保 Diff/PR/Artifact 已安全交付）；闲置工作区采用“先休眠快照 → TTL 过期再物理清理”的分级回收策略。"]}];
+      const _qaData = [
+        {"sec": "03 Session vs Workspace vs Sandbox", "q": "Q1：Session、Workspace、Sandbox 三者的边界是什么？为什么要把它们解耦？", "pts": ["<strong>三层解耦：</strong>Session 管对话与事件流（控制面记录）；Workspace 管代码、文件与产物（持久数据面）；Sandbox 管进程、CPU/内存与网络隔离（无状态计算面）。", "<strong>核心价值：</strong>Sandbox 可以空闲休眠、OOM 重启或跨节点迁移，只要新 Sandbox 挂回原 Workspace Volume 并读取 Session Log，任务就能原地续跑。"]},
+        {"sec": "02 并发隔离推演与方案对比", "q": "Q2：多个 Coding Agent 并发改同一个代码库，有哪些工作区隔离方案？怎么选？", "pts": ["<strong>方案对比：</strong>本地多 Agent 首选 Git Worktree（共享 .git 对象秒级拉出独立目录与分支）；云端高频/大型 Monorepo 用 OverlayFS / APFS CoW（连 node_modules 一起毫秒级写时复制）；多租户 SaaS 用独立云端 Volume + 容器快照池。", "<strong>读写分离：</strong>Writer 独占工作区，纯只读 Reviewer/Researcher 可安全共享只读视图。"]},
+        {"sec": "04 生产落地三大工程细节", "q": "Q3：每个新 Worktree 重装依赖太慢、占盘太大，生产怎么优化？", "pts": ["<strong>缓存复用：</strong>使用 pnpm 全局硬链接 Store、uv/pip 共享只读缓存、或基于预装依赖的 CoW 基础镜像快照，把冷启动时间从几分钟压到秒级。"]},
+        {"sec": "04 生产落地三大工程细节", "q": "Q4：工作区文件工具最容易出什么安全漏洞？怎么防？", "pts": ["<strong>路径穿越与软链逃逸：</strong>所有读写工具必须先执行 realpath 解析符号链接，再校验目标路径严格位于 workspace_root 之下，拦截 ../../.ssh 或指向宿主机敏感文件的软链。"]},
+        {"sec": "01 多 Agent 并发工作区隔离拓扑", "q": "Q5：工作区回收销毁前必须做哪些检查？", "pts": ["<strong>防误删与防爆盘：</strong>销毁前检查是否存在未提交改动或未推送分支（确保 Diff/PR/Artifact 已安全交付）；闲置工作区采用“先休眠快照 → TTL 过期再物理清理”的分级回收策略。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -618,7 +997,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

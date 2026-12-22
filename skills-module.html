@@ -45,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -61,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -78,13 +78,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -99,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -116,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -136,19 +191,101 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-family: var(--mono);
+      font-size: 11.6px;
+      line-height: 1.54;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Interactive Skill Progressive Loading Token Simulator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .ctrl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .ctrl-row { grid-template-columns: 1fr; } }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.4px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .ctrl-label span { font-family: var(--mono); color: var(--accent-dark); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12.2px; margin-bottom: 4px; font-weight: 600; }
+    .bar-track { height: 12px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width .3s ease; }
+    .kpi-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi-box { border-radius: 8px; padding: 11px 12px; border: 1px solid var(--border); }
+    .kpi-box.red { background: var(--red-soft); border-color: #f0c9c9; }
+    .kpi-box.green { background: var(--green-soft); border-color: #bfe0d0; }
+    .kpi-title { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .kpi-val { font-family: var(--mono); font-size: 22px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+    .kpi-sub { font-size: 11.3px; color: var(--text-2); margin-top: 2px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -178,26 +315,6 @@
     .pill-g { background: var(--green-soft); color: var(--green); }
     .pill-r { background: var(--red-soft); color: var(--red); }
 
-    pre {
-      background: var(--code-bg);
-      color: var(--code-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-family: var(--mono);
-      font-size: 11.8px;
-      line-height: 1.55;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -214,10 +331,6 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -323,7 +436,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -331,11 +443,13 @@
     <div class="nav-inner">
       <div class="brand"><span class="brand-dot"></span><span>Skills · 智能体技能包</span></div>
       <div class="nav-links">
-        <a href="#s-arch" class="active">01 架构与三阶段加载</a>
-        <a href="#s-diff">02 Skills vs MCP 等</a>
-        <a href="#s-spec">03 SKILL.md 编写规范</a>
-        <a href="#s-sec">04 安全与路由评测</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-arch" class="active">01 三阶段加载架构</a>
+        <a href="#s-sim">02 Token 占用推演</a>
+        <a href="#s-diff">03 Skills vs MCP 等</a>
+        <a href="#s-spec">04 SKILL.md 规范</a>
+        <a href="#s-sec">05 安全与路由评测</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -345,10 +459,21 @@
       <div class="sec-head">
         <h2><span class="sec-num">01</span>Agent Skills 目录结构与三阶段渐进加载链路</h2>
         <span class="sec-hint">把领域 SOP、参考文档与确定性脚本打包成可复用文件夹，按需装载进通用 Agent</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="sk-play">▶ 动态推演</button>
+              <button class="play-btn" id="sk-prev">‹</button>
+              <button class="play-btn" id="sk-next">›</button>
+            </div>
+            <div class="step-dots" id="sk-dots"></div>
+            <span class="step-counter" id="sk-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="sk-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -392,7 +517,7 @@
               <text x="446" y="70" text-anchor="middle" font-size="10.2" fill="#4a4945">仅把全部 Skill 的 name + description 注入 System 索引</text>
               <text x="446" y="88" text-anchor="middle" font-size="9.5" fill="#b85a3a">每个 Skill 仅占 ~50~100 Token，挂 50 个也不爆窗</text>
             </g>
-            <line x1="216" y1="100" x2="264" y2="68" stroke="#d97757" stroke-width="1.6" marker-end="url(#sk-o)"/>
+            <path class="flow-edge" data-edge="0" d="M 216 100 L 264 68" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#sk-o)"/>
 
             <g class="svg-node" data-step="2">
               <rect class="hl" x="268" y="132" width="356" height="86" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
@@ -400,8 +525,8 @@
               <text x="446" y="176" text-anchor="middle" font-size="10.2" fill="#4a4945">任务匹配触发词后，Agent 读入对应 SKILL.md 完整 SOP</text>
               <text x="446" y="194" text-anchor="middle" font-size="9.5" fill="#2f6db0">追加在对话流尾部（不破坏前部 Prompt Cache）</text>
             </g>
-            <line x1="216" y1="171" x2="264" y2="171" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#sk-b)"/>
-            <line x1="446" y1="110" x2="446" y2="128" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#sk-b)"/>
+            <path class="flow-edge" data-edge="1" d="M 446 110 L 446 128" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#sk-b)"/>
+            <path class="flow-edge" data-edge="2" d="M 216 171 L 264 171" fill="none" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#sk-b)"/>
 
             <g class="svg-node" data-step="3">
               <rect class="hl" x="268" y="240" width="356" height="94" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
@@ -410,8 +535,8 @@
               <text x="446" y="302" text-anchor="middle" font-size="9.5" fill="#2e7d5b">脚本代码无需读入窗口，仅将执行结果 stdout 返回模型</text>
               <text x="446" y="319" text-anchor="middle" font-size="9.3" fill="#78756d">把“LLM 推理”与“确定性代码执行” cleanly 解耦</text>
             </g>
-            <line x1="216" y1="268" x2="264" y2="284" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#sk-g)"/>
-            <line x1="446" y1="218" x2="446" y2="236" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#sk-g)"/>
+            <path class="flow-edge" data-edge="2" d="M 446 218 L 446 236" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#sk-g)"/>
+            <path class="flow-edge" data-edge="3" d="M 216 268 L 264 284" fill="none" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#sk-g)"/>
           </svg>
         </div>
 
@@ -419,14 +544,66 @@
       </div>
     </section>
 
-    <!-- 02. Skills vs MCP vs System Prompt vs Subagents -->
+    <!-- 02. Interactive Skill Progressive Loading Token Simulator -->
+    <section id="s-sim">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Skill 渐进加载 Token 占用推演器</h2>
+        <span class="sec-hint">单 Skill 假设：Metadata 80 tok · SKILL.md 正文 2,200 tok · references 3,000 tok（脚本代码 0 tok 入窗）</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="ctrl-row">
+            <div>
+              <div class="ctrl-label">已安装技能总数（Installed Skills） <span id="sk-total-val">40 个</span></div>
+              <input type="range" id="sk-total" min="5" max="100" value="40" />
+            </div>
+            <div>
+              <div class="ctrl-label">单任务实际激活技能数 <span id="sk-active-val">2 个</span></div>
+              <input type="range" id="sk-active" min="1" max="5" value="2" />
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-head"><span>❌ 全量静态注入（全部正文 + 参考进 System）</span><span id="sk-full-txt" style="font-family:var(--mono);color:var(--red);">211,200 tok</span></div>
+            <div class="bar-track"><div class="bar-fill" id="sk-full-bar" style="width:100%;background:#b83d3d;"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-head"><span>✅ 渐进加载（全量索引 + 按需激活正文）</span><span id="sk-prog-txt" style="font-family:var(--mono);color:var(--green);">10,600 tok</span></div>
+            <div class="bar-track"><div class="bar-fill" id="sk-prog-bar" style="width:5%;background:#2e7d5b;"></div></div>
+          </div>
+          <div id="sk-breakdown" style="margin-top:12px;font-size:12px;color:var(--text-2);background:var(--surface-2);padding:9px 11px;border-radius:7px;font-family:var(--mono);"></div>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="kpi-pair">
+              <div class="kpi-box green">
+                <div class="kpi-title" style="color:var(--green)">TOKEN SAVINGS</div>
+                <div class="kpi-val" id="sk-save-pct" style="color:var(--green)">95.0%</div>
+                <div class="kpi-sub">单轮首字上下文降幅</div>
+              </div>
+              <div class="kpi-box red" id="sk-win-box">
+                <div class="kpi-title" style="color:var(--red)">200K 窗口占用对比</div>
+                <div class="kpi-val" id="sk-win-val" style="color:var(--red)">105% → 5%</div>
+                <div class="kpi-sub">全量爆窗 vs 渐进轻量</div>
+              </div>
+            </div>
+            <div class="kv-box" id="sk-sim-verdict" style="margin-top:0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Skills vs MCP vs System Prompt vs Subagents -->
     <section id="s-diff">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>核心辨析：Skills vs MCP vs System Prompt vs Subagents</h2>
-        <span class="sec-hint">面试最高频对比题：四者不是互相替代，而是各司其职的互补组合</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <h2><span class="sec-num">03</span>核心辨析：Skills vs MCP vs System Prompt vs Subagents</h2>
+        <span class="sec-hint">四者不是互相替代，而是各司其职的互补组合</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>机制</th><th>核心定位</th><th>加载时机与上下文代价</th><th>典型角色类比</th></tr>
@@ -461,18 +638,19 @@
       </div>
     </section>
 
-    <!-- 03. SKILL.md Spec & Best Practices -->
+    <!-- 04. SKILL.md Spec & Best Practices -->
     <section id="s-spec">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span><code>SKILL.md</code> 开放规范（agentskills.io）与编写要点</h2>
+        <h2><span class="sec-num">04</span><code>SKILL.md</code> 开放规范（agentskills.io）与编写要点</h2>
         <span class="sec-hint">纯文件夹 + Markdown + 脚本：天然支持 Git 版本管理、Code Review 与跨宿主复用</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="grid-2">
         <pre>---
 name: release-changelog
 description: >
-  Generate release notes from git commits & PRs.
+  Generate release notes from git commits &amp; PRs.
   Use when preparing a version release or changelog.
   Do NOT use for daily standups or code reviews.
 ---
@@ -493,12 +671,13 @@ description: >
       </div>
     </section>
 
-    <!-- 04. Security & Evaluation -->
+    <!-- 05. Security & Evaluation -->
     <section id="s-sec">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>生产安全边界与 Skill 路由评测</h2>
+        <h2><span class="sec-num">05</span>生产安全边界与 Skill 路由评测</h2>
         <span class="sec-hint">安装来路不明的 Skill ≈ 直接给 Agent 注入恶意系统提示词 + 执行未知脚本</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
@@ -522,60 +701,206 @@ description: >
       {
         badge: "标准包结构",
         title: "文件系统即插件：极低门槛的领域能力封装",
-        desc: "相比写一个完整的 MCP Server（需要进程/网络协议/鉴权），Skill 只是一个包含 SKILL.md、可选 references/ 与 scripts/ 的普通文件夹。",
-        bullets: [
-          "天然兼容 Git 版本管理、PR 审查与团队分发。",
-          "不绑定特定大模型或特定 SDK，遵循 agentskills.io 规范即可跨宿主复用。"
-        ],
-        kv: "<strong>核心定位：</strong>MCP 解决“连得上外部系统”，Skills 解决“按团队最佳实践把事做对”。"
+        mech: {
+          desc: "相比写一个完整的 MCP Server（需要进程/网络协议/鉴权），Skill 只是一个包含 SKILL.md、可选 references/ 与 scripts/ 的普通文件夹。",
+          bullets: [
+            "天然兼容 Git 版本管理、PR 审查与团队分发。",
+            "不绑定特定大模型或特定 SDK，遵循 agentskills.io 规范即可跨宿主复用。"
+          ],
+          kv: "<strong>核心定位：</strong>MCP 解决“连得上外部系统”，Skills 解决“按团队最佳实践把事做对”。"
+        },
+        example: `skills/pdf-report/
+├── SKILL.md              # Frontmatter 路由 + <500 行核心 SOP
+├── references/
+│   ├── layout-rules.md   # 排版与图表详细规范（按需读）
+│   └── compliance.md     # 合规免责条款（按需读）
+└── scripts/
+    └── render_pdf.py     # 确定性排版渲染脚本（免进窗口）`,
+        pitfall: {
+          bullets: [
+            "<strong>把所有参考资料全塞进单个 3000 行 SKILL.md：</strong>激活即吞掉上万 Token，违背渐进披露初衷。",
+            "<strong>把硬编码凭证写进 scripts/：</strong>随 Git 分发引发密钥泄露。"
+          ],
+          kv: "<strong>解法：</strong>SKILL.md 只留决策树与主流程，大文档进 references/，凭证一律走宿主环境变量或代理。"
+        }
       },
       {
         badge: "Phase 1 · Discover",
         title: "启动只注入 YAML Frontmatter 索引",
-        desc: "Agent 启动时扫描所有可见 Skill 目录，只提取每个 SKILL.md 顶部的 name 与 description 拼进可用技能目录。",
-        bullets: [
-          "即使装了 50 个专业 Skill，启动成本也只有几千 Token，不挤占工作记忆。",
-          "索引列表顺序固定，完美吃满 Prompt Cache。"
-        ],
-        kv: "<strong>常见误区：</strong>把几千字完整教程直接写进全局 System Prompt，导致每次闲聊都白烧 Token 且相互干扰。"
+        mech: {
+          desc: "Agent 启动时扫描所有可见 Skill 目录，只提取每个 SKILL.md 顶部的 name 与 description 拼进可用技能目录。",
+          bullets: [
+            "即使装了 50 个专业 Skill，启动成本也只有几千 Token，不挤占工作记忆。",
+            "索引列表按字典序固定排列，完美吃满 Prompt Cache。"
+          ],
+          kv: "<strong>常见误区：</strong>把几千字完整教程直接写进全局 System Prompt，导致每次闲聊都白烧 Token 且相互干扰。"
+        },
+        example: `<available_skills>
+  <skill name="pdf-report">Generate executive PDF reports from CSV/MD.
+    Do NOT use for plain markdown notes.</skill>
+  <skill name="sql-audit">Audit DDL migrations for table locks.
+    Do NOT use for read-only SELECT queries.</skill>
+</available_skills>`,
+        pitfall: {
+          bullets: [
+            "<strong>description 写得过于宽泛（如“处理一切文档”）：</strong>与其他 Skill 抢触发，导致频繁误激活。",
+            "<strong>每次启动目录扫描顺序随机：</strong>导致 System 顶部技能索引顺序抖动，击穿 Prompt Cache。"
+          ],
+          kv: "<strong>解法：</strong>强制按 name 字典序排序；description 必须含触发词 + 明确排除边界（Do NOT use）。"
+        }
       },
       {
         badge: "Phase 2 · Activate",
         title: "任务命中后按需读入完整 SOP",
-        desc: "当模型判断用户请求匹配某个 Skill 的 description 时，调用读文件/激活工具加载该 SKILL.md 的完整正文，立刻获得该领域的专家级流程与约束。",
-        bullets: [
-          "同一任务可按需组合激活多个 Skill（例如先用数据库 Skill 查数，再用报告 Skill 出图）。",
-          "正文通过工具结果追加到对话尾部，不击穿前部前缀缓存。"
-        ],
-        kv: "<strong>设计要点：</strong>SKILL.md 里明确告诉模型“遇到 X 情况再去读 references/x.md”，实现二级按需下钻。"
+        mech: {
+          desc: "当模型判断用户请求匹配某个 Skill 的 description 时，调用读文件/激活工具加载该 SKILL.md 的完整正文，立刻获得该领域的专家级流程与约束。",
+          bullets: [
+            "同一任务可按需组合激活多个 Skill（例如先用数据库 Skill 查数，再用报告 Skill 出图）。",
+            "正文通过工具结果追加到对话尾部，不击穿前部前缀缓存。"
+          ],
+          kv: "<strong>设计要点：</strong>SKILL.md 里明确告诉模型“遇到 X 情况再去读 references/x.md”，实现二级按需下钻。"
+        },
+        example: `Tool Call: read_file("skills/pdf-report/SKILL.md")
+-> Appended at tail of messages[] (Prefix Cache 100% HIT!)
+-> Agent now follows SOP Step 1..3 strictly`,
+        pitfall: {
+          bullets: [
+            "<strong>把激活后的 SKILL.md 塞回 System Prompt 顶部：</strong>瞬间击穿整段对话的 Prompt Cache。",
+            "<strong>漏触发：</strong>用户用中文口语提问但 description 全是英文缩写，模型未能匹配。"
+          ],
+          kv: "<strong>解法：</strong>激活内容一律以工具结果形式尾部追加；description 覆盖中英文高频别名。"
+        }
       },
       {
         badge: "Phase 3 · Execute",
         title: "参考文档按需读，确定性逻辑直接跑脚本",
-        desc: "把最容易让 LLM 犯错的确定性计算、格式转换或批量处理封装在 scripts/ 中；模型直接执行脚本并只读取精简 stdout，脚本源码本身完全不占用 Context。",
-        bullets: [
-          "兼顾了 LLM 的灵活规划能力与传统代码的 100% 确定性。",
-          "配合沙箱隔离执行，既高效又安全。"
-        ],
-        kv: "<strong>面试亮点：</strong>点出 Skills 本质是“渐进披露 + 可执行代码 + 领域 SOP”三位一体的上下文工程产物。"
+        mech: {
+          desc: "把最容易让 LLM 犯错的确定性计算、格式转换或批量处理封装在 scripts/ 中；模型直接执行脚本并只读取精简 stdout，脚本源码本身完全不占用 Context。",
+          bullets: [
+            "兼顾了 LLM 的灵活规划能力与传统代码的 100% 确定性。",
+            "配合沙箱隔离执行，既高效又安全。"
+          ],
+          kv: "<strong>面试亮点：</strong>点出 Skills 本质是“渐进披露 + 可执行代码 + 领域 SOP”三位一体的上下文工程产物。"
+        },
+        example: `$ python3 skills/pdf-report/scripts/render_pdf.py --in data.json
+{"status": "ok", "pages": 6, "out": "/workspace/q3-report.pdf"}
+# 脚本 400 行代码完全不进 Context，仅 72 字节 JSON 返回给 LLM`,
+        pitfall: {
+          bullets: [
+            "<strong>脚本向 stdout 倾倒上万行调试日志：</strong>反过来把上下文窗口撑爆。",
+            "<strong>无沙箱直接执行第三方 Skill 脚本：</strong>等同于在宿主机执行任意不可信代码。"
+          ],
+          kv: "<strong>铁律：</strong>脚本输出精简结构化摘要；第三方脚本必须经审计并在受限沙箱内运行。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('sk-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = skSteps[i];
+    const nodes = document.querySelectorAll('#s-arch .svg-node[data-step]');
+    const edges = document.querySelectorAll('#s-arch .flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('sk-dots');
+    const counter = document.getElementById('sk-counter');
+    const playBtn = document.getElementById('sk-play');
+
+    skSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = skSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">结构与示例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">工程踩坑</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
+
+    function selectStep(i) {
+      curStep = (i + skSteps.length) % skSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${skSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('sk-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('sk-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive Skill Progressive Loading Token Simulator
+    const totalSlider = document.getElementById('sk-total');
+    const activeSlider = document.getElementById('sk-active');
+
+    function updateSkSim() {
+      const N = Number(totalSlider.value);
+      const A = Math.min(N, Number(activeSlider.value));
+      document.getElementById('sk-total-val').textContent = `${N} 个`;
+      document.getElementById('sk-active-val').textContent = `${A} 个`;
+
+      const metaPer = 80;
+      const bodyPer = 2200;
+      const refPer = 3000;
+
+      const fullTok = N * (metaPer + bodyPer + refPer);
+      const progMeta = N * metaPer;
+      const progBody = A * bodyPer;
+      const progRef = Math.round(A * 0.5 * refPer); // average 50% need deep ref
+      const progTok = progMeta + progBody + progRef;
+
+      const savePct = (1 - progTok / fullTok) * 100;
+      const fullWinPct = Math.round((fullTok / 200000) * 100);
+      const progWinPct = Math.max(1, Math.round((progTok / 200000) * 100));
+
+      document.getElementById('sk-full-txt').textContent = `${fullTok.toLocaleString()} tok`;
+      document.getElementById('sk-prog-txt').textContent = `${progTok.toLocaleString()} tok`;
+      document.getElementById('sk-full-bar').style.width = '100%';
+      document.getElementById('sk-prog-bar').style.width = `${Math.max(3, (progTok / fullTok) * 100).toFixed(1)}%`;
+
+      document.getElementById('sk-breakdown').textContent =
+        `渐进拆解 = 索引(${N}×80=${progMeta.toLocaleString()}) + 正文(${A}×2,200=${progBody.toLocaleString()}) + 按需参考(${progRef.toLocaleString()}) + 脚本源码(0)`;
+
+      document.getElementById('sk-save-pct').textContent = `${savePct.toFixed(1)}%`;
+      document.getElementById('sk-win-val').textContent = `${fullWinPct}% → ${progWinPct}%`;
+
+      let verdict = '';
+      if (fullWinPct >= 80) {
+        verdict = `<strong>全量注入直接爆窗：</strong>挂 ${N} 个 Skill 时，全量塞进 System 需 <strong>${fullTok.toLocaleString()} tok</strong>（占 200K 窗口 ${fullWinPct}%），根本无法干活；渐进加载仅占 <strong>${progTok.toLocaleString()} tok（${progWinPct}%）</strong>，且索引部分 100% 命中缓存。`;
+      } else {
+        verdict = `<strong>显著降噪省费：</strong>即使只挂 ${N} 个 Skill，渐进加载仍省去 <strong>${savePct.toFixed(1)}%</strong> 冗余上下文，避免未命中技能的规则互相干扰。`;
+      }
+      document.getElementById('sk-sim-verdict').innerHTML = verdict;
+    }
+    totalSlider.oninput = updateSkSim;
+    activeSlider.oninput = updateSkSim;
+    updateSkSim();
 
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
@@ -584,9 +909,9 @@ description: >
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
     (() => {
-      const _qaData = [{"sec": "01 Agent Skills 目录结构与三阶段", "q": "Q1：Agent Skills 的三阶段加载机制（Discover → Activate → Execute）是怎么做到挂几十个技能也不爆窗的？", "pts": ["<strong>三阶段渐进披露：</strong>① Discover：启动只注入每个 Skill 的 name + description（~50~100 Token）；② Activate：任务命中后才读入 SKILL.md 正文（追加尾部保缓存）；③ Execute：遇细分场景再读 references/，确定性步骤直接跑 scripts/ 且脚本源码不进 Context。"]}, {"sec": "02 核心辨析：Skills vs MCP vs", "q": "Q2：Skills、MCP、System Prompt、Subagents 四者有什么区别？在企业系统里怎么组合？", "pts": ["<strong>各司其职：</strong>System Prompt 是全局常驻底线；MCP 提供外部连接器（手和眼）；Skills 是按需加载的领域 SOP 与脚本包（教你怎么按最佳实践用工具）；Subagents 提供独立隔离窗口执行探索任务（分身）。", "<strong>典型组合：</strong>用户提出发版需求 → 激活 release Skill（读 SOP）→ 按 SOP 调用 GitHub/Jira MCP 工具 → 跑 Skill 自带校验脚本出报告。"]}, {"sec": "03 SKILL.md 开放规范（agentsk", "q": "Q3：如何写出高触发准确率、不误触发的 SKILL.md？", "pts": ["<strong>路由核心在 description：</strong>必须写清做什么、具体触发场景/关键词，以及明确的排除边界（Do NOT use when...）。", "<strong>结构克制：</strong>SKILL.md 正文保持精简（<500 行），复杂参考文档拆到 references/，繁琐确定性逻辑下沉到 scripts/。"]}, {"sec": "04 生产安全边界与 Skill 路由评测", "q": "Q4：接入第三方 Agent Skills 有哪些安全风险？生产如何治理？", "pts": ["<strong>双重攻击面：</strong>恶意 SKILL.md 文本等价于合法化的 Prompt Injection，恶意 scripts/ 等价于任意代码执行（窃取环境变量或内网横向移动）。", "<strong>治理手段：</strong>企业内部建立审核仓库与 Git Commit 锁定；脚本在受限 Sandbox 内运行（禁默认外网、凭证走外部代理）；高危动作仍受 Harness 审批门控。"]}, {"sec": "04 生产安全边界与 Skill 路由评测", "q": "Q5：怎么评估一个 Skill 的设计好不好？", "pts": ["<strong>两层评测：</strong>① 触发路由评测：准备 10~20 条正例 + 易混淆负例，测 description 的误触发与漏触发率；② 任务效果评测：A/B 对比“挂 Skill” vs “不挂 Skill”在真实任务上的通过率、步数与 Token 消耗。"]}];
+      const _qaData = [{"sec": "01 Agent Skills 目录结构与三阶段加载链路", "q": "Q1：Agent Skills 的三阶段加载机制（Discover → Activate → Execute）是怎么做到挂几十个技能也不爆窗的？", "pts": ["<strong>三阶段渐进披露：</strong>① Discover：启动只注入每个 Skill 的 name + description（~50~100 Token）；② Activate：任务命中后才读入 SKILL.md 正文（追加尾部保缓存）；③ Execute：遇细分场景再读 references/，确定性步骤直接跑 scripts/ 且脚本源码不进 Context。"]}, {"sec": "03 核心辨析：Skills vs MCP vs System Prompt vs Subagents", "q": "Q2：Skills、MCP、System Prompt、Subagents 四者有什么区别？在企业系统里怎么组合？", "pts": ["<strong>各司其职：</strong>System Prompt 是全局常驻底线；MCP 提供外部连接器（手和眼）；Skills 是按需加载的领域 SOP 与脚本包（教你怎么按最佳实践用工具）；Subagents 提供独立隔离窗口执行探索任务（分身）。", "<strong>典型组合：</strong>用户提出发版需求 → 激活 release Skill（读 SOP）→ 按 SOP 调用 GitHub/Jira MCP 工具 → 跑 Skill 自带校验脚本出报告。"]}, {"sec": "04 SKILL.md 开放规范（agentskills.io）与编写要点", "q": "Q3：如何写出高触发准确率、不误触发的 SKILL.md？", "pts": ["<strong>路由核心在 description：</strong>必须写清做什么、具体触发场景/关键词，以及明确的排除边界（Do NOT use when...）。", "<strong>结构克制：</strong>SKILL.md 正文保持精简（<500 行），复杂参考文档拆到 references/，繁琐确定性逻辑下沉到 scripts/。"]}, {"sec": "05 生产安全边界与 Skill 路由评测", "q": "Q4：接入第三方 Agent Skills 有哪些安全风险？生产如何治理？", "pts": ["<strong>双重攻击面：</strong>恶意 SKILL.md 文本等价于合法化的 Prompt Injection，恶意 scripts/ 等价于任意代码执行（窃取环境变量或内网横向移动）。", "<strong>治理手段：</strong>企业内部建立审核仓库与 Git Commit 锁定；脚本在受限 Sandbox 内运行（禁默认外网、凭证走外部代理）；高危动作仍受 Harness 审批门控。"]}, {"sec": "05 生产安全边界与 Skill 路由评测", "q": "Q5：怎么评估一个 Skill 的设计好不好？", "pts": ["<strong>两层评测：</strong>① 触发路由评测：准备 10~20 条正例 + 易混淆负例，测 description 的误触发与漏触发率；② 任务效果评测：A/B 对比“挂 Skill” vs “不挂 Skill”在真实任务上的通过率、步数与 Token 消耗。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -631,7 +956,6 @@ description: >
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

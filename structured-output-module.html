@@ -3,62 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Structured Output 结构化输出 · 知识图解</title>
+  <title>Structured Output · 结构化输出</title>
   <style>
     :root {
       --bg: #faf9f5;
       --surface: #ffffff;
-      --surface-2: #f3f1ea;
-      --border: #e6e2d8;
+      --surface-2: #f4f2ec;
+      --border: #e5e2d8;
+      --border-strong: #d3cec0;
       --text: #141413;
-      --muted: #5c5953;
-      --subtle: #78746c;
+      --text-2: #4a4945;
+      --text-3: #78756d;
       --accent: #d97757;
-      --accent-hover: #c6613f;
-      --accent-soft: #fdf3ef;
-      --accent-border: #f0c6b6;
+      --accent-dark: #b85a3a;
+      --accent-soft: #f9ebe5;
+      --blue: #2f6db0;
+      --blue-soft: #eaf2fb;
       --green: #2e7d5b;
-      --green-soft: #eef7f2;
-      --green-border: #bbe0ce;
-      --amber: #b4690e;
-      --amber-soft: #fdf6ec;
-      --amber-border: #f1d5a7;
-      --red: #b8423b;
-      --red-soft: #fdf1f0;
-      --red-border: #f0c2bf;
-      --purple: #6d549a;
-      --purple-soft: #f5f2fa;
-      --purple-border: #d7cbeb;
+      --green-soft: #e7f4ee;
+      --purple: #6e52a8;
+      --purple-soft: #f2eefb;
+      --amber: #b4741c;
+      --amber-soft: #fbf3e4;
+      --red: #b83d3d;
+      --red-soft: #fbeaea;
       --code-bg: #1c1b1a;
-      --code-text: #eae6df;
+      --code-text: #edeae2;
       --radius: 10px;
-      --radius-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    /* Sticky Topbar */
-    .topbar {
+    .top-nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -67,207 +61,296 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
       text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      transition: all 0.15s;
+      color: var(--text-2);
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s;
     }
-    .nav-links a:hover { background: var(--surface-2); color: var(--text); }
-    .nav-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-    /* Container */
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 64px; }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      scroll-margin-top: 62px;
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ecc6b6;
+      font-weight: 600;
     }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 54px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .sec-head h2 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .sec-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-family: var(--font-mono);
     }
-    .sec-hint { font-size: 12px; color: var(--subtle); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
-    /* Common */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .split-layout {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.95fr);
+      grid-template-columns: minmax(0, 1.42fr) minmax(320px, 1fr);
       gap: 14px;
-      align-items: stretch;
+      align-items: start;
     }
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 13.5px; }
-    .card p, .card li { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .card ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
-    code {
-      font-family: var(--font-mono);
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Dynamic playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
       font-size: 12px;
-      background: #ece8df;
-      color: #141413;
-      padding: 1px 5px;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    /* Animated SVG flow */
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
+
+    /* Right-side 3-tab drill-down panel */
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
+    .side-panel li { margin-bottom: 5px; }
+    .kv-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.2px;
+      color: var(--text-2);
+      margin-top: 10px;
     }
     pre {
-      margin: 0;
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 11.8px;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
       line-height: 1.52;
       overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+      white-space: pre;
+      margin-top: 6px;
     }
-    pre code { background: transparent; color: inherit; padding: 0; }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
+
+    .cmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 820px) { .cmp-grid { grid-template-columns: 1fr; } }
+    .cmp-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 13px;
+    }
+    .cmp-card.best { border-color: var(--green); background: #f4faf7; }
+    .cmp-card h4 { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .m-row { margin-bottom: 7px; font-size: 11.8px; }
+    .m-top { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--text-2); }
+    .m-top strong { font-family: var(--mono); color: var(--text); }
+    .m-bar { height: 7px; border-radius: 999px; background: #e2ded3; overflow: hidden; }
+    .m-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
+    }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
+      font-family: inherit;
+      border: 1px solid var(--border-strong);
       background: var(--surface-2);
-      color: var(--muted);
+      color: var(--text-2);
       padding: 5px 11px;
       border-radius: 7px;
       font-size: 12.2px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all .15s;
     }
-    .tab-btn:hover { background: #e8e4da; color: var(--text); }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
     .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-
-    /* SVG Interactive Box */
-    .svg-box {
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 7px; }
+    .card p, .card li { font-size: 12.8px; color: var(--text-2); }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow-x: auto;
     }
-    .svg-node { cursor: pointer; transition: opacity 0.15s; }
-    .svg-node:hover { opacity: 0.88; }
-    .svg-node.active rect.node-bg { stroke: #d97757; stroke-width: 2.2; fill: #fdf3ef; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
 
-    /* Pipeline List + Right Panel */
-    .pipe-list { display: flex; flex-direction: column; gap: 7px; }
-    .pipe-node {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .pipe-node:hover { border-color: var(--accent-border); background: var(--accent-soft); }
-    .pipe-node.active { border-color: var(--accent); background: var(--accent-soft); }
-    .pipe-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .pipe-node.active .pipe-num { background: var(--accent); color: #fff; }
-    .pipe-node strong { font-size: 13px; display: block; }
-    .pipe-node span { font-size: 12px; color: var(--muted); }
-
-    .side-panel {
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .side-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-    }
-    .side-panel h3 { margin: 0; font-size: 14.5px; }
-    .side-panel p { margin: 0; font-size: 12.8px; color: var(--muted); }
-    .side-box {
-      font-size: 12.2px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .side-box strong { color: var(--accent-hover); }
-
-    /* Recovery Compare */
     .rec-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-    .rec-bad { background: var(--red-soft); border: 1px solid var(--red-border); border-radius: var(--radius-sm); padding: 11px 13px; }
-    .rec-good { background: var(--green-soft); border: 1px solid var(--green-border); border-radius: var(--radius-sm); padding: 11px 13px; }
+    @media (max-width: 820px) { .rec-pair { grid-template-columns: 1fr; } }
+    .rec-bad { background: var(--red-soft); border: 1px solid #eab8b8; border-radius: 8px; padding: 11px 13px; }
+    .rec-good { background: var(--green-soft); border: 1px solid #b7decb; border-radius: 8px; padding: 11px 13px; }
     .rec-bad h4 { margin: 0 0 5px; font-size: 12.8px; color: var(--red); }
     .rec-good h4 { margin: 0 0 5px; font-size: 12.8px; color: var(--green); }
     .rec-bad p, .rec-good p { margin: 0; font-size: 12.6px; color: var(--text); }
 
-    @media (max-width: 820px) {
-      .grid-2, .grid-3, .split-layout, .rec-pair { grid-template-columns: 1fr; }
-    }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -294,18 +377,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -357,105 +430,104 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title">Structured Output 结构化输出</div>
-      <nav class="nav-links">
-        <a href="#s-decode" class="active">受限解码链路</a>
-        <a href="#s-schema">JSON Schema</a>
-        <a href="#s-enum">枚举与字段顺序</a>
-        <a href="#s-val">三层校验</a>
-        <a href="#s-recover">截断与恢复</a>
-      </nav>
-    <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
-  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span><span>Structured Output · 结构化输出</span></div>
+      <div class="nav-links">
+        <a href="#s-decode" class="active">01 受限解码链路</a>
+        <a href="#s-lab">02 方案对比推演</a>
+        <a href="#s-schema">03 JSON Schema</a>
+        <a href="#s-enum">04 枚举与顺序</a>
+        <a href="#s-val">05 三层校验</a>
+        <a href="#s-recover">06 截断与恢复</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
+    </div>
+  </nav>
 
-  <main class="wrap">
-    <!-- 01. Constrained Decoding Pipeline -->
+  <main>
+    <!-- 01. Constrained Decoding Pipeline Overview SVG -->
     <section id="s-decode">
       <div class="sec-head">
         <h2><span class="sec-num">01</span>受限解码链路（Constrained Decoding）</h2>
         <span class="sec-hint">语法 100% 合法 ≠ 语义正确</span>
       </div>
 
-      <div class="split-layout">
-        <div class="svg-box">
-          <svg viewBox="0 0 560 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,sans-serif;">
+      <div class="split">
+        <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="so-play">▶ 动态推演</button>
+              <button class="play-btn" id="so-prev">‹</button>
+              <button class="play-btn" id="so-next">›</button>
+            </div>
+            <div class="step-dots" id="so-dots"></div>
+            <span class="step-counter" id="so-counter">1 / 5</span>
+          </div>
+
+          <svg viewBox="0 0 580 264" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78746c"/></marker>
+              <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#78756d"/></marker>
               <marker id="sa-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#d97757"/></marker>
               <marker id="sa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2e7d5b"/></marker>
             </defs>
 
             <!-- 1. Schema -> FSM -->
-            <g class="svg-node active" data-d="0">
-              <rect class="node-bg" x="14" y="24" width="150" height="52" rx="8" fill="#fdf3ef" stroke="#d97757" stroke-width="2"/>
-              <text x="89" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. Schema → FSM</text>
-              <text x="89" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">编译语法状态机并缓存</text>
+            <g class="svg-node active" data-step="0">
+              <rect class="hl" x="14" y="24" width="154" height="54" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.6"/>
+              <text x="91" y="47" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. Schema → FSM</text>
+              <text x="91" y="64" text-anchor="middle" font-size="10" fill="#4a4945">编译语法状态机并缓存</text>
             </g>
-            <line x1="164" y1="50" x2="198" y2="50" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+            <line class="flow-edge active" data-edge="0" x1="168" y1="51" x2="204" y2="51" stroke="#d97757" stroke-width="1.8" marker-end="url(#sa-o)"/>
 
             <!-- 2. Logit Masking -->
-            <g class="svg-node" data-d="1">
-              <rect class="node-bg" x="202" y="24" width="152" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="278" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. Logit Masking</text>
-              <text x="278" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">非法 Token 概率置 -∞</text>
+            <g class="svg-node" data-step="1">
+              <rect class="hl" x="208" y="24" width="158" height="54" rx="8" fill="#ffffff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="287" y="47" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. Logit Masking</text>
+              <text x="287" y="64" text-anchor="middle" font-size="10" fill="#4a4945">非法 Token 概率置 -∞</text>
             </g>
-            <line x1="354" y1="50" x2="388" y2="50" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+            <line class="flow-edge" data-edge="1" x1="366" y1="51" x2="402" y2="51" stroke="#d97757" stroke-width="1.8" marker-end="url(#sa-o)"/>
 
             <!-- 3. Stream JSON -->
-            <g class="svg-node" data-d="2">
-              <rect class="node-bg" x="392" y="24" width="152" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="468" y="46" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 流式产出 JSON</text>
-              <text x="468" y="63" text-anchor="middle" font-size="10.2" fill="#5c5953">L1 语法 100% 合法</text>
+            <g class="svg-node" data-step="2">
+              <rect class="hl" x="406" y="24" width="158" height="54" rx="8" fill="#ffffff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="485" y="47" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 流式产出 JSON</text>
+              <text x="485" y="64" text-anchor="middle" font-size="10" fill="#4a4945">L1 语法 100% 合法</text>
             </g>
 
             <!-- 3 -> 4 -->
-            <line x1="468" y1="76" x2="468" y2="122" stroke="#78746c" stroke-width="1.8" marker-end="url(#sa)"/>
+            <line class="flow-edge" data-edge="2" x1="485" y1="78" x2="485" y2="128" stroke="#d97757" stroke-width="1.8" marker-end="url(#sa-o)"/>
 
             <!-- 4. stop_reason + Pydantic/Zod -->
-            <g class="svg-node" data-d="3">
-              <rect class="node-bg" x="372" y="126" width="172" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="458" y="148" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. stop_reason + 校验</text>
-              <text x="458" y="165" text-anchor="middle" font-size="10.2" fill="#5c5953">L2 Pydantic/Zod + L3 业务</text>
+            <g class="svg-node" data-step="3">
+              <rect class="hl" x="386" y="132" width="178" height="54" rx="8" fill="#ffffff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="475" y="155" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. stop_reason + 校验</text>
+              <text x="475" y="172" text-anchor="middle" font-size="10" fill="#4a4945">L2 Pydantic/Zod + L3 业务</text>
             </g>
 
             <!-- Pass -> Consume -->
-            <line x1="458" y1="178" x2="458" y2="206" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#sa-g)"/>
-            <rect x="396" y="210" width="124" height="30" rx="7" fill="#eef7f2" stroke="#2e7d5b"/>
-            <text x="458" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#1f573f">✓ 校验通过入库</text>
+            <line class="flow-edge" data-edge="3" x1="475" y1="186" x2="475" y2="216" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#sa-g)"/>
+            <rect x="410" y="220" width="130" height="32" rx="7" fill="#e7f4ee" stroke="#2e7d5b"/>
+            <text x="475" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d5b">✓ 校验通过入库</text>
 
             <!-- 4 -> 5 Repair Loop -->
-            <line x1="372" y1="152" x2="294" y2="152" stroke="#d97757" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sa-o)"/>
-            <text x="333" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#c6613f">校验失败</text>
+            <line class="flow-edge" data-edge="3" x1="386" y1="159" x2="306" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#sa-o)"/>
+            <text x="346" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#b85a3a">校验失败</text>
 
             <!-- 5. Repair / Fallback -->
-            <g class="svg-node" data-d="4">
-              <rect class="node-bg" x="122" y="126" width="168" height="52" rx="8" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
-              <text x="206" y="148" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">5. 定向 Repair 重试</text>
-              <text x="206" y="165" text-anchor="middle" font-size="10.2" fill="#5c5953">带字段报错回传 (≤2 次)</text>
+            <g class="svg-node" data-step="4">
+              <rect class="hl" x="126" y="132" width="176" height="54" rx="8" fill="#ffffff" stroke="#d3cec0" stroke-width="1.5"/>
+              <text x="214" y="155" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">5. 定向 Repair 重试</text>
+              <text x="214" y="172" text-anchor="middle" font-size="10" fill="#4a4945">带字段报错回传 (≤2 次)</text>
             </g>
-            <path d="M 206 126 L 206 100 L 278 100 L 278 80" fill="none" stroke="#d97757" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sa-o)"/>
+            <path class="flow-edge" data-edge="4" d="M 214 132 L 214 104 L 287 104 L 287 82" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#sa-o)"/>
           </svg>
         </div>
 
@@ -463,12 +535,32 @@
       </div>
     </section>
 
-    <!-- 02. JSON Schema & Strict Subset -->
+    <!-- 02. Interactive Lab: Constrained Decoding vs Prompt-only vs Retry-with-Error -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>方案对比推演：CFG/FSM 受限解码 vs Prompt-only vs 错误重试</h2>
+        <span class="sec-hint">按 Schema 复杂度切换场景，对比 JSON 合法率、P95 延迟与 Token 开销</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="so-presets">
+          <button class="preset-btn active" data-sp="flat">简单扁平抽取（4 字段）</button>
+          <button class="preset-btn" data-sp="nested">深层嵌套 + 严格枚举（15 字段）</button>
+          <button class="preset-btn" data-sp="union">多分支判别联合 + 业务规则</button>
+        </div>
+
+        <div class="cmp-grid" id="so-cmp"></div>
+        <div class="lab-verdict" id="so-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. JSON Schema & Strict Subset -->
     <section id="s-schema">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>JSON Schema 规范与严格子集</h2>
+        <h2><span class="sec-num">03</span>JSON Schema 规范与严格子集</h2>
         <span class="sec-hint">strict mode 并非支持全部 JSON Schema 关键字</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="tabs" id="sch-tabs">
         <button class="tab-btn active" data-sc="strict">✅ 严格模式规范</button>
@@ -482,12 +574,13 @@
       </div>
     </section>
 
-    <!-- 03. Enums, Discriminated Unions & Field Ordering -->
+    <!-- 04. Enums, Discriminated Unions & Field Ordering -->
     <section id="s-enum">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>枚举、判别联合与字段顺序效应</h2>
+        <h2><span class="sec-num">04</span>枚举、判别联合与字段顺序效应</h2>
         <span class="sec-hint">Schema 本身也是 Prompt 的一部分</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="tabs" id="en-tabs">
         <button class="tab-btn active" data-en="order">字段顺序（先证据后结论）</button>
@@ -501,14 +594,15 @@
       </div>
     </section>
 
-    <!-- 04. Three-Layer Validation -->
+    <!-- 05. Three-Layer Validation -->
     <section id="s-val">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>三层输出校验防线</h2>
+        <h2><span class="sec-num">05</span>三层输出校验防线</h2>
         <span class="sec-hint">受限解码只兜住第一层</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>校验层级</th><th>负责内容</th><th>实现手段</th><th>典型漏网之鱼</th></tr>
@@ -537,12 +631,13 @@
       </div>
     </section>
 
-    <!-- 05. Truncation & Failure Recovery -->
+    <!-- 06. Truncation & Failure Recovery -->
     <section id="s-recover">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>截断、字段缺失与失败恢复</h2>
+        <h2><span class="sec-num">06</span>截断、字段缺失与失败恢复</h2>
         <span class="sec-hint">先判 stop_reason，再 parse，失败带报错修复重试</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
       <div class="tabs" id="rec-tabs">
         <button class="tab-btn active" data-rc="trunc">max_tokens 截断</button>
@@ -557,57 +652,254 @@
   </main>
 
   <script>
-    // 01. Constrained Decoding Pipeline
-    const decData = [
+    // 01. Constrained Decoding Pipeline (3-tab drill-down + playback)
+    const decSteps = [
       {
         badge: "步骤 1 · Grammar 编译",
-        title: "JSON Schema → 有限状态机（FSM）",
-        desc: "服务端将你传入的 JSON Schema 编译为语法约束状态机，并按 Schema 哈希缓存，后续复用接近零开销。",
-        b1: "<strong>延迟注意：</strong>首次使用复杂新 Schema 会增加数百毫秒到数秒冷启动，避免每次请求动态拼不同 Schema。",
-        b2: "<strong>与缓存联动：</strong>Schema 变动同样会影响编译缓存与前缀缓存。"
+        title: "JSON Schema → 有限状态机（FSM / CFG）",
+        mech: {
+          desc: "服务端将传入的 JSON Schema 编译为语法约束状态机，并按 Schema 哈希缓存，后续复用接近零开销。",
+          bullets: [
+            "首次使用复杂新 Schema 会增加数百毫秒到数秒冷启动延迟。",
+            "保持 Schema 结构稳定，同时保护 Grammar 编译缓存与 Prompt Cache。"
+          ],
+          kv: "<strong>最佳实践：</strong>业务代码以 Pydantic / Zod 为单一真相源，禁止每次请求动态拼随机 Schema。"
+        },
+        code: `// OpenAI Responses / Anthropic Messages 严格模式
+format: {
+  type: "json_schema",
+  name: "ticket_triage",
+  strict: true,
+  schema: zodToJsonSchema(TriageSchema)
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>动态拼字段名或枚举：</strong>每轮请求 Schema 哈希变化，反复触发冷编译拖垮 TTFT。",
+            "<strong>误用不支持关键字：</strong>如 patternProperties、自由 dict 在 strict 模式下直接 400。"
+          ],
+          kv: "<strong>解法：</strong>动态键值对统一转为 [{ key, value }] 数组表达。"
+        }
       },
       {
         badge: "步骤 2 · Logit Masking",
-        title: "每步生成强制屏蔽非法 Token",
-        desc: "在解码每个 Token 前，推理引擎根据 FSM 当前状态构造掩码，把所有违反 Schema 的候选 Token 概率归零。",
-        b1: "<strong>强保证：</strong>只要正常结束（非截断、非拒答），输出 100% 符合语法与字段结构。",
-        b2: "<strong>局限：</strong>只约束“长得合法”，无法阻止模型往合法字符串字段里填幻觉内容。"
+        title: "解码每步强制屏蔽非法 Token",
+        mech: {
+          desc: "在采样每个 Token 前，推理引擎根据 FSM 当前状态构造掩码，将所有违反 Schema 语法的候选 Token Logit 置为 -∞。",
+          bullets: [
+            "只要正常结束（非 max_tokens、非 refusal），输出 100% 符合 L1 语法结构。",
+            "彻底消灭 Markdown 包裹（```json）、多余注释或漏引号导致的 JSON.parse 崩溃。"
+          ],
+          kv: "<strong>核心局限：</strong>只约束“长得合法”，无法阻止模型往合法字符串字段里填幻觉内容。"
+        },
+        code: `// 解码单步伪代码
+const allowedTokens = fsm.getValidTokens(currentState);
+for (let id = 0; id < vocabSize; id++) {
+  if (!allowedTokens.has(id)) logits[id] = -Infinity;
+}
+const nextToken = sample(softmax(logits));
+currentState = fsm.advance(currentState, nextToken);`,
+        pitfall: {
+          bullets: [
+            "<strong>封闭枚举未留逃生值：</strong>Logit Masking 会强迫模型从错误类别里硬选一个。",
+            "<strong>把所有字段设非空 string：</strong>原文没提订单号时，被迫编造假 ID 或填 N/A。"
+          ],
+          kv: "<strong>解法：</strong>枚举必带 other/insufficient_info，可缺字段用 [\"string\", \"null\"]。"
+        }
       },
       {
         badge: "步骤 3 · 流式输出",
-        title: "JSON 文本增量下发",
-        desc: "结构化输出同样支持流式，前端若需边吐边渲染（如填充卡片），可用增量 JSON 解析器处理未闭合对象。",
-        b1: "<strong>硬规则：</strong>触发副作用（写库、调工具）必须等到流结束并完成完整校验。"
+        title: "JSON 文本增量下发与安全消费边界",
+        mech: {
+          desc: "结构化输出同样支持流式下发；前端若需边吐边渲染卡片，可用增量 JSON 解析器处理未闭合对象。",
+          bullets: [
+            "UI 展示可增量渲染已完成字段，显著降低用户感知延迟。",
+            "任何外部写操作（入库、调工具、发通知）必须等到流完全结束并通过校验。"
+          ],
+          kv: "<strong>字段顺序技巧：</strong>把 evidence 排在 decision 前，既是思考缓冲又能先向用户展示依据。"
+        },
+        code: `for await (const chunk of stream) {
+  rawJson += chunk.delta;
+  renderPartialCard(parsePartialJson(rawJson)); // 仅用于 UI 预览
+}
+// 写库/副作用必须等流结束 + 完整校验！`,
+        pitfall: {
+          bullets: [
+            "<strong>边流式边触发副作用：</strong>流到一半触发 max_tokens 截断，留下半截脏数据。",
+            "<strong>先输出结论再输出理由：</strong>自回归模型容易先拍脑袋再强行圆谎。"
+          ],
+          kv: "<strong>原则：</strong>展示可流式，副作用必原子校验。"
+        }
       },
       {
         badge: "步骤 4 · 状态与校验",
-        title: "先判 stop_reason，再进 Pydantic / Zod",
-        desc: "先检查是否为 end_turn / stop；若为 max_tokens 或 refusal，直接走异常处理分支，绝不硬 parse。",
-        b1: "<strong>为什么还要 Pydantic/Zod？</strong>验证厂商不支持的数值区间、正则、跨字段逻辑与业务语义。"
+        title: "先判 stop_reason，再过 L2/L3 防线",
+        mech: {
+          desc: "拿到响应后先检查 stop_reason（非 end_turn/stop 绝不硬 parse），再依次通过 Pydantic/Zod（L2）与业务语义核验（L3）。",
+          bullets: [
+            "L2 负责厂商不支持的数值区间、正则、日期先后等跨字段约束。",
+            "L3 负责核验实体 ID 真实存在、金额加总一致与引用来源可查。"
+          ],
+          kv: "<strong>防线分层：</strong>受限解码只兜住 L1；没有 L2/L3 的结构化输出依然会写入非法业务数据。"
+        },
+        code: `if (res.stopReason !== "end_turn") return handleAbnormal(res);
+const parsed = TriageSchema.safeParse(JSON.parse(res.text)); // L2
+if (!parsed.success) return repairWithError(res.text, parsed.error);
+await verifyOrderExists(parsed.data.orderId); // L3 业务查库`,
+        pitfall: {
+          bullets: [
+            "<strong>忽略 max_tokens 用正则补右括号：</strong>丢掉后半批数组元素却静默入库。",
+            "<strong>把 refusal 当 JSON 报错重试：</strong>浪费配额且触发风控。"
+          ],
+          kv: "<strong>顺序铁律：</strong>stop_reason / refusal → JSON.parse → L2 Zod/Pydantic → L3 业务。"
+        }
       },
       {
         badge: "步骤 5 · 闭环恢复",
-        title: "定向修复重试（Repair Loop）",
-        desc: "若 L2/L3 校验失败，将具体校验报错（如字段路径 + 期望约束）回传给模型做 1–2 次定向修正。",
-        b1: "<strong>防死循环：</strong>严格限制重试次数（通常 ≤ 2 次），超限后降级或转人工。"
+        title: "定向 Repair 重试（带精确字段报错）",
+        mech: {
+          desc: "L2 或 L3 校验失败时，将上一轮输出与精确字段路径报错回传模型做 1–2 次定向修正。",
+          bullets: [
+            "精确报错（如 path: ['end_date'], msg: '须晚于 start_date'）的修复成功率远高于笼统重试。",
+            "严格限制重试次数（≤ 2 次），超限后降级返回错误码或转人工。"
+          ],
+          kv: "<strong>大批量截断：</strong>若因输出过长触发 max_tokens，应拆小批次而非盲目重试。"
+        },
+        code: `// 定向 Repair 载荷
+messages.push(
+  { role: "assistant", content: rawJson },
+  { role: "user", content: \`校验失败，请仅修正以下字段：\n\${formatZodError(err)}\` }
+);`,
+        pitfall: {
+          bullets: [
+            "<strong>只发一句“格式不对请重试”：</strong>模型不知道错在哪，大概率重犯。",
+            "<strong>无限 Repair 循环：</strong>业务规则本身无解时烧穿预算。"
+          ],
+          kv: "<strong>上限：</strong>max_repairs ≤ 2，仍失败即优雅降级。"
+        }
       }
     ];
-    const decNodes = document.querySelectorAll('#s-decode .svg-node');
-    function renderDec(i) {
-      const d = decData[i];
-      decNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
-      document.getElementById('dec-panel').innerHTML = `
-        <span class="side-badge">${d.badge}</span>
-        <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <div class="side-box">${d.b1}</div>
-        ${d.b2 ? `<div class="side-box">${d.b2}</div>` : ''}
-      `;
-    }
-    decNodes.forEach((n, idx) => n.onclick = () => renderDec(idx));
-    renderDec(0);
 
-    // 02. JSON Schema Tabs
+    let soCur = 0, soTab = 0, soTimer = null;
+    const decPanel = document.getElementById('dec-panel');
+    const decNodes = document.querySelectorAll('#s-decode .svg-node[data-step]');
+    const decEdges = document.querySelectorAll('#s-decode .flow-edge[data-edge]');
+    const soDots = document.getElementById('so-dots');
+    const soCounter = document.getElementById('so-counter');
+    const soPlay = document.getElementById('so-play');
+
+    decSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopSoPlay(); selectSo(i); };
+      soDots.appendChild(dot);
+    });
+
+    function renderDecPanel() {
+      const d = decSteps[soCur];
+      let body = '';
+      if (soTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (soTab === 1) {
+        body = `<pre>${d.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
+      decPanel.innerHTML = `
+        <span class="badge">${d.badge}</span>
+        <h3>${d.title}</h3>
+        <div class="drill-tabs">
+          <button class="drill-tab ${soTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${soTab === 1 ? 'active' : ''}" data-t="1">代码与载荷</button>
+          <button class="drill-tab ${soTab === 2 ? 'active' : ''}" data-t="2">边界与踩坑</button>
+        </div>
+        ${body}
+      `;
+      decPanel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { soTab = Number(btn.dataset.t); renderDecPanel(); };
+      });
+    }
+
+    function selectSo(i) {
+      soCur = (i + decSteps.length) % decSteps.length;
+      decNodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === soCur));
+      decEdges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === soCur));
+      soDots.querySelectorAll('.step-dot').forEach((d, idx) => d.classList.toggle('active', idx === soCur));
+      soCounter.textContent = `${soCur + 1} / ${decSteps.length}`;
+      renderDecPanel();
+    }
+    function stopSoPlay() {
+      if (soTimer) { clearInterval(soTimer); soTimer = null; }
+      soPlay.textContent = '▶ 动态推演';
+    }
+    soPlay.onclick = () => {
+      if (soTimer) { stopSoPlay(); return; }
+      soPlay.textContent = '⏸ 暂停推演';
+      selectSo(soCur + 1);
+      soTimer = setInterval(() => selectSo(soCur + 1), 2600);
+    };
+    decNodes.forEach(n => n.onclick = () => { stopSoPlay(); selectSo(Number(n.dataset.step)); });
+    document.getElementById('so-prev').onclick = () => { stopSoPlay(); selectSo(soCur - 1); };
+    document.getElementById('so-next').onclick = () => { stopSoPlay(); selectSo(soCur + 1); };
+    selectSo(0);
+
+    // 02. Constrained Decoding vs Prompt-only vs Retry-with-Error Simulator
+    const soLabData = {
+      flat: {
+        verdict: "<strong>简单扁平场景：</strong>三者均能较好工作，但 <strong>CFG/FSM 受限解码</strong> 消除了偶发 Markdown 围栏与字段拼写漂移，零重试延迟最稳。",
+        items: [
+          { name: "Prompt-only 提示词约束", tag: "裸跑", best: false, json: 91, lat: "1.1s", latW: 32, tok: "1.0x", tokW: 28, sem: 88 },
+          { name: "Retry-with-Error 报错重试", tag: "兜底", best: false, json: 98, lat: "1.8s", latW: 52, tok: "1.25x", tokW: 45, sem: 94 },
+          { name: "CFG/FSM 受限解码 + Zod", tag: "推荐", best: true,  json: 100, lat: "1.2s", latW: 35, tok: "1.02x", tokW: 30, sem: 95 }
+        ]
+      },
+      nested: {
+        verdict: "<strong>深层嵌套 + 枚举场景：</strong>Prompt-only 语法失败率飙升至 28%；<strong>CFG/FSM + Zod</strong> 一次 100% 合法，省去多次重传长上下文的 Token 账单。",
+        items: [
+          { name: "Prompt-only 提示词约束", tag: "高风险", best: false, json: 72, lat: "1.9s", latW: 45, tok: "1.0x", tokW: 30, sem: 65 },
+          { name: "Retry-with-Error 报错重试", tag: "偏慢贵", best: false, json: 94, lat: "4.6s", latW: 88, tok: "2.1x", tokW: 85, sem: 89 },
+          { name: "CFG/FSM 受限解码 + Zod", tag: "推荐", best: true,  json: 100, lat: "2.1s", latW: 48, tok: "1.08x", tokW: 36, sem: 93 }
+        ]
+      },
+      union: {
+        verdict: "<strong>多分支判别联合 + 业务规则：</strong>仅靠 CFG/FSM 能保 100% 合法 JSON，但跨字段业务规则仍需叠加 <strong>L2/L3 校验 + 定向 Repair（≤2 次）</strong> 达到 97% 端到端通过率。",
+        items: [
+          { name: "Prompt-only 提示词约束", tag: "不可用", best: false, json: 58, lat: "2.2s", latW: 48, tok: "1.0x", tokW: 30, sem: 51 },
+          { name: "仅 Retry-with-Error (无 FSM)", tag: "波动大", best: false, json: 89, lat: "5.8s", latW: 96, tok: "2.6x", tokW: 95, sem: 84 },
+          { name: "CFG/FSM + L2/L3 定向 Repair", tag: "生产标配", best: true,  json: 100, lat: "2.7s", latW: 58, tok: "1.18x", tokW: 44, sem: 97 }
+        ]
+      }
+    };
+
+    function renderSoLab(k) {
+      const d = soLabData[k];
+      document.getElementById('so-cmp').innerHTML = d.items.map(it => `
+        <div class="cmp-card ${it.best ? 'best' : ''}">
+          <h4><span>${it.name}</span><span class="badge" style="margin:0;${it.best ? 'background:var(--green-soft);color:var(--green);' : ''}">${it.tag}</span></h4>
+          <div class="m-row">
+            <div class="m-top"><span>L1 JSON 合法率</span><strong>${it.json}%</strong></div>
+            <div class="m-bar"><div class="m-fill" style="width:${it.json}%;background:${it.json >= 99 ? '#2e7d5b' : (it.json >= 85 ? '#b4741c' : '#b83d3d')};"></div></div>
+          </div>
+          <div class="m-row">
+            <div class="m-top"><span>P95 延迟</span><strong>${it.lat}</strong></div>
+            <div class="m-bar"><div class="m-fill" style="width:${it.latW}%;background:#2f6db0;"></div></div>
+          </div>
+          <div class="m-row">
+            <div class="m-top"><span>Token 总开销</span><strong>${it.tok}</strong></div>
+            <div class="m-bar"><div class="m-fill" style="width:${it.tokW}%;background:#d97757;"></div></div>
+          </div>
+          <div class="m-row" style="margin-bottom:0;">
+            <div class="m-top"><span>L2/L3 业务通过率</span><strong>${it.sem}%</strong></div>
+            <div class="m-bar"><div class="m-fill" style="width:${it.sem}%;background:${it.sem >= 92 ? '#2e7d5b' : '#b4741c'};"></div></div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('so-verdict').innerHTML = d.verdict;
+      document.querySelectorAll('#so-presets .preset-btn').forEach(b => b.classList.toggle('active', b.dataset.sp === k));
+    }
+    document.querySelectorAll('#so-presets .preset-btn').forEach(b => b.onclick = () => renderSoLab(b.dataset.sp));
+    renderSoLab('flat');
+
+    // 03. JSON Schema Tabs
     const schData = {
       strict: {
         code: `{
@@ -690,7 +982,7 @@ config: {
     schBtns.forEach(b => b.onclick = () => renderSch(b.dataset.sc));
     renderSch('strict');
 
-    // 03. Enums & Field Ordering
+    // 04. Enums & Field Ordering
     const enData = {
       order: {
         code: `// ✅ 先输出证据/分析，再输出最终枚举结论
@@ -765,7 +1057,7 @@ config: {
     enBtns.forEach(b => b.onclick = () => renderEn(b.dataset.en));
     renderEn('order');
 
-    // 05. Truncation & Recovery
+    // 06. Truncation & Recovery
     const recData = {
       trunc: {
         raw: `stop_reason: "max_tokens"\ncontent: '{"items":[{"id":1,"summary":"支付网关超时..."},{"id":2,"sum'`,
@@ -801,7 +1093,7 @@ config: {
     recBtns.forEach(b => b.onclick = () => renderRec(b.dataset.rc));
     renderRec('trunc');
 
-    // Topbar active highlight
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -809,9 +1101,10 @@ config: {
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments (批注旁枝)
     (() => {
-      const _qaData = [{"sec": "04 三层输出校验防线", "q": "Q1：Structured Outputs 的底层原理是什么？为什么“100% 合法 JSON”不等于结果正确？", "pts": ["原理：服务端把 JSON Schema 编译为有限状态机（FSM/Grammar），解码每步用 Logit Masking 将违反语法的 Token 概率置为 -∞。", "局限：仅兜住 L1 语法与结构合法，无法约束 L2 复杂跨字段逻辑（如 end_date > start_date）和 L3 业务语义真实性（仍可编造不存在的 ID），必须叠加 Pydantic/Zod 与业务校验。"]}, {"sec": "02 JSON Schema 规范与严格子集", "q": "Q2：为什么 JSON Schema 中常把 evidence / rationale 字段排在 category / decision 前面？", "pts": ["LLM 从左到右自回归生成，先输出证据/分析相当于给非推理模型提供思考缓冲，再做分类决策准确率明显高于“先给结论再强行圆谎”。", "若已开启高强度推理模型（Thinking），则可省去冗余 rationale 字段以节约 Output Token。"]}, {"sec": "02 JSON Schema 规范与严格子集", "q": "Q3：Strict Mode 写 JSON Schema 有哪些常见限制？可选字段和动态 Key 怎么表达？", "pts": ["每个 object 需设 additionalProperties: false，所有字段进 required；可选字段用 [\"string\", \"null\"] 表达；动态 Key（patternProperties）改为 [{key, value}] 数组。", "各厂商对 minimum/pattern 等关键字支持不一，复杂约束必须在 Pydantic/Zod 复检；首次编译新 Schema 有冷启动开销，应保持 Schema 稳定。"]}, {"sec": "03 枚举、判别联合与字段顺序效应", "q": "Q4：枚举（Enum）和判别联合（Discriminated Union）在 Agent 决策中如何设计？", "pts": ["封闭枚举必须预留逃生值（如 other / insufficient_info），否则受限解码会强迫模型误分类。", "多动作互斥分支（如 answer / ask_user / escalate）用 anyOf + const 判别联合，各分支只带专属字段，避免大对象塞满无关 nullable 字段。"]}, {"sec": "05 截断、字段缺失与失败恢复", "q": "Q5：Structured Output 遇到 max_tokens 截断、字段缺失或校验失败时，生产系统怎么恢复？", "pts": ["先判 stop_reason（非 end_turn 绝不硬 parse）与 refusal（立即终止重试）。", "max_tokens 截断切忌正则补括号静默入库，应扩配额重试或拆分批量任务；允许合理缺失的字段显式设为 nullable。", "L2/L3 校验失败时，将上一轮输出 + 精确字段报错路径回传做定向 Repair 重试（限 1–2 次），超限后降级或转人工。"]}];
+      const _qaData = [{"sec": "05 三层输出校验防线", "q": "Q1：Structured Outputs 的底层原理是什么？为什么“100% 合法 JSON”不等于结果正确？", "pts": ["原理：服务端把 JSON Schema 编译为有限状态机（FSM/Grammar），解码每步用 Logit Masking 将违反语法的 Token 概率置为 -∞。", "局限：仅兜住 L1 语法与结构合法，无法约束 L2 复杂跨字段逻辑（如 end_date > start_date）和 L3 业务语义真实性（仍可编造不存在的 ID），必须叠加 Pydantic/Zod 与业务校验。"]}, {"sec": "03 JSON Schema 规范与严格子集", "q": "Q2：为什么 JSON Schema 中常把 evidence / rationale 字段排在 category / decision 前面？", "pts": ["LLM 从左到右自回归生成，先输出证据/分析相当于给非推理模型提供思考缓冲，再做分类决策准确率明显高于“先给结论再强行圆谎”。", "若已开启高强度推理模型（Thinking），则可省去冗余 rationale 字段以节约 Output Token。"]}, {"sec": "03 JSON Schema 规范与严格子集", "q": "Q3：Strict Mode 写 JSON Schema 有哪些常见限制？可选字段和动态 Key 怎么表达？", "pts": ["每个 object 需设 additionalProperties: false，所有字段进 required；可选字段用 [\"string\", \"null\"] 表达；动态 Key（patternProperties）改为 [{key, value}] 数组。", "各厂商对 minimum/pattern 等关键字支持不一，复杂约束必须在 Pydantic/Zod 复检；首次编译新 Schema 有冷启动开销，应保持 Schema 稳定。"]}, {"sec": "04 枚举、判别联合与字段顺序效应", "q": "Q4：枚举（Enum）和判别联合（Discriminated Union）在 Agent 决策中如何设计？", "pts": ["封闭枚举必须预留逃生值（如 other / insufficient_info），否则受限解码会强迫模型误分类。", "多动作互斥分支（如 answer / ask_user / escalate）用 anyOf + const 判别联合，各分支只带专属字段，避免大对象塞满无关 nullable 字段。"]}, {"sec": "06 截断、字段缺失与失败恢复", "q": "Q5：Structured Output 遇到 max_tokens 截断、字段缺失或校验失败时，生产系统怎么恢复？", "pts": ["先判 stop_reason（非 end_turn 绝不硬 parse）与 refusal（立即终止重试）。", "max_tokens 截断切忌正则补括号静默入库，应扩配额重试或拆分批量任务；允许合理缺失的字段显式设为 nullable。", "L2/L3 校验失败时，将上一轮输出 + 精确字段报错路径回传做定向 Repair 重试（限 1–2 次），超限后降级或转人工。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -856,7 +1149,6 @@ config: {
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>
