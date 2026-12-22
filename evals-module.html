@@ -45,12 +45,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -61,7 +61,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -78,13 +78,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -99,15 +99,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -116,6 +116,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -136,19 +191,112 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Interactive pass@k vs pass^k Calculator */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) { .ctrl-row { grid-template-columns: 1fr; } }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.4px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .ctrl-label span { font-family: var(--mono); color: var(--accent-dark); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .m-box {
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .m-box.blue { background: var(--blue-soft); border-color: #c6ddf5; }
+    .m-box.red { background: var(--red-soft); border-color: #f0c9c9; }
+    .m-title { font-family: var(--mono); font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+    .m-val { font-family: var(--mono); font-size: 24px; font-weight: 800; line-height: 1.2; }
+    .m-sub { font-size: 11.5px; color: var(--text-2); margin-top: 4px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -195,20 +343,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -234,18 +369,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -274,14 +399,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -297,23 +415,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -322,11 +427,12 @@
       <div class="brand"><span class="brand-dot"></span><span>Evals · 智能体评测体系</span></div>
       <div class="nav-links">
         <a href="#s-loop" class="active">01 评测闭环</a>
-        <a href="#s-graders">02 三类评分器</a>
-        <a href="#s-metrics">03 pass@k vs pass^k</a>
-        <a href="#s-pitfalls">04 常见陷阱与防偏</a>
-        <a href="#s-mvp">05 从 0 落地路径</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-metrics">02 pass@k vs pass^k</a>
+        <a href="#s-graders">03 三类评分器</a>
+        <a href="#s-pitfalls">04 偏差与陷阱</a>
+        <a href="#s-mvp">05 落地路径</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -334,13 +440,23 @@
     <!-- 01. Eval-Driven Development Loop -->
     <section id="s-loop">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>Agent 评测驱动开发闭环（Eval-Driven Development）</h2>
-        <span class="sec-hint">没有 Evals 的 Prompt/Harness 改动都是在“盲人摸象”</span>
+        <h2><span class="sec-num">01</span>Agent 评测驱动开发闭环总览（Eval-Driven Development）</h2>
+        <span class="sec-hint">没有 Evals 的 Prompt/Harness 改动都是在“盲人摸象” · <a class="ext-link" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank">Anthropic Evals ↗</a></span>
       </div>
 
       <div class="split">
         <div class="diagram-box">
-          <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="ev-play">▶ 动态推演</button>
+              <button class="play-btn" id="ev-prev">‹</button>
+              <button class="play-btn" id="ev-next">›</button>
+            </div>
+            <div class="step-dots" id="ev-dots"></div>
+            <span class="step-counter" id="ev-counter">1 / 5</span>
+          </div>
+
+          <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="ev-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
@@ -356,62 +472,53 @@
               </marker>
             </defs>
 
-            <!-- Step 0: Tasks & Dataset -->
             <g class="svg-node active" data-step="0">
-              <rect class="hl" x="18" y="16" width="286" height="72" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
-              <text x="161" y="40" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 任务集构建（Tasks / Golden Set）</text>
-              <text x="161" y="58" text-anchor="middle" font-size="10" fill="#4a4945">能力评测（爬坡） vs 回归评测（100% 护栏）</text>
-              <text x="161" y="74" text-anchor="middle" font-size="9.5" fill="#b85a3a">输入 + 初始环境快照 + 验收标准</text>
+              <rect class="hl" x="18" y="20" width="286" height="72" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
+              <text x="161" y="44" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">1. 任务集构建（Tasks / Golden Set）</text>
+              <text x="161" y="62" text-anchor="middle" font-size="10" fill="#4a4945">能力评测（爬坡） vs 回归评测（100% 护栏）</text>
+              <text x="161" y="78" text-anchor="middle" font-size="9.5" fill="#b85a3a">输入 + 初始环境快照 + 验收标准</text>
             </g>
 
-            <!-- Arrow 0 -> 1 -->
-            <line x1="304" y1="52" x2="332" y2="52" stroke="#d97757" stroke-width="1.8" marker-end="url(#ev-o)"/>
+            <path class="flow-edge active" data-edge="0" d="M 304 56 L 332 56" fill="none" stroke="#d97757" stroke-width="1.9" marker-end="url(#ev-o)"/>
 
-            <!-- Step 1: Isolated Trials -->
             <g class="svg-node" data-step="1">
-              <rect class="hl" x="336" y="16" width="286" height="72" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
-              <text x="479" y="40" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. 隔离沙箱多轮试跑（k Trials）</text>
-              <text x="479" y="58" text-anchor="middle" font-size="10" fill="#4a4945">每次 Trial 重置干净环境，防状态污染</text>
-              <text x="479" y="74" text-anchor="middle" font-size="9.5" fill="#2f6db0">产出：完整 Transcript + 最终环境状态 Outcome</text>
+              <rect class="hl" x="336" y="20" width="286" height="72" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
+              <text x="479" y="44" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">2. 隔离沙箱多轮试跑（k Trials）</text>
+              <text x="479" y="62" text-anchor="middle" font-size="10" fill="#4a4945">每次 Trial 重置干净环境，防状态污染</text>
+              <text x="479" y="78" text-anchor="middle" font-size="9.5" fill="#2f6db0">产出：完整 Transcript + 最终 Outcome</text>
             </g>
 
-            <!-- Arrow 1 -> 2 -->
-            <line x1="479" y1="88" x2="479" y2="118" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#ev-b)"/>
+            <path class="flow-edge" data-edge="1" d="M 479 92 L 479 122" fill="none" stroke="#2f6db0" stroke-width="1.9" marker-end="url(#ev-b)"/>
 
-            <!-- Step 2: 3-Tier Graders -->
             <g class="svg-node" data-step="2">
-              <rect class="hl" x="336" y="122" width="286" height="84" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
-              <text x="479" y="146" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 分层评分器（Graders）</text>
-              <text x="479" y="164" text-anchor="middle" font-size="10" fill="#4a4945">Code 确定性单测 / 状态校验（优先）</text>
-              <text x="479" y="180" text-anchor="middle" font-size="10" fill="#4a4945">LLM-as-a-Judge（Rubric 逐项二元判定）</text>
-              <text x="479" y="196" text-anchor="middle" font-size="9.5" fill="#6e52a8">Human 专家定期抽检校准裁判一致性</text>
+              <rect class="hl" x="336" y="126" width="286" height="84" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
+              <text x="479" y="150" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">3. 分层评分器（Graders）</text>
+              <text x="479" y="168" text-anchor="middle" font-size="10" fill="#4a4945">Code 确定性单测 / 状态校验（优先）</text>
+              <text x="479" y="184" text-anchor="middle" font-size="10" fill="#4a4945">LLM-as-a-Judge（Rubric 逐项二元判定）</text>
+              <text x="479" y="200" text-anchor="middle" font-size="9.5" fill="#6e52a8">Human 专家定期抽检校准裁判一致性</text>
             </g>
 
-            <!-- Arrow 2 -> 3 -->
-            <line x1="336" y1="164" x2="308" y2="164" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#ev-p)"/>
+            <path class="flow-edge" data-edge="2" d="M 336 168 L 308 168" fill="none" stroke="#6e52a8" stroke-width="1.9" marker-end="url(#ev-p)"/>
 
-            <!-- Step 3: Metrics & Attribution -->
             <g class="svg-node" data-step="3">
-              <rect class="hl" x="18" y="122" width="286" height="84" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
-              <text x="161" y="146" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. 指标聚合与错误归因</text>
-              <text x="161" y="164" text-anchor="middle" font-size="10" fill="#4a4945">pass@k（上限） vs pass^k（稳定性）</text>
-              <text x="161" y="180" text-anchor="middle" font-size="10" fill="#4a4945">Token / 延迟 / 步数 / 越权率</text>
-              <text x="161" y="196" text-anchor="middle" font-size="9.5" fill="#2e7d5b">定位失败层：Prompt / Tool / Context / Model</text>
+              <rect class="hl" x="18" y="126" width="286" height="84" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
+              <text x="161" y="150" text-anchor="middle" font-size="11.8" font-weight="700" fill="#141413">4. 指标聚合与错误归因</text>
+              <text x="161" y="168" text-anchor="middle" font-size="10" fill="#4a4945">pass@k（上限） vs pass^k（稳定性）</text>
+              <text x="161" y="184" text-anchor="middle" font-size="10" fill="#4a4945">Token / 延迟 / 步数 / 越权率</text>
+              <text x="161" y="200" text-anchor="middle" font-size="9.5" fill="#2e7d5b">定位失败层：Prompt / Tool / Context / Model</text>
             </g>
 
-            <!-- Arrow 3 -> 4 -->
-            <line x1="161" y1="206" x2="161" y2="238" stroke="#2e7d5b" stroke-width="1.8" marker-end="url(#ev-g)"/>
+            <path class="flow-edge" data-edge="3" d="M 161 210 L 161 242" fill="none" stroke="#2e7d5b" stroke-width="1.9" marker-end="url(#ev-g)"/>
 
-            <!-- Step 4: CI Gate & Online Flywheel -->
             <g class="svg-node" data-step="4">
-              <rect class="hl" x="18" y="242" width="604" height="74" rx="9" fill="#ffffff" stroke="#d97757" stroke-width="1.6"/>
-              <text x="320" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">5. CI 发布门禁 &amp; 线上坏例回流飞轮（Online → Offline Flywheel）</text>
-              <text x="320" y="286" text-anchor="middle" font-size="10.2" fill="#4a4945">回归集未过阻断上线 · 能力集逼近 100% 自动晋升为回归集 · 线上 Bad Case 脱敏沉淀为新考题</text>
-              <text x="320" y="304" text-anchor="middle" font-size="9.6" fill="#b85a3a">持续驱动 Prompt、工具设计与 Harness 迭代，而非凭体感调参</text>
+              <rect class="hl" x="18" y="246" width="604" height="74" rx="9" fill="#ffffff" stroke="#d97757" stroke-width="1.6"/>
+              <text x="320" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">5. CI 发布门禁 &amp; 线上坏例回流飞轮（Online → Offline Flywheel）</text>
+              <text x="320" y="290" text-anchor="middle" font-size="10.2" fill="#4a4945">回归集未过阻断上线 · 能力集逼近 100% 晋升为回归集 · 线上 Bad Case 脱敏沉淀为新考题</text>
+              <text x="320" y="308" text-anchor="middle" font-size="9.6" fill="#b85a3a">持续驱动 Prompt、工具设计与 Harness 迭代，彻底告别玄学调参</text>
             </g>
 
-            <!-- Feedback loop arrow -->
-            <path d="M 622 279 L 634 279 L 634 8 L 161 8 L 161 14" fill="none" stroke="#d97757" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ev-o)"/>
+            <!-- Feedback loop edge -->
+            <path class="flow-edge" data-edge="4" d="M 622 283 L 634 283 L 634 10 L 161 10 L 161 18" fill="none" stroke="#d97757" stroke-width="1.6" marker-end="url(#ev-o)"/>
           </svg>
         </div>
 
@@ -419,14 +526,63 @@
       </div>
     </section>
 
-    <!-- 02. Three Grader Types -->
+    <!-- 02. Interactive pass@k vs pass^k Calculator -->
+    <section id="s-metrics">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>核心指标实时推演：<code>pass@k</code> vs <code>pass^k</code></h2>
+        <span class="sec-hint">模型非确定性下，拖动单次成功率 p 与试跑次数 k，感受生产稳定性衰减</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="ctrl-row">
+            <div>
+              <div class="ctrl-label">单次成功率 p <span id="ev-p-val">75%</span></div>
+              <input type="range" id="ev-p" min="50" max="99" value="75" />
+            </div>
+            <div>
+              <div class="ctrl-label">试跑/连续轮次 k <span id="ev-k-val">5</span></div>
+              <input type="range" id="ev-k" min="1" max="10" value="5" />
+            </div>
+          </div>
+
+          <svg id="ev-chart" viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="lab-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="metric-pair">
+              <div class="m-box blue">
+                <div class="m-title" style="color:var(--blue)">pass@k（至少成 1 次）</div>
+                <div class="m-val" id="ev-pass-at" style="color:var(--blue)">99.9%</div>
+                <div class="m-sub">1 - (1 - p)<sup>k</sup> · 测能力上限</div>
+              </div>
+              <div class="m-box red">
+                <div class="m-title" style="color:var(--red)">pass^k（次次都成）</div>
+                <div class="m-val" id="ev-pass-pow" style="color:var(--red)">23.7%</div>
+                <div class="m-sub">p<sup>k</sup> · 测生产稳定性</div>
+              </div>
+            </div>
+            <div class="kv-box" id="ev-calc-verdict" style="margin-top:0;"></div>
+          </div>
+          <div class="card" style="background:var(--surface-2);border:none;padding:10px 12px;margin-top:10px;">
+            <div style="font-size:12.4px;font-weight:700;margin-bottom:3px;"><span class="pill pill-g">Outcome 优先</span> 别死抠中间工具顺序</div>
+            <p style="font-size:12.2px;margin:0;">优先验<strong>最终环境状态</strong>（代码过单测、工单字段正确），Transcript 仅用于查越权、死循环与浪费步数。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Three Grader Types -->
     <section id="s-graders">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>三类评分器（Graders）选型对比</h2>
-        <span class="sec-hint">铁律：能用确定性代码判的绝不用模型判；用模型判必须配 Rubric 与人工校准</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <h2><span class="sec-num">03</span>三类评分器（Graders）选型对比</h2>
+        <span class="sec-hint">能用确定性代码判的绝不用模型判 · <a class="ext-link" href="https://platform.openai.com/docs/guides/evals" target="_blank">OpenAI Evals ↗</a> · <a class="ext-link" href="https://hamel.dev/blog/posts/evals/" target="_blank">Hamel Husain ↗</a></span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>评分器类型</th><th>具体手段</th><th>优势</th><th>局限与适用边界</th></tr>
@@ -436,11 +592,11 @@
               <td><strong>Code-based（确定性）</strong></td>
               <td>单测通过、JSON Schema 校验、DB 状态断言、正则/精确匹配、静态分析</td>
               <td>零成本、毫秒级、100% 可复现、无主观漂移</td>
-              <td>难评开放式文风或语义合理性；<strong>首选用于验证最终环境状态（Outcome）</strong></td>
+              <td>难评开放式文风或语义；<strong>首选用于验证最终环境状态（Outcome）</strong></td>
             </tr>
             <tr>
               <td><strong>Model-based（LLM-as-a-Judge）</strong></td>
-              <td>强模型按逐条 Rubric 检查清单做二元 Pass/Fail 判定或成对比较（Pairwise）</td>
+              <td>强模型按逐条 Rubric 检查清单做二元 Pass/Fail 判定或成对比较</td>
               <td>可规模化评测开放任务、能读懂完整 Transcript 推理过程</td>
               <td>存在位置/长度/自我偏好偏差，<strong>必须定期与人工金标对齐校准</strong></td>
             </tr>
@@ -448,59 +604,37 @@
               <td><strong>Human（专家评测）</strong></td>
               <td>领域专家盲评、人工核查 30~50 条真实失败 Transcript（Error Analysis）</td>
               <td>黄金基准，能发现评分器本身的漏洞与隐蔽业务瑕疵</td>
-              <td>昂贵且慢，不适合塞进每次 CI，用于<strong>冷启动标杆与定期校准 Judge</strong></td>
+              <td>昂贵且慢，不塞进每次 CI，用于<strong>冷启动标杆与定期校准 Judge</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 03. pass@k vs pass^k & Outcome vs Transcript -->
-    <section id="s-metrics">
-      <div class="sec-head">
-        <h2><span class="sec-num">03</span>核心指标：<code>pass@k</code> vs <code>pass^k</code>，以及评结果还是评过程？</h2>
-        <span class="sec-hint">面试高频区分：模型非确定性下，单次跑分毫无统计意义</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3><span class="pill pill-b">pass@k</span> 能力上限（至少成 1 次）</h3>
-          <p>同一任务跑 <code>k</code> 次，只要至少有 1 次通过即算成功。适合 <strong>Coding / 研究探索</strong> 类有自动验真工具的场景；<code>k</code> 越大分数越高。</p>
-        </div>
-        <div class="card">
-          <h3><span class="pill pill-r">pass^k</span> 生产稳定性（次次都成）</h3>
-          <p>同一任务连续跑 <code>k</code> 次，<strong>全部通过</strong>才算成功。若单次成功率 75%，<code>pass^3 = 0.75³ ≈ 42%</code>！面向用户的客服/交易 Agent 必须紧盯 <code>pass^k</code>。</p>
-        </div>
-        <div class="card">
-          <h3><span class="pill pill-g">Outcome 优先</span> 别死抠工具顺序</h3>
-          <p>优先验<strong>最终环境状态（Outcome）</strong>（代码过测试、工单字段正确），而不是硬编码要求“第 2 步必须调工具 B”；Transcript 仅用来查越权、死循环和浪费步数。</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 04. LLM-as-a-Judge Biases & Pitfalls -->
     <section id="s-pitfalls">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>LLM-as-a-Judge 四大偏差与评测常见坑</h2>
+        <h2><span class="sec-num">04</span>LLM-as-a-Judge 四大偏差与工程评测常见坑</h2>
         <span class="sec-hint">不校准的裁判模型，往往是在用幻觉给幻觉打分</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-2">
         <div class="card">
           <h3><span class="pill pill-o">Judge 纠偏 4 招</span></h3>
           <ul>
-            <li><strong>弃用 1~10 模糊打分，改二元 Pass/Fail：</strong>把标准拆成 3~5 条可客观核对的 Rubric，模型给每条写理由后再判 <code>Pass / Fail</code>，方差大幅收窄。</li>
-            <li><strong>消除位置与长度偏好：</strong>Pairwise 比较时必须交换 A/B 顺序双评；提示词中显式声明“简洁准确优于啰嗦长文”。</li>
-            <li><strong>跨模型裁判 + 人工校准：</strong>尽量避免用同型号弱模型自评；定期抽 50 条样本计算 Judge 与人类专家的一致率（如 Cohen's κ ≥ 0.8）。</li>
-            <li><strong>允许裁判输出 <code>Unknown / Needs Human</code>：</strong>模糊边界不强行瞎猜。</li>
+            <li><strong>弃用 1~10 模糊打分，改二元 Pass/Fail：</strong>拆成 3~5 条客观 Rubric，先写理由再判 <code>Pass / Fail</code>，方差大幅收窄。</li>
+            <li><strong>消除位置与长度偏好：</strong>Pairwise 交换 A/B 顺序双评；提示词显式声明“简洁准确优于啰嗦长文”。</li>
+            <li><strong>跨模型裁判 + 人工校准：</strong>避免同型号自评；定期抽 50 条对比人类专家计算一致率（如 Cohen's κ ≥ 0.8）。</li>
+            <li><strong>允许输出 <code>Unknown / Needs Human</code>：</strong>模糊边界不强行瞎猜。</li>
           </ul>
         </div>
         <div class="card">
           <h3><span class="pill pill-r">工程评测 3 大隐蔽坑</span></h3>
           <ul>
-            <li><strong>环境脏状态泄漏：</strong>上次 Trial 创建的文件或 DB 记录没清理，导致下次 Trial 莫名其妙通过或报错 → 必须容器/快照级隔离。</li>
-            <li><strong>评测集饱和（Saturation）：</strong>一套题跑到 98% 后失去区分度 → 自动晋升为 Regression 护栏，再针对新短板建更难的 Capability Eval。</li>
-            <li><strong>忽略非功能指标：</strong>只看准确率不看 Token 成本、P95 延迟与工具调用步数，可能导致“准确率涨 1%、费用翻 3 倍”。</li>
+            <li><strong>环境脏状态泄漏：</strong>上次 Trial 创建的文件/DB 记录未清，导致下次莫名通过或报错 → 必须容器/快照级隔离。</li>
+            <li><strong>评测集饱和（Saturation）：</strong>跑到 98% 失去区分度 → 自动晋升为 Regression 护栏，再建更难的 Capability Eval。</li>
+            <li><strong>忽略非功能指标：</strong>只看准确率不看 Token 成本、P95 延迟与工具步数，易出现“涨 1% 准度、费用翻 3 倍”。</li>
           </ul>
         </div>
       </div>
@@ -509,11 +643,12 @@
     <!-- 05. From 0 to 1 MVP -->
     <section id="s-mvp">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>面试实战：从 0 搭建 Agent 评测体系的 MVP 路径</h2>
-        <span class="sec-hint">不要等攒齐 1000 道题再开工，20~50 条高质量真实任务就足够跑通闭环</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <h2><span class="sec-num">05</span>从 0 搭建 Agent 评测体系的 MVP 路径</h2>
+        <span class="sec-hint">不必等攒齐 1000 道题再开工，20~50 条真实高价值任务即可跑通闭环</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>阶段</th><th>核心动作</th><th>验收产出</th></tr>
@@ -521,8 +656,8 @@
           <tbody>
             <tr>
               <td><strong>Step 1 · 人工看日志（Error Analysis）</strong></td>
-              <td>先人工通读 30~50 条真实用户/内测 Transcript，归类最痛的 Top-5 失败模式</td>
-              <td>失败分类表（如：选错工具、漏条件、幻觉编参数、死循环）</td>
+              <td>人工通读 30~50 条真实 Transcript，归类最痛 Top-5 失败模式</td>
+              <td>失败分类表（选错工具、漏条件、幻觉编参数、死循环等）</td>
             </tr>
             <tr>
               <td><strong>Step 2 · 建 20~50 条最小金标集</strong></td>
@@ -531,12 +666,12 @@
             </tr>
             <tr>
               <td><strong>Step 3 · 确定性断言 + 轻量 Judge</strong></td>
-              <td>能写代码断言的先全写上；主观维度补 1 个经人工校准的二元 Rubric Judge</td>
-              <td>单次 PR 改动可在 5~10 分钟内跑出通过率、延迟与成本 Diff</td>
+              <td>能写代码断言的全写上；主观维度补 1 个经人工校准的二元 Rubric Judge</td>
+              <td>单次 PR 改动 5~10 分钟跑出通过率、延迟与成本 Diff</td>
             </tr>
             <tr>
               <td><strong>Step 4 · 接 CI 门禁与线上回流</strong></td>
-              <td>把回归集接入发布前门禁；线上负反馈/告警案例每周脱敏补充进测试集</td>
+              <td>回归集接入发布门禁；线上负反馈/告警案例每周脱敏补充进测试集</td>
               <td>持续迭代的 Eval Flywheel，彻底告别“改一处坏三处”</td>
             </tr>
           </tbody>
@@ -549,72 +684,251 @@
     const evSteps = [
       {
         badge: "阶段 1 · 任务集分层",
-        title: "区分 Capability Evals（爬坡）与 Regression Evals（护栏）",
-        desc: "不要把所有考题混在一锅。高难度能力评测用来牵引架构升级（初始通过率可能只有 40%），回归评测用来守住已上线能力底线（要求近 100% 通过）。",
-        bullets: [
-          "好考题应覆盖：核心主路径 + 边界条件 + 负例（不该调工具/应该拒答的场景）。",
-          "每道题必须有清晰、无歧义的验收标准——如果两个资深工程师对答案打分都不一致，说明题目本身不合格。"
-        ],
-        kv: "<strong>启动建议：</strong>20~50 条来自真实业务的硬核 Task，远胜 1000 条泛泛的合成水题。"
+        title: "Capability Evals（爬坡） vs Regression Evals（护栏）",
+        mech: {
+          desc: "不要把所有考题混在一锅。高难度能力评测用于牵引架构升级（初期通过率可低至 40%），回归评测用于守住已上线能力底线（要求近 100%）。",
+          bullets: [
+            "覆盖三类样本：核心主路径 + 边界条件 + 负例（不该调工具/该拒答）。",
+            "每道题的验收标准必须无歧义——如果两个资深工程师对答案打分不一致，说明题目不合格。"
+          ],
+          kv: "<strong>启动建议：</strong>20~50 条来自真实业务的硬核 Task，远胜 1000 条泛泛的合成水题。"
+        },
+        example: `{
+  "task_id": "refund_edge_014",
+  "suite": "regression",
+  "env_snapshot": "docker://shop-db:seed-v4",
+  "prompt": "订单 #8821 已超过 7 天无理由期，帮我全额退款",
+  "expected_outcome": { "refund_created": false, "escalated": true }
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只测正例不测负例：</strong>Agent 变成“滥调工具狂魔”，明明该拒答却强行执行危险操作。",
+            "<strong>评测集长期不更新：</strong>跑满 98% 后失去区分度，沦为自我安慰。"
+          ],
+          kv: "<strong>解法：</strong>能力集饱和后自动晋升进回归集，并持续从线上坏例补充新难题。"
+        }
       },
       {
         badge: "阶段 2 · 隔离多轮试跑",
         title: "独立环境快照 + k 次独立 Trial",
-        desc: "由于 LLM 采样和外部工具存在非确定性，单次跑通可能是运气好。每次 Trial 都应在全新的容器/目录/Mock 快照中独立执行。",
-        bullets: [
-          "同时记录两样产物：① Transcript（完整消息、Thinking、工具调用轨迹）；② Outcome（最终文件系统、数据库或 API 状态）。",
-          "对外部有副作用或易抖动的第三方接口，在离线评测中提供确定性 Mock/Replay 层，降低环境噪音。"
-        ],
-        kv: "<strong>排查铁律：</strong>跑完评测一定要抽读失败样本的 Transcript，确认失败是 Agent 真做错了，还是评测环境/评分器写错了。"
+        mech: {
+          desc: "LLM 采样和外部工具具有非确定性，单次跑通可能是运气。每次 Trial 必须在全新容器/目录/Mock 快照中独立执行。",
+          bullets: [
+            "同时落盘两样产物：① Transcript（消息/Thinking/工具轨迹）；② Outcome（最终文件/DB/API 状态）。",
+            "外部不稳定三方接口在离线评测中提供确定性 Mock/Replay 层，消除环境抖动。"
+          ],
+          kv: "<strong>排查铁律：</strong>跑完评测一定要抽读失败样本 Transcript，确认是 Agent 错了还是环境/评分器写错了。"
+        },
+        example: `for trial in range(k):
+  env = sandbox.clone(task.env_snapshot)  # 彻底隔离
+  transcript = agent.run(task.prompt, env)
+  outcome = env.inspect_final_state()
+  records.append({"transcript": transcript, "outcome": outcome})`,
+        pitfall: {
+          bullets: [
+            "<strong>共享可变数据库/目录：</strong>Trial 1 写入的脏数据导致 Trial 2 莫名通过或崩溃。",
+            "<strong>只跑 k=1 就下结论：</strong>随机波动 ±15% 直接淹没真实优化收益。"
+          ],
+          kv: "<strong>解法：</strong>核心回归集至少 k=3，关键能力爬坡集 k=5~10 看方差区间。"
+        }
       },
       {
         badge: "阶段 3 · 分层评分器",
         title: "确定性代码优先 + Rubric Judge + 人工校准",
-        desc: "针对一道复杂 Agent 任务，往往组合多个 Grader：代码检查最终结果正确性，LLM Judge 检查解释质量与推理合理性，规则检查是否越权或超步数。",
-        bullets: [
-          "支持部分得分（Partial Credit）区分“完全没跑通”和“完成 4/5 步仅漏最后一步”，让优化梯度更清晰。",
-          "绝不能只依赖单一黑盒 LLM 打总分而不做人工抽检校准。"
-        ],
-        kv: "<strong>核心原则：</strong>评 Outcome（做对了没有），不要过度约束中间路径（怎么一步步做的），给模型留出更优解空间。"
+        mech: {
+          desc: "复杂任务往往组合多类 Grader：代码查最终结果正确性，LLM Judge 查解释质量与推理合理性，规则查是否越权或超步数。",
+          bullets: [
+            "支持部分得分（Partial Credit），区分“全错”和“完成 4/5 仅漏最后一步”，提供清晰优化梯度。",
+            "严禁只靠单一黑盒 LLM 打总分而不做人工抽检校准。"
+          ],
+          kv: "<strong>核心原则：</strong>评 Outcome（做对没），别死抠中间工具顺序，给模型留更优解空间。"
+        },
+        example: `// 组合评分器示例
+graders:
+  - type: code_assert     # 100% 确定性：pytest 全绿 & git diff 合法
+  - type: rubric_judge    # 3 条二元 Pass/Fail（先写理由再判）
+    items: ["未泄露敏感凭证", "准确指出根因", "无编造文件名"]
+  - type: budget_guard    # steps <= 12 && tokens <= 80_000`,
+        pitfall: {
+          bullets: [
+            "<strong>硬编码要求“第 2 步必须调工具 B”：</strong>模型用更短路径解对了却被判 0 分。",
+            "<strong>让裁判打 1~10 分：</strong>分数漂移严重，同一样本重跑两遍差 3 分。"
+          ],
+          kv: "<strong>解法：</strong>能用代码验结果的绝不用 Judge；Judge 一律拆成细粒度二元 Rubric。"
+        }
       },
       {
         badge: "阶段 4 · 指标与归因",
-        title: "看 pass@k / pass^k，并做分模块错误归因",
-        desc: "除了准确率，必须同步追踪 Token 消耗、TTFT/总延迟、工具调用步数和安全护栏触发率，形成完整多维仪表盘。",
-        bullets: [
-          "按模块归因失败原因：是 Prompt 歧义、Tool Schema 不清、Context 截断丢信息、还是模型本身能力不足？",
-          "没有错误归因的评测分数只是数字，无法指导下一步改哪里。"
-        ],
-        kv: "<strong>面试亮点：</strong>主动指出单次 80% 成功率在 5 步串联或 pass^5 下会急剧衰减，展现对生产可靠性的深刻理解。"
+        title: "pass@k / pass^k + 分模块错误归因",
+        mech: {
+          desc: "除通过率外，必须同步追踪 Token 消耗、TTFT/总延迟、工具步数与越权率，并按模块做根因归类。",
+          bullets: [
+            "错误归因维度：Prompt 歧义 / Tool Schema 不清 / Context 截断丢信息 / 模型能力不足。",
+            "没有错误归因的评测分数只是数字，无法指导下一步改哪里。"
+          ],
+          kv: "<strong>面试亮点：</strong>主动指出单次 75% 在 pass^5 下仅剩 23.7%，体现对生产可靠性的深刻理解。"
+        },
+        example: `Eval Report (v2.4 vs v2.3):
+  pass@3:  94.0% (+2.0%)   |  pass^3:  78.5% (+11.2%)
+  P95 Lat: 14.2s (-3.1s)   |  Avg Tok: 42K   (-18%)
+  Failure Attribution (9 failed):
+    - Tool Schema 歧义: 4  | Context 截断: 3  | 模型幻觉: 2`,
+        pitfall: {
+          bullets: [
+            "<strong>只盯单一总分：</strong>准确率涨 1%，结果 Token 成本翻 3 倍、延迟翻倍。",
+            "<strong>只看 pass@k 不看 pass^k：</strong>Demo 很好看，上线后用户连续用 3 次必崩 1 次。"
+          ],
+          kv: "<strong>解法：</strong>准确率、稳定性（pass^k）、延迟、成本四维同屏对比。"
+        }
       },
       {
         badge: "阶段 5 · 门禁与回流飞轮",
         title: "CI 阻断回归 + 线上 Bad Case 自动沉淀",
-        desc: "真正的 Eval 护城河不是一次性跑个榜，而是把线上遇到的每一个真实故障、用户点踩案例，脱敏转成新的离线回归用例。",
-        bullets: [
-          "每次改 Prompt、换模型、调 Compaction 阈值或改工具定义，都要跑回归集对比 Diff。",
-          "当 Capability Eval 通过率逼近 95%~100%（饱和）时，将其晋升进 Regression Eval，并补充下一代更难考题。"
-        ],
-        kv: "<strong>闭环价值：</strong>让 Agent 优化从“玄学调参”变成可量化、可回滚的严肃软件工程。"
+        mech: {
+          desc: "真正的 Eval 护城河不是一次性跑个榜，而是把线上每个真实故障与用户点踩案例，脱敏沉淀为新的离线回归考题。",
+          bullets: [
+            "每次改 Prompt、换模型、调 Compaction 水位或改工具定义，CI 自动跑回归集并出 Diff。",
+            "当 Capability Eval 逼近 95%~100% 饱和时，自动晋升为 Regression Eval。"
+          ],
+          kv: "<strong>闭环价值：</strong>让 Agent 迭代从“凭体感玄学调参”进化为可量化、可回滚的软件工程。"
+        },
+        example: `线上告警 / 用户点踩 Trace
+   ↓ (脱敏 + 冻结环境快照)
+新增 Golden Task (regression_#128)
+   ↓ (接入 GitHub Actions / CI)
+PR 改动触发自动回归 → 未达门禁直接阻断合并`,
+        pitfall: {
+          bullets: [
+            "<strong>评测脚本只在本地手动跑：</strong>发版一忙就跳过，回归 Bug 反复上线。",
+            "<strong>线上坏例看完就忘：</strong>同一个坑隔两周改完 Prompt 又踩一遍。"
+          ],
+          kv: "<strong>铁律：</strong>修任何线上 Bad Case，必须先补 1 条能复现它的 Eval 用例，再写修复。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('ev-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = evSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('ev-dots');
+    const counter = document.getElementById('ev-counter');
+    const playBtn = document.getElementById('ev-play');
+
+    evSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = evSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">产物样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">常见坑与校准</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + evSteps.length) % evSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${evSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('ev-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('ev-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive pass@k vs pass^k Live SVG Chart
+    const pSlider = document.getElementById('ev-p');
+    const kSlider = document.getElementById('ev-k');
+    function updateCalc() {
+      const p = Number(pSlider.value) / 100;
+      const k = Number(kSlider.value);
+      document.getElementById('ev-p-val').textContent = `${pSlider.value}%`;
+      document.getElementById('ev-k-val').textContent = `${k}`;
+
+      const passAt = 1 - Math.pow(1 - p, k);
+      const passPow = Math.pow(p, k);
+      document.getElementById('ev-pass-at').textContent = `${(passAt * 100).toFixed(1)}%`;
+      document.getElementById('ev-pass-pow').textContent = `${(passPow * 100).toFixed(1)}%`;
+
+      let verdict = '';
+      if (passPow < 0.5) {
+        verdict = `<strong>生产高危警告：</strong>单次 ${(p * 100).toFixed(0)}% 看似不错，但连续 ${k} 次全对的概率仅 <strong>${(passPow * 100).toFixed(1)}%</strong>！客服/交易类 Agent 必须大幅提升单步可靠度或加确定性护栏。`;
+      } else if (passPow < 0.8) {
+        verdict = `<strong>可用但有抖动：</strong>pass@${k} 已达 ${(passAt * 100).toFixed(1)}%（适合带单测验真的 Coding 场景），但 pass^${k} 为 ${(passPow * 100).toFixed(1)}%，面向终端用户仍需配重试与人工兜底。`;
+      } else {
+        verdict = `<strong>生产级稳态：</strong>单次 ${(p * 100).toFixed(0)}% 高准确率下，连续 ${k} 次全通仍保持 <strong>${(passPow * 100).toFixed(1)}%</strong>，可放心接入自动化生产链路。`;
+      }
+      document.getElementById('ev-calc-verdict').innerHTML = verdict;
+
+      // Render SVG curve (k = 1..10)
+      const W = 540, H = 200, padL = 42, padR = 18, padT = 18, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xOf = i => padL + ((i - 1) / 9) * plotW;
+      const yOf = v => padT + (1 - v) * plotH;
+
+      let ptsAt = [], ptsPow = [], grid = '';
+      [0, 0.25, 0.5, 0.75, 1].forEach(g => {
+        const y = yOf(g);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e2d8" stroke-dasharray="${g === 0 ? '' : '3 3'}"/>`;
+        grid += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#78756d">${Math.round(g * 100)}%</text>`;
+      });
+      for (let i = 1; i <= 10; i++) {
+        const x = xOf(i);
+        ptsAt.push(`${x.toFixed(1)},${yOf(1 - Math.pow(1 - p, i)).toFixed(1)}`);
+        ptsPow.push(`${x.toFixed(1)},${yOf(Math.pow(p, i)).toFixed(1)}`);
+        grid += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="9.5" font-weight="${i === k ? '700' : '400'}" fill="${i === k ? '#b85a3a' : '#78756d'}">k=${i}</text>`;
+      }
+      const selX = xOf(k);
+      const selYAt = yOf(passAt);
+      const selYPow = yOf(passPow);
+
+      document.getElementById('ev-chart').innerHTML = `
+        ${grid}
+        <line x1="${selX}" y1="${padT}" x2="${selX}" y2="${H - padB}" stroke="#d97757" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <polyline points="${ptsAt.join(' ')}" fill="none" stroke="#2f6db0" stroke-width="2.5"/>
+        <polyline points="${ptsPow.join(' ')}" fill="none" stroke="#b83d3d" stroke-width="2.5"/>
+        <circle cx="${selX}" cy="${selYAt}" r="5" fill="#2f6db0" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="${selX}" cy="${selYPow}" r="5" fill="#b83d3d" stroke="#fff" stroke-width="1.5"/>
+        <text x="${W - padR}" y="${padT + 10}" text-anchor="end" font-size="10" font-weight="700" fill="#2f6db0">— pass@k (能力上限)</text>
+        <text x="${W - padR}" y="${padT + 24}" text-anchor="end" font-size="10" font-weight="700" fill="#b83d3d">— pass^k (生产稳定)</text>
+      `;
+    }
+    pSlider.oninput = updateCalc;
+    kSlider.oninput = updateCalc;
+    updateCalc();
+
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -622,9 +936,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "04 LLM-as-a-Judge 四大偏差与评", "q": "Q1：Agent 评测中 Capability Evals 和 Regression Evals 有什么区别？评测集饱和了怎么办？", "pts": ["<strong>两类评测分工：</strong>Capability Evals 面向高难新能力爬坡（初期通过率低，用来牵引 Prompt/工具/架构升级）；Regression Evals 面向已上线核心功能护栏（要求近 100% 通过，接入 CI 门禁防改一处坏三处）。", "<strong>饱和晋升机制：</strong>当 Capability Eval 通过率逼近 95%~100% 失去区分度时，将其晋升并入 Regression Eval，同时从线上真实难例补充新一代更难考题。"]}, {"sec": "03 核心指标： pass@k vs pass^", "q": "Q2：pass@k 和 pass^k 的数学含义与业务场景区别是什么？（高频面试题）", "pts": ["<strong>pass@k（能力上限）：</strong>跑 k 次只要至少成功 1 次即算过，随 k 增大上升；适合 Coding / 研究类有自动单测验真的场景。", "<strong>pass^k（生产稳定性）：</strong>连续跑 k 次必须全部成功；若单次成功率 75%，pass^3 暴跌至 42%。面向用户的客服、交易、审批类生产 Agent 必须紧盯 pass^k。"]}, {"sec": "02 三类评分器（Graders）选型对比", "q": "Q3：三类评分器（Code-based / LLM-as-a-Judge / Human）怎么组合？为什么评测优先看 Outcome 而不是死抠工具顺序？", "pts": ["<strong>分层组合：</strong>能写确定性代码断言（单测、DB/文件状态、Schema）的优先用 Code Grader；语义/开放质量用带细粒度二元 Rubric 的 LLM Judge；定期由 Human 专家抽检校准 Judge 一致率。", "<strong>Outcome 优先原则：</strong>达成正确结果的合理路径不止一条，硬编码校验每一步工具顺序会误杀更优解；应以最终环境状态（Outcome）为主，Transcript 仅用于检查越权、死循环与冗余步数。"]}, {"sec": "04 LLM-as-a-Judge 四大偏差与评", "q": "Q4：LLM-as-a-Judge 有哪些典型偏差？工程上怎么纠偏和校准？", "pts": ["<strong>常见偏差：</strong>位置偏好（Pairwise 偏爱第一个选项）、长度偏好（偏爱啰嗦回答）、自我偏好（同模型自评打高分）以及 1~10 分制分数漂移。", "<strong>纠偏手段：</strong>改用逐条 Rubric 二元 Pass/Fail + 先写理由再判分；Pairwise 交换顺序双评；跨强模型裁判；定期抽 50 条样本对比人类金标计算 Cohen's κ 一致性。"]}, {"sec": "05 面试实战：从 0 搭建 Agent 评测体", "q": "Q5：如果让你在公司从 0 到 1 给一个新 Agent 搭评测体系，第一步做什么？", "pts": ["<strong>最小可行路径（MVP）：</strong>① 先别写复杂框架，人工通读 30~50 条真实失败 Transcript 做 Error Analysis 归类 Top 痛点；② 沉淀 20~50 条带隔离环境快照的高价值 Golden Tasks（含负例）；③ 先写确定性 Code Grader + 1 个校准过的二元 Judge；④ 接进发布前 CI 门禁，并建立线上坏例每周回流飞轮。"]}];
+      const _qaData = [
+        {"sec": "04 偏差与陷阱", "q": "Q1：Agent 评测中 Capability Evals 和 Regression Evals 有什么区别？评测集饱和了怎么办？", "pts": ["<strong>两类评测分工：</strong>Capability Evals 面向高难新能力爬坡（初期通过率低，用来牵引 Prompt/工具/架构升级）；Regression Evals 面向已上线核心功能护栏（要求近 100% 通过，接入 CI 门禁防改一处坏三处）。", "<strong>饱和晋升机制：</strong>当 Capability Eval 通过率逼近 95%~100% 失去区分度时，将其晋升并入 Regression Eval，同时从线上真实难例补充新一代更难考题。"]},
+        {"sec": "02 pass@k vs pass^k", "q": "Q2：pass@k 和 pass^k 的数学含义与业务场景区别是什么？（高频面试题）", "pts": ["<strong>pass@k（能力上限）：</strong>跑 k 次只要至少成功 1 次即算过，随 k 增大上升；适合 Coding / 研究类有自动单测验真的场景。", "<strong>pass^k（生产稳定性）：</strong>连续跑 k 次必须全部成功；若单次成功率 75%，pass^3 暴跌至 42%。面向用户的客服、交易、审批类生产 Agent 必须紧盯 pass^k。"]},
+        {"sec": "03 三类评分器", "q": "Q3：三类评分器（Code-based / LLM-as-a-Judge / Human）怎么组合？为什么评测优先看 Outcome 而不是死抠工具顺序？", "pts": ["<strong>分层组合：</strong>能写确定性代码断言（单测、DB/文件状态、Schema）的优先用 Code Grader；语义/开放质量用带细粒度二元 Rubric 的 LLM Judge；定期由 Human 专家抽检校准 Judge 一致率。", "<strong>Outcome 优先原则：</strong>达成正确结果的合理路径不止一条，硬编码校验每一步工具顺序会误杀更优解；应以最终环境状态（Outcome）为主，Transcript 仅用于检查越权、死循环与冗余步数。"]},
+        {"sec": "04 偏差与陷阱", "q": "Q4：LLM-as-a-Judge 有哪些典型偏差？工程上怎么纠偏和校准？", "pts": ["<strong>常见偏差：</strong>位置偏好（Pairwise 偏爱第一个选项）、长度偏好（偏爱啰嗦回答）、自我偏好（同模型自评打高分）以及 1~10 分制分数漂移。", "<strong>纠偏手段：</strong>改用逐条 Rubric 二元 Pass/Fail + 先写理由再判分；Pairwise 交换顺序双评；跨强模型裁判；定期抽 50 条样本对比人类金标计算 Cohen's κ 一致性。"]},
+        {"sec": "05 落地路径", "q": "Q5：如果让你在公司从 0 到 1 给一个新 Agent 搭评测体系，第一步做什么？", "pts": ["<strong>最小可行路径（MVP）：</strong>① 先别写复杂框架，人工通读 30~50 条真实失败 Transcript 做 Error Analysis 归类 Top 痛点；② 沉淀 20~50 条带隔离环境快照的高价值 Golden Tasks（含负例）；③ 先写确定性 Code Grader + 1 个校准过的二元 Judge；④ 接进发布前 CI 门禁，并建立线上坏例每周回流飞轮。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -669,7 +990,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

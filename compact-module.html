@@ -23,6 +23,7 @@
       --green-soft: #e7f4ee;
       --purple: #6e52a8;
       --purple-soft: #f2eefb;
+      --amber: #b4741c;
       --red: #b83d3d;
       --red-soft: #fbeaea;
       --code-bg: #1c1b1a;
@@ -45,12 +46,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -61,7 +62,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -78,13 +79,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -99,15 +100,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -116,6 +117,61 @@
       padding: 12px;
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge { transition: opacity .25s, stroke-width .25s; opacity: .35; }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .side-panel {
       background: var(--surface);
@@ -136,19 +192,147 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
     }
+
+    /* Interactive 1M Watermark Simulator */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .slider-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .quick-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .q-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .q-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .wm-track {
+      position: relative;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: visible;
+      margin-bottom: 24px;
+    }
+    .wm-fill {
+      height: 100%;
+      border-radius: 7px 0 0 7px;
+      transition: width .2s, background .2s;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .wm-marker {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 36.7%;
+      width: 2px;
+      background: var(--accent-dark);
+    }
+    .wm-marker-label {
+      position: absolute;
+      top: 34px;
+      left: 36.7%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .sim-title { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .sim-num { font-family: var(--mono); font-size: 17px; font-weight: 700; }
+    .sim-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .sim-bar-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; }
+    .sim-bar-bg { flex: 1; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .sim-bar-in { height: 100%; border-radius: 999px; transition: width .3s; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -182,10 +366,10 @@
       background: var(--code-bg);
       color: var(--code-text);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-family: var(--mono);
-      font-size: 11.8px;
-      line-height: 1.55;
+      font-size: 11.5px;
+      line-height: 1.54;
       overflow-x: auto;
       white-space: pre;
     }
@@ -214,11 +398,7 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
-    /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
+    /* External inline links & Deep-Sea Blue Interview Margin Comments */
     a.ext-link {
       color: #b85a3a;
       text-decoration: none;
@@ -244,18 +424,8 @@
       white-space: nowrap;
       line-height: 1.4;
     }
-    .qa-pin:hover, .qa-pin.open {
-      background: #1d5b96;
-      color: #fff;
-      border-color: #1d5b96;
-    }
-    .qa-pin-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
+    .qa-pin:hover, .qa-pin.open { background: #1d5b96; color: #fff; border-color: #1d5b96; }
+    .qa-pin-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
     .qa-drawer {
       position: fixed;
       top: 62px;
@@ -284,14 +454,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #deecf9;
     }
-    .qa-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d5b96;
-      background: #eef5fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .qa-tag { font-size: 11px; font-weight: 700; color: #1d5b96; background: #eef5fc; padding: 2px 8px; border-radius: 999px; }
     .qa-controls { display: flex; align-items: center; gap: 4px; }
     .qa-ctrl-btn {
       width: 24px;
@@ -307,23 +470,10 @@
       justify-content: center;
     }
     .qa-ctrl-btn:hover { background: #eef5fc; color: #123e6b; }
-    .qa-q {
-      font-size: 13.6px;
-      font-weight: 700;
-      color: #132238;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .qa-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.6px;
-      color: #4a4945;
-      line-height: 1.62;
-    }
+    .qa-q { font-size: 13.6px; font-weight: 700; color: #132238; margin-bottom: 10px; line-height: 1.5; }
+    .qa-list { margin: 0; padding-left: 16px; font-size: 12.6px; color: #4a4945; line-height: 1.62; }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -331,12 +481,13 @@
     <div class="nav-inner">
       <div class="brand"><span class="brand-dot"></span><span>Compact · 上下文压缩</span></div>
       <div class="nav-links">
-        <a href="#s-flow" class="active">01 分级压缩流水线</a>
-        <a href="#s-400k">02 为什么提前压缩</a>
-        <a href="#s-strat">03 压缩策略对比</a>
-        <a href="#s-anchor">04 锚点摘要模板</a>
+        <a href="#s-flow" class="active">01 分级流水线</a>
+        <a href="#s-400k">02 367K 水位模拟</a>
+        <a href="#s-strat">03 策略对比</a>
+        <a href="#s-anchor">04 锚点模板</a>
         <a href="#s-prod">05 缓存与评测</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
@@ -344,12 +495,22 @@
     <!-- 01. Layered Compaction Pipeline -->
     <section id="s-flow">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>分级上下文压缩流水线（Micro-Compact → Anchored Compact）</h2>
-        <span class="sec-hint">先低成本清工具噪音，再做结构化锚点压缩，绝不盲目等到窗口爆掉</span>
+        <h2><span class="sec-num">01</span>分级上下文压缩流水线总览（Micro-Compact → Anchored Compact）</h2>
+        <span class="sec-hint">先低成本清工具噪音，再做结构化锚点压缩 · <a class="ext-link" href="https://docs.anthropic.com/en/docs/build-with-claude/compaction" target="_blank">Anthropic Compaction ↗</a></span>
       </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="cp-play">▶ 动态推演</button>
+              <button class="play-btn" id="cp-prev">‹</button>
+              <button class="play-btn" id="cp-next">›</button>
+            </div>
+            <div class="step-dots" id="cp-dots"></div>
+            <span class="step-counter" id="cp-counter">1 / 4</span>
+          </div>
+
           <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="cp-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -358,41 +519,37 @@
               <marker id="cp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6db0"/>
               </marker>
-              <marker id="cp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
+              <marker id="cp-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/>
               </marker>
             </defs>
 
-            <!-- Step 0: Token Watermark -->
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="20" y="14" width="600" height="58" rx="9" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
-              <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. 水位监控：区分物理窗口（1M）与有效自动压缩阈（如 auto 400K → ~367K 触发）</text>
-              <text x="320" y="55" text-anchor="middle" font-size="10.2" fill="#78756d">留足 Output + 摘要生成缓冲；状态栏占比 37% 即主动介入，防 Context Rot 与长尾费用暴涨</text>
+              <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">1. 水位监控：区分物理窗口（1M）与有效自动压缩阈（~367K / 37% 触发）</text>
+              <text x="320" y="55" text-anchor="middle" font-size="10.2" fill="#78756d">预留 Output + 摘要生成缓冲；提前介入防 Context Rot 与二次方费用暴涨</text>
             </g>
-            <line x1="320" y1="72" x2="320" y2="92" stroke="#d97757" stroke-width="1.8" marker-end="url(#cp-o)"/>
+            <path class="flow-edge active" data-edge="0" d="M 320 72 L 320 92" fill="none" stroke="#d97757" stroke-width="1.9" marker-end="url(#cp-o)"/>
 
-            <!-- Step 1: Tier 1 Micro-Compact -->
             <g class="svg-node" data-step="1">
               <rect class="hl" x="20" y="96" width="600" height="58" rx="9" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
               <text x="320" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">2. Tier 1 · 轻量微压缩（Observation Masking / 清旧工具大输出）</text>
-              <text x="320" y="137" text-anchor="middle" font-size="10.2" fill="#4a4945">零额外 LLM 调用：保留工具名、参数与 1 行索引，折叠早期 10KB+ 的旧文件/日志返回体</text>
+              <text x="320" y="137" text-anchor="middle" font-size="10.2" fill="#4a4945">零额外 LLM 调用：保留工具名、参数与 1 行索引，折叠早期 10KB+ 旧文件/日志返回</text>
             </g>
-            <line x1="320" y1="154" x2="320" y2="174" stroke="#2f6db0" stroke-width="1.8" marker-end="url(#cp-b)"/>
+            <path class="flow-edge" data-edge="1" d="M 320 154 L 320 174" fill="none" stroke="#2f6db0" stroke-width="1.9" marker-end="url(#cp-b)"/>
 
-            <!-- Step 2: Tier 2 Structured Compaction -->
             <g class="svg-node" data-step="2">
               <rect class="hl" x="20" y="178" width="600" height="62" rx="9" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
               <text x="320" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">3. Tier 2 · 结构化锚点压缩（Anchored Summary + 保留近期热区）</text>
-              <text x="320" y="219" text-anchor="middle" font-size="10.2" fill="#4a4945">将旧历史按固定 Schema 压成锚点摘要（目标/改过的文件/决策/失败教训/下一步），最近 N 轮保留原文</text>
+              <text x="320" y="219" text-anchor="middle" font-size="10.2" fill="#4a4945">旧历史按 5 段 Schema 压成交接单（目标/文件/决策/失败教训/下一步），最近 N 轮保原文</text>
             </g>
-            <line x1="320" y1="240" x2="320" y2="260" stroke="#6e52a8" stroke-width="1.8" marker-end="url(#cp-b)"/>
+            <path class="flow-edge" data-edge="2" d="M 320 240 L 320 260" fill="none" stroke="#6e52a8" stroke-width="1.9" marker-end="url(#cp-p)"/>
 
-            <!-- Step 3: Checkpoint & Re-hydrate -->
             <g class="svg-node" data-step="3">
               <rect class="hl" x="20" y="264" width="600" height="82" rx="9" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
-              <text x="320" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">4. 持久化原始 Transcript + 重建前缀 + 按需回填关键状态</text>
-              <text x="320" y="305" text-anchor="middle" font-size="10.2" fill="#4a4945">① 原始完整历史落盘（可审计/可回滚） ② 新上下文 = 固定 System + 锚点摘要 + 近期热区</text>
-              <text x="320" y="324" text-anchor="middle" font-size="10.2" fill="#2e7d5b">③ 重建一次 Prompt Cache 后继续追加；关键规则/当前编辑文件按需重读恢复</text>
+              <text x="320" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">4. 持久化原始 Transcript + 协议校验 + 重建前缀缓存</text>
+              <text x="320" y="305" text-anchor="middle" font-size="10.2" fill="#4a4945">① 原始完整历史落盘（可审计/回滚） ② 校验 tool_use/result 成对无悬空</text>
+              <text x="320" y="324" text-anchor="middle" font-size="10.2" fill="#2e7d5b">③ 重建一次 Prompt Cache 后继续追加；关键规则/活跃文件按需重读恢复</text>
             </g>
           </svg>
         </div>
@@ -401,25 +558,45 @@
       </div>
     </section>
 
-    <!-- 02. Why Compact Early (1M -> 400K Case) -->
+    <!-- 02. Interactive 1M Watermark & 367K Simulator -->
     <section id="s-400k">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>经典工程案例：为什么 1M 模型要在 ~400K（37%）就提前触发压缩？</h2>
-        <span class="sec-hint">源自 Claude Code 生产调优：不是装不下，而是“更早压 = 更省钱 + 更聪明”</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
+        <h2><span class="sec-num">02</span>1M 窗口水位与 367K 自动压缩模拟器</h2>
+        <span class="sec-hint">为什么 1M 模型要在 ~367K（37%）提前压缩？拖动水位看成本账与质量账 · <a class="ext-link" href="https://code.claude.com/docs/en/costs" target="_blank">Claude Code ↗</a></span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <h3><span class="pill pill-o">成本账</span> 避免二次方输入账单</h3>
-          <p>Agent 每轮推理都要重传全部历史前缀。如果在 400K 时把历史压回 40K，后续 30 轮每轮都能少传 360K Token，长会话总 Token 消耗反而比硬撑到 900K 低得多。</p>
+      <div class="lab-card">
+        <div class="slider-head">
+          <div>当前会话累计上下文：<span class="slider-val" id="cp-tok-val">367K</span> / 1,000K</div>
+          <div class="quick-pills">
+            <button class="q-btn" data-v="180">甜点区 180K</button>
+            <button class="q-btn" data-v="367">自动触发 367K</button>
+            <button class="q-btn" data-v="820">硬撑退化 820K</button>
+          </div>
         </div>
-        <div class="card">
-          <h3><span class="pill pill-b">质量账</span> 避开 Context Rot 退化区</h3>
-          <p>即使模型原生支持 1M 窗口，超过 300K~400K 后注意力稀释与旧信息干扰会明显抬头；在有效甜点区内提前压掉过时观察，推理与代码修改精度更稳。</p>
+        <input type="range" id="cp-slider" min="50" max="950" step="5" value="367" />
+
+        <div class="wm-track">
+          <div class="wm-fill" id="cp-wm-fill">367K (36.7%)</div>
+          <div class="wm-marker"></div>
+          <div class="wm-marker-label">▲ 367K 自动压缩线（留 ~33K 缓冲）</div>
         </div>
-        <div class="card">
-          <h3><span class="pill pill-g">安全缓冲</span> 400K 窗口在 ~367K 触发</h3>
-          <p>自动压缩不会等到满 400K 才动手，而是提前预留 ~33K 缓冲给“压缩摘要生成”与当前轮输出；状态栏按满窗 1M 计算显示约 <code>37%</code> 属正常现象。</p>
+
+        <div class="sim-grid" id="cp-sim-grid"></div>
+
+        <div class="card" style="background:var(--surface-2);border:none;padding:11px 13px;">
+          <div style="font-size:12.4px;font-weight:700;margin-bottom:6px;">后续再跑 30 轮的累计输入 Token 对比（二次方效应）</div>
+          <div class="sim-bar-row">
+            <span style="width:130px;color:var(--green);font-weight:600;">367K 压回 45K 再跑</span>
+            <div class="sim-bar-bg"><div class="sim-bar-in" id="cp-bar-opt" style="background:var(--green);"></div></div>
+            <span style="width:76px;text-align:right;font-family:var(--mono);font-weight:700;" id="cp-txt-opt"></span>
+          </div>
+          <div class="sim-bar-row">
+            <span style="width:130px;color:var(--red);font-weight:600;">不压缩直接继续硬撑</span>
+            <div class="sim-bar-bg"><div class="sim-bar-in" id="cp-bar-raw" style="background:var(--red);"></div></div>
+            <span style="width:76px;text-align:right;font-family:var(--mono);font-weight:700;" id="cp-txt-raw"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -428,10 +605,11 @@
     <section id="s-strat">
       <div class="sec-head">
         <h2><span class="sec-num">03</span>四种上下文压缩策略对比</h2>
-        <span class="sec-hint">没有单一最佳：生产系统通常串联“微压缩 + 锚点压缩”</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <span class="sec-hint">生产系统通常串联“微压缩 + 锚点压缩” · <a class="ext-link" href="https://platform.openai.com/docs/guides/compaction" target="_blank">OpenAI Compact ↗</a></span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>策略</th><th>核心机制</th><th>优点</th><th>短板 / 风险</th></tr>
@@ -439,27 +617,27 @@
           <tbody>
             <tr>
               <td><strong>硬截断 / 滑动窗口</strong></td>
-              <td>直接丢弃最旧的 N 轮消息，只留尾部 K 轮</td>
-              <td>实现最简单、零 LLM 额外开销</td>
-              <td><strong>直接忘掉最初需求、架构约定与已修改文件</strong>，长任务极易跑偏</td>
+              <td>直接丢弃最旧 N 轮消息，只留尾部 K 轮</td>
+              <td>实现最简单、零 LLM 开销</td>
+              <td><strong>直接忘掉原始需求、约定与已改文件</strong>，长任务极易跑偏</td>
             </tr>
             <tr>
               <td><strong>Observation Masking</strong></td>
-              <td>保留对话骨架与工具调用记录，仅把旧的大块 <code>tool_result</code> 替换为简短占位符</td>
-              <td>零 LLM 摘要成本、保留完整决策轨迹、不扭曲事实</td>
-              <td>仅靠裁剪工具输出有上限，超长对话最终仍需配合摘要压缩</td>
+              <td>保留对话骨架与工具调用，仅把旧的大块 <code>tool_result</code> 替换为简短占位符</td>
+              <td>零 LLM 摘要成本、保留完整决策轨迹、无摘要幻觉</td>
+              <td>仅靠裁剪工具输出有上限，超长对话仍需配合摘要压缩</td>
             </tr>
             <tr>
               <td><strong>Anchored Summarization</strong></td>
-              <td>按固定结构化模板把旧历史压成“工作交接单”，保留近期原文热区</td>
+              <td>按固定 5 段模板把旧历史压成“工作交接单”，保留近期原文热区</td>
               <td>压缩比高（10:1+），精准保住目标、文件清单与约束</td>
-              <td>触发瞬间会重建一次 Prompt Cache；若模板设计不好易丢关键细节</td>
+              <td>触发瞬间重建一次 Prompt Cache；模板差易丢关键细节</td>
             </tr>
             <tr>
-              <td><strong>厂商原生 Server-side Compaction</strong></td>
-              <td>API 服务端原生支持（如 Anthropic Compaction / OpenAI <code>/responses/compact</code>）</td>
-              <td>免自研摘要 Prompt，支持端到端加密/原生协议块无缝衔接</td>
-              <td>黑盒可控性弱于自研模板，跨厂商迁移需保留自有兜底实现</td>
+              <td><strong>Server-side Compaction</strong></td>
+              <td>API 服务端原生支持（Anthropic Compaction / OpenAI <code>/responses/compact</code>）</td>
+              <td>免自研摘要 Prompt，支持加密/原生协议块无缝衔接</td>
+              <td>黑盒可控性弱于自研模板，跨厂商迁移需保留自有兜底</td>
             </tr>
           </tbody>
         </table>
@@ -471,7 +649,8 @@
       <div class="sec-head">
         <h2><span class="sec-num">04</span>防失忆核心：结构化锚点摘要（Anchored Summary）必保 5 字段</h2>
         <span class="sec-hint">自由写“请总结以上对话”极易丢路径、丢报错、丢硬约束</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span></div>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button></span>
+      </div>
 
       <div class="grid-2">
         <pre>## 1. Session Intent（原始目标与验收标准）
@@ -491,9 +670,9 @@
         <div class="card">
           <h3><span class="pill pill-r">压缩必丢 vs 必留边界</span></h3>
           <ul>
-            <li><strong>必丢（噪音大头）：</strong>早期整文件 <code>read_file</code> 全文、上百行 <code>grep</code>/测试通过日志、已被新版本覆盖的旧代码、礼貌寒暄。</li>
-            <li><strong>必留（高信噪比）：</strong>精确文件名/行号/报错码、用户显式纠正的偏好、未解决的失败单测、外部副作用记录（如已发的 PR/工单 ID）。</li>
-            <li><strong>增量合并铁律：</strong>第 2 次压缩时，把“旧锚点摘要 + 新增跨度”做<strong>显式字段合并（Iterative Merge）</strong>，绝不把旧摘要当普通文本再压一遍（避免“摘要的摘要”产生电话传话失真）。</li>
+            <li><strong>必丢（噪音大头）：</strong>早期整文件 <code>read_file</code> 全文、上百行 <code>grep</code>/通过日志、被新版本覆盖的旧代码、礼貌寒暄。</li>
+            <li><strong>必留（高信噪比）：</strong>精确文件名/行号/报错码、用户显式纠正的偏好、未解决失败单测、外部副作用 ID（PR/工单号）。</li>
+            <li><strong>增量合并铁律：</strong>第 2 次压缩把“旧锚点摘要 + 新增跨度”做<strong>显式字段合并（Iterative Merge）</strong>，绝不把旧摘要当普通文本再压一遍（防电话传话失真）。</li>
           </ul>
         </div>
       </div>
@@ -503,21 +682,22 @@
     <section id="s-prod">
       <div class="sec-head">
         <h2><span class="sec-num">05</span>生产调优：Prompt Cache 权衡与压缩质量评测</h2>
-        <span class="sec-hint">压缩做不好，要么缓存全废，要么 Agent 像换了个失忆的人</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <span class="sec-hint">压缩质量评测框架源自 <a class="ext-link" href="https://factory.ai/news/evaluating-compression" target="_blank">Factory.ai ↗</a></span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
+      </div>
 
       <div class="grid-3">
         <div class="card">
           <h3>① 压缩频率与 Cache 博弈</h3>
-          <p>每次全量压缩都会改写前缀、触发一次高价 <code>cache_creation</code>。因此要<strong>一次压深、拉长间隔</strong>（如 367K 压回 40K 再跑 30 轮），严禁每轮都动态微调前部历史。</p>
+          <p>全量压缩改写前缀必然触发一次 <code>cache_creation</code>。正确节奏是<strong>一次压深、拉长间隔</strong>（如 367K 压回 45K 再跑 30 轮），严禁每轮微调前部历史。</p>
         </div>
         <div class="card">
-          <h3>② 压缩不能替代外部持久状态</h3>
-          <p>不要指望摘要记住一切。把任务状态、计划清单、中间报告落盘到 Workspace/Session DB，压缩只负责减负工作记忆，需要细节时模型随时可重新读取文件。</p>
+          <h3>② 压缩 ≠ 外部持久状态</h3>
+          <p>别指望摘要记住一切。把计划清单、产物落盘到 Workspace/Session DB，压缩只减负工作内存，模型随时可重新读取文件细节。</p>
         </div>
         <div class="card">
-          <h3>③ 压缩质量 4 维评测（Factory.ai）</h3>
-          <p>用真实长会话断点续跑评测：<strong>Accuracy</strong>（事实不失真）、<strong>Context Awareness</strong>（记住约束）、<strong>Artifact Trail</strong>（文件路径/符号不丢）、<strong>Continuity</strong>（无缝接续下一步）。</p>
+          <h3>③ 断点续跑 4 维评测</h3>
+          <p>真实长会话中途强压后续跑：<strong>Accuracy</strong>（事实不失真）、<strong>Context Awareness</strong>（记住约束）、<strong>Artifact Trail</strong>（路径/符号不丢）、<strong>Continuity</strong>（无缝接续）。</p>
         </div>
       </div>
     </section>
@@ -528,61 +708,223 @@
       {
         badge: "步骤 1 · 水位触发",
         title: "按有效上下文水位提前触发，而非等物理满窗",
-        desc: "在 1M 原生窗口模型上，Claude Code 默认将 auto-compact 水位设在 400K（实际约 367K 触发），而不是等 950K。",
-        bullets: [
-          "留出 ~33K 安全余量给“执行压缩本身”和模型输出，彻底避免撞 400 上限。",
-          "越早把历史噪音压小，后续几十轮的每次请求体积越小，长会话总 Token 反而更省。"
-        ],
-        kv: "<strong>工程细节：</strong>计算触发水位时必须包含 System Prompt + Tools Schema + Thinking/Output 预留空间，不能只算纯聊天文本。"
+        mech: {
+          desc: "在 1M 原生窗口模型上，Claude Code 默认将 auto-compact 水位设在 400K（实际约 367K 触发），而不是等 950K。",
+          bullets: [
+            "预留 ~33K 安全余量给“执行压缩本身”和当轮输出，彻底避免撞 400 上限。",
+            "越早把历史噪音压小，后续几十轮的每次请求体积越小，长会话总账单反而更低。"
+          ],
+          kv: "<strong>计算口径：</strong>水位计数必须包含 System + Tools Schema + Thinking/Output 预留，不能只算聊天文本。"
+        },
+        example: `// 自动压缩触发门控
+const AUTO_LIMIT = 400_000;
+const RESERVE_BUFFER = 33_000; // 留给摘要生成 + 当轮输出
+const TRIGGER_AT = AUTO_LIMIT - RESERVE_BUFFER; // 367,000 (~37% of 1M)
+
+if (totalInputTokens >= TRIGGER_AT) {
+  runLayeredCompaction(session);
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>等到 95% 物理上限才压：</strong>单次请求极大，不仅早陷入 Context Rot，连发压缩请求的预算都不够用。",
+            "<strong>漏算 Tools Schema：</strong>导致实际发给 API 时超限报 400。"
+          ],
+          kv: "<strong>结论：</strong>37% 就触发不是浪费窗口，而是成本与精度的双赢甜点。"
+        }
       },
       {
         badge: "步骤 2 · Tier 1 微压缩",
         title: "先清旧工具输出（Observation Masking）",
-        desc: "多轮 Agent 的上下文 70%~80% 都是旧的 tool_result。在动用 LLM 写摘要前，先用纯代码把超过 N 轮的超大工具返回折叠成一行摘要（如 [已读 src/auth.ts，共 420 行，已折叠]）。",
-        bullets: [
-          "零额外推理成本、毫秒级完成、不会引入模型摘要幻觉。",
-          "注意：若直接在旧消息原地修改，也会破坏该位置之后的 Prompt Cache，因此通常与批量压缩节奏对齐，或仅在到达阈值时一次性清理。"
-        ],
-        kv: "<strong>实战效果：</strong>大量研究与生产实践表明，仅做好 Observation Masking 就能解决超过一半的上下文膨胀问题。"
+        mech: {
+          desc: "多轮 Agent 窗口 70%~80% 是旧 tool_result。动用 LLM 写摘要前，先用纯代码将超过 N 轮的超大工具返回折叠成 1 行索引。",
+          bullets: [
+            "零额外 LLM 推理成本、毫秒级完成、完全不引入摘要幻觉。",
+            "保留完整工具名与入参，模型知道“之前查过什么”，需要时可重读。"
+          ],
+          kv: "<strong>实战效果：</strong>仅做好 Observation Masking 就能解决 50%+ 的上下文膨胀问题。"
+        },
+        example: `// 压缩前: 24,500 chars
+{"tool":"bash","output":"... 600 lines of pytest logs ..."}
+
+// Tier 1 折叠后: 68 chars（零 LLM 开销）
+{"tool":"bash","output":"[Masked: pytest 48 passed, 1 failed in tests/pay.py:88]"}`,
+        pitfall: {
+          bullets: [
+            "<strong>每轮原地修改旧消息：</strong>修改点之后的 Prompt Cache 会全部失效！",
+            "<strong>误折叠最近 2 轮的关键报错：</strong>导致模型失去正在修复的堆栈细节。"
+          ],
+          kv: "<strong>解法：</strong>微压缩节奏与批量水位对齐，且始终保护最近 K 轮热区不动。"
+        }
       },
       {
         badge: "步骤 3 · Tier 2 锚点压缩",
         title: "结构化交接单 + 保留近期热区原文",
-        desc: "当轻量清理仍超水位时，调用模型将早期对话按固定 5 段 Schema 压成 Anchored Summary，同时完整保留最近 K 轮消息（热区）以维持当下操作的精确细节。",
-        bullets: [
-          "切分边界必须落在完整的 tool_use + tool_result 配对之后，严禁从中间劈开导致悬空 tool_use 报 400！",
-          "把失败尝试和报错根因明确写进摘要，避免压缩后模型重复尝试同一条死胡同。"
-        ],
-        kv: "<strong>协议红线：</strong>压缩裁剪后必须再跑一遍 Transcript 合法性校验（角色交替、call_id 成对、无悬空 tool_use）。"
+        mech: {
+          desc: "当轻量清理仍超水位时，调用模型把早期跨度按固定 5 段 Schema 压成 Anchored Summary，同时完整保留最近 K 轮消息（热区）。",
+          bullets: [
+            "切分边界必须落在完整的 tool_use + tool_result 配对之后。",
+            "把失败尝试和报错根因明确写入 Failed Attempts，防压缩后原地重踩。"
+          ],
+          kv: "<strong>增量原则：</strong>二次压缩必须做字段级 Iterative Merge，严禁“摘要的摘要”。"
+        },
+        example: `// 压缩后的新上下文骨架
+[0] System + Tools (Pinned · 静态不变)
+[1] <compaction_summary> (5 段锚点交接单 · ~3K tokens)
+[2..N] 最近 6 轮原始消息热区 (~25K tokens)
+// 总体积: 367K → ~45K（压缩比 8:1）`,
+        pitfall: {
+          bullets: [
+            "<strong>切分劈断 tool_use / tool_result：</strong>保留了 tool_result 却删了对应的 tool_use，直接触发 400 报错。",
+            "<strong>自由摘要丢精确路径：</strong>把 <code>src/auth/jwt.ts:142</code> 概括成“修改了认证模块”。"
+          ],
+          kv: "<strong>协议红线：</strong>压缩后必须跑 Transcript 合法性校验（角色交替、call_id 成对）。"
+        }
       },
       {
         badge: "步骤 4 · 持久化与恢复",
         title: "原始日志不丢 + 重建缓存 + 按需重读",
-        desc: "压缩只改变“喂给 LLM 的视图（Context View）”，绝不覆盖删除底层的原始 Session Transcript。",
-        bullets: [
-          "保留完整原始日志供 Trace 排查、审计和用户回溯。",
-          "压缩后可自动重新注入关键项目规范或当前活跃文件列表，确保 Agent 无缝衔接下一步。"
-        ],
-        kv: "<strong>架构解耦：</strong>牢记“持久化会话历史（Session Log） ≠ 当前入模上下文（Active Context）”。"
+        mech: {
+          desc: "压缩只改变“当前喂给 LLM 的视图（Active Context View）”，绝不覆盖删除底层的原始 Session Transcript。",
+          bullets: [
+            "完整原始日志落盘，支持线上排查、审计和用户回滚到任意 Checkpoint。",
+            "压缩后自动重注关键项目规范或活跃文件清单，确保无缝衔接下一步。"
+          ],
+          kv: "<strong>架构解耦：</strong>持久化会话日志（Session Log） ≠ 当前入模窗口（Active Context）。"
+        },
+        example: `session_store/
+├── transcript.jsonl     # 完整只追加原始记录（永不删改）
+├── checkpoints/
+│   └── cp_turn_38.json  # 压缩快照（Anchored Summary + 切分游标）
+└── active_view.json     # 当前入模消息数组`,
+        pitfall: {
+          bullets: [
+            "<strong>直接覆盖原始对话表：</strong>压缩一旦丢信息，用户和开发者都无从回溯。",
+            "<strong>压缩后没重注当前编辑文件：</strong>模型不得不重新 grep/read 好几轮找回上下文。"
+          ],
+          kv: "<strong>最佳实践：</strong>记录压缩前的活跃文件列表，压缩后附轻量路径索引供即时重读。"
+        }
       }
     ];
 
+    let curStep = 0, curTab = 0, timer = null;
     const panel = document.getElementById('cp-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = cpSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('cp-dots');
+    const counter = document.getElementById('cp-counter');
+    const playBtn = document.getElementById('cp-play');
+
+    cpSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = cpSteps[curStep];
+      let body = '';
+      if (curTab === 0) {
+        body = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        body = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        body = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">载荷样例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">缓存与边界</button>
+        </div>
+        ${body}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + cpSteps.length) % cpSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => e.classList.toggle('active', Number(e.dataset.edge) === curStep || (curStep === 3 && Number(e.dataset.edge) === 2)));
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${cpSteps.length}`;
+      renderPanel();
+    }
+    function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 动态推演'; }
+    playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    };
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    document.getElementById('cp-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('cp-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive 1M Watermark Simulator
+    const slider = document.getElementById('cp-slider');
+    function updateSim(val) {
+      const k = Number(val);
+      const pct = (k / 10).toFixed(1);
+      document.getElementById('cp-tok-val').textContent = `${k}K`;
+      const fill = document.getElementById('cp-wm-fill');
+      fill.style.width = `${pct}%`;
+      fill.textContent = `${k}K (${pct}%)`;
+      let col = '#2e7d5b', status = '甜点健康区', action = '无需压缩，继续复用前缀缓存';
+      if (k >= 367 && k < 600) {
+        col = '#d97757';
+        status = '达到自动压缩水位';
+        action = '触发 Tier 1 折叠 + Tier 2 锚点压缩 → 压回 ~45K';
+      } else if (k >= 600) {
+        col = '#b83d3d';
+        status = '深度 Context Rot 区';
+        action = '注意力严重稀释，每轮重传费用极高，强烈建议立即压缩';
+      }
+      fill.style.background = col;
+
+      const afterTier1 = Math.max(35, Math.round(k * 0.45));
+      const afterTier2 = Math.min(48, Math.max(25, Math.round(k * 0.12)));
+
+      // 30-turn cumulative input tokens (assuming +8K/turn)
+      const raw30 = Math.round(30 * (k + 15 * 8) / 1000 * 10) / 10; // in M tokens
+      const optStart = k >= 367 ? 45 : k;
+      const opt30 = Math.round(30 * (optStart + 15 * 8) / 1000 * 10) / 10;
+      const savedPct = raw30 > opt30 ? Math.round((1 - opt30 / raw30) * 100) : 0;
+
+      document.getElementById('cp-sim-grid').innerHTML = `
+        <div class="sim-box">
+          <div class="sim-title">当前水位诊断</div>
+          <div class="sim-num" style="color:${col}">${status}</div>
+          <div class="sim-sub">${action}</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">分级压缩预期体积</div>
+          <div class="sim-num" style="color:var(--blue)">${k}K → ${afterTier1}K → ${afterTier2}K</div>
+          <div class="sim-sub">Tier 1 零成本减半 · Tier 2 锚点压至 ~12%</div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">后续 30 轮节省输入量</div>
+          <div class="sim-num" style="color:var(--green)">${savedPct > 0 ? `省 ${savedPct}%` : '未达触发线'}</div>
+          <div class="sim-sub">${savedPct > 0 ? `少重传 ${(raw30 - opt30).toFixed(1)}M Tokens` : '367K 以上开始显现显著降本'}</div>
+        </div>
+      `;
+
+      const maxM = Math.max(raw30, 32);
+      document.getElementById('cp-bar-opt').style.width = `${Math.min(100, (opt30 / maxM) * 100)}%`;
+      document.getElementById('cp-bar-raw').style.width = `${Math.min(100, (raw30 / maxM) * 100)}%`;
+      document.getElementById('cp-txt-opt').textContent = `${opt30.toFixed(1)}M`;
+      document.getElementById('cp-txt-raw').textContent = `${raw30.toFixed(1)}M`;
+    }
+    slider.oninput = () => updateSim(slider.value);
+    document.querySelectorAll('.q-btn').forEach(b => b.onclick = () => { slider.value = b.dataset.v; updateSim(b.dataset.v); });
+    updateSim(367);
+
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -590,9 +932,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments
     (() => {
-      const _qaData = [{"sec": "02 经典工程案例：为什么 1M 模型要在 ~4", "q": "Q1：模型支持 1M 上下文，为什么 Claude Code 等生产系统要在 ~400K（约 367K / 37%）就提前自动压缩？", "pts": ["<strong>总成本更低：</strong>多轮 Agent 每轮都要重传全部前缀，呈二次方累积；在 400K 压回 40K 后，后续几十轮每轮少传 360K Token，长会话总账单反而显著下降。", "<strong>质量与缓冲：</strong>避开 400K 之后的 Context Rot 退化区，同时在 367K 触发能为“生成压缩摘要本身 + 当轮输出”预留 ~33K 安全缓冲，防撞上限报错。"]}, {"sec": "03 四种上下文压缩策略对比", "q": "Q2：Observation Masking（微压缩）和 LLM 摘要压缩有什么区别？生产中怎么组合？", "pts": ["<strong>Tier 1 微压缩：</strong>纯代码把早期超大 tool_result 折叠成 1 行占位索引（保留工具名和参数），零额外 LLM 成本、不引入摘要幻觉，先砍掉 50%+ 工具噪音。", "<strong>Tier 2 锚点压缩：</strong>当微压缩后仍超水位时，再调用模型把旧历史按固定结构化模板压成工作交接单，同时保留最近 N 轮热区原文。"]}, {"sec": "04 防失忆核心：结构化锚点摘要（Anchore", "q": "Q3：直接让模型“总结以上对话”为什么经常导致 Agent 失忆？Anchored Summary 必须保住哪些字段？", "pts": ["<strong>自由摘要痛点：</strong>模型天然爱写空泛叙事，极易把精确文件路径、行号、已拍板约束、报错根因和未完成项顺手概括丢掉。", "<strong>必保 5 字段：</strong>① 原始目标与验收标准；② 精确文件/符号/Artifact 清单；③ 已拍板的架构决策；④ 已验证行不通的失败尝试与根因；⑤ 当前进度与精确下一步。"]}, {"sec": "05 生产调优：Prompt Cache 权衡与", "q": "Q4：上下文压缩和 Prompt Cache 之间有什么冲突？多轮连续压缩怎么防信息衰减？", "pts": ["<strong>与 Cache 的博弈：</strong>全量压缩会改写前部历史，必然触发一次高价 Cache Creation；因此策略是“一次压深、拉长两次压缩间隔”，绝不能每轮微调前部历史。", "<strong>防电话传话失真：</strong>第 2 次压缩时采用增量合并（Iterative Merge），把旧锚点摘要的各字段与新增跨度合并更新，绝不把旧摘要当普通对话再做“摘要的摘要”；同时注意切分边界绝不能劈断 tool_use + tool_result 配对。"]}, {"sec": "03 四种上下文压缩策略对比", "q": "Q5：怎么客观评测一套上下文压缩策略做得好不好？", "pts": ["<strong>断点续跑评测（Factory.ai 4 维）：</strong>在真实长会话中途强制触发压缩后继续提问/执行，评测 ① Accuracy（事实无失真）、② Context Awareness（约束与目标不丢）、③ Artifact Trail（文件路径与符号不丢）、④ Continuity（能否无需重复追问直接衔接下一步）。"]}];
+      const _qaData = [
+        {"sec": "02 367K 水位模拟", "q": "Q1：模型支持 1M 上下文，为什么 Claude Code 等生产系统要在 ~400K（约 367K / 37%）就提前自动压缩？", "pts": ["<strong>总成本更低：</strong>多轮 Agent 每轮都要重传全部前缀，呈二次方累积；在 400K 压回 45K 后，后续几十轮每轮少传 350K+ Token，长会话总账单反而显著下降。", "<strong>质量与缓冲：</strong>避开 400K 之后的 Context Rot 退化区，同时在 367K 触发能为“生成压缩摘要本身 + 当轮输出”预留 ~33K 安全缓冲，防撞上限报错。"]},
+        {"sec": "03 策略对比", "q": "Q2：Observation Masking（微压缩）和 LLM 摘要压缩有什么区别？生产中怎么组合？", "pts": ["<strong>Tier 1 微压缩：</strong>纯代码把早期超大 tool_result 折叠成 1 行占位索引（保留工具名和参数），零额外 LLM 成本、不引入摘要幻觉，先砍掉 50%+ 工具噪音。", "<strong>Tier 2 锚点压缩：</strong>当微压缩后仍超水位时，再调用模型把旧历史按固定结构化模板压成工作交接单，同时保留最近 N 轮热区原文。"]},
+        {"sec": "04 锚点模板", "q": "Q3：直接让模型“总结以上对话”为什么经常导致 Agent 失忆？Anchored Summary 必须保住哪些字段？", "pts": ["<strong>自由摘要痛点：</strong>模型天然爱写空泛叙事，极易把精确文件路径、行号、已拍板约束、报错根因和未完成项顺手概括丢掉。", "<strong>必保 5 字段：</strong>① 原始目标与验收标准；② 精确文件/符号/Artifact 清单；③ 已拍板的架构决策；④ 已验证行不通的失败尝试与根因；⑤ 当前进度与精确下一步。"]},
+        {"sec": "05 缓存与评测", "q": "Q4：上下文压缩和 Prompt Cache 之间有什么冲突？多轮连续压缩怎么防信息衰减？", "pts": ["<strong>与 Cache 的博弈：</strong>全量压缩会改写前部历史，必然触发一次高价 Cache Creation；因此策略是“一次压深、拉长两次压缩间隔”，绝不能每轮微调前部历史。", "<strong>防电话传话失真：</strong>第 2 次压缩时采用增量合并（Iterative Merge），把旧锚点摘要的各字段与新增跨度合并更新，绝不把旧摘要当普通对话再做“摘要的摘要”；同时注意切分边界绝不能劈断 tool_use + tool_result 配对。"]},
+        {"sec": "03 策略对比", "q": "Q5：怎么客观评测一套上下文压缩策略做得好不好？", "pts": ["<strong>断点续跑评测（Factory.ai 4 维）：</strong>在真实长会话中途强制触发压缩后继续提问/执行，评测 ① Accuracy（事实无失真）、② Context Awareness（约束与目标不丢）、③ Artifact Trail（文件路径与符号不丢）、④ Continuity（能否无需重复追问直接衔接下一步）。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -637,7 +986,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>

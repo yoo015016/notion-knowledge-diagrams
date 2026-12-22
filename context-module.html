@@ -47,12 +47,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 245, 0.92);
+      background: rgba(250, 249, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -63,7 +63,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-2);
@@ -80,13 +80,13 @@
       border-color: #ecc6b6;
       font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 44px; }
-    section { scroll-margin-top: 64px; margin-bottom: 28px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 20px 44px; }
+    section { scroll-margin-top: 64px; margin-bottom: 30px; }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -101,15 +101,15 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .sec-hint { font-size: 12.5px; color: var(--text-3); }
+    .sec-hint { font-size: 12.4px; color: var(--text-3); }
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
     .diagram-box {
       background: var(--surface);
@@ -119,6 +119,72 @@
     }
     .diagram-box svg { width: 100%; height: auto; display: block; }
 
+    /* Dynamic playback bar */
+    .play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .play-btns { display: flex; align-items: center; gap: 6px; }
+    .play-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .play-btn:hover { background: var(--surface-2); }
+    .play-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .play-btn.primary:hover { background: var(--accent-dark); }
+    .step-dots { display: flex; align-items: center; gap: 5px; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .step-dot.active { width: 20px; background: var(--accent); }
+    .step-counter { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+
+    /* Animated SVG flow */
+    .svg-node { cursor: pointer; transition: opacity .2s; }
+    .svg-node:hover { opacity: .9; }
+    .svg-node.active .hl {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 3px 8px rgba(217, 119, 87, 0.22));
+    }
+    .flow-edge {
+      transition: opacity .25s, stroke-width .25s;
+      opacity: .35;
+    }
+    .flow-edge.active {
+      opacity: 1;
+      stroke-width: 2.4;
+      stroke-dasharray: 6 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* Right-side 3-tab drill-down panel */
     .side-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -138,18 +204,152 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-    .side-panel h3 { font-size: 15px; margin-bottom: 8px; }
-    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
-    .side-panel ul { padding-left: 16px; font-size: 12.8px; color: var(--text-2); }
+    .side-panel h3 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+    .drill-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .drill-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .drill-tab.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+    .side-panel p { font-size: 13px; color: var(--text-2); margin-bottom: 9px; }
+    .side-panel ul { padding-left: 16px; font-size: 12.7px; color: var(--text-2); }
     .side-panel li { margin-bottom: 5px; }
     .kv-box {
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 0 6px 6px 0;
-      font-size: 12.3px;
+      font-size: 12.2px;
       color: var(--text-2);
       margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* Interactive Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .stack-bar {
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      transition: width .45s cubic-bezier(.22, .61, .36, 1);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 14px;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); }
+    .kpi-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .lab-verdict {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12.6px;
+      color: var(--text-2);
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -167,6 +367,15 @@
     .card p, .card li { font-size: 12.8px; color: var(--text-2); }
     .card ul { padding-left: 16px; }
     .card li { margin-bottom: 4px; }
+    .micro-flow {
+      margin-top: 9px;
+      padding: 6px 8px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-2);
+    }
 
     .pill {
       display: inline-block;
@@ -198,19 +407,6 @@
     th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.3px; }
     tr:last-child td { border-bottom: none; }
 
-    code {
-      font-family: var(--mono);
-      font-size: 11.8px;
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--accent-dark);
-    }
-
-    .svg-node { cursor: pointer; transition: opacity .15s; }
-    .svg-node:hover { opacity: .88; }
-    .svg-node.active .hl { stroke: var(--accent); stroke-width: 2.2; fill: rgba(217, 119, 87, 0.08); }
-  
     /* External inline links & Deep-Sea Blue Interview Margin Comments (批注旁枝) */
     a.ext-link {
       color: #b85a3a;
@@ -316,7 +512,6 @@
     }
     .qa-list li { margin-bottom: 7px; }
     .qa-list strong { color: #132238; }
-
   </style>
 </head>
 <body>
@@ -324,25 +519,36 @@
     <div class="nav-inner">
       <div class="brand"><span class="brand-dot"></span><span>Context · 上下文工程</span></div>
       <div class="nav-links">
-        <a href="#s-pipe" class="active">01 组装管道</a>
-        <a href="#s-ops">02 四大操作原语</a>
-        <a href="#s-rot">03 退化与失效模式</a>
-        <a href="#s-rules">04 布局与缓存铁律</a>
-        <a href="#s-diff">05 范式对比</a>
-      <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button></div>
+        <a href="#s-pipe" class="active">01 组装总览</a>
+        <a href="#s-lab">02 预算与腐化推演</a>
+        <a href="#s-ops">03 四大原语</a>
+        <a href="#s-rot">04 失效模式</a>
+        <a href="#s-rules">05 铁律与对比</a>
+        <button class="qa-pin" id="_qa_nav_btn" style="margin-left:4px;">批注 (5)</button>
+      </div>
     </div>
   </nav>
 
   <main>
-    <!-- 01. Context Assembly Pipeline -->
+    <!-- 01. Context Assembly Pipeline (Dynamic Overview) -->
     <section id="s-pipe">
       <div class="sec-head">
-        <h2><span class="sec-num">01</span>每轮 Context 组装管道与 Token 预算分层</h2>
-        <span class="sec-hint">Context Window 是稀缺的有限“工作内存”，不是无限垃圾桶</span>
+        <h2><span class="sec-num">01</span>每轮 Context 组装管道与 Token 预算总览</h2>
+        <span class="sec-hint">Context Window 是稀缺的有限“工作内存”，不是无限垃圾桶 · <a class="ext-link" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank">Anthropic ↗</a></span>
       </div>
 
       <div class="split">
         <div class="diagram-box">
+          <div class="play-bar">
+            <div class="play-btns">
+              <button class="play-btn primary" id="cx-play">▶ 动态推演</button>
+              <button class="play-btn" id="cx-prev">‹</button>
+              <button class="play-btn" id="cx-next">›</button>
+            </div>
+            <div class="step-dots" id="cx-dots"></div>
+            <span class="step-counter" id="cx-counter">1 / 6</span>
+          </div>
+
           <svg viewBox="0 0 640 364" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="cx-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -354,46 +560,48 @@
               <marker id="cx-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d5b"/>
               </marker>
+              <marker id="cx-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e52a8"/>
+              </marker>
             </defs>
 
-            <!-- Left Column: Sources -->
             <text x="108" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#78756d">多源信息输入</text>
 
             <g class="svg-node active" data-step="0">
               <rect class="hl" x="12" y="30" width="192" height="64" rx="8" fill="#f9ebe5" stroke="#d97757" stroke-width="1.4"/>
               <text x="108" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">1. 静态前缀层（Pinned）</text>
-              <text x="108" y="70" text-anchor="middle" font-size="9.8" fill="#78756d">System + Tools Schema + 项目规范</text>
+              <text x="108" y="70" text-anchor="middle" font-size="9.8" fill="#78756d">System + Tools Schema + 规范</text>
               <text x="108" y="84" text-anchor="middle" font-size="9.4" fill="#b85a3a">追求 90%+ Prompt Cache 命中</text>
             </g>
 
             <g class="svg-node" data-step="1">
               <rect class="hl" x="12" y="106" width="192" height="64" rx="8" fill="#eaf2fb" stroke="#2f6db0" stroke-width="1.4"/>
               <text x="108" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">2. 外部按需检索层（JIT）</text>
-              <text x="108" y="146" text-anchor="middle" font-size="9.8" fill="#78756d">RAG 片段 · 长期记忆 · 文件引用</text>
+              <text x="108" y="146" text-anchor="middle" font-size="9.8" fill="#78756d">RAG 片段 · 长期记忆 · 文件指针</text>
               <text x="108" y="160" text-anchor="middle" font-size="9.4" fill="#2f6db0">轻量索引先行，按需加载正文</text>
             </g>
 
             <g class="svg-node" data-step="2">
               <rect class="hl" x="12" y="182" width="192" height="64" rx="8" fill="#e7f4ee" stroke="#2e7d5b" stroke-width="1.4"/>
               <text x="108" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">3. 动态对话与观察层</text>
-              <text x="108" y="222" text-anchor="middle" font-size="9.8" fill="#78756d">近期消息 · Tool Results · 压缩摘要</text>
+              <text x="108" y="222" text-anchor="middle" font-size="9.8" fill="#78756d">近期消息 · Tool Results · 摘要</text>
               <text x="108" y="236" text-anchor="middle" font-size="9.4" fill="#2e7d5b">旧工具大输出优先裁剪/掩码</text>
             </g>
 
             <g class="svg-node" data-step="3">
               <rect class="hl" x="12" y="258" width="192" height="64" rx="8" fill="#f2eefb" stroke="#6e52a8" stroke-width="1.4"/>
               <text x="108" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#141413">4. 尾部状态与提醒层</text>
-              <text x="108" y="298" text-anchor="middle" font-size="9.8" fill="#78756d">Todo 进度 · 环境变化 · system-reminder</text>
-              <text x="108" y="312" text-anchor="middle" font-size="9.4" fill="#6e52a8">借近因效应纠偏，不破坏前缀缓存</text>
+              <text x="108" y="298" text-anchor="middle" font-size="9.8" fill="#78756d">Todo 进度 · 环境变化 · Reminder</text>
+              <text x="108" y="312" text-anchor="middle" font-size="9.4" fill="#6e52a8">借近因效应纠偏，不破坏缓存</text>
             </g>
 
-            <!-- Arrows to Compiler -->
-            <line x1="204" y1="62" x2="252" y2="150" stroke="#d97757" stroke-width="1.6" marker-end="url(#cx-o)"/>
-            <line x1="204" y1="138" x2="252" y2="166" stroke="#2f6db0" stroke-width="1.6" marker-end="url(#cx-b)"/>
-            <line x1="204" y1="214" x2="252" y2="188" stroke="#2e7d5b" stroke-width="1.6" marker-end="url(#cx-g)"/>
-            <line x1="204" y1="290" x2="252" y2="206" stroke="#6e52a8" stroke-width="1.6" marker-end="url(#cx-b)"/>
+            <!-- Flow edges -->
+            <path class="flow-edge active" data-edge="0" d="M 204 62 C 232 62, 228 142, 252 148" fill="none" stroke="#d97757" stroke-width="1.7" marker-end="url(#cx-o)"/>
+            <path class="flow-edge" data-edge="1" d="M 204 138 C 230 138, 232 164, 252 168" fill="none" stroke="#2f6db0" stroke-width="1.7" marker-end="url(#cx-b)"/>
+            <path class="flow-edge" data-edge="2" d="M 204 214 C 230 214, 232 192, 252 188" fill="none" stroke="#2e7d5b" stroke-width="1.7" marker-end="url(#cx-g)"/>
+            <path class="flow-edge" data-edge="3" d="M 204 290 C 232 290, 228 214, 252 208" fill="none" stroke="#6e52a8" stroke-width="1.7" marker-end="url(#cx-p)"/>
 
-            <!-- Middle: Context Compiler & Budget Allocator -->
+            <!-- Middle: Context Compiler -->
             <g class="svg-node" data-step="4">
               <rect class="hl" x="256" y="106" width="152" height="148" rx="10" fill="#ffffff" stroke="#d97757" stroke-width="1.8"/>
               <text x="332" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Context Compiler</text>
@@ -405,30 +613,32 @@
               <text x="332" y="236" text-anchor="middle" font-size="9.8" fill="#4a4945">④ 预留 Output+Thinking</text>
             </g>
 
-            <!-- Arrow to LLM Window -->
-            <line x1="408" y1="180" x2="452" y2="180" stroke="#d97757" stroke-width="2" marker-end="url(#cx-o)"/>
+            <!-- Edge to final window -->
+            <path class="flow-edge" data-edge="5" d="M 408 180 L 452 180" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#cx-o)"/>
 
-            <!-- Right: Final Context Window Bar -->
+            <!-- Right: Final Context Window Bar (Step 5) -->
             <text x="542" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#78756d">最终入模窗口布局</text>
-            <rect x="458" y="30" width="168" height="310" rx="10" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
-            <rect x="468" y="42" width="148" height="58" rx="6" fill="#f9ebe5" stroke="#d97757"/>
-            <text x="542" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b85a3a">固定前缀（Cached）</text>
-            <text x="542" y="83" text-anchor="middle" font-size="9.2" fill="#78756d">System + Tools</text>
+            <g class="svg-node" data-step="5">
+              <rect class="hl" x="458" y="30" width="168" height="310" rx="10" fill="#ffffff" stroke="#d3cec0" stroke-width="1.4"/>
+              <rect x="468" y="42" width="148" height="58" rx="6" fill="#f9ebe5" stroke="#d97757"/>
+              <text x="542" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b85a3a">固定前缀（Cached）</text>
+              <text x="542" y="83" text-anchor="middle" font-size="9.2" fill="#78756d">System + Tools · Primacy</text>
 
-            <rect x="468" y="108" width="148" height="52" rx="6" fill="#eaf2fb" stroke="#2f6db0"/>
-            <text x="542" y="130" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">压缩摘要 + 外部检索</text>
-            <text x="542" y="146" text-anchor="middle" font-size="9.2" fill="#78756d">高密度信号</text>
+              <rect x="468" y="108" width="148" height="52" rx="6" fill="#eaf2fb" stroke="#2f6db0"/>
+              <text x="542" y="130" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2f6db0">压缩摘要 + 外部检索</text>
+              <text x="542" y="146" text-anchor="middle" font-size="9.2" fill="#78756d">高密度信号区</text>
 
-            <rect x="468" y="168" width="148" height="68" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
-            <text x="542" y="196" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">近期原始对话与观察</text>
-            <text x="542" y="213" text-anchor="middle" font-size="9.2" fill="#78756d">完整保真热区</text>
+              <rect x="468" y="168" width="148" height="68" rx="6" fill="#e7f4ee" stroke="#2e7d5b"/>
+              <text x="542" y="196" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2e7d5b">近期原始对话与观察</text>
+              <text x="542" y="213" text-anchor="middle" font-size="9.2" fill="#78756d">完整保真热区</text>
 
-            <rect x="468" y="244" width="148" height="34" rx="6" fill="#f2eefb" stroke="#6e52a8"/>
-            <text x="542" y="265" text-anchor="middle" font-size="10" font-weight="600" fill="#6e52a8">尾部提醒 / 当前目标</text>
+              <rect x="468" y="244" width="148" height="34" rx="6" fill="#f2eefb" stroke="#6e52a8"/>
+              <text x="542" y="265" text-anchor="middle" font-size="10" font-weight="600" fill="#6e52a8">尾部提醒 · Recency</text>
 
-            <rect x="468" y="286" width="148" height="44" rx="6" fill="#f4f2ec" stroke="#d3cec0" stroke-dasharray="4 3"/>
-            <text x="542" y="306" text-anchor="middle" font-size="10" font-weight="600" fill="#4a4945">预留生成安全区</text>
-            <text x="542" y="321" text-anchor="middle" font-size="9" fill="#78756d">Thinking + Max Output</text>
+              <rect x="468" y="286" width="148" height="44" rx="6" fill="#f4f2ec" stroke="#d3cec0" stroke-dasharray="4 3"/>
+              <text x="542" y="306" text-anchor="middle" font-size="10" font-weight="600" fill="#4a4945">预留生成安全区</text>
+              <text x="542" y="321" text-anchor="middle" font-size="9" fill="#78756d">Thinking + Max Output</text>
+            </g>
           </svg>
         </div>
 
@@ -436,68 +646,136 @@
       </div>
     </section>
 
-    <!-- 02. Four Primitives -->
+    <!-- 02. Interactive Token Budget & Context Rot Simulator -->
+    <section id="s-lab">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>Token 预算与 Context Rot 实时推演</h2>
+        <span class="sec-hint">直观对比：不治理的长会话如何被工具输出撑爆，以及四原语治理后的信噪比跃升</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-row" id="cx-presets">
+          <button class="preset-btn active" data-p="0">短对话（12K）</button>
+          <button class="preset-btn" data-p="1">20 轮多工具（118K）</button>
+          <button class="preset-btn" data-p="2">80 轮无治理（480K · 腐化）</button>
+          <button class="preset-btn" data-p="3">80 轮四原语治理（68K）</button>
+        </div>
+
+        <div class="stack-bar" id="cx-bar"></div>
+        <div class="legend-row">
+          <span class="leg-item"><span class="leg-dot" style="background:#d97757"></span>静态前缀 (Cached)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#2f6db0"></span>摘要 / JIT 检索</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#2e7d5b"></span>有效近期对话</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#b83d3d"></span>冗余旧工具输出 (噪音)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#d3cec0"></span>剩余安全缓冲</span>
+        </div>
+
+        <div class="kpi-grid" id="cx-kpis"></div>
+        <div class="lab-verdict" id="cx-verdict"></div>
+      </div>
+    </section>
+
+    <!-- 03. Four Primitives -->
     <section id="s-ops">
       <div class="sec-head">
-        <h2><span class="sec-num">02</span>上下文工程四大核心操作原语（Write / Select / Compress / Isolate）</h2>
-        <span class="sec-hint">把所有上下文技巧收口到 4 个系统级动作</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span></div>
+        <h2><span class="sec-num">03</span>上下文工程四大核心操作原语（Write / Select / Compress / Isolate）</h2>
+        <span class="sec-hint">源自 <a class="ext-link" href="https://blog.langchain.com/context-engineering-for-agents/" target="_blank">LangChain ↗</a> · <a class="ext-link" href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank">Manus ↗</a></span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="1">批注 · Q2</button></span>
+      </div>
 
       <div class="grid-4">
         <div class="card">
           <h3><span class="pill pill-o">Write</span> 外置写入</h3>
-          <p>把长计划、中间产物、超大工具返回落盘到 <strong>Scratchpad / 文件系统 / 外部 Memory</strong>，上下文里只留文件路径和 2 行索引。</p>
+          <p>长计划、中间产物、超大工具返回落盘到 <strong>Scratchpad / 文件 / Memory</strong>，上下文只留路径与 2 行索引。</p>
+          <div class="micro-flow">大输出 → 落盘 → 只留指针</div>
         </div>
         <div class="card">
           <h3><span class="pill pill-b">Select</span> 按需拉取</h3>
-          <p>放弃启动时全量灌入，改用 <strong>RAG / Tool Search / 渐进披露</strong> 在需要时精准拉取当前步骤相关的文件片段、记忆与工具。</p>
+          <p>放弃启动全量灌入，用 <strong>RAG / Tool Search / 渐进披露</strong> 在需要时精准拉取当前步骤相关的文件与工具。</p>
+          <div class="micro-flow">轻量索引 → 按需检索 → 正文</div>
         </div>
         <div class="card">
           <h3><span class="pill pill-g">Compress</span> 压缩减负</h3>
-          <p>对过时工具输出做 <strong>Observation Masking</strong>，对长对话触发 <strong>Compaction / 摘要</strong>，砍掉低价值过程噪音，保住关键决策与约束。</p>
+          <p>旧工具大输出先做 <strong>Observation Masking</strong>，超长历史再做 <strong>Anchored Compaction</strong>，留决策去噪音。</p>
+          <div class="micro-flow">旧观察折叠 → 结构化摘要</div>
         </div>
         <div class="card">
           <h3><span class="pill pill-p">Isolate</span> 上下文隔离</h3>
-          <p>把海量探索、日志筛选、子任务拆给 <strong>Subagent 独立窗口</strong> 或 <strong>Code Mode 沙箱</strong> 执行，主上下文只接收干净的最终结论。</p>
+          <p>大范围探索、日志筛选、子任务交给 <strong>Subagent 独立窗口</strong> 或 <strong>Code Mode 沙箱</strong>，主窗口只收结论。</p>
+          <div class="micro-flow">子窗口探索 → 精炼结论回传</div>
         </div>
       </div>
     </section>
 
-    <!-- 03. Context Rot & Failure Modes -->
+    <!-- 04. Context Rot & Failure Modes -->
     <section id="s-rot">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>Context Rot 与四大上下文失效模式</h2>
-        <span class="sec-hint">标称 1M 窗口 ≠ 有效可用 1M；信噪比下降是 Agent 变笨的首要原因</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span></div>
+        <h2><span class="sec-num">04</span>Context Rot 与四大上下文失效模式</h2>
+        <span class="sec-hint">标称 1M 窗口 ≠ 有效可用 1M；U 型注意力曲线下，信噪比决定智商</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
+      </div>
 
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="diagram-box" style="padding:10px 14px;">
+          <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+            <text x="14" y="18" font-size="11" font-weight="700" fill="#141413">注意力 U 型曲线（Lost in the Middle）</text>
+            <line x1="36" y1="122" x2="438" y2="122" stroke="#d3cec0" stroke-width="1.2"/>
+            <line x1="36" y1="30" x2="36" y2="122" stroke="#d3cec0" stroke-width="1.2"/>
+            <!-- U-curve -->
+            <path d="M 46 38 C 95 42, 130 108, 236 110 C 340 108, 378 44, 428 36" fill="none" stroke="#d97757" stroke-width="2.6"/>
+            <!-- Highlight zones -->
+            <rect x="42" y="30" width="76" height="90" rx="5" fill="#f9ebe5" opacity="0.45"/>
+            <text x="80" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b85a3a">Primacy 首部</text>
+            <text x="80" y="64" text-anchor="middle" font-size="9.2" fill="#b85a3a">System/规则</text>
+
+            <rect x="166" y="76" width="140" height="44" rx="5" fill="#fbeaea" opacity="0.55"/>
+            <text x="236" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83d3d">中部低谷（易遗忘）</text>
+            <text x="236" y="96" text-anchor="middle" font-size="9.2" fill="#b83d3d">旧工具输出/长历史</text>
+
+            <rect x="354" y="30" width="78" height="90" rx="5" fill="#f2eefb" opacity="0.5"/>
+            <text x="393" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6e52a8">Recency 尾部</text>
+            <text x="393" y="64" text-anchor="middle" font-size="9.2" fill="#6e52a8">Todo/Reminder</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <h3><span class="pill pill-o">工程启发</span> 为什么不能把失败记录全删光？</h3>
+          <ul>
+            <li><strong>保留简洁错误轨迹：</strong>Manus 实战指出，保留“试过方案 A → 报什么错”能帮模型隐式更新信念，避免在后续轮次原地反复踩坑。</li>
+            <li><strong>删冗余、留根因：</strong>该裁剪的是 30KB 成功日志和重复旧文件内容，而不是 3 行精准的失败结论。</li>
+            <li><strong>深度延伸：</strong><a class="ext-link" href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank">Martin Fowler: Coding Agents 上下文工程 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>失效模式</th><th>本质现象</th><th>典型触发场景</th><th>工程治本解法</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Context Rot（上下文腐化）</strong></td>
-              <td>Token 越多，注意力越分散，召回与指令遵循随长度持续退化（Lost in the Middle）</td>
+              <td><strong>Context Rot（腐化）</strong></td>
+              <td>Token 越多，注意力越分散，召回与指令遵循持续退化</td>
               <td>把 1M 窗口当硬盘，连续跑 50 轮从不清理旧观察</td>
-              <td>设定<strong>有效水位阈值</strong>（如 200K~400K 主动压缩），不逼近物理上限</td>
+              <td>设<strong>有效水位阈值</strong>（200K~400K 主动压缩），不逼近物理上限</td>
             </tr>
             <tr>
               <td><strong>Context Poisoning（投毒）</strong></td>
-              <td>早期幻觉、错误假设或恶意网页文本进入历史，被后续轮次反复当真</td>
-              <td>一次错误诊断没纠正，或抓取了含 Prompt Injection 的网页</td>
-              <td>外部内容做数据/指令边界隔离；任务切阶段或出错时清理污染分支</td>
+              <td>早期幻觉、错误假设或恶意网页文本留在历史中被反复当真</td>
+              <td>错误诊断未纠正，或抓取含 Prompt Injection 的外部网页</td>
+              <td>外部数据做指令边界隔离；任务切阶段或出错时清理污染分支</td>
             </tr>
             <tr>
               <td><strong>Context Distraction（干扰）</strong></td>
-              <td>无关的旧工具输出、几十个未用 Schema 淹没真正有用的关键信息</td>
-              <td>接了 5 个 MCP 全量注入 + 每次工具返回整份 30KB 原始 JSON</td>
-              <td>Tool Search 延迟加载 + 工具输出严格截断/只返摘要 + Code Mode</td>
+              <td>无关旧工具输出、几十个未用 Schema 淹没真正信号</td>
+              <td>5 个 MCP 全量注入 + 每次工具返回整份 30KB 原始 JSON</td>
+              <td>Tool Search 延迟加载 + 工具输出截断摘要 + Code Mode</td>
             </tr>
             <tr>
               <td><strong>Context Clash（冲突）</strong></td>
-              <td>早期旧代码片段与刚改完的新文件版本同时存在，导致模型基于过时状态决策</td>
-              <td>多次反复修改同一文件，历史里残留 4 个旧版本的 <code>read_file</code></td>
+              <td>同一文件的旧版本与刚修改的新版本并存，模型基于过时状态决策</td>
+              <td>反复修改同一文件，历史里残留 4 份旧 <code>read_file</code></td>
               <td>去重或折叠同一资源的旧版本观察，只保留最新权威快照</td>
             </tr>
           </tbody>
@@ -505,39 +783,32 @@
       </div>
     </section>
 
-    <!-- 04. Three Golden Laws -->
+    <!-- 05. Golden Laws & Paradigm Comparison -->
     <section id="s-rules">
       <div class="sec-head">
-        <h2><span class="sec-num">04</span>上下文布局三大黄金铁律</h2>
-        <span class="sec-hint">兼顾模型注意力规律（U 型曲线）与推理成本（Prompt Cache）</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button></span></div>
+        <h2><span class="sec-num">05</span>布局铁律 &amp; Context Engineering vs Prompt Engineering</h2>
+        <span class="sec-hint">从“写好一段提示词”演进为“管理多轮动态信息流”</span>
+        <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
+      </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom:12px;">
         <div class="card">
-          <h3><span class="pill pill-o">铁律 1</span> 静态前缀稳定，动态变化全部放尾部</h3>
+          <h3><span class="pill pill-o">铁律 1</span> 静态前缀稳定，动态变化全放尾部</h3>
           <ul>
-            <li>System Prompt、Tools Schema 顺序一旦固定就不要每轮动态插入当前时间、随机 ID 或动态工具列表，否则前缀缓存每轮全灭。</li>
-            <li>动态环境提示、进度提醒统一用 <code>&lt;system-reminder&gt;</code> 追加在最新消息尾部。</li>
+            <li>System Prompt、Tools Schema 顺序一旦固定绝不每轮插入精确到秒的时间或随机 ID，保住 90%+ Prompt Cache 命中。</li>
+            <li>动态环境变化、进度提醒用 <code>&lt;system-reminder&gt;</code> 追加在最新消息尾部。</li>
           </ul>
         </div>
         <div class="card">
-          <h3><span class="pill pill-b">铁律 2</span> 顺应首尾高权重 + 最小高信号原则</h3>
+          <h3><span class="pill pill-b">铁律 2</span> 首尾高权重 + 最小高信号原则</h3>
           <ul>
-            <li>模型对<strong>最前面（Primacy）</strong>和<strong>最后面（Recency）</strong>注意力最强：核心规则放顶部，当前子目标/Todo/报错放尾部复述（Manus 的 <code>todo.md</code> 复述技巧）。</li>
-            <li>每次想往上下文加东西前先问：能否只放<strong>轻量指针/摘要</strong>，等模型真需要再调工具拉取？</li>
+            <li>核心规则放顶部（Primacy），当前子目标/Todo/报错放尾部复述（Recency）。</li>
+            <li>往窗口塞任何内容前先问：能否只放<strong>轻量指针/摘要</strong>，等需要再按需拉取？</li>
           </ul>
         </div>
       </div>
-    </section>
 
-    <!-- 05. Context Engineering vs Prompt Engineering -->
-    <section id="s-diff">
-      <div class="sec-head">
-        <h2><span class="sec-num">05</span>Context Engineering vs 传统 Prompt Engineering</h2>
-        <span class="sec-hint">从“写好一段提示词”演进为“管理多轮动态信息流”</span>
-      <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span></div>
-
-      <div class="table-wrap" style="margin-top:0;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr><th>维度</th><th>Prompt Engineering（提示词工程）</th><th>Context Engineering（上下文工程）</th></tr>
@@ -546,12 +817,12 @@
             <tr>
               <td><strong>关注焦点</strong></td>
               <td>单次调用的指令措辞、角色设定、Few-shot 示例</td>
-              <td>多轮 Agent Loop 中每一步<strong>该放进什么、该删掉什么、该隔离什么</strong></td>
+              <td>多轮 Agent Loop 中每一步<strong>放进什么、删掉什么、隔离什么</strong></td>
             </tr>
             <tr>
               <td><strong>系统形态</strong></td>
               <td>相对静态的模板字符串</td>
-              <td>动态上下文编译器（结合 RAG、Memory、Tool Search、Compaction、Subagent）</td>
+              <td>动态上下文编译器（串联 RAG、Memory、Tool Search、Compaction、Subagent）</td>
             </tr>
             <tr>
               <td><strong>核心指标</strong></td>
@@ -567,73 +838,314 @@
   <script>
     const cxSteps = [
       {
-        badge: "区域 1 · 静态前缀层",
+        badge: "区域 1 · 静态前缀层（Pinned）",
         title: "System Instructions + 稳定 Tools Schema",
-        desc: "放在整个请求的最前面，负责定义 Agent 身份、核心规则、安全边界与常驻工具。这一层在整个会话期间应保持字节级稳定。",
-        bullets: [
-          "禁止在 System Prompt 顶部塞动态时间戳（如精确到秒的 current_time），否则每轮都会击穿 Prompt Cache。",
-          "工具数组排序必须确定性固定，长尾工具交给 Tool Search 延迟展开。"
-        ],
-        kv: "<strong>黄金原则：</strong>指令要达到“恰当高度（Right Altitude）”——既不写死脆弱的 if-else 伪代码，也不写空泛无约束的口号。"
+        mech: {
+          desc: "置于整个请求最前方，定义 Agent 身份、核心边界与常驻工具。整个会话周期保持字节级不变，是 Prompt Cache 命中率的基石。",
+          bullets: [
+            "指令追求“恰当高度（Right Altitude）”：既不写死脆弱的 if-else 伪代码，也不写空泛无约束的口号。",
+            "工具列表排序必须确定性固定，长尾工具交给 Tool Search 延迟加载。"
+          ],
+          kv: "<strong>缓存收益：</strong>Anthropic/OpenAI 缓存读取成本可低至正常输入的 10%，且 TTFT 显著降低。"
+        },
+        example: `// 稳定前缀（整场会话字节级冻结）
+[system]
+  - Role & Core Rules (静态)
+  - Project CLAUDE.md (静态)
+  - Core Tools Schema (按名称稳定排序)
+  // ❌ 严禁放: current_time="14:32:07" / request_uuid`,
+        pitfall: {
+          bullets: [
+            "<strong>动态时间戳击穿缓存：</strong>在 System 顶部放精确到秒的时间，会导致每轮请求前缀哈希变化，Cache 命中率归零。",
+            "<strong>全量塞入 50+ MCP 工具：</strong>未用 Schema 吃掉 20K+ Token，且严重分散工具选择注意力。"
+          ],
+          kv: "<strong>解法：</strong>动态时间/状态统一移至消息尾部；工具超过 15~20 个时启用延迟加载。"
+        }
       },
       {
         badge: "区域 2 · 外部按需检索层（JIT）",
         title: "Just-in-Time 外部知识与轻量索引",
-        desc: "与其在对话开始前把几十份文档全部预加载进窗口，不如只保留轻量指针（文件路径、数据库表名、记忆摘要），让 Agent 在执行中通过工具按需检索。",
-        bullets: [
-          "结合静态预加载（如项目 CLAUDE.md / 关键偏好）与动态按需拉取（grep / glob / RAG），形成混合策略。",
-          "外部检索片段必须带明确来源标识与时间版本，避免新旧信息冲突。"
-        ],
-        kv: "<strong>Anthropic 实践：</strong>保留轻量标识符（路径、URL、ID），让模型按需读取，比启动全量灌入信噪比高得多。"
+        mech: {
+          desc: "不在启动时把几十份文档一股脑塞进窗口，而是只放轻量指针（路径、表名、记忆索引），让 Agent 在推理中按需调工具拉取正文。",
+          bullets: [
+            "采用混合策略：高频必备规范（如 CLAUDE.md）静态预加载 + 业务代码/历史文档 JIT 按需拉取。",
+            "检索片段必须附带来源路径与更新时间，防止新旧知识打架。"
+          ],
+          kv: "<strong>核心理念：</strong>保留轻量标识符（路径/URL/ID），比启动全量灌入信噪比高得多。"
+        },
+        example: `// 轻量索引（仅占 ~120 tokens）
+Available Docs:
+- docs/auth-flow.md (OAuth2 登录与 Token 刷新)
+- docs/billing-schema.sql (订阅计费表结构)
+→ 模型仅在排查登录问题时调用 read_file("docs/auth-flow.md")`,
+        pitfall: {
+          bullets: [
+            "<strong>盲目 Top-20 RAG 灌水：</strong>召回大量半相关文档块塞进上下文，制造 Context Distraction。",
+            "<strong>无来源标识：</strong>模型分不清哪段是旧 Wiki、哪段是当前最新代码。"
+          ],
+          kv: "<strong>解法：</strong>先 Rerank + 限额注入，大文件先给目录/符号表，模型按需读行段。"
+        }
       },
       {
         badge: "区域 3 · 动态对话与观察层",
         title: "近期对话热区 + 旧工具输出裁剪",
-        desc: "在多轮 Agent 执行中，真正吃掉 70%~80% 上下文预算的往往不是用户说话，而是海量的 Tool Results（读大文件、长日志、网页抓取）。",
-        bullets: [
-          "保留最近几轮的完整原始消息（热区），对早期不再需要的长工具输出先做 Observation Masking（保留调用摘要，折叠原始大载荷）。",
-          "保留失败报错的精简线索（不要把失败记录全删光），防止模型反复踩同一个坑。"
-        ],
-        kv: "<strong>Manus 经验：</strong>保留清晰的错误轨迹能帮模型隐式更新信念，避免重复无效尝试。"
+        mech: {
+          desc: "多轮 Agent 窗口中 70%~80% 的 Token 往往来自 Tool Results（读大文件、长日志、网页抓取），而非用户对话。",
+          bullets: [
+            "保留最近 K 轮完整原始消息（热区）以维持精确操作上下文。",
+            "对早期不再需要的超大工具返回先做 Observation Masking（折叠原始载荷，保留 1 行索引）。"
+          ],
+          kv: "<strong>Manus 经验：</strong>不要把失败尝试和报错根因全删光，保留简洁错误线索可防重复踩坑。"
+        },
+        example: `// 第 3 轮的旧工具输出被折叠（省 18KB）
+{
+  "role": "tool",
+  "tool_call_id": "call_09",
+  "content": "[Folded: read_file('src/server.ts', 520 lines) · 如需细节可重读]"
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>保留同一文件 4 份旧版本：</strong>造成 Context Clash，模型对着已改掉的旧行号继续打补丁。",
+            "<strong>劈断 tool_use / tool_result 配对：</strong>裁剪时把配对拆散，直接触发 API 400 协议报错。"
+          ],
+          kv: "<strong>解法：</strong>按完整 Turn/Pair 边界裁剪，同一路径旧快照优先折叠。"
+        }
       },
       {
         badge: "区域 4 · 尾部状态与提醒层",
         title: "利用近因效应（Recency）纠偏与保缓存",
-        desc: "长任务跑了 20 轮后，模型容易遗忘最初的目标或约束。把当前任务进度、计划清单或动态状态提醒追加到最新消息尾部，既能强力拉回注意力，又不破坏前部缓存。",
-        bullets: [
-          "典型落地：Claude Code 的 <system-reminder> 注入、Manus 持续覆写并重读 todo.md。",
-          "切忌滥用过多尾部提醒，否则同样会制造噪音。"
-        ],
-        kv: "<strong>缓存优势：</strong>追加在对话尾部只触发增量计算，前文数十万 Token 依然走缓存读取（Cache Read）。"
+        mech: {
+          desc: "长任务跑 20+ 轮后模型易遗忘早期目标。把当前进度清单、约束提醒或环境变化追加到最新消息尾部，既能强力纠偏，又不破坏前部缓存。",
+          bullets: [
+            "典型落地：Claude Code 的 <system-reminder> 尾部注入、Manus 持续覆写并重读 todo.md。",
+            "只放当下高相关状态，避免尾部也堆成新一轮噪音。"
+          ],
+          kv: "<strong>缓存优势：</strong>尾部追加仅触发增量计算，前文数十万 Token 全程走 Cache Read。"
+        },
+        example: `// 追加在最新 user/tool 消息尾部（不破坏前部前缀）
+<system-reminder>
+当前阶段: 3/5 实现支付回调验签
+约束: 严禁修改数据库 schema；完成后需跑通 pytest tests/pay/
+</system-reminder>`,
+        pitfall: {
+          bullets: [
+            "<strong>把动态提醒插到 System 头部：</strong>瞬间毁掉整场对话的 Prompt Cache。",
+            "<strong>每轮塞 500 字重复提醒：</strong>反而稀释了用户最新指令的注意力。"
+          ],
+          kv: "<strong>解法：</strong>尾部提醒控制在 3~5 行以内，仅在状态变化或关键里程碑注入。"
+        }
       },
       {
         badge: "中枢 · Context Compiler",
         title: "Token 预算分配器与水位门控",
-        desc: "每次调用 LLM 前，Harness 必须作为“上下文编译器”做精确预算核算：总预算 = 有效窗口上限 - 预留 Output/Thinking 空间。",
-        bullets: [
-          "触发分级治理：轻度超阈 → 裁剪/去重旧 Tool Output；中度超阈 → 触发 Compaction 结构化压缩；极端超长输入 → 强制落盘分块或交 Subagent 隔离处理。",
-          "永远不要等到 API 报 400 context_length_exceeded 才被动补救。"
-        ],
-        kv: "<strong>面试加分：</strong>能清晰区分“物理上限（Context Window）”和“有效质量上限（Effective Context Limit）”，并给出分层治理链路。"
+        mech: {
+          desc: "每轮调 LLM 前，Harness 充当“上下文编译器”精确核算预算：可用输入预算 = 有效窗口水位 - 预留 Output/Thinking。",
+          bullets: [
+            "分级治理：轻度超阈 → 裁剪/去重旧工具输出；中度超阈 → 触发 Anchored Compaction；超大探索 → 隔离给 Subagent。",
+            "永远主动在安全水位线拦截，不等 API 报 400 context_length_exceeded。"
+          ],
+          kv: "<strong>核心区分：</strong>物理上限（1M）≠ 有效质量上限（200K~400K）。"
+        },
+        example: `function compileContext(session, limit = 367_000) {
+  let tokens = countTokens(session.messages);
+  if (tokens > limit * 0.7) maskOldToolOutputs(session);
+  if (countTokens(session.messages) > limit) {
+    session = runAnchoredCompaction(session);
+  }
+  validateToolCallPairs(session); // 防 400
+  return session;
+}`,
+        pitfall: {
+          bullets: [
+            "<strong>只算聊天文本不算 Tools & Thinking：</strong>导致实际请求超出限额直接失败。",
+            "<strong>每轮微调前部历史：</strong>每次都重写前缀，Prompt Cache 命中率暴跌。"
+          ],
+          kv: "<strong>解法：</strong>精确计入全量载荷；压缩采取“到水位一次压深、拉长间隔”的节奏。"
+        }
+      },
+      {
+        badge: "输出 · 最终入模窗口布局",
+        title: "首尾高权重 + 预留生成安全区",
+        mech: {
+          desc: "最终发送给模型的消息数组严格遵循“静态前缀 → 高密度摘要/检索 → 近期原文热区 → 尾部提醒 → 预留输出区”的五段结构。",
+          bullets: [
+            "顺应注意力 U 型曲线：核心规则置顶（Primacy），当前目标置尾（Recency）。",
+            "底部必须硬预留 Thinking + Max Output 空间，避免推理到一半被截断。"
+          ],
+          kv: "<strong>一句话总结：</strong>把有限的上下文窗口当 L1 缓存经营，而不是当冷存储硬盘。"
+        },
+        example: `[0..15%]  Pinned Prefix (System + Tools · Cached)
+[15..35%] Anchored Summary + JIT Retrieved Snippets
+[35..75%] Recent Raw Turns (完整保真热区)
+[75..82%] Tail Reminder / Active Todo
+[82..100%] Reserved Output + Thinking Buffer`,
+        pitfall: {
+          bullets: [
+            "<strong>未预留 Thinking 预算：</strong>推理模型思考链过长时，最终回答或 JSON 工具参数被腰斩。",
+            "<strong>把关键指令埋在窗口正中间：</strong>触发 Lost in the Middle，遵循率断崖下跌。"
+          ],
+          kv: "<strong>解法：</strong>硬约束同时出现在顶部规则与尾部复述（首尾呼应）。"
+        }
       }
     ];
 
+    let curStep = 0;
+    let curTab = 0;
+    let timer = null;
+
     const panel = document.getElementById('cx-panel');
-    const nodes = document.querySelectorAll('.svg-node');
-    function renderStep(i) {
-      const d = cxSteps[i];
+    const nodes = document.querySelectorAll('.svg-node[data-step]');
+    const edges = document.querySelectorAll('.flow-edge[data-edge]');
+    const dotsWrap = document.getElementById('cx-dots');
+    const counter = document.getElementById('cx-counter');
+    const playBtn = document.getElementById('cx-play');
+
+    // Build step dots
+    cxSteps.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => { stopPlay(); selectStep(i); };
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderPanel() {
+      const d = cxSteps[curStep];
+      let bodyHtml = '';
+      if (curTab === 0) {
+        bodyHtml = `<p>${d.mech.desc}</p><ul>${d.mech.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.mech.kv}</div>`;
+      } else if (curTab === 1) {
+        bodyHtml = `<pre>${d.example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      } else {
+        bodyHtml = `<ul>${d.pitfall.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="kv-box">${d.pitfall.kv}</div>`;
+      }
       panel.innerHTML = `
         <span class="badge">${d.badge}</span>
         <h3>${d.title}</h3>
-        <p>${d.desc}</p>
-        <ul>${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        <div class="kv-box">${d.kv}</div>
+        <div class="drill-tabs">
+          <button class="drill-tab ${curTab === 0 ? 'active' : ''}" data-t="0">核心机制</button>
+          <button class="drill-tab ${curTab === 1 ? 'active' : ''}" data-t="1">结构与示例</button>
+          <button class="drill-tab ${curTab === 2 ? 'active' : ''}" data-t="2">工程踩坑</button>
+        </div>
+        ${bodyHtml}
       `;
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+      panel.querySelectorAll('.drill-tab').forEach(btn => {
+        btn.onclick = () => { curTab = Number(btn.dataset.t); renderPanel(); };
+      });
     }
-    nodes.forEach((n, idx) => n.onclick = () => renderStep(idx));
-    renderStep(0);
 
+    function selectStep(i) {
+      curStep = (i + cxSteps.length) % cxSteps.length;
+      nodes.forEach(n => n.classList.toggle('active', Number(n.dataset.step) === curStep));
+      edges.forEach(e => {
+        const ei = Number(e.dataset.edge);
+        const on = (curStep === 4) ? (ei <= 3) : (ei === curStep);
+        e.classList.toggle('active', on);
+      });
+      dotsWrap.querySelectorAll('.step-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === curStep));
+      counter.textContent = `${curStep + 1} / ${cxSteps.length}`;
+      renderPanel();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ 动态推演';
+    }
+    function togglePlay() {
+      if (timer) { stopPlay(); return; }
+      playBtn.textContent = '⏸ 暂停推演';
+      selectStep(curStep + 1);
+      timer = setInterval(() => selectStep(curStep + 1), 2800);
+    }
+
+    nodes.forEach(n => n.onclick = () => { stopPlay(); selectStep(Number(n.dataset.step)); });
+    playBtn.onclick = togglePlay;
+    document.getElementById('cx-prev').onclick = () => { stopPlay(); selectStep(curStep - 1); };
+    document.getElementById('cx-next').onclick = () => { stopPlay(); selectStep(curStep + 1); };
+    selectStep(0);
+
+    // 02 Interactive Token Budget & Context Rot Simulator
+    const presets = [
+      {
+        segs: [
+          { w: 6, c: '#d97757', t: '8K' },
+          { w: 2, c: '#2f6db0', t: '' },
+          { w: 4, c: '#2e7d5b', t: '' },
+          { w: 0, c: '#b83d3d', t: '' },
+          { w: 88, c: '#e5e2d8', t: '剩余 88%' }
+        ],
+        kpis: [
+          { l: '总入模 Token', v: '12K', s: '远低于有效水位', col: '#2e7d5b' },
+          { l: '有效信噪比', v: '94%', s: '几乎无冗余噪音', col: '#2e7d5b' },
+          { l: 'Prompt Cache 命中', v: '89%', s: '静态前缀稳定', col: '#2f6db0' },
+          { l: 'Context Rot 风险', v: '极低', s: '注意力高度聚焦', col: '#2e7d5b' }
+        ],
+        verdict: '<strong>健康区：</strong>短对话几乎无需压缩，只需保证 System + Tools 前缀字节稳定即可拿满缓存红利。'
+      },
+      {
+        segs: [
+          { w: 8, c: '#d97757', t: '12K' },
+          { w: 10, c: '#2f6db0', t: '18K' },
+          { w: 14, c: '#2e7d5b', t: '24K' },
+          { w: 28, c: '#b83d3d', t: '64K 旧工具噪音' },
+          { w: 40, c: '#e5e2d8', t: '40%' }
+        ],
+        kpis: [
+          { l: '总入模 Token', v: '118K', s: '工具输出占 54%', col: '#b4741c' },
+          { l: '有效信噪比', v: '46%', s: '过半为旧 JSON/日志', col: '#b4741c' },
+          { l: 'Prompt Cache 命中', v: '82%', s: '前缀仍可复用', col: '#2f6db0' },
+          { l: 'Context Rot 风险', v: '中度', s: '开始出现工具分心', col: '#b4741c' }
+        ],
+        verdict: '<strong>拐点预警：</strong>此时应先启动 <code>Write</code>（大输出落盘）与 <code>Observation Masking</code>，零成本砍掉 64K 旧工具噪音。'
+      },
+      {
+        segs: [
+          { w: 4, c: '#d97757', t: '' },
+          { w: 8, c: '#2f6db0', t: '' },
+          { w: 12, c: '#2e7d5b', t: '48K' },
+          { w: 72, c: '#b83d3d', t: '380K 历史噪音 + 重复旧文件' },
+          { w: 4, c: '#e5e2d8', t: '' }
+        ],
+        kpis: [
+          { l: '总入模 Token', v: '480K', s: '突破有效质量上限', col: '#b83d3d' },
+          { l: '有效信噪比', v: '18%', s: '严重 Context Distraction', col: '#b83d3d' },
+          { l: '单轮输入成本', v: '7.1x', s: '二次方账单飙升', col: '#b83d3d' },
+          { l: 'Context Rot 风险', v: '极高', s: 'Lost in the Middle + Clash', col: '#b83d3d' }
+        ],
+        verdict: '<strong>典型反面教材：</strong>即使模型物理支持 1M 窗口，480K 未治理上下文也会因大量重复旧文件与长日志导致模型变笨、改错行号且费用暴涨。'
+      },
+      {
+        segs: [
+          { w: 8, c: '#d97757', t: '12K' },
+          { w: 12, c: '#2f6db0', t: '18K 锚点+JIT' },
+          { w: 16, c: '#2e7d5b', t: '32K 近期热区' },
+          { w: 3, c: '#b83d3d', t: '' },
+          { w: 61, c: '#e5e2d8', t: '61% 充裕缓冲' }
+        ],
+        kpis: [
+          { l: '总入模 Token', v: '68K', s: '较无治理直降 86%', col: '#2e7d5b' },
+          { l: '有效信噪比', v: '91%', s: '高密度有效信号', col: '#2e7d5b' },
+          { l: 'Prompt Cache 命中', v: '92%', s: '前缀固定 + 尾部提醒', col: '#2f6db0' },
+          { l: 'Context Rot 风险', v: '极低', s: '长程 80 轮仍稳如首轮', col: '#2e7d5b' }
+        ],
+        verdict: '<strong>四原语全开效果：</strong>探索交给 Subagent（Isolate），大结果落盘（Write），按需拉取（Select），到水位做锚点压缩（Compress）——既省钱又显著提准。'
+      }
+    ];
+
+    function renderPreset(idx) {
+      const p = presets[idx];
+      document.getElementById('cx-bar').innerHTML = p.segs.map(s =>
+        `<div class="seg" style="width:${s.w}%;background:${s.c};${s.c === '#e5e2d8' ? 'color:#4a4945;' : ''}">${s.t}</div>`
+      ).join('');
+      document.getElementById('cx-kpis').innerHTML = p.kpis.map(k =>
+        `<div class="kpi-box"><div class="kpi-label">${k.l}</div><div class="kpi-val" style="color:${k.col}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`
+      ).join('');
+      document.getElementById('cx-verdict').innerHTML = p.verdict;
+      document.querySelectorAll('#cx-presets .preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.p) === idx));
+    }
+    document.querySelectorAll('#cx-presets .preset-btn').forEach(b => b.onclick = () => renderPreset(Number(b.dataset.p)));
+    renderPreset(0);
+
+    // Scroll spy
     const navAs = document.querySelectorAll('.nav-links a');
     const obs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -641,9 +1153,16 @@
       });
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
-  
+
+    // Interview Margin Comments (批注旁枝)
     (() => {
-      const _qaData = [{"sec": "05 Context Engineering v", "q": "Q1：Context Engineering 和传统 Prompt Engineering 的核心区别是什么？", "pts": ["<strong>视角跃迁：</strong>Prompt Engineering 关注单次请求的措辞、角色和 Few-shot；Context Engineering 关注多轮 Agent Loop 中“每一步把什么放进有限工作内存、把什么移出去、把什么隔离到子窗口”。", "<strong>系统工程属性：</strong>它本质上是一个动态“上下文编译器”，串联了静态前缀（Prompt Cache）、按需检索（RAG / Tool Search）、压缩（Compaction）与隔离（Subagent / Sandbox）。"]}, {"sec": "02 上下文工程四大核心操作原语（Write /", "q": "Q2：上下文工程的四大核心操作原语（Write / Select / Compress / Isolate）分别怎么落地？", "pts": ["<strong>Write（外置写入）：</strong>将计划、长产物、大块工具返回落盘到 Scratchpad / 文件系统 / 外部 Memory，上下文只留轻量指针。", "<strong>Select（按需拉取）：</strong>通过 RAG、Tool Search、文件索引在需要时精准加载正文（Just-in-Time），避免启动全量灌入。", "<strong>Compress（压缩减负）：</strong>用 Observation Masking 折叠旧工具大输出，用 Anchored Compaction 压缩超长历史。", "<strong>Isolate（上下文隔离）：</strong>把大范围探索、测试、批量筛选交给 Subagent 或 Code Mode 沙箱执行，主窗口只收精炼结论。"]}, {"sec": "03 Context Rot 与四大上下文失效模", "q": "Q3：什么是 Context Rot？模型支持 1M 上下文窗口，为什么不能把所有资料都塞进去？", "pts": ["<strong>注意力稀释与 U 型曲线：</strong>随着上下文变长，模型注意力被稀释，中间位置信息极易被忽略（Lost in the Middle），即使 1M 物理窗口，有效高质量水位也远小于 1M。", "<strong>四大失效模式：</strong>还会引发 Context Poisoning（早期幻觉/注入持续污染）、Context Distraction（海量无关工具输出淹没信号）和 Context Clash（同一文件新旧版本并存导致矛盾决策）。"]}, {"sec": "04 上下文布局三大黄金铁律", "q": "Q4：如何在上下文组装中同时兼顾“高 Prompt Cache 命中率”和“长任务不跑偏”？", "pts": ["<strong>前缀静态化：</strong>System Prompt、Tools Schema 顺序全程固定，绝不在顶部塞精确到秒的动态时间或随机 ID。", "<strong>尾部近因纠偏：</strong>把动态环境变化、当前 Todo 进度与约束提醒通过 <system-reminder> 或覆写 todo.md 追加到消息尾部——既利用模型 Recency 高权重纠偏，又完全不破坏前部缓存。"]}, {"sec": "03 Context Rot 与四大上下文失效模", "q": "Q5：为什么 Manus 等实战团队强调“不要把工具报错和失败尝试全从上下文里删干净”？", "pts": ["<strong>隐式信念更新：</strong>保留简洁的失败原因与报错轨迹，能让模型明确知道“哪条路已经试过走不通”，避免在后续轮次或压缩后原地反复踩同一个坑。", "<strong>裁剪边界：</strong>该裁剪的是动辄几十 KB 的冗余原始日志/成功堆栈，而不是关键的错误根因结论。"]}];
+      const _qaData = [
+        {"sec": "05 铁律与对比", "q": "Q1：Context Engineering 和传统 Prompt Engineering 的核心区别是什么？", "pts": ["<strong>视角跃迁：</strong>Prompt Engineering 关注单次请求的措辞、角色和 Few-shot；Context Engineering 关注多轮 Agent Loop 中“每一步把什么放进有限工作内存、把什么移出去、把什么隔离到子窗口”。", "<strong>系统工程属性：</strong>它本质上是一个动态“上下文编译器”，串联了静态前缀（Prompt Cache）、按需检索（RAG / Tool Search）、压缩（Compaction）与隔离（Subagent / Sandbox）。"]},
+        {"sec": "03 四大原语", "q": "Q2：上下文工程的四大核心操作原语（Write / Select / Compress / Isolate）分别怎么落地？", "pts": ["<strong>Write（外置写入）：</strong>将计划、长产物、大块工具返回落盘到 Scratchpad / 文件系统 / 外部 Memory，上下文只留轻量指针。", "<strong>Select（按需拉取）：</strong>通过 RAG、Tool Search、文件索引在需要时精准加载正文（Just-in-Time），避免启动全量灌入。", "<strong>Compress（压缩减负）：</strong>用 Observation Masking 折叠旧工具大输出，用 Anchored Compaction 压缩超长历史。", "<strong>Isolate（上下文隔离）：</strong>把大范围探索、测试、批量筛选交给 Subagent 或 Code Mode 沙箱执行，主窗口只收精炼结论。"]},
+        {"sec": "04 失效模式", "q": "Q3：什么是 Context Rot？模型支持 1M 上下文窗口，为什么不能把所有资料都塞进去？", "pts": ["<strong>注意力稀释与 U 型曲线：</strong>随着上下文变长，模型注意力被稀释，中间位置信息极易被忽略（Lost in the Middle），即使 1M 物理窗口，有效高质量水位也远小于 1M。", "<strong>四大失效模式：</strong>还会引发 Context Poisoning（早期幻觉/注入持续污染）、Context Distraction（海量无关工具输出淹没信号）和 Context Clash（同一文件新旧版本并存导致矛盾决策）。"]},
+        {"sec": "05 铁律与对比", "q": "Q4：如何在上下文组装中同时兼顾“高 Prompt Cache 命中率”和“长任务不跑偏”？", "pts": ["<strong>前缀静态化：</strong>System Prompt、Tools Schema 顺序全程固定，绝不在顶部塞精确到秒的动态时间或随机 ID。", "<strong>尾部近因纠偏：</strong>把动态环境变化、当前 Todo 进度与约束提醒通过 &lt;system-reminder&gt; 或覆写 todo.md 追加到消息尾部——既利用模型 Recency 高权重纠偏，又完全不破坏前部缓存。"]},
+        {"sec": "04 失效模式", "q": "Q5：为什么 Manus 等实战团队强调“不要把工具报错和失败尝试全从上下文里删干净”？", "pts": ["<strong>隐式信念更新：</strong>保留简洁的失败原因与报错轨迹，能让模型明确知道“哪条路已经试过走不通”，避免在后续轮次或压缩后原地反复踩同一个坑。", "<strong>裁剪边界：</strong>该裁剪的是动辄几十 KB 的冗余原始日志/成功堆栈，而不是关键的错误根因结论。"]}
+      ];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `
@@ -688,7 +1207,6 @@
       document.getElementById('_qa_close').addEventListener('click', _close);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && _cur >= 0) _close(); });
     })();
-
   </script>
 </body>
 </html>
