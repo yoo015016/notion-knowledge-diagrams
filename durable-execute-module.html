@@ -663,7 +663,7 @@
     <!-- 05. Two Red Lines -->
     <section id="s-rules">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>生产落地两大红线（面试深挖必答）</h2>
+        <h2><span class="sec-num">05</span>生产落地两大红线（生产核心要点）</h2>
         <span class="sec-hint">没守住这两条，上了 Durable Execution 照样出线上事故</span>
         <span class="qa-pin-group"><button class="qa-pin" data-qa="3">批注 · Q4</button><button class="qa-pin" data-qa="4">批注 · Q5</button></span>
       </div>
@@ -770,7 +770,7 @@ async function runLongTestSuite(ctx) {
             "正因如此，Workflow 编排层代码必须满足确定性（不能用未托管的 <code>Math.random()</code> 或 <code>Date.now()</code> 决定分支）。",
             "若发版改变了老 Workflow 的步骤顺序，必须使用 <code>patched()</code> 或 Build ID 版本路由防 Non-Determinism Error。"
           ],
-          kv: "<strong>面试标准答案：</strong>重启不重调 LLM 的本质是 Event-Sourced Deterministic Replay / Step Memoization。"
+          kv: "<strong>本质原理：</strong>重启不重调 LLM 的本质是 Event-Sourced Deterministic Replay / Step Memoization。"
         },
         code: `// Workflow 版本兼容写法：防老任务重放报 Non-Determinism Error
 if (workflow.patched("v2-add-lint-step")) {

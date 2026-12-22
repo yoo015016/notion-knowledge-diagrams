@@ -667,7 +667,7 @@
     <!-- 05. Governance Challenges -->
     <section id="s-gov">
       <div class="sec-head">
-        <h2><span class="sec-num">05</span>记忆治理四大工程难题（面试深挖点）</h2>
+        <h2><span class="sec-num">05</span>记忆治理四大工程难题</h2>
         <span class="sec-hint">“能存进去”很简单，“存得准、不矛盾、不串户、不被投毒”才见功力</span>
         <span class="qa-pin-group"><button class="qa-pin" data-qa="2">批注 · Q3</button><button class="qa-pin" data-qa="3">批注 · Q4</button></span>
       </div>
@@ -812,7 +812,7 @@
             "更新采用“标记旧条目 superseded + 保留审计时间”而非简单叠加两条矛盾记录。",
             "提供用户可见的“查看与忘记（Forget）”入口，既是体验也是合规（GDPR）刚需。"
           ],
-          kv: "<strong>面试加分点：</strong>主动提 Memory Poisoning（跨会话持久化注入）——一次网页注入若混进长期记忆，后续每次对话都会中招。"
+          kv: "<strong>进阶要点：</strong>主动提 Memory Poisoning（跨会话持久化注入）——一次网页注入若混进长期记忆，后续每次对话都会中招。"
         },
         example: `// 写入前冲突消解流水线
 candidates = store.search(new_fact, namespace, top_k=5)
@@ -989,7 +989,7 @@ applied_memory:
     document.querySelectorAll('section').forEach(s => obs.observe(s));
 
     (() => {
-      const _qaData = [{"sec": "01 Agent 记忆分层架构与跨会话读写闭环", "q": "Q1：工作记忆、会话短期记忆、跨会话长期记忆三者有什么区别？长期记忆哪三类？", "pts": ["<strong>三层划分：</strong>工作记忆 = 当前 Context Window（易失有限）；会话短期记忆 = Thread Checkpointer/Transcript（单会话断点续跑）；长期记忆 = 跨会话持久演进资产。", "<strong>长期记忆三类（CoALA）：</strong>Semantic（语义：用户偏好/持久事实）、Episodic（情景：过往成败案例）、Procedural（程序：操作规范/Skill 演进）。"]}, {"sec": "04 记忆写入时机：Hot Path（同步写）vs Background Path", "q": "Q2：记忆写入的 Hot Path（同步写）和 Background Path（异步提炼）怎么选？", "pts": ["<strong>Hot Path：</strong>Agent 调工具实时写，立刻生效但增加主对话延迟；适合用户显式要求“记住以后都这样做”。", "<strong>Background Path：</strong>会话结束后后台异步阅读 Transcript 提炼合并，零主链路延迟、便于全局去重与冲突消解，但存在最终一致性延迟。生产常两者混用。"]}, {"sec": "05 记忆治理四大工程难题（面试深挖点）", "q": "Q3：长期记忆出现“新旧事实矛盾”或越存越乱怎么办？", "pts": ["<strong>冲突消解流水线：</strong>写入前先检索相似已有记忆，由 LLM 判定 ADD / UPDATE / DELETE / NOOP，对被取代的旧事实标记失效并记录时间戳，绝不能只 Append。", "<strong>衰减与归并：</strong>召回结合 Relevance × Recency × Importance 打分，定期做记忆归并压缩（Consolidation）和冷数据归档。"]}, {"sec": "05 记忆治理四大工程难题（面试深挖点）", "q": "Q4：什么是 Memory Poisoning（记忆投毒）？多租户记忆系统如何做安全隔离？", "pts": ["<strong>防记忆投毒：</strong>恶意网页或外部工具返回里若藏有诱导指令被写进长期记忆，会导致跨会话持久化中毒；铁律是严禁把不可信外部数据中的指令写入记忆，规则类修改须人工确认。", "<strong>租户与作用域隔离：</strong>所有读写强制绑定 (tenant_id, user_id, project_id, agent_id) 命名空间并在检索层硬过滤，严禁跨用户串记忆。"]}, {"sec": "06 存储形态选型：纯文件 Markdown vs 向量/图引擎", "q": "Q5：什么时候用纯文件 Markdown（MEMORY.md），什么时候需要 PGVector / Mem0 / 知识图谱？", "pts": ["<strong>文件型记忆：</strong>个人助手/Coding Agent 首选——人类直接可读、可手改、可 Git 追踪，配合渐进披露零运维且最透明。", "<strong>数据库/图引擎：</strong>百万级多租户 C 端/企业 SaaS 需要高并发混合检索、实体多跳关系追踪与自动化冲突更新流水线时采用。"]}];
+      const _qaData = [{"sec": "01 Agent 记忆分层架构与跨会话读写闭环", "q": "Q1：工作记忆、会话短期记忆、跨会话长期记忆三者有什么区别？长期记忆哪三类？", "pts": ["<strong>三层划分：</strong>工作记忆 = 当前 Context Window（易失有限）；会话短期记忆 = Thread Checkpointer/Transcript（单会话断点续跑）；长期记忆 = 跨会话持久演进资产。", "<strong>长期记忆三类（CoALA）：</strong>Semantic（语义：用户偏好/持久事实）、Episodic（情景：过往成败案例）、Procedural（程序：操作规范/Skill 演进）。"]}, {"sec": "04 记忆写入时机：Hot Path（同步写）vs Background Path", "q": "Q2：记忆写入的 Hot Path（同步写）和 Background Path（异步提炼）怎么选？", "pts": ["<strong>Hot Path：</strong>Agent 调工具实时写，立刻生效但增加主对话延迟；适合用户显式要求“记住以后都这样做”。", "<strong>Background Path：</strong>会话结束后后台异步阅读 Transcript 提炼合并，零主链路延迟、便于全局去重与冲突消解，但存在最终一致性延迟。生产常两者混用。"]}, {"sec": "05 记忆治理四大工程难题", "q": "Q3：长期记忆出现“新旧事实矛盾”或越存越乱怎么办？", "pts": ["<strong>冲突消解流水线：</strong>写入前先检索相似已有记忆，由 LLM 判定 ADD / UPDATE / DELETE / NOOP，对被取代的旧事实标记失效并记录时间戳，绝不能只 Append。", "<strong>衰减与归并：</strong>召回结合 Relevance × Recency × Importance 打分，定期做记忆归并压缩（Consolidation）和冷数据归档。"]}, {"sec": "05 记忆治理四大工程难题", "q": "Q4：什么是 Memory Poisoning（记忆投毒）？多租户记忆系统如何做安全隔离？", "pts": ["<strong>防记忆投毒：</strong>恶意网页或外部工具返回里若藏有诱导指令被写进长期记忆，会导致跨会话持久化中毒；铁律是严禁把不可信外部数据中的指令写入记忆，规则类修改须人工确认。", "<strong>租户与作用域隔离：</strong>所有读写强制绑定 (tenant_id, user_id, project_id, agent_id) 命名空间并在检索层硬过滤，严禁跨用户串记忆。"]}, {"sec": "06 存储形态选型：纯文件 Markdown vs 向量/图引擎", "q": "Q5：什么时候用纯文件 Markdown（MEMORY.md），什么时候需要 PGVector / Mem0 / 知识图谱？", "pts": ["<strong>文件型记忆：</strong>个人助手/Coding Agent 首选——人类直接可读、可手改、可 Git 追踪，配合渐进披露零运维且最透明。", "<strong>数据库/图引擎：</strong>百万级多租户 C 端/企业 SaaS 需要高并发混合检索、实体多跳关系追踪与自动化冲突更新流水线时采用。"]}];
       const _drawer = document.createElement('aside');
       _drawer.className = 'qa-drawer';
       _drawer.innerHTML = `

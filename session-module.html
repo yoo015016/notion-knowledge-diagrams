@@ -736,7 +736,7 @@
             "解耦之后，你可以自由切换不同模型厂商的协议格式（OpenAI / Anthropic / Gemini），而不用改底层存储。",
             "也可以随时实验不同的压缩策略或裁剪水位，不破坏历史数据。"
           ],
-          kv: "<strong>面试金句：</strong>“Session Log 是数据库表，Active Context 是面向 LLM 窗口的物化视图（Materialized View）。”"
+          kv: "<strong>核心洞见：</strong>“Session Log 是数据库表，Active Context 是面向 LLM 窗口的物化视图（Materialized View）。”"
         },
         code: `function buildActiveContext(events, latestCheckpoint) {
   const hotEvents = events.filter(e => e.seq > latestCheckpoint.covers_upto);

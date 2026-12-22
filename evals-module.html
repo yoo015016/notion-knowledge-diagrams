@@ -766,7 +766,7 @@ graders:
             "错误归因维度：Prompt 歧义 / Tool Schema 不清 / Context 截断丢信息 / 模型能力不足。",
             "没有错误归因的评测分数只是数字，无法指导下一步改哪里。"
           ],
-          kv: "<strong>面试亮点：</strong>主动指出单次 75% 在 pass^5 下仅剩 23.7%，体现对生产可靠性的深刻理解。"
+          kv: "<strong>核心洞察：</strong>主动指出单次 75% 在 pass^5 下仅剩 23.7%，体现对生产可靠性的深刻理解。"
         },
         example: `Eval Report (v2.4 vs v2.3):
   pass@3:  94.0% (+2.0%)   |  pass^3:  78.5% (+11.2%)
@@ -941,7 +941,7 @@ PR 改动触发自动回归 → 未达门禁直接阻断合并`,
     (() => {
       const _qaData = [
         {"sec": "04 偏差与陷阱", "q": "Q1：Agent 评测中 Capability Evals 和 Regression Evals 有什么区别？评测集饱和了怎么办？", "pts": ["<strong>两类评测分工：</strong>Capability Evals 面向高难新能力爬坡（初期通过率低，用来牵引 Prompt/工具/架构升级）；Regression Evals 面向已上线核心功能护栏（要求近 100% 通过，接入 CI 门禁防改一处坏三处）。", "<strong>饱和晋升机制：</strong>当 Capability Eval 通过率逼近 95%~100% 失去区分度时，将其晋升并入 Regression Eval，同时从线上真实难例补充新一代更难考题。"]},
-        {"sec": "02 pass@k vs pass^k", "q": "Q2：pass@k 和 pass^k 的数学含义与业务场景区别是什么？（高频面试题）", "pts": ["<strong>pass@k（能力上限）：</strong>跑 k 次只要至少成功 1 次即算过，随 k 增大上升；适合 Coding / 研究类有自动单测验真的场景。", "<strong>pass^k（生产稳定性）：</strong>连续跑 k 次必须全部成功；若单次成功率 75%，pass^3 暴跌至 42%。面向用户的客服、交易、审批类生产 Agent 必须紧盯 pass^k。"]},
+        {"sec": "02 pass@k vs pass^k", "q": "Q2：pass@k 和 pass^k 的数学含义与业务场景区别是什么？", "pts": ["<strong>pass@k（能力上限）：</strong>跑 k 次只要至少成功 1 次即算过，随 k 增大上升；适合 Coding / 研究类有自动单测验真的场景。", "<strong>pass^k（生产稳定性）：</strong>连续跑 k 次必须全部成功；若单次成功率 75%，pass^3 暴跌至 42%。面向用户的客服、交易、审批类生产 Agent 必须紧盯 pass^k。"]},
         {"sec": "03 三类评分器", "q": "Q3：三类评分器（Code-based / LLM-as-a-Judge / Human）怎么组合？为什么评测优先看 Outcome 而不是死抠工具顺序？", "pts": ["<strong>分层组合：</strong>能写确定性代码断言（单测、DB/文件状态、Schema）的优先用 Code Grader；语义/开放质量用带细粒度二元 Rubric 的 LLM Judge；定期由 Human 专家抽检校准 Judge 一致率。", "<strong>Outcome 优先原则：</strong>达成正确结果的合理路径不止一条，硬编码校验每一步工具顺序会误杀更优解；应以最终环境状态（Outcome）为主，Transcript 仅用于检查越权、死循环与冗余步数。"]},
         {"sec": "04 偏差与陷阱", "q": "Q4：LLM-as-a-Judge 有哪些典型偏差？工程上怎么纠偏和校准？", "pts": ["<strong>常见偏差：</strong>位置偏好（Pairwise 偏爱第一个选项）、长度偏好（偏爱啰嗦回答）、自我偏好（同模型自评打高分）以及 1~10 分制分数漂移。", "<strong>纠偏手段：</strong>改用逐条 Rubric 二元 Pass/Fail + 先写理由再判分；Pairwise 交换顺序双评；跨强模型裁判；定期抽 50 条样本对比人类金标计算 Cohen's κ 一致性。"]},
         {"sec": "05 落地路径", "q": "Q5：如果让你在公司从 0 到 1 给一个新 Agent 搭评测体系，第一步做什么？", "pts": ["<strong>最小可行路径（MVP）：</strong>① 先别写复杂框架，人工通读 30~50 条真实失败 Transcript 做 Error Analysis 归类 Top 痛点；② 沉淀 20~50 条带隔离环境快照的高价值 Golden Tasks（含负例）；③ 先写确定性 Code Grader + 1 个校准过的二元 Judge；④ 接进发布前 CI 门禁，并建立线上坏例每周回流飞轮。"]}

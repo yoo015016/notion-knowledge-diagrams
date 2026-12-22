@@ -614,7 +614,7 @@
     <!-- 03. Session vs Workspace vs Sandbox -->
     <section id="s-tri">
       <div class="sec-head">
-        <h2><span class="sec-num">03</span>面试必清：Session vs Workspace vs Sandbox 三者边界</h2>
+        <h2><span class="sec-num">03</span>核心边界：Session vs Workspace vs Sandbox 三者边界</h2>
         <span class="sec-hint">三者解耦后，算力容器可随时销毁重建而任务状态不丢</span>
         <span class="qa-pin-group"><button class="qa-pin" data-qa="0">批注 · Q1</button></span>
       </div>
@@ -762,7 +762,7 @@ git -C /ws/task42 push -u origin feat/auth`,
             "采用分级回收：任务结束先标记休眠/快照归档，过期 TTL 后再物理清理目录与 Worktree。",
             "定期执行 <code>git worktree prune</code> 清理已失效的残留元数据指针。"
           ],
-          kv: "<strong>面试加分点：</strong>讲清楚 Session + Workspace + Sandbox 三层解耦与分级 TTL 回收闭环。"
+          kv: "<strong>进阶要点：</strong>讲清楚 Session + Workspace + Sandbox 三层解耦与分级 TTL 回收闭环。"
         },
         code: `// 安全回收工作区（先验交付，再删盘）
 async function cleanupWorkspace(ws) {

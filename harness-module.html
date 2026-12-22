@@ -642,7 +642,7 @@
       </div>
 
       <div class="callout callout-warn">
-        <strong>面试必考辨析 — Agent Harness vs 通用开发框架：</strong><br/>
+        <strong>核心辨析 — Agent Harness vs 通用开发框架：</strong><br/>
         <strong>通用框架</strong>提供底层积木（状态图、工具绑定、类型校验、追踪），需要你自己写压缩、写文件工作区、写权限门卫和防死循环；<strong>Agent Harness</strong> 是已经把这些生产脏活全组装好的<strong>完整运行骨架</strong>，开箱就能跑长程真实任务。
         <div class="link-pills">
           <a class="link-pill" href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK ↗</a>
@@ -1281,7 +1281,7 @@ onStopHook: async (ctx) => {
     }, { rootMargin: '-15% 0px -70% 0px' });
     document.querySelectorAll('section').forEach(s => obs.observe(s));
 
-    // Interview Margin Comment Drawer (面试批注旁枝)
+    // Interview Margin Comment Drawer (知识批注旁枝)
     (() => {
       const _qaData = [
         {
@@ -1322,7 +1322,7 @@ onStopHook: async (ctx) => {
             "<strong>dsh (DeepSeek)：</strong>主打 Everything is a Plugin 的全插件化解耦架构。",
             "<strong>Claude Agent SDK / Deep Agents：</strong>前者暴露 Claude Code 生产级闭环开箱即用；后者基于 LangGraph 强项在文件系统上下文卸载与 Checkpointer 持久化。"
           ],
-          tip: "<strong>面试策略：</strong>挑 2 个你读过源码或深度用过的讲透细节，比泛泛背 6 个名字更有说服力。"
+          tip: "<strong>学习建议：</strong>挑 2 个精读源码或深度上手实践，比泛泛了解 6 个框架的名字更有收获。"
         },
         {
           sec: "05 架构选型",

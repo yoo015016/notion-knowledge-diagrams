@@ -764,7 +764,7 @@ payment-gw/client/pool.go:44:      MaxIdleConns: cfg.PoolSize,`,
             "实现了“上下文无限扩展”：外部资料库哪怕涨到 10GB，单次任务入模的 Token 依然稳定在几千到几万。",
             "配合 Subagent：海量 L2/L3 探索还可以放在子窗口完成，主窗口彻底保持洁净。"
           ],
-          kv: "<strong>面试金句：</strong>渐进披露把“装多少知识”从 Context Window 大小限制，转化成了“文件系统 + 检索工具”的无限扩展能力。"
+          kv: "<strong>核心洞见：</strong>渐进披露把“装多少知识”从 Context Window 大小限制，转化成了“文件系统 + 检索工具”的无限扩展能力。"
         },
         example: `// L3 按行精准读取（仅 ~0.9K tok）
 read_file("services/payment-gw/handler/webhook.go", start=105, end=145)

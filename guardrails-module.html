@@ -736,7 +736,7 @@ await Promise.race([guardTask, llmStream.firstSafeChunk()]);`,
             "身份与资源边界：严格按当前发起人的 RBAC 权限校验，不能以高权限服务账号替低权限用户越权查数（Confused Deputy 防护）。",
             "参数级校验：SQL 用 AST 解析强制只读且带 LIMIT；文件用 realpath 校验在 workspace 内；HTTP 校验域名白名单并禁 SSRF 内网段。"
           ],
-          kv: "<strong>面试核心句：</strong>“Prompt 只能做行为引导，Tool Policy Gate 才是真正的安全边界。”"
+          kv: "<strong>核心原则：</strong>“Prompt 只能做行为引导，Tool Policy Gate 才是真正的安全边界。”"
         },
         example: `// Gate 2: 确定性工具策略校验（100% 同步阻塞）
 function checkToolPolicy(ctx, call) {
